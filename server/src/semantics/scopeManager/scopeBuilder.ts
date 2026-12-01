@@ -346,7 +346,7 @@ export function buildFileScope(
                         }
                     }
                 }
-            } else if (attrNameLower === 'compute') {
+            } else if (attrNameLower === 'compute' || attrNameLower === 'aggrcompute') {
                 if (attr.value.length > 0 && attr.value[0].kind === SyntaxKind.Identifier) {
                     if (defScope.kind === ScopeKind.Definition) {
                         if (!defScope.computedFields) defScope.computedFields = new Set<string>();

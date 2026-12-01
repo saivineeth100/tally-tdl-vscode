@@ -12,6 +12,7 @@ export const BLOCK_OPENERS: Record<string, string> = {
     'FORIN': 'ENDFOR',
     'FORTOKEN': 'ENDFOR',
     'FORCOLLECTION': 'ENDFOR',
+    'FORCOLL': 'ENDFOR',
     'FORRANGE': 'ENDFOR',
     'WALK': 'ENDWALK',
     'WALKCOLLECTION': 'ENDWALK',
@@ -21,19 +22,49 @@ export const BLOCK_OPENERS: Record<string, string> = {
     'STARTPROGRESS': 'END PROGRESS',
     'STARTZIP': 'END ZIP',
     'STARTUNZIP': 'END UNZIP',
+    'STARTBANKREQUEST': 'END BANK REQUEST',
+    'STARTSUB': 'END SUB',
+    'STARTXSUB': 'END XSUB',
+    'STARTVATSESSION': 'END VAT SESSION',
     'SWITCH': 'END SWITCH',
 };
 
-import { StatementNode, SyntaxKind, IdentifierNode, LiteralNode } from '../core/ast/ast';
+import { StatementNode } from '../core/ast/ast';
+
+// Additional normalized ender aliases accepted by the parser.
+const EXTRA_BLOCK_ENDERS = ['ENDMSG'] as const;
 
 // All normalized ender names (uppercase, all spaces stripped) that can close blocks or serve as block boundaries.
 // Typing these or hitting enter after them will trigger outdenting.
 export const BLOCK_ENDERS: ReadonlySet<string> = new Set([
     ...Object.values(BLOCK_OPENERS).map(ender => ender.toUpperCase().replace(/\s+/g, '')),
+    ...EXTRA_BLOCK_ENDERS,
     'ELSE',
     'CASE',
     'DEFAULT'
 ]);
+
+/**
+ * Checks whether a normalized block ender action closes a normalized block opener action.
+ */
+export function isMatchingBlockEnder(openerActionNormalized: string, enderActionNormalized: string): boolean {
+    if (enderActionNormalized === `END${openerActionNormalized}`) {
+        return true;
+    }
+    if (enderActionNormalized === 'ENDFOR' && openerActionNormalized.startsWith('FOR')) {
+        return true;
+    }
+    if (enderActionNormalized === 'ENDWALK' && openerActionNormalized.startsWith('WALK')) {
+        return true;
+    }
+    if (enderActionNormalized === 'ENDMSG' && openerActionNormalized === 'STARTMSGBOX') {
+        return true;
+    }
+    return (
+        enderActionNormalized.startsWith('END') &&
+        openerActionNormalized === `START${enderActionNormalized.substring(3)}`
+    );
+}
 
 function getCleanText(node: any): string {
     if (!node) return "";

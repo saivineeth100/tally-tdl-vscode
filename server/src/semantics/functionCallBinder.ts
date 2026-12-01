@@ -10,6 +10,7 @@ import {
     ComplexMethodReferenceNode,
     IdentifierNode,
     BinaryExpressionNode,
+    ConditionalExpressionNode,
     UnaryExpressionNode,
     ListNode,
     BlockStatementNode,
@@ -148,6 +149,14 @@ function containsFunctionCall(node: Node | undefined): boolean {
         const bin = node as BinaryExpressionNode;
         return containsFunctionCall(bin.left) || containsFunctionCall(bin.right);
     }
+    if (node.kind === SyntaxKind.ConditionalExpression) {
+        const cond = node as ConditionalExpressionNode;
+        return (
+            containsFunctionCall(cond.condition) ||
+            containsFunctionCall(cond.thenBranch) ||
+            containsFunctionCall(cond.elseBranch)
+        );
+    }
     if (node.kind === SyntaxKind.UnaryExpression) {
         const un = node as UnaryExpressionNode;
         return containsFunctionCall(un.right);
@@ -231,6 +240,18 @@ function restoreNodeRawState(node: Node | undefined): void {
         restoreNodeRawState(node.left);
         restoreNodeRawState(node.right);
         if (node.right) node.end = node.right.end;
+        return;
+    }
+
+    if (node instanceof ConditionalExpressionNode) {
+        restoreNodeRawState(node.condition);
+        restoreNodeRawState(node.thenBranch);
+        if (node.elseBranch) {
+            restoreNodeRawState(node.elseBranch);
+            node.end = node.elseBranch.end;
+        } else if (node.thenBranch) {
+            node.end = node.thenBranch.end;
+        }
         return;
     }
 
@@ -581,6 +602,19 @@ function rebindExpression(
         rebindExpression(node.left, false, ctx);
         const spilled = rebindExpression(node.right, allowSpill, ctx);
         if (node.right) node.end = node.right.end;
+        return spilled;
+    }
+
+    if (node instanceof ConditionalExpressionNode) {
+        rebindExpression(node.condition, false, ctx);
+        if (node.elseBranch) {
+            rebindExpression(node.thenBranch, false, ctx);
+            const spilled = rebindExpression(node.elseBranch, allowSpill, ctx);
+            node.end = node.elseBranch.end;
+            return spilled;
+        }
+        const spilled = rebindExpression(node.thenBranch, allowSpill, ctx);
+        if (node.thenBranch) node.end = node.thenBranch.end;
         return spilled;
     }
 

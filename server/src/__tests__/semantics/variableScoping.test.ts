@@ -155,4 +155,80 @@ describe('Variable Scoping and Resolution', () => {
         const reachableVars = manager.getAllVariablesInScope(funcScope!);
         expect(reachableVars.has('localvar')).toBe(true);
     });
+
+    it('should index StaticVariable and List Variable plus LIST action mutations cleanly', () => {
+        const manager = createTestScopeManager();
+        const tdl = `[Function: ListAndStaticFn]
+    Static Variable : RunCount : Number : 0
+    List Variable   : SelectedIds : String
+    01 : LIST ADD    : SelectedIds : "ID-1"
+    02 : LIST SET    : SelectedIds : 1 : "ID-2"
+    03 : LIST DELETE : SelectedIds : 1
+    04 : LIST FILL   : SelectedIds : ActiveColl : $Name`;
+        const sourceFile = new Parser(tdl).parse();
+        expect(sourceFile.errors).toEqual([]);
+
+        const fileScope = buildFileScope(manager, 'file:///list_static.tdl', sourceFile);
+        manager.indexScope(fileScope);
+
+        const fnScope = fileScope.childScopes.find(s => s.id.toLowerCase() === 'function:listandstaticfn');
+        expect(fnScope).toBeDefined();
+        expect(manager.resolveVariable('RunCount', fnScope!)?.dataType).toBe('Number');
+        expect(manager.resolveVariable('SelectedIds', fnScope!)?.dataType).toBe('String');
+    });
+
+    it('should parse and index Field-level Modifies and standalone/Compound Variable definitions with Repeat and Persistent', () => {
+        const manager = createTestScopeManager();
+        const tdl = `[Variable: GlobalToggle]
+    Type       : Logical
+    Persistent : Yes
+    Default    : No
+
+[Variable: InvoiceCompoundVar]
+    Repeat   : Yes
+    Variable : ItemName : String
+    Variable : ItemQty  : Number
+
+[Field: ToggleInput]
+    Modifies : GlobalToggle
+    Variable : FieldLocalVar : String`;
+        const sourceFile = new Parser(tdl).parse();
+        expect(sourceFile.errors).toEqual([]);
+
+        const fileScope = buildFileScope(manager, 'file:///compound_var.tdl', sourceFile);
+        manager.indexScope(fileScope);
+
+        const compoundScope = fileScope.childScopes.find(s => s.id.toLowerCase() === 'variable:invoicecompoundvar');
+        expect(compoundScope).toBeDefined();
+        expect(manager.resolveVariable('ItemName', compoundScope!)?.dataType).toBe('String');
+        expect(manager.resolveVariable('ItemQty', compoundScope!)?.dataType).toBe('Number');
+
+        const fieldScope = fileScope.childScopes.find(s => s.id.toLowerCase() === 'field:toggleinput');
+        expect(fieldScope).toBeDefined();
+        expect(manager.resolveVariable('FieldLocalVar', fieldScope!)?.dataType).toBe('String');
+    });
+
+    it('should shadow project System variables with narrower Report or Function scope declarations', () => {
+        const manager = createTestScopeManager();
+        const tdl = `[System: Variables]
+    SharedCounter : Number : 100
+
+[Report: ShadowReport]
+    Variable : SharedCounter : String : "ReportScope"
+
+[Function: InnerShadowFn]
+    Variable : SharedCounter : Logical : Yes`;
+        const sourceFile = new Parser(tdl).parse();
+        expect(sourceFile.errors).toEqual([]);
+
+        const fileScope = buildFileScope(manager, 'file:///shadowing.tdl', sourceFile);
+        manager.indexScope(fileScope);
+
+        const reportScope = fileScope.childScopes.find(s => s.id.toLowerCase() === 'report:shadowreport');
+        const fnScope = fileScope.childScopes.find(s => s.id.toLowerCase() === 'function:innershadowfn');
+
+        expect(manager.resolveVariable('SharedCounter', fileScope)?.uri).toBe('file:///shadowing.tdl');
+        expect(manager.resolveVariable('SharedCounter', reportScope!)?.dataType).toBe('String');
+        expect(manager.resolveVariable('SharedCounter', fnScope!)?.dataType).toBe('Logical');
+    });
 });

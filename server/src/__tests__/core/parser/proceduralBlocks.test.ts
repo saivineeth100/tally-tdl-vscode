@@ -1,5 +1,30 @@
+/**
+ * Parser procedural block grouping, statement node types, aliases, and block-ender boundary tests.
+ */
 import { describe, it, expect } from 'vitest';
 import { Parser } from '../../../core/parser/parser';
+import {
+    BatchPostNode,
+    BreakNode,
+    CaseNode,
+    ContinueNode,
+    DecrementNode,
+    DefaultNode,
+    DoIfNode,
+    ExchangeNode,
+    ForNode,
+    IfNode,
+    IncrementNode,
+    MsgBoxNode,
+    ReturnNode,
+    SetNode,
+    StartBlockNode,
+    SwitchNode,
+    UnzipNode,
+    WalkNode,
+    WhileNode,
+    ZipNode,
+} from '../../../core/ast/ast';
 import { cleanAST } from './utils';
 
 describe('Parser - Procedural Block Success Cases', () => {
@@ -139,7 +164,7 @@ describe('Parser - Procedural Block Success Cases', () => {
             expect(cleanAST(sourceFile)).toMatchSnapshot();
         });
 
-        it('should parse FOR RANGE block', () => {
+        it('should parse FOR RANGE block with custom step', () => {
             const tdl = `
 [Function: ForRangeTest]
 01 : FOR RANGE : IteratorVar : Number : 2 : 10 : 2
@@ -149,7 +174,11 @@ describe('Parser - Procedural Block Success Cases', () => {
             const parser = new Parser(tdl);
             const sourceFile = parser.parse();
             expect(sourceFile.errors).toEqual([]);
-            expect(cleanAST(sourceFile)).toMatchSnapshot();
+            const forNode = sourceFile.definitions[0].statements[0] as ForNode;
+            expect(forNode).toBeInstanceOf(ForNode);
+            expect(forNode.iteratorVariable?.text).toBe('IteratorVar');
+            expect(forNode.statements).toHaveLength(1);
+            expect(forNode.endStatement?.action.text.toUpperCase()).toBe('END FOR');
         });
 
         it('should parse complex nested block structure', () => {
@@ -246,6 +275,107 @@ describe('Parser - Procedural Block Success Cases', () => {
             const sourceFile = parser.parse();
             expect(sourceFile.errors).toEqual([]);
             expect(cleanAST(sourceFile)).toMatchSnapshot();
+        });
+    });
+
+    describe('4. Typed AST Nodes, Aliases & False Ender Prevention', () => {
+        it('constructs dedicated AST node classes for control flow, loops, and variable statements', () => {
+            const tdl = `[Function: TypedNodesTest]
+00 : IF : True
+01 :   WHILE : True
+02 :     BREAK
+03 :     CONTINUE
+04 :   END WHILE
+05 :   FOR COLL : x : Coll1
+06 :     LOG : ##x
+07 :   END FOR
+08 :   WALK COLLECTION : Coll2
+09 :     LOG : $Name
+10 :   END WALK
+11 :   DO IF : ##Ok : LOG : "Inline"
+12 :   SWITCH : ##Mode
+13 :     CASE : 1
+14 :       SET : V1 : 10
+15 :     DEFAULT
+16 :       EXCHANGE : V1 : V2
+17 :   END SWITCH
+18 :   INCREMENT : V1 : 1
+18A :  DECREMENT : V2 : 1
+19 :   START BATCH POST : 50
+20 :     START MSG BOX : "T" : "M"
+21 :     END MSG
+22 :     START ZIP : "a.zip"
+23 :     END ZIP
+24 :     START UNZIP : "a.zip"
+25 :     END UNZIP
+26 :     START BLOCK
+27 :     END BLOCK
+28 :   END BATCH POST
+29 :   RETURN : ##V1
+30 : ENDIF`;
+            const sourceFile = new Parser(tdl).parse();
+            expect(sourceFile.errors).toEqual([]);
+
+            const fn = sourceFile.definitions[0];
+            const ifNode = fn.statements[0];
+            expect(ifNode).toBeInstanceOf(IfNode);
+
+            const body = (ifNode as IfNode).statements;
+            expect(body[0]).toBeInstanceOf(WhileNode);
+            expect((body[0] as WhileNode).statements[0]).toBeInstanceOf(BreakNode);
+            expect((body[0] as WhileNode).statements[1]).toBeInstanceOf(ContinueNode);
+
+            expect(body[1]).toBeInstanceOf(ForNode);
+            expect(body[2]).toBeInstanceOf(WalkNode);
+            expect(body[3]).toBeInstanceOf(DoIfNode);
+
+            const switchNode = body[4] as SwitchNode;
+            expect(switchNode).toBeInstanceOf(SwitchNode);
+            expect(switchNode.cases[0]).toBeInstanceOf(CaseNode);
+            expect(switchNode.cases[0].statements[0]).toBeInstanceOf(SetNode);
+            expect(switchNode.defaultCase).toBeInstanceOf(DefaultNode);
+            expect(switchNode.defaultCase!.statements[0]).toBeInstanceOf(ExchangeNode);
+
+            expect(body[5]).toBeInstanceOf(IncrementNode);
+            expect(body[6]).toBeInstanceOf(DecrementNode);
+
+            const batchNode = body[7] as BatchPostNode;
+            expect(batchNode).toBeInstanceOf(BatchPostNode);
+            expect(batchNode.statements[0]).toBeInstanceOf(MsgBoxNode);
+            expect(batchNode.statements[1]).toBeInstanceOf(ZipNode);
+            expect(batchNode.statements[2]).toBeInstanceOf(UnzipNode);
+            expect(batchNode.statements[3]).toBeInstanceOf(StartBlockNode);
+            expect(body[8]).toBeInstanceOf(ReturnNode);
+        });
+
+        it('parses START BANK REQUEST, START SUB, START XSUB, START VAT SESSION and ignores non-block END actions like END REPORT', () => {
+            const tdl = `[Function: ExtraBlocksAndEndReport]
+00 : IF : ##Flag
+10 :   END REPORT
+20 :   START BANK REQUEST
+30 :     LOG : "Bank"
+40 :   END BANK REQUEST
+50 :   START SUB
+60 :   END SUB
+70 :   START XSUB
+80 :   END XSUB
+90 :   START VAT SESSION
+100 :  END VAT SESSION
+110 : ENDIF`;
+            const sourceFile = new Parser(tdl).parse();
+            expect(sourceFile.errors).toEqual([]);
+
+            const fn = sourceFile.definitions[0];
+            expect(fn.statements).toHaveLength(1);
+            const ifNode = fn.statements[0] as IfNode;
+            expect(ifNode).toBeInstanceOf(IfNode);
+            expect(ifNode.endStatement?.action.text.toUpperCase()).toBe('ENDIF');
+            expect(ifNode.statements).toHaveLength(5);
+            expect(ifNode.statements[0].action.text.toUpperCase()).toBe('END REPORT');
+            expect(ifNode.statements[1]).toBeInstanceOf(StartBlockNode);
+            expect(ifNode.statements[2]).toBeInstanceOf(StartBlockNode);
+            expect(ifNode.statements[3]).toBeInstanceOf(StartBlockNode);
+            expect(ifNode.statements[4]).toBeInstanceOf(StartBlockNode);
         });
     });
 });

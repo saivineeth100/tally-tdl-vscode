@@ -28,6 +28,7 @@ import {
 import { TokenKind } from "../lexer/tokenKind";
 
 import { ExpressionsParser } from "./ExpressionsParser";
+import { BLOCK_ENDERS, isMatchingBlockEnder } from "../../utils/blockUtils";
 
 /**
  * StatementsParser handles the parsing of procedural statements and control flow blocks
@@ -143,6 +144,7 @@ export class StatementsParser extends ExpressionsParser {
         }
         case "FORTOKEN":
         case "FORCOLLECTION":
+        case "FORCOLL":
         case "FORRANGE":
         case "FOREACH":
         case "FORIN":
@@ -165,7 +167,12 @@ export class StatementsParser extends ExpressionsParser {
           stack.push({ node: walkNode, targetArray: walkNode.statements });
           break;
         }
-        case "STARTBLOCK": {
+        case "STARTBLOCK":
+        case "STARTPROGRESS":
+        case "STARTBANKREQUEST":
+        case "STARTSUB":
+        case "STARTXSUB":
+        case "STARTVATSESSION": {
           const blockNode = new StartBlockNode(stmt);
           targetArray.push(blockNode);
           stack.push({ node: blockNode, targetArray: blockNode.statements });
@@ -184,12 +191,6 @@ export class StatementsParser extends ExpressionsParser {
           msgNode.message = stmt.args.length > 1 ? stmt.args[1] : undefined;
           targetArray.push(msgNode);
           stack.push({ node: msgNode, targetArray: msgNode.statements });
-          break;
-        }
-        case "STARTPROGRESS": {
-          const progNode = new StartBlockNode(stmt);
-          targetArray.push(progNode);
-          stack.push({ node: progNode, targetArray: progNode.statements });
           break;
         }
         case "STARTZIP": {
@@ -286,7 +287,7 @@ export class StatementsParser extends ExpressionsParser {
       }
 
       if (!handled) {
-        if (actionText.startsWith("END") && actionText.length > 3) {
+        if (BLOCK_ENDERS.has(actionText)) {
           if (stack.length > 0) {
             const popped = stack.pop();
 
@@ -297,24 +298,11 @@ export class StatementsParser extends ExpressionsParser {
                 popped.node.endStatement = stmt;
               }
 
-              const poppedActionText = ((popped.node as any).action?.text || "")
+              const poppedActionText = (popped.node.action?.text || "")
                 .replace(/\s+/g, "")
                 .toUpperCase();
 
-              const expectedEnd = "END" + poppedActionText;
-
-              let isMatch = actionText === expectedEnd;
-
-              // Handle special cases where block starts with a complex name but ends with a generic name
-              if (!isMatch) {
-                if (
-                  (actionText === "ENDFOR" && poppedActionText.startsWith("FOR")) ||
-                  (actionText === "ENDWALK" && poppedActionText.startsWith("WALK")) ||
-                  (actionText.startsWith("END") && poppedActionText === "START" + actionText.substring(3))
-                ) {
-                  isMatch = true;
-                }
-              }
+              const isMatch = isMatchingBlockEnder(poppedActionText, actionText);
 
               // Check for mismatch
               if (!isMatch) {

@@ -403,9 +403,9 @@ describe('ScopeManager', () => {
             expect(definitionTypeToSymbolKind('nonexistent_type', manager)).toBe(SymbolKind.Unknown);
         });
 
-        it('maps System definitions to Variable', () => {
+        it('maps System definitions to System', () => {
             const manager = testScopeManager;
-            expect(definitionTypeToSymbolKind('system', manager)).toBe(SymbolKind.Variable);
+            expect(definitionTypeToSymbolKind('system', manager)).toBe(SymbolKind.System);
         });
 
         it('LSP mapping is consistent', () => {

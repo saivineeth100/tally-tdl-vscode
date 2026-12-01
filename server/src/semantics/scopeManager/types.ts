@@ -142,16 +142,21 @@ export interface ModifierContribution {
 }
 
 export const SYSTEM_DEFINITION_NAMES = [
+    'Error Names',
     'Event',
     'Events',
     'Form Keys',
     'Formula',
     'Formulae',
     'Formulas',
+    'Include',
     'Menu Keys',
+    'Platform',
     'TDL Name',
     'TDL Names',
     'UDF',
+    'UDI',
+    'UDT',
     'Variable',
     'Variables',
 ];
@@ -187,27 +192,33 @@ function Direct(defType: string): SymbolKind {
         case 'style': return SymbolKind.Style;
         case 'color': return SymbolKind.Color;
         case 'colour': return SymbolKind.Color;
+        case 'cominterface': return SymbolKind.COMInterface;
         case 'exchange': return SymbolKind.Exchange;
         case 'explodeowner': return SymbolKind.ExplodeOwner;
         case 'import': return SymbolKind.Unknown; // Import is special
         case 'importfile': return SymbolKind.ImportFile;
+        case 'importobject': return SymbolKind.ImportObject;
         case 'include': return SymbolKind.Include;
+        case 'keyvaluemap': return SymbolKind.KeyValueMap;
         case 'nameset': return SymbolKind.NameSet;
+        case 'notification': return SymbolKind.Notification;
         case 'object': return SymbolKind.Object;
         case 'objectmap': return SymbolKind.ObjectMap;
+        case 'progressbar': return SymbolKind.ProgressBar;
         case 'querybox': return SymbolKind.QueryBox;
         case 'recon': return SymbolKind.Recon;
         case 'resource': return SymbolKind.Resource;
         case 'ruleset': return SymbolKind.Ruleset;
         case 'table': return SymbolKind.Table;
         case 'theme': return SymbolKind.Theme;
+        case 'watermark': return SymbolKind.Watermark;
         case 'udf': return SymbolKind.UDF;
         case 'variable': return SymbolKind.Variable;
         case 'variables': return SymbolKind.Variable;
         case 'formula': return SymbolKind.Formula;
         case 'formulae': return SymbolKind.Formula;
         case 'formulas': return SymbolKind.Formula;
-        case 'system': return SymbolKind.Variable; // System variables
+        case 'system': return SymbolKind.System;
         default: return SymbolKind.Unknown;
     }
 }
@@ -229,19 +240,26 @@ export function getSemanticTypeFromSymbol(symbol: SymbolInfo): string {
         case SymbolKind.Border:
         case SymbolKind.Style:
         case SymbolKind.Color:
+        case SymbolKind.COMInterface:
         case SymbolKind.Object:
         case SymbolKind.Exchange:
         case SymbolKind.ExplodeOwner:
         case SymbolKind.ImportFile:
+        case SymbolKind.ImportObject:
         case SymbolKind.Include:
+        case SymbolKind.KeyValueMap:
         case SymbolKind.NameSet:
+        case SymbolKind.Notification:
         case SymbolKind.ObjectMap:
+        case SymbolKind.ProgressBar:
         case SymbolKind.QueryBox:
         case SymbolKind.Recon:
         case SymbolKind.Resource:
         case SymbolKind.Ruleset:
+        case SymbolKind.System:
         case SymbolKind.Table:
         case SymbolKind.Theme:
+        case SymbolKind.Watermark:
             return SemanticTokenTypes.class;
         case SymbolKind.Function: return SemanticTokenTypes.function;
         case SymbolKind.UDF: return SemanticTokenTypes.property;
@@ -274,18 +292,25 @@ export function symbolKindToLSPSymbolKind(kind: SymbolKind): LSPSymbolKind {
         case SymbolKind.UDF: return LSPSymbolKind.Property;
         case SymbolKind.Variable: return LSPSymbolKind.Variable;
         case SymbolKind.Object:
+        case SymbolKind.COMInterface:
         case SymbolKind.Exchange:
         case SymbolKind.ExplodeOwner:
         case SymbolKind.ImportFile:
+        case SymbolKind.ImportObject:
         case SymbolKind.Include:
+        case SymbolKind.KeyValueMap:
         case SymbolKind.NameSet:
+        case SymbolKind.Notification:
         case SymbolKind.ObjectMap:
+        case SymbolKind.ProgressBar:
         case SymbolKind.QueryBox:
         case SymbolKind.Recon:
         case SymbolKind.Resource:
         case SymbolKind.Ruleset:
+        case SymbolKind.System:
         case SymbolKind.Table:
         case SymbolKind.Theme:
+        case SymbolKind.Watermark:
             return LSPSymbolKind.Class;
         default: return LSPSymbolKind.Object;
     }
