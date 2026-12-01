@@ -1,9 +1,13 @@
+/**
+ * Tests for multi-word identifier reference range resolution in findReferenceAtOffset.
+ * Verifies exact start/end offsets across every word of multi-word symbol names.
+ */
 import { describe, it, expect } from 'vitest';
 import { Parser } from '../../core/parser/parser';
-import { findReferenceAtOffset, findDefinitionByName } from '../../features/definition';
+import { findReferenceAtOffset } from '../../features/definition';
 
 describe('Definition Range & Multi-word Support', () => {
-    it('should find reference for multi-word collection name', () => {
+    it('should return exact start and end range for multi-word collection name from either word', () => {
         const tdl = `
 [Collection: My Collection]
     Title: "Test"
@@ -14,34 +18,28 @@ describe('Definition Range & Multi-word Support', () => {
         const parser = new Parser(tdl);
         const sourceFile = parser.parse();
 
-        // Find offset of 'My' in 'Collection: My Collection'
-        // We know 'My Collection' starts after 'Collection: '
-        const reportDef = sourceFile.definitions[1];
-        const collAttr = reportDef.attributes[0];
+        const refOffsetStr = 'Collection: My Collection';
+        const refStart = tdl.lastIndexOf(refOffsetStr) + 'Collection: '.length;
+        const refEnd = refStart + 'My Collection'.length;
 
-        // Assuming value[0] holds 'My Collection' or parts of it
-        // Let's rely on finding the string in the full text for offset
-        const fullText = tdl;
-        const refOffsetStr = "Collection: My Collection";
-        const refStart = fullText.lastIndexOf(refOffsetStr) + "Collection: ".length;
-
-        // Test clicking on "My"
-        const offsetMy = refStart + 1;
-        const refMy = findReferenceAtOffset(sourceFile, offsetMy, fullText);
-
+        // Clicking on "My"
+        const refMy = findReferenceAtOffset(sourceFile, refStart + 1, tdl);
         expect(refMy).toBeDefined();
-        expect(refMy!.name).toBe('My Collection');
-        expect(refMy!.expectedType).toBe('Collection');
+        expect(refMy?.name).toBe('My Collection');
+        expect(refMy?.expectedType).toBe('Collection');
+        expect(refMy?.start).toBe(refStart);
+        expect(refMy?.end).toBe(refEnd);
 
-        // Test clicking on "Collection" (the second word)
-        const offsetColl = refStart + 5;
-        const refColl = findReferenceAtOffset(sourceFile, offsetColl, fullText);
-
+        // Clicking on "Collection"
+        const refColl = findReferenceAtOffset(sourceFile, refStart + 5, tdl);
         expect(refColl).toBeDefined();
-        expect(refColl!.name).toBe('My Collection');
+        expect(refColl?.name).toBe('My Collection');
+        expect(refColl?.expectedType).toBe('Collection');
+        expect(refColl?.start).toBe(refStart);
+        expect(refColl?.end).toBe(refEnd);
     });
 
-    it('should find reference for multi-word field name in Use attribute', () => {
+    it('should return exact start and end range for multi-word field name in Use attribute', () => {
         const tdl = `
 [Field: BankDet VCH NarrWOChqDet]
     Use         : VCH Narration
@@ -50,23 +48,24 @@ describe('Definition Range & Multi-word Support', () => {
         const parser = new Parser(tdl);
         const sourceFile = parser.parse();
 
-        const fullText = tdl;
-        const refOffsetStr = "Use         : VCH Narration";
-        const refStart = fullText.lastIndexOf(refOffsetStr) + "Use         : ".length;
+        const refOffsetStr = 'Use         : VCH Narration';
+        const refStart = tdl.lastIndexOf(refOffsetStr) + 'Use         : '.length;
+        const refEnd = refStart + 'VCH Narration'.length;
 
-        // Test clicking on "VCH"
-        const offsetVCH = refStart + 1;
-        const refVCH = findReferenceAtOffset(sourceFile, offsetVCH, fullText);
-
+        // Clicking on "VCH"
+        const refVCH = findReferenceAtOffset(sourceFile, refStart + 1, tdl);
         expect(refVCH).toBeDefined();
-        expect(refVCH!.name).toBe('VCH Narration');
-        expect(refVCH!.expectedType).toBe('Field'); // Use inside Field expects Field
+        expect(refVCH?.name).toBe('VCH Narration');
+        expect(refVCH?.expectedType).toBe('Field');
+        expect(refVCH?.start).toBe(refStart);
+        expect(refVCH?.end).toBe(refEnd);
 
-        // Test clicking on "Narration"
-        const offsetNarr = refStart + 5;
-        const refNarr = findReferenceAtOffset(sourceFile, offsetNarr, fullText);
-
+        // Clicking on "Narration"
+        const refNarr = findReferenceAtOffset(sourceFile, refStart + 5, tdl);
         expect(refNarr).toBeDefined();
-        expect(refNarr!.name).toBe('VCH Narration');
+        expect(refNarr?.name).toBe('VCH Narration');
+        expect(refNarr?.expectedType).toBe('Field');
+        expect(refNarr?.start).toBe(refStart);
+        expect(refNarr?.end).toBe(refEnd);
     });
 });

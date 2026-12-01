@@ -1,65 +1,71 @@
-import { describe, it, expect, vi } from 'vitest';
-import * as fs from 'fs';
+/**
+ * Tests for Rename and PrepareRename feature providers.
+ * Verifies same-file, cross-file, closed-file, and prefix-preserving (# / ##)
+ * renames by applying WorkspaceEdits and asserting exact resulting text.
+ */
+import { describe, it, expect } from 'vitest';
 import { TextDocument } from 'vscode-languageserver-textdocument';
+import { RenameParams, PrepareRenameParams, Position, Range } from 'vscode-languageserver';
+import { AttributeSymbol } from 'tally-tdl-shared';
+import { URI } from 'vscode-uri';
 import { renameSymbol, prepareRename } from '../../features/rename';
 import { ServerTestHarness } from '../harness/serverTestHarness';
-import { RenameParams, PrepareRenameParams, Position } from 'vscode-languageserver';
-import { URI } from 'vscode-uri';
+import { createAttributeSymbol } from '../harness/testHelpers';
 import { normalizeUri } from '../../utils/uri';
 
-async function setupHarness(files: Record<string, string>) {
+function isPrepareRenameWithPlaceholder(
+    value: Range | { range: Range; placeholder: string } | null
+): value is { range: Range; placeholder: string } {
+    return value !== null && 'placeholder' in value;
+}
+
+function setupRenameHarness(files: Record<string, string>) {
     const harness = new ServerTestHarness();
     let targetUri = '';
     let position = Position.create(0, 0);
 
-    // Map mock URIs to valid absolute URIs so path.resolve works consistently
     const absoluteFiles: Record<string, string> = {};
     for (const [uri, content] of Object.entries(files)) {
         const absUri = uri.replace('file:///', 'file:///d:/');
-        absoluteFiles[absUri] = content;
+        absoluteFiles[normalizeUri(absUri)] = content;
     }
 
-    // Force all files into a single mock project so cross-file tests work without explicit Include statements
-    harness.runtime.services.documentStateStore.projectRegistry.registerTpjProject('file:///d:/mock.tpj', Object.keys(absoluteFiles));
-    harness.runtime.services.includeGraphManager.getProjectNodes = () => new Set(Object.keys(absoluteFiles).map(u => normalizeUri(u)));
+    const uris = Object.keys(absoluteFiles);
+    harness.runtime.services.documentStateStore.projectRegistry.registerTpjProject(
+        normalizeUri('file:///d:/mock.tpj'),
+        uris
+    );
+    harness.runtime.services.includeGraphManager.getProjectNodes = () => new Set(uris);
 
-    // Mock schema definitions for attributes
     const globalScope = harness.runtime.services.documentStateStore.globalStore.globalScope;
-    const reportAttrs = new Map<string, any>();
-    reportAttrs.set('use', { name: 'Use', parameters: [{ RefersTo: 'Report' }] });
-    reportAttrs.set('part', { name: 'Part', parameters: [{ RefersTo: 'Part' }] });
-    reportAttrs.set('local', { name: 'Local', parameters: [] });
-    reportAttrs.set('set', { name: 'Set', parameters: [{ RefersTo: 'Variable' }] });
-    reportAttrs.set('set as', { name: 'Set as', parameters: [{ RefersTo: 'Variable' }] });
+    const reportAttrs = new Map<string, AttributeSymbol>();
+    reportAttrs.set('use', createAttributeSymbol('Use', [{ RefersTo: 'Report' }]));
+    reportAttrs.set('part', createAttributeSymbol('Part', [{ RefersTo: 'Part' }]));
+    reportAttrs.set('local', createAttributeSymbol('Local', []));
+    reportAttrs.set('set', createAttributeSymbol('Set', [{ RefersTo: 'Variable' }]));
+    reportAttrs.set('setas', createAttributeSymbol('Set as', [{ RefersTo: 'Variable' }]));
     globalScope.attributes.set('report', reportAttrs);
 
-    const partAttrs = new Map<string, any>();
-    partAttrs.set('line', { name: 'Line', parameters: [{ RefersTo: 'Line' }] });
+    const partAttrs = new Map<string, AttributeSymbol>();
+    partAttrs.set('line', createAttributeSymbol('Line', [{ RefersTo: 'Line' }]));
     globalScope.attributes.set('part', partAttrs);
 
-    const fieldAttrs = new Map<string, any>();
-    fieldAttrs.set('set as', { name: 'Set as', parameters: [{ RefersTo: 'Variable' }] });
+    const fieldAttrs = new Map<string, AttributeSymbol>();
+    fieldAttrs.set('setas', createAttributeSymbol('Set as', [{ RefersTo: 'Variable' }]));
     globalScope.attributes.set('field', fieldAttrs);
-    
-    // Also mock variable definition attribute mapping
-    globalScope.attributes.set('variable', new Map());
+    globalScope.attributes.set('variable', new Map<string, AttributeSymbol>());
 
-    for (const [uri, content] of Object.entries(absoluteFiles)) {
+    for (const [normUri, content] of Object.entries(absoluteFiles)) {
         let cleanContent = content;
-        let filePosition: Position | undefined;
-        
         if (content.includes('|')) {
             const offset = content.indexOf('|');
             cleanContent = content.replace('|', '');
-            targetUri = normalizeUri(uri);
-            filePosition = TextDocument.create(targetUri, 'tdl', 1, cleanContent).positionAt(offset);
-            position = filePosition;
+            targetUri = normUri;
+            position = TextDocument.create(normUri, 'tdl', 1, cleanContent).positionAt(offset);
         }
-        
-        const fsPath = URI.parse(uri).fsPath;
+
+        const fsPath = URI.parse(normUri).fsPath;
         const canonicalPath = harness.files.canonicalize(fsPath);
-        const normUri = normalizeUri(uri);
-        
         harness.files.files.set(canonicalPath, cleanContent);
         harness.simulateOpen(normUri, 'tdl', cleanContent);
         harness.runtime.documentLifecycle.processPendingDocuments();
@@ -69,42 +75,41 @@ async function setupHarness(files: Record<string, string>) {
 }
 
 describe('Rename Service', () => {
-
-    it('should rename definition and update all references', async () => {
-        const { harness, targetUri, position } = await setupHarness({
+    it('should rename definition and update all references accurately', async () => {
+        const { harness, targetUri, position } = setupRenameHarness({
             'file:///test.tdl': `
 [Report: |BaseReport]
 Use: BaseReport
 `
         });
-        
+
         const params: RenameParams = {
             textDocument: { uri: targetUri },
             position,
             newName: 'NewReport'
         };
-        
+
         const edit = await renameSymbol(
-            params, 
-            harness.runtime.services.documentStateStore, 
-            harness.documents, 
-            harness.runtime.services.documentLoader, 
+            params,
+            harness.runtime.services.documentStateStore,
+            harness.documents,
+            harness.runtime.services.documentLoader,
             harness.runtime.services.includeGraphManager
         );
-        
-        expect(edit).toBeDefined();
-        expect(edit?.changes).toBeDefined();
 
-        if (edit?.changes) {
-            const edits = edit.changes[targetUri];
-            expect(edits.length).toBe(2);
-            expect(edits[0].newText).toBe('NewReport');
-            expect(edits[1].newText).toBe('NewReport');
-        }
+        expect(edit).not.toBeNull();
+        const edits = edit?.changes?.[targetUri];
+        expect(edits).toBeDefined();
+        expect(edits).toHaveLength(2);
+
+        const doc = harness.documents.get(targetUri)!;
+        const result = TextDocument.applyEdits(doc, edits!);
+        expect(result).toBe(`\n[Report: NewReport]\nUse: NewReport\n`);
+        harness.dispose();
     });
 
-    it('should preserve prefixes for variables', async () => {
-        const { harness, targetUri, position } = await setupHarness({
+    it('should preserve ## prefix when renaming System variables', async () => {
+        const { harness, targetUri, position } = setupRenameHarness({
             'file:///test.tdl': `
 [System: Variable]
 |MyVar : String
@@ -114,59 +119,48 @@ Set: MyVar: "Hello"
 Local: Field: Default: Set as: ##MyVar
 `
         });
-        
-        const params: RenameParams = {
-            textDocument: { uri: targetUri },
-            position,
-            newName: 'NewVar'
-        };
-        
+
         const edit = await renameSymbol(
-            params, 
-            harness.runtime.services.documentStateStore, 
-            harness.documents, 
-            harness.runtime.services.documentLoader, 
+            { textDocument: { uri: targetUri }, position, newName: 'NewVar' },
+            harness.runtime.services.documentStateStore,
+            harness.documents,
+            harness.runtime.services.documentLoader,
             harness.runtime.services.includeGraphManager
         );
-        
-        expect(edit).toBeDefined();
-        if (edit?.changes) {
-            const edits = edit.changes[targetUri];
-            expect(edits.length).toBe(3);
-            
-            const doc = harness.documents.get(targetUri)!;
-            const originalTexts = edits.map(e => doc.getText(e.range));
-            
-            expect(originalTexts).toContain('MyVar');
-            expect(originalTexts).not.toContain('##MyVar');
-        }
+
+        expect(edit).not.toBeNull();
+        const edits = edit?.changes?.[targetUri];
+        expect(edits).toBeDefined();
+        expect(edits).toHaveLength(3);
+
+        const doc = harness.documents.get(targetUri)!;
+        const result = TextDocument.applyEdits(doc, edits!);
+        expect(result).toContain('NewVar : String');
+        expect(result).toContain('Set: NewVar: "Hello"');
+        expect(result).toContain('Local: Field: Default: Set as: ##NewVar');
+        harness.dispose();
     });
 
-    it('should return null if new name is empty', async () => {
-        const { harness, targetUri, position } = await setupHarness({
+    it('should return null if new name is empty or whitespace', async () => {
+        const { harness, targetUri, position } = setupRenameHarness({
             'file:///test.tdl': `
 [Report: |BaseReport]
 `
         });
-        
-        const params: RenameParams = {
-            textDocument: { uri: targetUri },
-            position,
-            newName: '   '
-        };
-        
+
         const edit = await renameSymbol(
-            params, 
-            harness.runtime.services.documentStateStore, 
-            harness.documents, 
-            harness.runtime.services.documentLoader, 
+            { textDocument: { uri: targetUri }, position, newName: '   ' },
+            harness.runtime.services.documentStateStore,
+            harness.documents,
+            harness.runtime.services.documentLoader,
             harness.runtime.services.includeGraphManager
         );
         expect(edit).toBeNull();
+        harness.dispose();
     });
 
-    it('should handle cross-file rename and produce correct WorkspaceEdit', async () => {
-        const { harness, targetUri, position } = await setupHarness({
+    it('should handle cross-file rename and apply cleanly to both documents', async () => {
+        const { harness, targetUri, position } = setupRenameHarness({
             'file:///file1.tdl': `
 [Report: |BaseReport]
 `,
@@ -175,52 +169,58 @@ Local: Field: Default: Set as: ##MyVar
 Use: BaseReport
 `
         });
-        
-        const params: RenameParams = {
-            textDocument: { uri: targetUri },
-            position,
-            newName: 'NewReport'
-        };
-        
-        const edit = await renameSymbol(
-            params, 
-            harness.runtime.services.documentStateStore, 
-            harness.documents, 
-            harness.runtime.services.documentLoader, 
-            harness.runtime.services.includeGraphManager
-        );
-        expect(edit).toBeDefined();
-        if (edit?.changes) {
-            expect(edit.changes['file:///d%3A/file1.tdl'].length).toBe(1);
-            expect(edit.changes['file:///d%3A/file2.tdl'].length).toBe(1);
-        }
-    });
 
-    describe('prepareRename', () => {
-        it('prepareRename > should return valid range and placeholder for definitions', async () => {
-        const { harness, targetUri, position } = await setupHarness({
-            'file:///test.tdl': `
-[Report: |BaseReport]
-`
-        });
-        const params: PrepareRenameParams = {
-            textDocument: { uri: targetUri },
-            position: position
-        };
-        
-        const result = await prepareRename(
-            params,
+        const edit = await renameSymbol(
+            { textDocument: { uri: targetUri }, position, newName: 'NewReport' },
             harness.runtime.services.documentStateStore,
             harness.documents,
             harness.runtime.services.documentLoader,
             harness.runtime.services.includeGraphManager
         );
-        expect(result).toBeDefined();
-        expect((result as any)?.placeholder).toBe('BaseReport');
+
+        const uri1 = normalizeUri('file:///d:/file1.tdl');
+        const uri2 = normalizeUri('file:///d:/file2.tdl');
+        expect(edit?.changes?.[uri1]).toHaveLength(1);
+        expect(edit?.changes?.[uri2]).toHaveLength(1);
+
+        const updated1 = TextDocument.applyEdits(harness.documents.get(uri1)!, edit!.changes![uri1]);
+        const updated2 = TextDocument.applyEdits(harness.documents.get(uri2)!, edit!.changes![uri2]);
+        expect(updated1).toBe('\n[Report: NewReport]\n');
+        expect(updated2).toBe('\n[Report: TestReport]\nUse: NewReport\n');
+        harness.dispose();
     });
 
-        it('should exclude prefix from range for variables', async () => {
-            const { harness, targetUri, position } = await setupHarness({
+    describe('prepareRename', () => {
+        it('should return exact range and placeholder for definitions', async () => {
+            const { harness, targetUri, position } = setupRenameHarness({
+                'file:///test.tdl': `
+[Report: |BaseReport]
+`
+            });
+            const params: PrepareRenameParams = {
+                textDocument: { uri: targetUri },
+                position
+            };
+
+            const result = await prepareRename(
+                params,
+                harness.runtime.services.documentStateStore,
+                harness.documents,
+                harness.runtime.services.documentLoader,
+                harness.runtime.services.includeGraphManager
+            );
+
+            expect(isPrepareRenameWithPlaceholder(result)).toBe(true);
+            if (isPrepareRenameWithPlaceholder(result)) {
+                expect(result.placeholder).toBe('BaseReport');
+                const doc = harness.documents.get(targetUri)!;
+                expect(doc.getText(result.range)).toBe('BaseReport');
+            }
+            harness.dispose();
+        });
+
+        it('should exclude ## prefix from prepareRename range for variables', async () => {
+            const { harness, targetUri, position } = setupRenameHarness({
                 'file:///test.tdl': `
 [System: Variable]
 MyVar : String
@@ -229,29 +229,28 @@ MyVar : String
 Local: Field: Default: Set as: ##|MyVar
 `
             });
-            const params: PrepareRenameParams = {
-                textDocument: { uri: targetUri },
-                position
-            };
+
             const result = await prepareRename(
-                params,
+                { textDocument: { uri: targetUri }, position },
                 harness.runtime.services.documentStateStore,
                 harness.documents,
                 harness.runtime.services.documentLoader,
                 harness.runtime.services.includeGraphManager
-            ) as any;
-            expect(result).toBeDefined();
-            expect(result.placeholder).toBe('MyVar');
-            
-            const range = result.range;
-            const doc = harness.documents.get(targetUri)!;
-            const rangeText = doc.getText(range);
-            expect(rangeText).toBe('MyVar');
+            );
+
+            expect(isPrepareRenameWithPlaceholder(result)).toBe(true);
+            if (isPrepareRenameWithPlaceholder(result)) {
+                expect(result.placeholder).toBe('MyVar');
+                const doc = harness.documents.get(targetUri)!;
+                expect(doc.getText(result.range)).toBe('MyVar');
+            }
+            harness.dispose();
         });
     });
+
     describe('Cross-file rename in closed files', () => {
-        it('should preserve # prefix in closed files', async () => {
-            const { harness, targetUri, position } = await setupHarness({
+        it('should preserve # prefix in closed files via InMemoryFileAccess', async () => {
+            const { harness, targetUri, position } = setupRenameHarness({
                 'file:///test.tdl': `
 [Field: |MyField]
 Set as: "Hello"
@@ -261,40 +260,39 @@ Set as: "Hello"
 Local: Field: Default: Set as: #MyField
 `
             });
-            
-            const closedUri = 'file:///d%3A/closed.tdl';
-            const closedContent = harness.documents.get(closedUri)!.getText();
-            harness.documents['docs'].delete(closedUri); // Simulate closed file
-            
-            const readFileSpy = vi.spyOn(fs.promises, 'readFile').mockImplementation(async (path: any) => {
-                if (path.replace(/\\\\/g, '/').endsWith('closed.tdl')) {
-                    return Buffer.from(closedContent, 'utf-8');
-                }
-                throw new Error('File not found');
-            });
-            
-            const params: RenameParams = {
-                textDocument: { uri: targetUri },
-                position,
-                newName: 'NewField'
-            };
-            
+
+            const closedUri = normalizeUri('file:///d:/closed.tdl');
+            const closedDocBefore = harness.documents.get(closedUri)!;
+            harness.simulateClose(closedUri);
+            await harness.runtime.services.workspaceScanner.indexFile(
+                URI.parse(closedUri).fsPath,
+                new Set(),
+                false,
+                false,
+                true
+            );
+
             const edit = await renameSymbol(
-                params, 
-                harness.runtime.services.documentStateStore, 
-                harness.documents, 
-                harness.runtime.services.documentLoader, 
+                { textDocument: { uri: targetUri }, position, newName: 'NewField' },
+                harness.runtime.services.documentStateStore,
+                harness.documents,
+                harness.runtime.services.documentLoader,
                 harness.runtime.services.includeGraphManager
             );
-            expect(edit).toBeDefined();
-            expect(edit?.changes?.[closedUri]?.[0]?.newText).toBe('NewField');
-            expect(edit?.changes?.[closedUri]?.[0]?.range.start.character).toBe(32); 
-            
-            readFileSpy.mockRestore();
+
+            const closedEdits = edit?.changes?.[closedUri];
+            expect(closedEdits).toBeDefined();
+            expect(closedEdits).toHaveLength(1);
+            expect(closedEdits![0].newText).toBe('NewField');
+            expect(closedEdits![0].range.start.character).toBe(32);
+
+            const updatedClosed = TextDocument.applyEdits(closedDocBefore, closedEdits!);
+            expect(updatedClosed).toContain('Local: Field: Default: Set as: #NewField');
+            harness.dispose();
         });
 
-        it('should preserve ## prefix in closed files', async () => {
-            const { harness, targetUri, position } = await setupHarness({
+        it('should preserve ## prefix in closed files via InMemoryFileAccess', async () => {
+            const { harness, targetUri, position } = setupRenameHarness({
                 'file:///test.tdl': `
 [System: Variable]
 |MyVar : String
@@ -304,36 +302,35 @@ Local: Field: Default: Set as: #MyField
 Local: Field: Default: Set as: ##MyVar
 `
             });
-            
-            const closedUri = 'file:///d%3A/closed.tdl';
-            const closedContent = harness.documents.get(closedUri)!.getText();
-            harness.documents['docs'].delete(closedUri); // Simulate closed file
-            
-            const readFileSpy = vi.spyOn(fs.promises, 'readFile').mockImplementation(async (path: any) => {
-                if (path.replace(/\\\\/g, '/').endsWith('closed.tdl')) {
-                    return Buffer.from(closedContent, 'utf-8');
-                }
-                throw new Error('File not found');
-            });
-            
-            const params: RenameParams = {
-                textDocument: { uri: targetUri },
-                position,
-                newName: 'NewVar'
-            };
-            
+
+            const closedUri = normalizeUri('file:///d:/closed.tdl');
+            const closedDocBefore = harness.documents.get(closedUri)!;
+            harness.simulateClose(closedUri);
+            await harness.runtime.services.workspaceScanner.indexFile(
+                URI.parse(closedUri).fsPath,
+                new Set(),
+                false,
+                false,
+                true
+            );
+
             const edit = await renameSymbol(
-                params, 
-                harness.runtime.services.documentStateStore, 
-                harness.documents, 
-                harness.runtime.services.documentLoader, 
+                { textDocument: { uri: targetUri }, position, newName: 'NewVar' },
+                harness.runtime.services.documentStateStore,
+                harness.documents,
+                harness.runtime.services.documentLoader,
                 harness.runtime.services.includeGraphManager
             );
-            expect(edit).toBeDefined();
-            expect(edit?.changes?.[closedUri]?.[0]?.newText).toBe('NewVar');
-            expect(edit?.changes?.[closedUri]?.[0]?.range.start.character).toBe(33); // Skip \`##\`
-            
-            readFileSpy.mockRestore();
+
+            const closedEdits = edit?.changes?.[closedUri];
+            expect(closedEdits).toBeDefined();
+            expect(closedEdits).toHaveLength(1);
+            expect(closedEdits![0].newText).toBe('NewVar');
+            expect(closedEdits![0].range.start.character).toBe(33);
+
+            const updatedClosed = TextDocument.applyEdits(closedDocBefore, closedEdits!);
+            expect(updatedClosed).toContain('Local: Field: Default: Set as: ##NewVar');
+            harness.dispose();
         });
     });
 });

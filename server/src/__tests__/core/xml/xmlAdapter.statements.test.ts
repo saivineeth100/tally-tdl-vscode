@@ -1,6 +1,6 @@
 import { expect, test, describe } from 'vitest';
 import { parseXmlToAst } from '../../../core/xml/xmlAdapter';
-import { SyntaxKind } from '../../../core/ast/ast';
+import { BlockStatementNode, IdentifierNode, LiteralNode, SyntaxKind } from '../../../core/ast/ast';
 
 describe('XML Adapter - Statements', () => {
     test('should parse simple ACTION statements', () => {
@@ -10,14 +10,19 @@ describe('XML Adapter - Statements', () => {
             </REPORT>
         </TDLMESSAGE>`;
         const ast = parseXmlToAst(xml);
-        
-        expect(ast.definitions[0].statements.length).toBe(1);
+
+        expect(ast.definitions[0].statements).toHaveLength(1);
         const stmt = ast.definitions[0].statements[0];
-        
+
         expect(stmt.kind).toBe(SyntaxKind.Statement);
-        expect((stmt.label as any)?.text || (stmt.label as any)?.value).toBe('01');
-        expect((stmt.action as any).text).toBe('Call');
-        // 'MyFunc' is in args
+        const label = stmt.label;
+        const labelText = label?.kind === SyntaxKind.Identifier
+            ? (label as IdentifierNode).text
+            : label?.kind === SyntaxKind.Literal
+                ? String((label as LiteralNode).value)
+                : undefined;
+        expect(labelText).toBe('01');
+        expect(stmt.action.text).toBe('Call');
         expect(stmt.args.length).toBeGreaterThan(0);
     });
 
@@ -30,15 +35,15 @@ describe('XML Adapter - Statements', () => {
             </FUNCTION>
         </TDLMESSAGE>`;
         const ast = parseXmlToAst(xml);
-        
-        expect(ast.definitions[0].statements.length).toBe(1); // The IF block groups everything
-        
-        const ifStmt: any = ast.definitions[0].statements[0];
-        expect((ifStmt.action as any).text.toUpperCase()).toBe('IF');
-        expect(ifStmt.statements.length).toBe(1); // MsgBox
-        
+
+        expect(ast.definitions[0].statements).toHaveLength(1);
+
+        const ifStmt = ast.definitions[0].statements[0] as BlockStatementNode;
+        expect(ifStmt.action.text.toUpperCase()).toBe('IF');
+        expect(ifStmt.statements).toHaveLength(1);
+
         const innerStmt = ifStmt.statements[0];
-        expect((innerStmt.action as any).text.toUpperCase()).toBe('MSGBOX');
+        expect(innerStmt.action.text.toUpperCase()).toBe('MSGBOX');
     });
 
     test('should handle multiple statements and attributes mixed', () => {

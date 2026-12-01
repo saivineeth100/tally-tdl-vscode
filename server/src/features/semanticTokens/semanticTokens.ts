@@ -720,7 +720,12 @@ function isKeyword(node: IdentifierNode): boolean {
         TokenKind.InToken, TokenKind.NullToken,
         TokenKind.BetweenToken, TokenKind.ContainsToken, TokenKind.ContainingToken,
         TokenKind.StartingToken, TokenKind.StartingWithToken,
-        TokenKind.EndingToken, TokenKind.EndingWithToken, TokenKind.LikeToken
+        TokenKind.EndingToken, TokenKind.EndingWithToken,
+        TokenKind.BeginningToken, TokenKind.BeginsToken, TokenKind.BeginningWithToken,
+        TokenKind.IfToken, TokenKind.ThenToken, TokenKind.ElseToken,
+        TokenKind.EqualToken, TokenKind.EqualsKeywordToken, TokenKind.LessToken, TokenKind.LesserToken,
+        TokenKind.GreaterToken, TokenKind.MoreToken, TokenKind.ThanToken,
+        TokenKind.LikeToken
     ];
     return validKinds.includes(firstToken.Kind);
 }
@@ -894,6 +899,13 @@ function traverseNode(node: any, tokens: SemanticToken[], scopeManager?: ScopeMa
                 type: SemanticTokenTypes.type,
                 text: methodNode.objectName.text
             });
+        }
+    } else if (node.kind === SyntaxKind.ConditionalExpression) {
+        const condNode = node as import('../../core/ast/ast').ConditionalExpressionNode;
+        traverseNode(condNode.condition, tokens, scopeManager, uri, expectedType);
+        traverseNode(condNode.thenBranch, tokens, scopeManager, uri, expectedType);
+        if (condNode.elseBranch) {
+            traverseNode(condNode.elseBranch, tokens, scopeManager, uri, expectedType);
         }
     } else if (node.kind === SyntaxKind.List) {
         const listNode = node as ListNode;

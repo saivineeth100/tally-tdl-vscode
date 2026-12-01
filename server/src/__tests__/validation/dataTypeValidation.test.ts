@@ -1,17 +1,19 @@
 import { describe, it, expect } from 'vitest';
+import { TextDocument } from 'vscode-languageserver-textdocument';
 import { Parser } from '../../core/parser/parser';
 import { validateDefinitionAttributes } from '../../validation';
 import { DiagnosticRules } from '../../diagnostics';
 import { testScopeManager } from '../../__tests__/test-setup';
 import { buildFileScope } from '../../semantics/scopeManager/scopeBuilder';
 import { provideAttributeValueCompletions } from '../../features/completion/providers/attributeProvider';
+import { CompletionContext } from '../../features/completion/contextAnalyzer';
 
 describe('DataType and Format Validation', () => {
     it('should validate that primary data type is valid', async () => {
         const tdl = `[Field: TestField]
             Type: InvalidType
         `;
-        const docReal = require('vscode-languageserver-textdocument').TextDocument.create('file:///test_dt.tdl', 'tdl', 1, tdl);
+        const docReal = TextDocument.create('file:///test_dt.tdl', 'tdl', 1, tdl);
         const parser = new Parser(tdl);
         const sourceFile = parser.parse();
 
@@ -25,7 +27,7 @@ describe('DataType and Format Validation', () => {
         const tdl = `[Field: TestField]
             Type: Quantity : Secondary Units
         `;
-        const docReal = require('vscode-languageserver-textdocument').TextDocument.create('file:///test_dt.tdl', 'tdl', 1, tdl);
+        const docReal = TextDocument.create('file:///test_dt.tdl', 'tdl', 1, tdl);
         const parser = new Parser(tdl);
         const sourceFile = parser.parse();
 
@@ -38,7 +40,7 @@ describe('DataType and Format Validation', () => {
         const tdl = `[Field: TestField]
             Type: Quantity : InvalidSubName
         `;
-        const docReal = require('vscode-languageserver-textdocument').TextDocument.create('file:///test_dt.tdl', 'tdl', 1, tdl);
+        const docReal = TextDocument.create('file:///test_dt.tdl', 'tdl', 1, tdl);
         const parser = new Parser(tdl);
         const sourceFile = parser.parse();
 
@@ -54,7 +56,7 @@ describe('DataType and Format Validation', () => {
             Type: Date
             Format: Decimal
         `;
-        const docReal = require('vscode-languageserver-textdocument').TextDocument.create('file:///test_dt.tdl', 'tdl', 1, tdl);
+        const docReal = TextDocument.create('file:///test_dt.tdl', 'tdl', 1, tdl);
         const parser = new Parser(tdl);
         const sourceFile = parser.parse();
 
@@ -70,7 +72,7 @@ describe('DataType and Format Validation', () => {
             Type: Number
             Format: Decimal: 2, Percentage, Bracketed
         `;
-        const docReal = require('vscode-languageserver-textdocument').TextDocument.create('file:///test_dt.tdl', 'tdl', 1, tdl);
+        const docReal = TextDocument.create('file:///test_dt.tdl', 'tdl', 1, tdl);
         const parser = new Parser(tdl);
         const sourceFile = parser.parse();
 
@@ -90,14 +92,16 @@ describe('DataType and Format Validation', () => {
         const fieldScope = fileScope.childScopes.find(s => s.id.toLowerCase() === 'field:testfield');
         expect(fieldScope).toBeDefined();
 
-        const context = {
+        const context: CompletionContext = {
+            type: 'attribute_value',
+            hasModifier: false,
             attributeName: 'Type',
             paramIndex: 1,
             valueParts: ['Quantity'],
             partial: ''
         };
 
-        const suggestions = provideAttributeValueCompletions(testScopeManager!, 'Field', context as any, undefined, fieldScope, sourceFile.definitions[0]);
+        const suggestions = provideAttributeValueCompletions(testScopeManager!, 'Field', context, undefined, fieldScope, sourceFile.definitions[0]);
         const subTypes = suggestions.map(s => s.label);
         expect(subTypes).toContain('Secondary Units');
         expect(subTypes).toContain('Primary Units');
@@ -108,7 +112,7 @@ describe('DataType and Format Validation', () => {
             Type: Date
             Format: Short Date, Separator: "/"
         `;
-        const docReal = require('vscode-languageserver-textdocument').TextDocument.create('file:///test_dt.tdl', 'tdl', 1, tdl);
+        const docReal = TextDocument.create('file:///test_dt.tdl', 'tdl', 1, tdl);
         const parser = new Parser(tdl);
         const sourceFile = parser.parse();
 
@@ -122,7 +126,7 @@ describe('DataType and Format Validation', () => {
             Type: Date Time
             Format: "24 hour,Short Date"
         `;
-        const docReal = require('vscode-languageserver-textdocument').TextDocument.create('file:///test_dt.tdl', 'tdl', 1, tdl);
+        const docReal = TextDocument.create('file:///test_dt.tdl', 'tdl', 1, tdl);
         const parser = new Parser(tdl);
         const sourceFile = parser.parse();
 
@@ -136,7 +140,7 @@ describe('DataType and Format Validation', () => {
             Type: DateTime
             Format: "12 hour, With MilliSecs, Prefix AMPM, Long Date"
         `;
-        const docReal = require('vscode-languageserver-textdocument').TextDocument.create('file:///test_dt.tdl', 'tdl', 1, tdl);
+        const docReal = TextDocument.create('file:///test_dt.tdl', 'tdl', 1, tdl);
         const parser = new Parser(tdl);
         const sourceFile = parser.parse();
 
@@ -150,7 +154,7 @@ describe('DataType and Format Validation', () => {
             Type: Date Time
             Format: "24 hour, InvalidFormatKeyword"
         `;
-        const docReal = require('vscode-languageserver-textdocument').TextDocument.create('file:///test_dt.tdl', 'tdl', 1, tdl);
+        const docReal = TextDocument.create('file:///test_dt.tdl', 'tdl', 1, tdl);
         const parser = new Parser(tdl);
         const sourceFile = parser.parse();
 
@@ -166,7 +170,7 @@ describe('DataType and Format Validation', () => {
             Type: Date
             Format: "24 hour"
         `;
-        const docReal = require('vscode-languageserver-textdocument').TextDocument.create('file:///test_dt.tdl', 'tdl', 1, tdl);
+        const docReal = TextDocument.create('file:///test_dt.tdl', 'tdl', 1, tdl);
         const parser = new Parser(tdl);
         const sourceFile = parser.parse();
 
@@ -189,14 +193,16 @@ describe('DataType and Format Validation', () => {
         const fieldScope = fileScope.childScopes.find(s => s.id.toLowerCase() === 'field:testfield');
         expect(fieldScope).toBeDefined();
 
-        const context = {
+        const context: CompletionContext = {
+            type: 'attribute_value',
+            hasModifier: false,
             attributeName: 'Format',
             paramIndex: 0,
             valueParts: [],
             partial: ''
         };
 
-        const suggestions = provideAttributeValueCompletions(testScopeManager!, 'Field', context as any, undefined, fieldScope, sourceFile.definitions[0]);
+        const suggestions = provideAttributeValueCompletions(testScopeManager!, 'Field', context, undefined, fieldScope, sourceFile.definitions[0]);
         const formats = suggestions.map(s => s.label);
         expect(formats).toContain('Universal Date');
         expect(formats).toContain('Short Date');
@@ -217,14 +223,16 @@ describe('DataType and Format Validation', () => {
         const fieldScope = fileScope.childScopes.find(s => s.id.toLowerCase() === 'field:testfield');
         expect(fieldScope).toBeDefined();
 
-        const context = {
+        const context: CompletionContext = {
+            type: 'attribute_value',
+            hasModifier: false,
             attributeName: 'Format',
             paramIndex: 0,
             valueParts: [],
             partial: ''
         };
 
-        const suggestions = provideAttributeValueCompletions(testScopeManager!, 'Field', context as any, undefined, fieldScope, sourceFile.definitions[0]);
+        const suggestions = provideAttributeValueCompletions(testScopeManager!, 'Field', context, undefined, fieldScope, sourceFile.definitions[0]);
         const formats = suggestions.map(s => s.label);
         expect(formats).toContain('Universal Date');
         expect(formats).toContain('Short Date');
@@ -247,7 +255,7 @@ describe('DataType and Format Validation', () => {
             Align       : Right
             Skip        : Yes
         `;
-        const docReal = require('vscode-languageserver-textdocument').TextDocument.create('file:///AdvVchEntryAlteration.txt', 'tdl', 1, tdl);
+        const docReal = TextDocument.create('file:///AdvVchEntryAlteration.txt', 'tdl', 1, tdl);
         const parser = new Parser(tdl);
         const sourceFile = parser.parse();
 
@@ -262,7 +270,7 @@ describe('DataType and Format Validation', () => {
             Type    : Duration
             Format  : "Days"
         `;
-        const docReal = require('vscode-languageserver-textdocument').TextDocument.create('file:///test_dur.tdl', 'tdl', 1, tdl);
+        const docReal = TextDocument.create('file:///test_dur.tdl', 'tdl', 1, tdl);
         const parser = new Parser(tdl);
         const sourceFile = parser.parse();
 

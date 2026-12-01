@@ -56,19 +56,7 @@ async function scanAndParse(dirPath: string, scopeManager: ScopeManager, version
                             content = buffer.toString('utf-8');
                         }
 
-                        // Need function arity for proper parsing
-                        const getFunctionArity = (name: string): number | null => {
-                            const norm = normalizeTypeName(name);
-                            const func = scopeManager.projectScope.functions.get(norm) || scopeManager.globalScope.functions.get(norm);
-                            if (!func || !func.parameters) return null;
-                            let hasVarArgs = false;
-                            for (const p of func.parameters) {
-                                if (p.IsList || p.IsVariableArgument) hasVarArgs = true;
-                            }
-                            return hasVarArgs ? null : func.parameters.length;
-                        };
-
-                        const parser = new Parser(content, undefined, getFunctionArity);
+                        const parser = new Parser(content);
                         const sourceFile = parser.parse();
 
                         // Generate a virtual URI for this file so we don't leak local paths

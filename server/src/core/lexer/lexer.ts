@@ -139,28 +139,9 @@ export class Lexer {
                 break;
             case "+":
                 this.state._pos++;
-                let isLineContinuation = false;
-                
-                // Check if it's the LAST on the line
-                let lookaheadPos = this.state._pos;
-                while (lookaheadPos < this.state._endOfFilePos) {
-                    const nextChar = this.state._contents[lookaheadPos];
-                    if (nextChar === ' ' || nextChar === '\t') {
-                        lookaheadPos++;
-                    } else if (nextChar === '\n' || nextChar === '\r' || nextChar === ';') {
-                        isLineContinuation = true;
-                        break;
-                    } else {
-                        break;
-                    }
-                }
-                
-                // Removed incorrect 'FIRST on the line' check.
-                if (isLineContinuation || lookaheadPos === this.state._endOfFilePos) {
-                    token.Kind = TokenKind.LineContinuationToken;
-                } else {
-                    token.Kind = TokenKind.PlusToken;
-                }
+                token.Kind = this.state.IsLineContinuationAfterPlus(this.state._pos)
+                    ? TokenKind.LineContinuationToken
+                    : TokenKind.PlusToken;
                 break;
             case "(":
                 this.state._pos++;
@@ -182,9 +163,32 @@ export class Lexer {
                 this.state._pos++;
                 token.Kind = TokenKind.DivisionToken;
                 break;
+            case "\\":
+                this.state._pos++;
+                token.Kind = TokenKind.BackSlashToken;
+                break;
+            case "&":
+                this.state._pos++;
+                token.Kind = TokenKind.AmpersandToken;
+                break;
+            case "~":
+                this.state._pos++;
+                token.Kind = TokenKind.TildeToken;
+                break;
             case "*":
                 this.state._pos++;
-                token.Kind = TokenKind.AsteriskToken;
+                if (this.state.Peek() === "/") {
+                    this.state._pos++;
+                    token.Kind = TokenKind.CloseCommentSlashToken;
+                    this.state.diagnostics.push({
+                        message: 'Multi-line comment ending character found without starting',
+                        start,
+                        length: 2,
+                        code: 'TDL1000'
+                    });
+                } else {
+                    token.Kind = TokenKind.AsteriskToken;
+                }
                 break;
             case ">":
                 this.state._pos++;
@@ -200,6 +204,9 @@ export class Lexer {
                 if (this.state.Peek() === "=") {
                     this.state._pos++;
                     token.Kind = TokenKind.LessThanEqualsToken;
+                } else if (this.state.Peek() === ">") {
+                    this.state._pos++;
+                    token.Kind = TokenKind.NotEqualsToken;
                 } else {
                     token.Kind = TokenKind.LessThanToken;
                 }
@@ -223,23 +230,11 @@ export class Lexer {
                 break;
             default:
                 if (this.state.IsNameStart(char)) {
-
                     token.Text = this.tokenScanner.ScanIdentifier();
                     const trimmedText = token.Text.trim().toUpperCase();
-                    // First try to match uppercase version against maps
-                    let matchedKind = TokenStringMaps.KEYWORDS.get(token.Text) ?? TokenStringMaps.RESERVED_WORDS.get(trimmedText);
-                    
-                    // Fallback to exact match
-                    if (matchedKind === undefined) {
-                        for (const [key, val] of TokenStringMaps.KEYWORDS.entries()) {
-                            if (key.toUpperCase() === trimmedText) matchedKind = val;
-                        }
-                        if (matchedKind === undefined) {
-                            for (const [key, val] of TokenStringMaps.RESERVED_WORDS.entries()) {
-                                if (key.toUpperCase() === trimmedText) matchedKind = val;
-                            }
-                        }
-                    }
+                    const matchedKind =
+                        TokenStringMaps.KEYWORDS.get(trimmedText) ??
+                        TokenStringMaps.RESERVED_WORDS.get(trimmedText);
 
                     token.Kind = matchedKind ?? TokenKind.IdentifierToken;
                     token.Value = token.Text; // Ensure Value is populated

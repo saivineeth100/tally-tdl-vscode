@@ -1,5 +1,5 @@
 import { normalizeTypeName } from '../utils/normalizeUtils';
-import { SyntaxKind, LiteralNode, FunctionCallNode, BinaryExpressionNode, UnaryExpressionNode, Node } from '../core/ast/ast';
+import { SyntaxKind, LiteralNode, FunctionCallNode, BinaryExpressionNode, UnaryExpressionNode, ConditionalExpressionNode, Node } from '../core/ast/ast';
 import { TokenKind } from '../core/lexer/tokenKind';
 import { ScopeManager } from '../semantics/scopeManager';
 
@@ -65,16 +65,28 @@ export function inferExpressionType(exprNode: Node, scopeManager: ScopeManager):
         return undefined;
     }
 
+    // ConditionalExpressionNode: infer branch return type when consistent
+    if (exprNode.kind === SyntaxKind.ConditionalExpression) {
+        const condExpr = exprNode as ConditionalExpressionNode;
+        const thenType = inferExpressionType(condExpr.thenBranch, scopeManager);
+        const elseType = condExpr.elseBranch ? inferExpressionType(condExpr.elseBranch, scopeManager) : undefined;
+        if (thenType && (!elseType || areTypesCompatible(elseType, thenType))) {
+            return thenType;
+        }
+        return thenType || elseType;
+    }
+
     // BinaryExpressionNode
     if ('operator' in exprNode && 'left' in exprNode) {
         const binExpr = exprNode as BinaryExpressionNode;
         const opKind = binExpr.operator.Kind;
         // Arithmetic
-        if (opKind === TokenKind.PlusToken || opKind === TokenKind.MinusToken || opKind === TokenKind.MultiplyToken || opKind === TokenKind.DivisionToken || opKind === TokenKind.PercentToken) {
+        if (opKind === TokenKind.PlusToken || opKind === TokenKind.MinusToken || opKind === TokenKind.AsteriskToken || opKind === TokenKind.MultiplyToken || opKind === TokenKind.DivisionToken || opKind === TokenKind.PercentToken) {
             return 'Number';
         }
         // Comparison & Logical & String operators
         if (opKind === TokenKind.EqualsToken || opKind === TokenKind.NotEqualsToken ||
+            opKind === TokenKind.EqualToken || opKind === TokenKind.EqualsKeywordToken ||
             opKind === TokenKind.LessThanToken || opKind === TokenKind.GreaterThanToken ||
             opKind === TokenKind.LessThanEqualsToken || opKind === TokenKind.GreaterThanEqualsToken ||
             opKind === TokenKind.InToken || opKind === TokenKind.BetweenToken || opKind === TokenKind.NullToken ||
@@ -82,6 +94,7 @@ export function inferExpressionType(exprNode: Node, scopeManager: ScopeManager):
             opKind === TokenKind.ContainsToken || opKind === TokenKind.ContainingToken ||
             opKind === TokenKind.StartingToken || opKind === TokenKind.StartingWithToken ||
             opKind === TokenKind.EndingToken || opKind === TokenKind.EndingWithToken ||
+            opKind === TokenKind.BeginningToken || opKind === TokenKind.BeginsToken || opKind === TokenKind.BeginningWithToken ||
             opKind === TokenKind.LikeToken) {
             return 'Logical';
         }
@@ -91,10 +104,10 @@ export function inferExpressionType(exprNode: Node, scopeManager: ScopeManager):
     if ('operator' in exprNode && !('left' in exprNode)) {
         const unExpr = exprNode as UnaryExpressionNode;
         const opKind = unExpr.operator.Kind;
-        if (opKind === TokenKind.NotToken) {
+        if (opKind === TokenKind.NotToken || opKind === TokenKind.ExclamationToken || opKind === TokenKind.NullToken) {
             return 'Logical';
         }
-        if (opKind === TokenKind.MinusToken || opKind === TokenKind.PlusToken) {
+        if (opKind === TokenKind.MinusToken || opKind === TokenKind.PlusToken || opKind === TokenKind.PercentToken) {
             return 'Number';
         }
     }

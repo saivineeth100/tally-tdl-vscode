@@ -38,10 +38,10 @@ describe('Workspace scan and Folder cleanup', () => {
             const folderPath = 'd:\\test-workspace';
             
             // Mock readdir to return a .tdl file and a .txt file
-            (fs.promises.readdir as any).mockResolvedValue([
+            vi.mocked(fs.promises.readdir).mockResolvedValue([
                 { name: 'standalone.tdl', isDirectory: () => false, isFile: () => true },
                 { name: 'docs.txt', isDirectory: () => false, isFile: () => true }
-            ]);
+            ] as unknown as Awaited<ReturnType<typeof fs.promises.readdir>>);
 
             const standalonePath = path.resolve(folderPath, 'standalone.tdl');
             const docsPath = path.resolve(folderPath, 'docs.txt');
@@ -49,7 +49,7 @@ describe('Workspace scan and Folder cleanup', () => {
             harness.files.files.set(harness.files.canonicalize(docsPath), '');
 
             const indexFileSpy = vi.spyOn(harness.runtime.services.workspaceScanner, 'indexFileIntoScope');
-            await (harness.runtime.services.workspaceScanner as any)['scanFolder'](URI.file(folderPath).toString());
+            await harness.runtime.services.workspaceScanner.scanWorkspaceFolders([URI.file(folderPath).toString()]);
 
             expect(indexFileSpy).toHaveBeenCalledTimes(2);
             expect(indexFileSpy).toHaveBeenCalledWith(path.join(folderPath, 'standalone.tdl'), expect.anything(), expect.any(Set), true, false, false, false);
@@ -60,10 +60,10 @@ describe('Workspace scan and Folder cleanup', () => {
             const folderPath = 'd:\\test-workspace';
             
             // Mock readdir to return a .tpj file and the .tdl file it references
-            (fs.promises.readdir as any).mockResolvedValue([
+            vi.mocked(fs.promises.readdir).mockResolvedValue([
                 { name: 'project.tpj', isDirectory: () => false, isFile: () => true },
                 { name: 'referenced.tdl', isDirectory: () => false, isFile: () => true }
-            ]);
+            ] as unknown as Awaited<ReturnType<typeof fs.promises.readdir>>);
             
             // Mock TPJ content via InMemoryFileAccess (parseProjectFile uses fileAccess.readFile)
             const tpjPath = path.resolve(folderPath, 'project.tpj');
@@ -73,7 +73,7 @@ describe('Workspace scan and Folder cleanup', () => {
             harness.files.files.set(harness.files.canonicalize(refPath), ``);
             
             const indexFileSpy = vi.spyOn(harness.runtime.services.workspaceScanner, 'indexFileIntoScope');
-            await (harness.runtime.services.workspaceScanner as any)['scanFolder'](URI.file(folderPath).toString());
+            await harness.runtime.services.workspaceScanner.scanWorkspaceFolders([URI.file(folderPath).toString()]);
             
             expect(indexFileSpy).toHaveBeenCalledTimes(1);
             expect(indexFileSpy).toHaveBeenCalledWith(
@@ -99,9 +99,9 @@ describe('Workspace scan and Folder cleanup', () => {
             registry.setWorkspaceFolders([folderPath, folder2Path]);
             const proj1 = registry.getOrCreateFolderProject(folderPath);
             const proj2 = registry.getOrCreateFolderProject(folder2Path);
-            proj1.scopeManager.fileMap.set(normalizeUri(uri1), { id: 'file1', kind: 3 } as any);
+            proj1.scopeManager.buildFileScope(normalizeUri(uri1), new Parser('').parse());
             proj1.includedUris.add(normalizeUri(uri1));
-            proj2.scopeManager.fileMap.set(normalizeUri(uri2), { id: 'file2', kind: 3 } as any);
+            proj2.scopeManager.buildFileScope(normalizeUri(uri2), new Parser('').parse());
             proj2.includedUris.add(normalizeUri(uri2));
 
             harness.runtime.services.workspaceScanner.clearFolderSymbols(folderPath);
@@ -145,7 +145,7 @@ describe('Workspace scan and Folder cleanup', () => {
             });
             vi.spyOn(logger, 'error').mockImplementation(() => {});
 
-            (harness.runtime.services.workspaceScanner as any)['hasInitialScanStarted'] = true;
+            harness.runtime.services.workspaceScanner.hasInitialScanStarted = true;
             await expect(harness.runtime.services.workspaceScanner.revalidateAll([])).resolves.not.toThrow();
         });
     });

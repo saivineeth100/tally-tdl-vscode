@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { provideOnTypeFormatting } from '../../features/onTypeFormatting';
 import { Position } from 'vscode-languageserver';
 import { TextDocument } from 'vscode-languageserver-textdocument';
+import { MockClientGateway } from '../harness/testAdapters';
 
 function createMockDocument(text: string) {
     return TextDocument.create('file://test.tdl', 'tdl', 1, text);
@@ -281,19 +282,12 @@ describe('onTypeFormatting', () => {
 
     it('should notify client of the cursor position when auto-closing blocks', () => {
         const doc = createMockDocument('[Function: Test]\n00 : if :Yes\n]\n');
-        const mockClient = {
-            notify: vi.fn(),
-            showInformationMessage: vi.fn(),
-            showErrorMessage: vi.fn(),
-            refreshSemanticTokens: vi.fn(),
-            refreshCodeLens: vi.fn(),
-            getConfiguration: vi.fn(),
-            getWorkspaceFolders: vi.fn()
-        };
-        
+        const mockClient = new MockClientGateway();
+        const notifySpy = vi.spyOn(mockClient, 'notify');
+
         provideOnTypeFormatting(doc, Position.create(2, 0), '\n', defaultOptions, undefined, mockClient);
-        
-        expect(mockClient.notify).toHaveBeenCalledWith('tdl/setCursorPosition', {
+
+        expect(notifySpy).toHaveBeenCalledWith('tdl/setCursorPosition', {
             line: 2,
             character: 9 // '01 :     '.length
         });

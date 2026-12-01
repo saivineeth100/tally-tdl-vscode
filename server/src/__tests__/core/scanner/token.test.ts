@@ -21,7 +21,7 @@ describe('Token Class', () => {
         token.Text = "foo";
         
         // Should return token.Text or empty string based on implementation
-        expect(token.GetText(null as any)).toBe("foo");
-        expect(token.GetFullText(null as any)).toBe("foo");
+        expect(token.GetText(null as unknown as string)).toBe("foo");
+        expect(token.GetFullText(null as unknown as string)).toBe("foo");
     });
 });

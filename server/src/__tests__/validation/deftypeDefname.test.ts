@@ -3,28 +3,34 @@
  * Validates that definition types, definition names (with or without spaces),
  * modifiers, duplicate definitions, and whitespace edge cases are properly checked.
  */
-import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { AttributeSymbol, DefinitionSymbol, SymbolKind } from 'tally-tdl-shared';
 import { Parser } from '../../core/parser/parser';
 import { validateSourceFile } from '../../validation';
 import { TextDocument } from 'vscode-languageserver-textdocument';
 import { DiagnosticSeverity } from 'vscode-languageserver';
 import { DiagnosticRules } from '../../diagnostics';
+import { ScopeManager } from '../../semantics/scopeManager';
 import { ServerTestHarness } from '../harness/serverTestHarness';
+import { createAttributeSymbol, createDefinitionSymbol } from '../harness/testHelpers';
 
 describe('Validation - [deftype:defname]', () => {
     let harness: ServerTestHarness;
-    let mockScopeManager: any;
+    let mockScopeManager: ScopeManager;
 
     beforeEach(() => {
         harness = new ServerTestHarness();
         mockScopeManager = harness.runtime.services.documentStateStore.getScopeManager('file:///test.tdl');
-        
+
         // Setup initial global definitions
-        mockScopeManager.globalScope.definitions = new Map([
-            ['report', new Map([
-                ['balancesheet', { name: 'balancesheet', kind: 0, uri: '', start: 0, end: 0, definitionType: 'report' } as any],
-                ['trialbalance', { name: 'trialbalance', kind: 0, uri: '', start: 0, end: 0, definitionType: 'report' } as any]
-            ])],
+        mockScopeManager.globalScope.definitions = new Map<string, Map<string, DefinitionSymbol>>([
+            [
+                'report',
+                new Map([
+                    ['balancesheet', createDefinitionSymbol('balancesheet', 'report', SymbolKind.Report)],
+                    ['trialbalance', createDefinitionSymbol('trialbalance', 'report', SymbolKind.Report)]
+                ])
+            ],
             ['menu', new Map()],
             ['form', new Map()]
         ]);
@@ -32,11 +38,8 @@ describe('Validation - [deftype:defname]', () => {
         mockScopeManager.definitionTypeLabels.set('report', 'Report');
 
         // Add attributes map in globalScope
-        const reportAttrs = new Map<string, any>();
-        reportAttrs.set('use', {
-            name: 'Use',
-            parameters: [{ RefersTo: 'Report' }]
-        });
+        const reportAttrs = new Map<string, AttributeSymbol>();
+        reportAttrs.set('use', createAttributeSymbol('Use', [{ RefersTo: 'Report' }]));
         mockScopeManager.globalScope.attributes.set('report', reportAttrs);
     });
 
@@ -105,7 +108,9 @@ describe('Validation - [deftype:defname]', () => {
         const sourceFile = parser.parse();
         const doc = TextDocument.create('test.tdl', 'tally', 1, tdl);
 
-        mockScopeManager.globalScope.definitions.get('menu')?.set('gatewayoftally', { name: 'gatewayoftally', kind: 2, uri: '', start: 0, end: 0, definitionType: 'menu' } as any);
+        mockScopeManager.globalScope.definitions
+            .get('menu')
+            ?.set('gatewayoftally', createDefinitionSymbol('gatewayoftally', 'menu', SymbolKind.Menu));
 
         const diagnostics = await validateSourceFile(sourceFile, doc, undefined, mockScopeManager);
         const error = diagnostics.find(d => d.code === DiagnosticRules.DuplicateDefinition.code);

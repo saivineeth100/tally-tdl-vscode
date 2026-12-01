@@ -1,6 +1,6 @@
 import { Diagnostic, DiagnosticSeverity } from "vscode-languageserver";
 import { TextDocument } from 'vscode-languageserver-textdocument';
-import { FunctionCallNode, BinaryExpressionNode, Node, SyntaxKind, MethodReferenceNode, ComplexMethodReferenceNode } from '../core/ast/ast';
+import { FunctionCallNode, BinaryExpressionNode, Node, SyntaxKind, MethodReferenceNode, ComplexMethodReferenceNode, ListNode } from '../core/ast/ast';
 import { normalizeTypeName } from '../utils/normalizeUtils';
 import { areTypesCompatible, inferExpressionType } from "./validationUtils";
 import { DiagnosticRules, createDiagnostic } from '../diagnostics';
@@ -16,18 +16,42 @@ export function walkAndValidateExpression(
     scopeManager: ScopeManager,
     diagnostics: Diagnostic[],
     currentDefinitionScopeId: string,
-    projectScope?: Set<string>
+    projectScope?: Set<string>,
+    expectedType?: string
 ) {
     if (!node) return;
 
     if (node.kind === SyntaxKind.FunctionCall) {
-        validateFunctionCall(node as FunctionCallNode, undefined, doc, scopeManager, diagnostics, projectScope);
-        // validateFunctionCall recurses into its arguments, but we still need to walk them for FieldReferences
         const funcNode = node as FunctionCallNode;
-        if (funcNode.arguments) {
-            for (const arg of funcNode.arguments) {
-                walkAndValidateExpression(arg, doc, scopeManager, diagnostics, currentDefinitionScopeId, projectScope);
+        validateFunctionCall(funcNode, expectedType, doc, scopeManager, diagnostics, projectScope, false);
+
+        if (funcNode.arguments && funcNode.arguments.length > 0) {
+            const funcName = funcNode.functionName?.text?.replace(/^\$\$/, '');
+            const currentScope = scopeManager.getScopeAt(doc.uri, funcNode.start) || scopeManager.projectScope;
+            const func = funcName ? scopeManager.resolveFunction(funcName, currentScope, projectScope) : undefined;
+            const params = func?.parameters;
+            const lastParam = params && params.length > 0 ? params[params.length - 1] : undefined;
+
+            for (let i = 0; i < funcNode.arguments.length; i++) {
+                const arg = funcNode.arguments[i];
+                const paramDef = params
+                    ? (params[i] ?? (lastParam?.IsVariableArgument ? lastParam : undefined))
+                    : undefined;
+                walkAndValidateExpression(
+                    arg,
+                    doc,
+                    scopeManager,
+                    diagnostics,
+                    currentDefinitionScopeId,
+                    projectScope,
+                    paramDef?.DataType
+                );
             }
+        }
+    } else if (node.kind === SyntaxKind.List) {
+        const list = node as ListNode;
+        for (const item of list.values || []) {
+            walkAndValidateExpression(item, doc, scopeManager, diagnostics, currentDefinitionScopeId, projectScope);
         }
     } else if (node.kind === SyntaxKind.FieldReference) {
         validateFieldReference(node as import('../core/ast/ast').FieldReferenceNode, doc, scopeManager, diagnostics, currentDefinitionScopeId);
@@ -57,6 +81,7 @@ export function walkAndValidateExpression(
  * @param scopeManager ScopeManager containing function definitions
  * @param diagnostics Array to push diagnostics into
  * @param projectScope Optional project scope for user-defined function validation
+ * @param recurseArgs Whether to recursively call validateFunctionCall on direct FunctionCall arguments
  */
 export function validateFunctionCall(
     funcNode: FunctionCallNode,
@@ -64,9 +89,10 @@ export function validateFunctionCall(
     doc: TextDocument,
     scopeManager: ScopeManager,
     diagnostics: Diagnostic[],
-    projectScope?: Set<string>
+    projectScope?: Set<string>,
+    recurseArgs: boolean = true
 ): void {
-    const funcName = funcNode.functionName?.text;
+    const funcName = funcNode.functionName?.text?.replace(/^\$\$/, '');
     if (!funcName) return;
 
     const currentScope = scopeManager.getScopeAt(doc.uri, funcNode.start) || scopeManager.projectScope;
@@ -89,11 +115,12 @@ export function validateFunctionCall(
         }
     }
 
-    // 2. Recursively validate function arguments
-    if (funcNode.arguments && func.parameters) {
+    // 2. Recursively validate function arguments (including variadic trailing args)
+    if (recurseArgs && funcNode.arguments && func.parameters) {
+        const lastParam = func.parameters.length > 0 ? func.parameters[func.parameters.length - 1] : undefined;
         for (let i = 0; i < funcNode.arguments.length; i++) {
             const argNode = funcNode.arguments[i];
-            const paramDef = func.parameters[i];
+            const paramDef = func.parameters[i] ?? (lastParam?.IsVariableArgument ? lastParam : undefined);
 
             if (!paramDef) continue;
 
@@ -105,7 +132,8 @@ export function validateFunctionCall(
                     doc,
                     scopeManager,
                     diagnostics,
-                    projectScope
+                    projectScope,
+                    true
                 );
             }
         }

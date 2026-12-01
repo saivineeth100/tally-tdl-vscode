@@ -5,10 +5,10 @@
  */
 import { describe, it, expect } from 'vitest';
 import { ServerTestHarness } from '../../harness/serverTestHarness';
-import { testScopeManager } from '../../test-setup';
+import { populateMetadata } from '../../test-setup';
 import { SymbolKind } from 'tally-tdl-shared';
 import { SYSTEM_DEFINITION_NAMES } from '../../../semantics/scopeManager/types';
-import { CompletionItemKind } from 'vscode-languageserver';
+import { CompletionItemKind, TextEdit } from 'vscode-languageserver';
 
 describe('Completion Provider - [deftype:defname]', () => {
 
@@ -17,11 +17,7 @@ describe('Completion Provider - [deftype:defname]', () => {
      */
     async function setupHarness(content: string, uri: string = 'file:///d:/test.tdl') {
         const harness = new ServerTestHarness();
-        // Bind global scope from global setup
-        if (testScopeManager) {
-            harness.runtime.services.documentStateStore.globalStore.globalScope.attributes = testScopeManager.globalScope.attributes;
-            harness.runtime.services.documentStateStore.globalStore.definitionTypeLabels = testScopeManager.definitionTypeLabels;
-        }
+        populateMetadata(harness);
         
         // Add some mock definitions for definition name suggestions
         const scopeManager = harness.runtime.services.documentStateStore.getScopeManager(uri);
@@ -174,9 +170,12 @@ describe('Completion Provider - [deftype:defname]', () => {
         expect(reportItem?.textEdit?.newText).toBe('#Report : ');
         
         // Range should replace the '#' character at position (line 0, character 1) to cursor (line 0, character 2)
-        expect((reportItem?.textEdit as any)?.range).toEqual({
-            start: { line: 0, character: 1 },
-            end: { line: 0, character: 2 }
-        });
+        expect(TextEdit.is(reportItem?.textEdit)).toBe(true);
+        if (TextEdit.is(reportItem?.textEdit)) {
+            expect(reportItem.textEdit.range).toEqual({
+                start: { line: 0, character: 1 },
+                end: { line: 0, character: 2 }
+            });
+        }
     });
 });

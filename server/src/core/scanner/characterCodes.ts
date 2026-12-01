@@ -74,5 +74,9 @@ export const CharacterCodes = {
     BackSlash: 0x5c,            // \
     ForwardSlash: 0x2f,         // /
     Colon: 0x3a,                // :
-    Space : 32
+    Space: 32,
+    Tab: 0x09,
+    LineFeed: 0x0a,
+    CarriageReturn: 0x0d,
+    BOM: 0xfeff
 };

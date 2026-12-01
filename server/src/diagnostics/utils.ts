@@ -10,7 +10,8 @@ export interface DiagnosticRule {
 export function formatDiagnosticMessage(rule: DiagnosticRule, ...args: any[]): string {
     let msg = rule.messageFormat;
     for (let i = 0; i < args.length; i++) {
-        msg = msg.replace(`{${i}}`, String(args[i]));
+        const replacement = String(args[i]);
+        msg = msg.replace(`{${i}}`, () => replacement);
     }
     return msg;
 }

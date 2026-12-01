@@ -7,16 +7,18 @@ import { DiagnosticRules, createDiagnostic } from '../diagnostics';
 import { TDLParameter } from 'tally-tdl-shared';
 
 /**
- * Compute minimum required arguments for a parameter list.
- * Accounts for IsList/IsVariableArgument: the last mandatory param
- * defines the minimum; IsList/IsVariableArgument means no upper bound.
+ * Compute colon-argument arity bounds for a parameter list.
+ * Mirrors tdlserver.dll (0x1800a552f vs 0x1800a55c0):
+ * - Last mandatory parameter defines `min`.
+ * - Only `IsVariableArgument` makes colon arity unbounded (`max: null`).
+ * - `IsList` accepts comma-separated items inside a single colon slot, so colon `max` stays bounded.
  */
 export function getArityBounds(params: TDLParameter[]): { min: number, max: number | null } {
     let lastMandatory = -1;
     let hasVarArgs = false;
     for (let i = 0; i < params.length; i++) {
         if (params[i].IsMandatory) lastMandatory = i;
-        if (params[i].IsList || params[i].IsVariableArgument) hasVarArgs = true;
+        if (params[i].IsVariableArgument) hasVarArgs = true;
     }
     return {
         min: lastMandatory + 1,
@@ -37,11 +39,11 @@ export function validateFunctionArity(
     const funcName = funcNode.functionName?.text?.replace(/^\$\$/, '');
     if (!funcName) return;
 
-    const scope = scopeManager.getScopeAt(doc.uri, funcNode.start);
+    const scope = scopeManager.getScopeAt(doc.uri, funcNode.start) || scopeManager.projectScope;
     if (!scope) return;
-    
+
     const func = scopeManager.resolveFunction(funcName, scope, projectScope);
-    if (!func || !func.parameters || func.parameters.length === 0) return;
+    if (!func || !func.parameters) return;
 
     const { min, max } = getArityBounds(func.parameters);
     const actual = funcNode.arguments?.length ?? 0;
@@ -51,6 +53,12 @@ export function validateFunctionArity(
             DiagnosticRules.MissingParameters,
             { start: doc.positionAt(funcNode.start), end: doc.positionAt(funcNode.end) },
             `$$${func.name}`, min, actual
+        ));
+    } else if (max !== null && actual > max) {
+        diagnostics.push(createDiagnostic(
+            DiagnosticRules.TooManyParameters,
+            { start: doc.positionAt(funcNode.start), end: doc.positionAt(funcNode.end) },
+            `$$${func.name}`, max, actual
         ));
     }
 }

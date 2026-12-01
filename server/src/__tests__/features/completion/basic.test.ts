@@ -1,42 +1,64 @@
-import { describe, it, expect, beforeAll } from 'vitest';
+/**
+ * Tests for basic completion context detection, function markdown documentation building,
+ * and local (@) vs. global (@@) formula completion scoping via ServerTestHarness.
+ */
+import { describe, it, expect } from 'vitest';
 import { Parser } from '../../../core/parser/parser';
-import { detectCompletionContext, findDefinitionAtCursor } from '../../../features/completion';
-import { CompletionService } from '../../../services/completionService';
-import { DocumentContextResolver } from '../../../services/documentContextResolver';import { buildFunctionDocumentation } from '../../../features/completion';
-import { FunctionSymbol, SymbolKind } from 'tally-tdl-shared';
+import {
+    detectCompletionContext,
+    findDefinitionAtCursor,
+    buildFunctionDocumentation
+} from '../../../features/completion';
+import { ServerTestHarness } from '../../harness/serverTestHarness';
+import { createFunctionSymbol } from '../../harness/testHelpers';
+
+describe('Completion Context Detection', () => {
+    it('should detect definition name context without modifier', () => {
+        const input = `[Report: `;
+        const context = detectCompletionContext(input, undefined, input.length, undefined);
+
+        expect(context.type).toBe('definition_name');
+        expect(context.defType).toBe('Report');
+        expect(context.hasModifier).toBe(false);
+    });
+
+    it('should detect definition name context with modifier (#)', () => {
+        const input = `[#Report: `;
+        const context = detectCompletionContext(input, undefined, input.length, undefined);
+
+        expect(context.type).toBe('definition_name');
+        expect(context.defType).toBe('Report');
+        expect(context.hasModifier).toBe(true);
+        expect(context.modifier).toBe('#');
+    });
+
+    it('should detect attribute context in empty line', () => {
+        const input = `[Report: R]\n   `;
+        const sourceFile = new Parser(input).parse();
+        const cursor = input.length;
+
+        const currentDef = findDefinitionAtCursor(sourceFile, cursor);
+        expect(currentDef).toBeDefined();
+        expect(currentDef?.type.text).toBe('Report');
+
+        const context = detectCompletionContext('   ', sourceFile, cursor, currentDef);
+        expect(context.type).toBe('attribute');
+    });
+});
 
 describe('Function Documentation Builder', () => {
     it('should build proper markdown documentation for functions', () => {
-        const func: FunctionSymbol = {
-            name: 'AmountAdd',
-            kind: SymbolKind.Function,
-            uri: 'global:metadata',
-            start: 0,
-            end: 0,
-            definitionType: 'Function',
-            description: 'This function adds the two amount values passed as parameters.',
-            returnType: 'Amount',
-            parameters: [
-                {
-                    ParameterType: 'Value1',
-                    DataType: 'Amount',
-                    IsMandatory: true,
-                    IsConstant: false,
-                    IsList: false,
-                    IsVariableArgument: false,
-                    DimensionExpression: false
-                },
-                {
-                    ParameterType: 'Value2',
-                    DataType: 'Amount',
-                    IsMandatory: false,
-                    IsConstant: false,
-                    IsList: false,
-                    IsVariableArgument: false,
-                    DimensionExpression: false
-                }
-            ]
-        };
+        const func = createFunctionSymbol(
+            'AmountAdd',
+            [
+                { ParameterType: 'Value1', DataType: 'Amount', IsMandatory: true },
+                { ParameterType: 'Value2', DataType: 'Amount', IsMandatory: false }
+            ],
+            {
+                description: 'This function adds the two amount values passed as parameters.',
+                returnType: 'Amount'
+            }
+        );
 
         const doc = buildFunctionDocumentation(func);
         expect(doc).toContain('```tdl');
@@ -47,172 +69,56 @@ describe('Function Documentation Builder', () => {
     });
 });
 
-describe('TDL Suggestions Tests', () => {
-    let mockConnection: any;
-    let mockDocuments: any;
-    let mockManager: any;
-    let defaultCreateConnection: () => void;
-    let completionCallback: Function;
+describe('TDL Formula Completion Scoping', () => {
+    it('returns only global formula names for @@ context', async () => {
+        const harness = new ServerTestHarness();
+        const uri = 'untitled:Untitled-1';
+        const tdlContent = `[System: Formula]
+    GlobalFormula : "Global"
 
-    it('returns formula names for @@ context', async () => {
-        const { TextDocument } = await import('vscode-languageserver-textdocument');
+[Report: MyReport]
+    Local Formula : MyLocalFormula : "Local"
+    Set As : @@`;
 
-        const { ScopeManager } = await import('../../../semantics/scopeManager');
+        const doc = harness.simulateOpen(uri, 'tdl', tdlContent);
+        harness.runtime.documentLifecycle.processPendingDocuments();
 
-        const tdlContent = '[Report: MyReport]\n    Set As: @@';
-        
-        mockConnection = {
-            onCompletion: (cb: any) => { completionCallback = cb; },
-            onCompletionResolve: () => {},
-            console: { log: () => {}, error: () => {} }
-        };
-        
-        const doc = TextDocument.create('untitled:Untitled-1', 'tdl', 1, tdlContent);
-        mockDocuments = {
-            get: () => doc
-        };
-        
-        const scopeManager = new ScopeManager();
-        
-        // Build file scope so it can be resolved
-        const mockSourceFile = {
-            definitions: [],
-            errors: [],
-            start: 0,
-            end: tdlContent.length,
-            uri: 'untitled:Untitled-1'
-        } as any;
-        const fileScope = scopeManager.buildFileScope('untitled:Untitled-1', mockSourceFile);
-        
-        // Add local formula directly to the file scope
-        fileScope.formulas.set('mylocalformula', {
-            name: 'MyLocalFormula',
-            kind: SymbolKind.Formula,
-            uri: 'untitled:Untitled-1',
-            start: 0,
-            end: 0,
-            definitionType: 'Formula'
-        });
-        
-        const globalSymbol = {
-            name: 'GlobalFormula',
-            kind: SymbolKind.Formula,
-            uri: 'test',
-            start: 0,
-            end: 0,
-            definitionType: 'Formula'
-        };
-        scopeManager.projectScope.formulas.set('globalformula', globalSymbol as any);
-        mockManager = {
-            get: () => ({
-                sourceFile: mockSourceFile
-            }),
-
-            getScopeManager: () => scopeManager,
-            getProjectNodes: () => new Set(['untitled:Untitled-1', 'test']),
-            projectRegistry: {
-                getActiveProject: () => ({
-                    id: 'basic-test-global',
-                    name: 'basic-test-global',
-                    kind: 'untitled',
-                    scopeManager
-                }),
-                getNonIncludedCompletionCandidates: () => []
-            }
-        };
-        
-        const contextResolver = new DocumentContextResolver(mockDocuments as any, mockManager as any, mockManager as any);
-        const completionService = new CompletionService(mockManager as any, mockManager as any, contextResolver, () => []);
-        
-        const result = await completionService.complete({
-            textDocument: { uri: 'untitled:Untitled-1' },
+        const result = await harness.runtime.completion.complete({
+            textDocument: { uri },
             position: doc.positionAt(tdlContent.length)
         });
-        
-        const localFormulaItem = result.items.find((i: any) => i.label === 'MyLocalFormula');
-        const globalFormulaItem = result.items.find((i: any) => i.label === 'GlobalFormula');
+
+        const localFormulaItem = result.items.find(i => i.label === 'MyLocalFormula');
+        const globalFormulaItem = result.items.find(i => i.label === 'GlobalFormula');
 
         expect(localFormulaItem).toBeUndefined();
         expect(globalFormulaItem).toBeDefined();
+        harness.dispose();
     });
 
-    it('returns local formula names for @ context', async () => {
-        const { TextDocument } = await import('vscode-languageserver-textdocument');
+    it('returns only local formula names for @ context', async () => {
+        const harness = new ServerTestHarness();
+        const uri = 'untitled:Untitled-2';
+        const tdlContent = `[System: Formula]
+    GlobalFormula : "Global"
 
-        const { ScopeManager } = await import('../../../semantics/scopeManager');
+[Report: MyReport]
+    Local Formula : MyLocalFormula : "Local"
+    Set As : @`;
 
-        const tdlContent = '[Report: MyReport]\n    Set As: @';
-        
-        let completionCb: Function = () => {};
-        const mockConn = {
-            onCompletion: (cb: any) => { completionCb = cb; },
-            onCompletionResolve: () => {},
-            console: { log: () => {}, error: () => {} }
-        };
-        
-        const doc = TextDocument.create('untitled:Untitled-2', 'tdl', 1, tdlContent);
-        const mockDocs = { get: () => doc };
-        const scopeManager = new ScopeManager();
-        
-        const mockSourceFile = {
-            definitions: [],
-            errors: [],
-            start: 0,
-            end: tdlContent.length,
-            uri: 'untitled:Untitled-2'
-        } as any;
-        const fileScope = scopeManager.buildFileScope('untitled:Untitled-2', mockSourceFile);
-        
-        // Definition scope to hold the local formula
-        const defScope = scopeManager.createDefinitionScope('myreport', fileScope, { start: 0, end: tdlContent.length }, 'untitled:Untitled-2');
-        
-        defScope.formulas.set('mylocalformula', {
-            name: 'MyLocalFormula',
-            kind: SymbolKind.Formula,
-            uri: 'untitled:Untitled-2',
-            start: 0,
-            end: 0,
-            definitionType: 'Formula'
-        });
-        
-        const globalSymbol = {
-            name: 'GlobalFormula',
-            kind: SymbolKind.Formula,
-            uri: 'test',
-            start: 0,
-            end: 0,
-            definitionType: 'Formula'
-        };
-        (scopeManager as any).projectScope.formulas.set('globalformula', globalSymbol);
+        const doc = harness.simulateOpen(uri, 'tdl', tdlContent);
+        harness.runtime.documentLifecycle.processPendingDocuments();
 
-        const mockMgr = {
-            get: () => ({ sourceFile: mockSourceFile }),
-
-            getScopeManager: () => scopeManager,
-            getProjectNodes: () => new Set(['untitled:Untitled-2', 'test']),
-            projectRegistry: {
-                getActiveProject: () => ({
-                    id: 'basic-test',
-                    name: 'basic-test',
-                    kind: 'untitled',
-                    scopeManager
-                }),
-                getNonIncludedCompletionCandidates: () => []
-            }
-        };
-        
-        const contextResolver = new DocumentContextResolver(mockDocs as any, mockMgr as any, mockMgr as any);
-        const completionService = new CompletionService(mockMgr as any, mockMgr as any, contextResolver, () => []);
-        
-        const result = await completionService.complete({
-            textDocument: { uri: 'untitled:Untitled-2' },
+        const result = await harness.runtime.completion.complete({
+            textDocument: { uri },
             position: doc.positionAt(tdlContent.length)
         });
-        
-        const localFormulaItem = result.items.find((i: any) => i.label === 'MyLocalFormula');
-        const globalFormulaItem = result.items.find((i: any) => i.label === 'GlobalFormula');
+
+        const localFormulaItem = result.items.find(i => i.label === 'MyLocalFormula');
+        const globalFormulaItem = result.items.find(i => i.label === 'GlobalFormula');
 
         expect(localFormulaItem).toBeDefined();
-        expect(globalFormulaItem).toBeUndefined(); // Shouldn't suggest global formulae in @
+        expect(globalFormulaItem).toBeUndefined();
+        harness.dispose();
     });
 });

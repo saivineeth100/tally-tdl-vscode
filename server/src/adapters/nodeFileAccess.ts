@@ -18,14 +18,16 @@ export class NodeFileAccess implements FileAccess {
 
     async readFile(filePath: string, encoding: string = 'utf-8'): Promise<string> {
         const buffer = await fs.promises.readFile(filePath);
+        let content: string;
         // Auto-detect UTF-16LE BOM (FF FE) — Tally .tpj and .tdl files may use this encoding
         if (buffer.length >= 2 && buffer[0] === 0xFF && buffer[1] === 0xFE) {
-            return buffer.toString('utf16le');
+            content = buffer.toString('utf16le');
+        } else if (encoding === 'utf-16le' || encoding === 'utf16le') {
+            content = buffer.toString('utf16le');
+        } else {
+            content = buffer.toString('utf-8');
         }
-        if (encoding === 'utf-16le' || encoding === 'utf16le') {
-            return buffer.toString('utf16le');
-        }
-        return buffer.toString('utf-8');
+        return content.charCodeAt(0) === 0xFEFF ? content.slice(1) : content;
     }
 
     async readDirectory(dirPath: string): Promise<string[]> {

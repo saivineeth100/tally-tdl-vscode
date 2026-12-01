@@ -5,8 +5,10 @@ import { SourceFile, SyntaxKind, IdentifierNode, FunctionCallNode, BinaryExpress
 import { normalizeTypeName } from '../utils/normalizeUtils';
 import { normalizeUri } from '../utils/uri';
 import { ScopeManager } from '../semantics/scopeManager';
+import { bindSourceFileCalls } from '../semantics/functionCallBinder';
 import { validateLabelSequences } from './sequenceValidator';
 import { validateDefinitionAttributes, validateSchemaObject } from "./attributeValidation";
+import { walkAndValidateExpression } from "./expressionValidation";
 import { DiagnosticRules, createDiagnostic, createDiagnosticWithData, MissingDefinitionData, MissingEndStatementData, ModifierMissingTargetData, UndefinedVariableData } from '../diagnostics';
 import { URI } from 'vscode-uri';
 import { DocumentLoader } from '../services/documentLoader';
@@ -96,6 +98,9 @@ export async function validateSourceFile(
     if (!scopeManager) {
         return diagnostics;
     }
+
+    // Phase 2: Idempotently bind colon-separated $$Function args & object specs using ScopeManager
+    bindSourceFileCalls(sourceFile, scopeManager, projectNodes);
 
     // Validate file-level directives (Deftype)
     for (const dir of sourceFile.directives) {
@@ -453,9 +458,16 @@ export async function validateSourceFile(
                         }
                     }
                     
-                    if (stmt.args) {
+                    const defScopeId = `${def.type?.text || ''}:${def.name?.text || ''}`;
+                    if (stmt instanceof DoIfNode) {
+                        if (stmt.condition) {
+                            checkVariable(stmt.condition);
+                            walkAndValidateExpression(stmt.condition, doc, scopeManager, diagnostics, defScopeId, projectNodes);
+                        }
+                    } else if (stmt.args) {
                         for (const arg of stmt.args) {
                             checkVariable(arg);
+                            walkAndValidateExpression(arg, doc, scopeManager, diagnostics, defScopeId, projectNodes);
                         }
                     }
 

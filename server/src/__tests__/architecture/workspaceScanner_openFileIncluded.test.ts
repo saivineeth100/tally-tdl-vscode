@@ -1,4 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest';
+import * as path from 'path';
+import { TextDocument } from 'vscode-languageserver-textdocument';
 import { WorkspaceScanner } from '../../services/workspaceScanner';
 import { DocumentStateStore } from '../../services/documentStateStore';
 import { IncludeGraphManager } from '../../services/includeGraphManager';
@@ -21,7 +23,6 @@ describe('WorkspaceScanner Open File Includes', () => {
 
         // Bind resolveIncludePath
         graphManager.resolveIncludePath = (currentPath, includeName) => {
-            const path = require('path');
             return path.resolve(path.dirname(currentPath), includeName);
         };
 
@@ -47,10 +48,14 @@ describe('WorkspaceScanner Open File Includes', () => {
 
         // Simulate A.txt being open (as if updateAstAndScope ran)
         let scopeMgr = stateStore.getScopeManager(aUri);
-        const parserA = new Parser('[Include: B.txt]\n[Report: ReportA]');
-        const sourceFileA = parserA.parse();
+        const contentA = '[Include: B.txt]\n[Report: ReportA]';
+        const sourceFileA = new Parser(contentA).parse();
 
-        stateStore.setOpen(aUri, { sourceFile: sourceFileA, diagnostics: [], document: {} as any });
+        stateStore.setOpen(aUri, {
+            sourceFile: sourceFileA,
+            diagnostics: [],
+            document: TextDocument.create(aUri, 'tdl', 1, contentA)
+        });
 
         // When A.txt was opened before scan, build its pre-scan file scope
         scopeMgr.buildFileScope(aUri, sourceFileA, true);

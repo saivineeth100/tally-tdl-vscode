@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { Parser } from '../../../core/parser/parser';
-import { cleanAST } from './utils';
+import { IdentifierNode, SyntaxKind } from '../../../core/ast/ast';
 
 describe('Dirty Syntax Recovery', () => {
     it('should recover from a missing colon in attributes', () => {
@@ -73,6 +73,8 @@ describe('Dirty Syntax Recovery', () => {
         const func = sourceFile.definitions[0];
         // Statement 02 should be parsed successfully
         expect(func.statements.length).toBe(1);
-        expect((func.statements[0].label as any)?.text).toBe('02');
+        const label = func.statements[0].label;
+        expect(label?.kind).toBe(SyntaxKind.Identifier);
+        expect((label as IdentifierNode).text).toBe('02');
     });
 });

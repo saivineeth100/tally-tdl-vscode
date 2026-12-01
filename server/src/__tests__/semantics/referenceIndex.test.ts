@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest';
+import * as v8 from 'v8';
 import { ReferenceIndex } from '../../semantics/symbols/referenceIndex';
 import { Parser } from '../../core/parser/parser';
 import { URI } from 'vscode-uri';
@@ -96,7 +97,6 @@ describe('ReferenceIndex', () => {
     });
 
     it('should serialize and deserialize correctly via v8 while retaining class methods', () => {
-        const v8 = require('v8');
         const tdl = `
             [Report: BaseReport]
                 Form: BaseForm

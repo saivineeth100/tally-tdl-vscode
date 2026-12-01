@@ -13,6 +13,50 @@ import { TokenKind } from "../lexer/tokenKind";
 
 import { StatementsParser } from "./StatementsParser";
 
+const ATTRIBUTE_MODIFIER_MAP: Record<string, AttributeNode['modifierType']> = {
+    add: 'add',
+    delete: 'delete',
+    replace: 'replace',
+    change: 'replace',
+    local: 'local',
+    option: 'option',
+    switch: 'switch',
+    use: 'use'
+};
+
+const FUNCTION_BODY_ATTRIBUTES = new Set([
+    "ACTION",
+    "ADD",
+    "CHANGE",
+    "DELETE",
+    "FETCHOBJECT",
+    "LISTVAR",
+    "LISTVARIABLE",
+    "LOCAL",
+    "LOCALFORMULA",
+    "OBJECT",
+    "OBJECTS",
+    "OPTION",
+    "PARAMETER",
+    "PARAMETERS",
+    "REPLACE",
+    "RETURN",
+    "RETURNS",
+    "STATICVARIABLE",
+    "SWITCH",
+    "USE",
+    "VARIABLE",
+    "VARIABLES"
+]);
+
+function applyAttributeModifierFlags(attrNode: AttributeNode): void {
+    const modType = ATTRIBUTE_MODIFIER_MAP[attrNode.name.text.toLowerCase()];
+    if (modType) {
+        attrNode.isAttributeModifier = true;
+        attrNode.modifierType = modType;
+    }
+}
+
 /**
  * DefinitionsParser handles the parsing of top-level TDL Definitions (e.g., [Report: ...]).
  * It extends StatementsParser to allow parsing statements within a definition body.
@@ -39,12 +83,37 @@ export class DefinitionsParser extends StatementsParser {
 
         let modifier: Token | undefined;
 
-        // Check for modifier tokens: #, !, *
-
+        // Check for header modifier sigils: #, *, !, !!, @, @@ (excluding [@@Include: ...])
+        const modKind = this.CurrentToken.Kind;
         if (
-            this.CurrentToken.Kind === TokenKind.HashToken ||
-            this.CurrentToken.Kind === TokenKind.ExclamationToken ||
-            this.CurrentToken.Kind === TokenKind.AsteriskToken
+            modKind === TokenKind.HashToken ||
+            modKind === TokenKind.AsteriskToken ||
+            modKind === TokenKind.AtTheRateToken
+        ) {
+            modifier = this.EatToken();
+        } else if (modKind === TokenKind.ExclamationToken) {
+            const firstBang = this.EatToken();
+            if (
+                this.CurrentToken.Kind === TokenKind.ExclamationToken &&
+                this.CurrentToken.Start === firstBang.Start + firstBang.Length
+            ) {
+                const secondBang = this.EatToken();
+                const composite = new Token(
+                    TokenKind.ExclamationToken,
+                    firstBang.FullStart,
+                    firstBang.Start,
+                    2
+                );
+                composite.Text = '!!';
+                composite.Leading = firstBang.Leading;
+                composite.Trailing = secondBang.Trailing;
+                modifier = composite;
+            } else {
+                modifier = firstBang;
+            }
+        } else if (
+            modKind === TokenKind.DoubleAtTheRateToken &&
+            !(this.peek(1).Kind === TokenKind.IdentifierToken && this.peek(1).Text.toLowerCase() === 'include')
         ) {
             modifier = this.EatToken();
         }
@@ -133,7 +202,7 @@ export class DefinitionsParser extends StatementsParser {
         defNode.isIncomplete = isIncomplete;
 
         // Always attempt to parse body for error recovery
-        if (defType.text === "Function") {
+        if (defType.text.trim().toLowerCase() === "function") {
             this.ParseFunctionBody(defNode);
         } else {
             this.ParseAttributes(defNode);
@@ -201,22 +270,7 @@ export class DefinitionsParser extends StatementsParser {
             const attrName = this.ParseIdentifierWithSpaces(true, true);
             const text = attrName ? attrName.text.replace(/\s+/g, "").toUpperCase() : "";
 
-            const isAttribute = [
-                "ACTION",
-                "FETCHOBJECT",
-                "LISTVAR",
-                "LISTVARIABLE",
-                "LOCALFORMULA",
-                "OBJECT",
-                "OBJECTS",
-                "PARAMETER",
-                "PARAMETERS",
-                "RETURN",
-                "RETURNS",
-                "STATICVARIABLE",
-                "VARIABLE",
-                "VARIABLES"
-            ].includes(text);
+            const isAttribute = FUNCTION_BODY_ATTRIBUTES.has(text);
 
             if (isAttribute) {
                 // Skip spaces before checking for colon
@@ -234,11 +288,7 @@ export class DefinitionsParser extends StatementsParser {
                     }
 
                     const attrNode = new AttributeNode(start, end, attrName!, colon, values);
-                    const attrNameLower = attrName!.text.toLowerCase();
-                    if (['add', 'delete', 'replace', 'local', 'option', 'switch', 'use'].includes(attrNameLower)) {
-                        attrNode.isAttributeModifier = true;
-                        attrNode.modifierType = attrNameLower as any;
-                    }
+                    applyAttributeModifierFlags(attrNode);
                     defNode.attributes.push(attrNode);
                 } else {
                     this.addError("Expected Attribute Name and :", this.CurrentToken.Start, this.CurrentToken.Start);
@@ -285,6 +335,7 @@ export class DefinitionsParser extends StatementsParser {
                         if (value) {
                             const parts = value.split(',');
                             let currentOffset = baseOffset + directiveContent.indexOf(value);
+                            let lastTypeName = '';
 
                             for (const part of parts) {
                                 const partTrimmed = part.trim();
@@ -299,6 +350,9 @@ export class DefinitionsParser extends StatementsParser {
 
                                         const tTypeTrimmed = tType.trim();
                                         const tNameTrimmed = tName.trim();
+                                        if (tTypeTrimmed) {
+                                            lastTypeName = tTypeTrimmed;
+                                        }
 
                                         const typeStart = partStart + part.indexOf(tTypeTrimmed);
                                         const typeEnd = typeStart + tTypeTrimmed.length;
@@ -308,7 +362,7 @@ export class DefinitionsParser extends StatementsParser {
 
                                         targets.push(new InUseTargetNode(
                                             partStart, partEnd,
-                                            tTypeTrimmed, typeStart, typeEnd,
+                                            tTypeTrimmed || lastTypeName, typeStart, typeEnd,
                                             tNameTrimmed, nameStart, nameEnd
                                         ));
                                     } else {
@@ -316,10 +370,10 @@ export class DefinitionsParser extends StatementsParser {
                                         const typeEnd = partStart;
                                         const nameStart = partStart + part.indexOf(partTrimmed);
                                         const nameEnd = nameStart + partTrimmed.length;
-                                        
+
                                         targets.push(new InUseTargetNode(
                                             partStart, partEnd,
-                                            '', typeStart, typeEnd,
+                                            lastTypeName, typeStart, typeEnd,
                                             partTrimmed, nameStart, nameEnd
                                         ));
                                     }
@@ -365,6 +419,7 @@ export class DefinitionsParser extends StatementsParser {
 
             this.MoveToNextToken();
         }
+        this.addError("Unclosed directive; expected >", start, this.CurrentToken.Start, 'TDL1003');
         return undefined;
     }
 
@@ -429,11 +484,7 @@ export class DefinitionsParser extends StatementsParser {
                 }
 
                 const attrNode = new AttributeNode(start, end, attrName, colon, values);
-                const attrNameLower = attrName.text.toLowerCase();
-                if (['add', 'delete', 'replace', 'local', 'option', 'switch', 'use'].includes(attrNameLower)) {
-                    attrNode.isAttributeModifier = true;
-                    attrNode.modifierType = attrNameLower as any;
-                }
+                applyAttributeModifierFlags(attrNode);
                 defNode.attributes.push(attrNode);
             } else {
                 this.addError("Expected : after Attribute Name", this.CurrentToken.Start, this.CurrentToken.Start);

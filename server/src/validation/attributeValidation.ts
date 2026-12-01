@@ -204,27 +204,53 @@ export function validateDefinitionAttributes(
                 previousWasModifier = false;
 
                 if (treatAsChainedTarget) {
-                    if (validSoFar && currentModifierKind === 'local' && !['form', 'part', 'line', 'field'].includes(tDefType)) {
+                    const allowedLocalTargets = ['form', 'part', 'line', 'field', 'collection', 'button', 'key', 'menu', 'style', 'border', 'color', 'variable', 'table', 'object'];
+                    if (['report', 'menu'].includes(currentScopeDefType.toLowerCase())) {
+                        allowedLocalTargets.push('report');
+                    }
+                    if (validSoFar && currentModifierKind === 'local' && !allowedLocalTargets.includes(tDefType)) {
                         diagnostics.push(createDiagnosticWithData(
                             DiagnosticRules.InvalidKeyword,
                             { start: doc.positionAt(tDefTypeNode.start), end: doc.positionAt(tDefTypeNode.end) },
                             {} as any,
                             tDefTypeNode.text,
-                            'Form, Part, Line, Field'
+                            'Form, Part, Line, Field, Collection, Button, Key, Menu, Style, Border, Color, Variable, Table, Object'
                         ));
                         validSoFar = false;
                     }
                     const tDefNameNode = attr.value[i + 1] as IdentifierNode;
                     const tDefName = tDefNameNode.text;
 
+                    const isUiHierarchyTarget = ['form', 'part', 'line', 'field'].includes(tDefType);
+
                     if (tDefName.toLowerCase() === 'default' || tDefName.toLowerCase() === 'd') {
                         // Wildcards are valid
+                    } else if (validSoFar && !isUiHierarchyTarget) {
+                        // Non-UI targets (Collection, Button, Key, Menu, Style, Variable, Table, Object, etc.)
+                        // are not nested inside the Form->Part->Line->Field containment tree; check definition existence.
+                        const attrScope = scopeManager.getScopeAt(doc.uri, tDefNameNode.start) || scopeManager.projectScope;
+                        const resolvedDefs = scopeManager.resolveDefinition(tDefName, tDefType, attrScope, projectNodes);
+                        const existsAnywhere =
+                            (resolvedDefs && resolvedDefs.length > 0) ||
+                            (tDefType === 'object' && !!scopeManager.resolveSchema?.(tDefName)) ||
+                            (tDefType === 'variable' && !!scopeManager.resolveVariable?.(tDefName, attrScope, projectNodes));
+
+                        if (!existsAnywhere) {
+                            diagnostics.push(createDiagnosticWithData(
+                                DiagnosticRules.MissingDefinition,
+                                { start: doc.positionAt(tDefNameNode.start), end: doc.positionAt(tDefNameNode.end) },
+                                { type: tDefType, name: tDefName } as MissingDefinitionData,
+                                tDefType,
+                                tDefName
+                            ));
+                            validSoFar = false;
+                        }
                     } else if (validSoFar) {
                         const dummyScopeId = `${currentScopeDefType.toLowerCase()}:${currentScopeDefName}`;
                         const dummyScope = scopeManager.findDefinitionScope(dummyScopeId);
 
                         if (dummyScope) {
-                            const reachableChildren = scopeManager.getDefinitionsInScope(dummyScope, tDefType);
+                            const reachableChildren = scopeManager.getDefinitionsInScope(dummyScope, tDefType, undefined, true);
                             let found = false;
                             for (const child of reachableChildren) {
                                 if (normalizeTypeName(child.name) === normalizeTypeName(tDefName)) {
@@ -315,7 +341,8 @@ export function validateDefinitionAttributes(
                         scopeManager,
                         currentScopeDefType,
                         currentScopeDefName,
-                        projectNodes
+                        projectNodes,
+                        `${defTypeName}:${def.name?.text || ''}`
                     );
                 }
             }
@@ -420,7 +447,8 @@ export function validateAttributeParameters(
     scopeManager: ScopeManager,
     defTypeName: string,
     defName: string,
-    projectNodes?: Set<string>
+    projectNodes?: Set<string>,
+    enclosingScopeId?: string
 ) {
     const isMenuItemList = attrDef.type?.toLowerCase() === 'menu item list' && normalizeTypeName(attr.name.text) !== 'indent';
 
@@ -541,7 +569,7 @@ export function validateAttributeParameters(
             doc,
             scopeManager,
             diagnostics,
-            defTypeName + ':' + defName,
+            enclosingScopeId || (defTypeName + ':' + defName),
             projectNodes
         );
 

@@ -1,8 +1,14 @@
-import { describe, it, expect, beforeAll, beforeEach } from 'vitest';
-import { TextDocument } from 'vscode-languageserver-textdocument';
-import { ensureBaseTdlLoaded, populateMetadata, testScopeManager } from '../../../__tests__/test-setup';
+/**
+ * Tests for TDL XML completion suggestions via ServerTestHarness.
+ * Validates definition types, attributes inside open definitions, and definition name
+ * suggestions using real parsed XML documents without mutating global test state.
+ */
+import { describe, it, expect, beforeAll, beforeEach, afterEach } from 'vitest';
+import { CompletionItemKind, InsertTextFormat } from 'vscode-languageserver';
+import { SymbolKind } from 'tally-tdl-shared';
+import { ensureBaseTdlLoaded, populateMetadata } from '../../test-setup';
 import { ServerTestHarness } from '../../harness/serverTestHarness';
-import { URI } from 'vscode-uri';
+import { createDefinitionSymbol } from '../../harness/testHelpers';
 
 describe('XML Suggestions Tests', () => {
     let harness: ServerTestHarness;
@@ -16,144 +22,123 @@ describe('XML Suggestions Tests', () => {
         populateMetadata(harness);
     });
 
-    it('returns correct XML definition_type suggestion', async () => {
-        const xmlContent = '<TDL><TDLMESSAGE><R';
-        const doc = TextDocument.create('untitled:Untitled-1', 'xml', 1, xmlContent);
-        
-        harness.documents.set(doc.uri, doc);
-        harness.runtime.services.documentStateStore.setOpen(doc.uri, { sourceFile: { definitions: [], errors: [] } } as any);
-        
-        const result = await harness.runtime.completion.complete({
-            textDocument: { uri: doc.uri },
-            position: doc.positionAt(xmlContent.length)
-        });
-        
-        const reportItem = result.items.find((i: any) => i.label === 'REPORT');
-
-        expect(reportItem).toBeDefined();
-        expect(reportItem!.insertTextFormat).toBe(2); // Snippet
-        expect(reportItem!.insertText).toBe('REPORT NAME="$1">\n\t$0\n</REPORT>');
+    afterEach(() => {
+        harness.dispose();
     });
 
-    it('returns correct XML attribute suggestion', async () => {
-        const xmlContent = '<TDL><TDLMESSAGE><REPORT NAME="MyReport">\\n<F';
-        const doc = TextDocument.create('untitled:Untitled-1', 'xml', 1, xmlContent);
-        
-        harness.documents.set(doc.uri, doc);
-        harness.runtime.services.documentStateStore.setOpen(doc.uri, {
-            sourceFile: {
-                definitions: [
-                    {
-                        start: 17,
-                        end: xmlContent.length + 10,
-                        type: { text: 'REPORT' }
-                    }
-                ],
-                errors: []
-            }
-        } as any);
-        
+    it('returns correct XML definition_type suggestion', async () => {
+        const xmlContent = '<TDL><TDLMESSAGE><R';
+        const uri = 'untitled:Untitled-1';
+        const doc = harness.simulateOpen(uri, 'xml', xmlContent);
+        harness.runtime.documentLifecycle.processPendingDocuments();
+
         const result = await harness.runtime.completion.complete({
-            textDocument: { uri: doc.uri },
+            textDocument: { uri },
             position: doc.positionAt(xmlContent.length)
         });
-        
-        const formItem = result.items.find((i: any) => i.label === 'FORM');
 
+        const reportItem = result.items.find(i => i.label === 'REPORT');
+        expect(reportItem).toBeDefined();
+        expect(reportItem?.insertTextFormat).toBe(InsertTextFormat.Snippet);
+        expect(reportItem?.insertText).toBe('REPORT NAME="$1">\n\t$0\n</REPORT>');
+    });
+
+    it('returns correct XML attribute suggestion inside a Report tag', async () => {
+        const xmlContent = '<TDL><TDLMESSAGE><REPORT NAME="MyReport">\n<F';
+        const uri = 'untitled:Untitled-1';
+        const doc = harness.simulateOpen(uri, 'xml', xmlContent);
+        harness.runtime.documentLifecycle.processPendingDocuments();
+
+        const result = await harness.runtime.completion.complete({
+            textDocument: { uri },
+            position: doc.positionAt(xmlContent.length)
+        });
+
+        const formItem = result.items.find(i => i.label === 'FORM');
         expect(formItem).toBeDefined();
-        // Since it's an attribute in XML, we don't put < in the label anymore
-        expect(formItem!.label).toBe('FORM');
+        expect(formItem?.label).toBe('FORM');
     });
 
     it('returns XML attribute suggestions for incomplete tags', async () => {
-        const xmlContent = '<TDL><TDLMESSAGE><REPORT NAME="MyReport">\\n<FORM';
-        const doc = TextDocument.create('untitled:Untitled-1', 'xml', 1, xmlContent);
-        
-        harness.documents.set(doc.uri, doc);
-        harness.runtime.services.documentStateStore.setOpen(doc.uri, {
-            sourceFile: {
-                definitions: [
-                    {
-                        start: 17,
-                        end: xmlContent.length + 10,
-                        type: { text: 'REPORT' }
-                    }
-                ],
-                errors: []
-            }
-        } as any);
-        
+        const xmlContent = '<TDL><TDLMESSAGE><REPORT NAME="MyReport">\n<FORM';
+        const uri = 'untitled:Untitled-1';
+        const doc = harness.simulateOpen(uri, 'xml', xmlContent);
+        harness.runtime.documentLifecycle.processPendingDocuments();
+
         const result = await harness.runtime.completion.complete({
-            textDocument: { uri: doc.uri },
+            textDocument: { uri },
             position: doc.positionAt(xmlContent.length)
         });
-        
-        const formItem = result.items.find((i: any) => i.label === 'FORM');
 
+        const formItem = result.items.find(i => i.label === 'FORM');
         expect(formItem).toBeDefined();
     });
 
-    it('returns definition_name suggestions', async () => {
-        const xmlContent = '<FORM NAME="S"></FORM>';
-        const doc = TextDocument.create('untitled:Untitled-1', 'xml', 1, xmlContent);
-        
-        // Offset inside "S|"
+    it('returns definition_name suggestions for new definitions', async () => {
+        const xmlContent = '<TDLMESSAGE><FORM NAME="S"></FORM></TDLMESSAGE>';
+        const uri = 'untitled:Untitled-1';
         const offset = xmlContent.indexOf('"S') + 2;
-        
-        let definitionsMap = testScopeManager!.globalScope.definitions.get('form');
-        if (!definitionsMap) { definitionsMap = new Map(); testScopeManager!.globalScope.definitions.set('form', definitionsMap); }
-        definitionsMap.set('simpletrialbalance', {
-            name: 'Simple Trial Balance',
-            kind: 1, // Form
-            definitionType: 'Form',
-            uri: 'test://other.xml',
-            start: 0,
-            end: 10
-        } as any);
 
-        harness.documents.set(doc.uri, doc);
-        harness.runtime.services.documentStateStore.setOpen(doc.uri, { sourceFile: { definitions: [], errors: [] } } as any);
-        
+        // Mutate only this harness's isolated globalScope clone (never testScopeManager)
+        const globalDefs = harness.runtime.services.documentStateStore.globalStore.globalScope.definitions;
+        let formsMap = globalDefs.get('form');
+        if (!formsMap) {
+            formsMap = new Map();
+            globalDefs.set('form', formsMap);
+        }
+        formsMap.set(
+            'simpletrialbalance',
+            createDefinitionSymbol('Simple Trial Balance', 'Form', SymbolKind.Form, {
+                uri: 'test://other.xml',
+                start: 0,
+                end: 10
+            })
+        );
+
+        const doc = harness.simulateOpen(uri, 'xml', xmlContent);
+        harness.runtime.documentLifecycle.processPendingDocuments();
+
         const result = await harness.runtime.completion.complete({
-            textDocument: { uri: doc.uri },
+            textDocument: { uri },
             position: doc.positionAt(offset)
         });
-        
-        expect(result.items.length).toBeGreaterThan(0);
-        const item = result.items.find((i: any) => i.label === 'Simple Trial Balance');
+
+        const item = result.items.find(i => i.label === 'Simple Trial Balance');
         expect(item).toBeDefined();
-        // The insert text is just the text because it's the value of the tag
-        expect(item!.insertText).toBe('Simple Trial Balance');
+        expect(item?.insertText).toBe('Simple Trial Balance');
+        expect(item?.kind).toBeDefined();
     });
 
-    it('returns definition_name suggestions when modifying a definition', async () => {
-        const xmlContent = '<FORM NAME="Simp" ISMODIFY="Yes"></FORM>';
-        const doc = TextDocument.create('test://test.xml', 'xml', 1, xmlContent);
-        
-        // Offset inside "Simp|"
-        const offset = xmlContent.indexOf('"Simp') + 5; 
-        
-        let definitionsMap2 = testScopeManager!.globalScope.definitions.get('form');
-        if (!definitionsMap2) { definitionsMap2 = new Map(); testScopeManager!.globalScope.definitions.set('form', definitionsMap2); }
-        definitionsMap2.set('simpletrialbalance', {
-            name: 'Simple Trial Balance',
-            kind: 1, // Form
-            definitionType: 'Form',
-            uri: 'test://other.xml',
-            start: 0,
-            end: 10
-        } as any);
+    it('returns definition_name suggestions when modifying a definition (ISMODIFY="Yes")', async () => {
+        const xmlContent = '<TDLMESSAGE><FORM NAME="Simp" ISMODIFY="Yes"></FORM></TDLMESSAGE>';
+        const uri = 'file:///test-modify.xml';
+        const offset = xmlContent.indexOf('"Simp') + 5;
 
-        harness.documents.set(doc.uri, doc);
-        harness.runtime.services.documentStateStore.setOpen(doc.uri, { sourceFile: { definitions: [], errors: [] } } as any);
-        
+        const globalDefs = harness.runtime.services.documentStateStore.globalStore.globalScope.definitions;
+        let formsMap = globalDefs.get('form');
+        if (!formsMap) {
+            formsMap = new Map();
+            globalDefs.set('form', formsMap);
+        }
+        formsMap.set(
+            'simpletrialbalance',
+            createDefinitionSymbol('Simple Trial Balance', 'Form', SymbolKind.Form, {
+                uri: 'test://other.xml',
+                start: 0,
+                end: 10
+            })
+        );
+
+        const doc = harness.simulateOpen(uri, 'xml', xmlContent);
+        harness.runtime.documentLifecycle.processPendingDocuments();
+
         const result = await harness.runtime.completion.complete({
-            textDocument: { uri: doc.uri },
+            textDocument: { uri },
             position: doc.positionAt(offset)
         });
 
-        expect(result.items.length).toBeGreaterThan(0);
-        const formItem = result.items.find((i: any) => i.label === 'Simple Trial Balance');
+        const formItem = result.items.find(i => i.label === 'Simple Trial Balance');
         expect(formItem).toBeDefined();
+        expect(formItem?.kind).not.toBe(CompletionItemKind.Text);
     });
 });

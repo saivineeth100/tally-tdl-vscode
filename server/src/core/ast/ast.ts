@@ -24,7 +24,8 @@ export enum SyntaxKind {
     Directive,
     InUseDirective,
     DefTypeDirective,
-    UnknownDirective
+    UnknownDirective,
+    ConditionalExpression
 }
 
 export interface Node {
@@ -281,6 +282,8 @@ export class LiteralNode implements Node {
         // Check if this is a number token and parse it as a number
         if (token.Kind === TokenKind.NumberToken) {
             this.value = parseFloat(token.Text);
+        } else if (token.Kind === TokenKind.StringLiteralToken && token.Value !== undefined) {
+            this.value = token.Value;
         } else {
             this.value = token.Text;
         }
@@ -315,7 +318,9 @@ export class FunctionCallNode implements ExpressionNode {
     end: number;
 
     functionName: IdentifierNode;
-    arguments: (ExpressionNode | LiteralNode | IdentifierNode)[] = [];
+    arguments: (ExpressionNode | LiteralNode | IdentifierNode | EmptyNode)[] = [];
+    declare isParenthesized?: boolean;
+    declare isParenCall?: boolean;
 
     constructor(start: number, end: number, functionName: IdentifierNode) {
         this.start = start;
@@ -362,6 +367,10 @@ export class MethodReferenceNode implements ExpressionNode {
     pathSpecs?: PathSpec[];
     objectName?: IdentifierNode;
     formula?: ExpressionNode | LiteralNode | IdentifierNode;
+    declare relativeDepth?: number;
+    declare ancestorDepth?: number;
+    declare isWildcard?: boolean;
+    declare isParenthesized?: boolean;
 
     constructor(start: number, end: number, methodName: IdentifierNode) {
         this.start = start;
@@ -434,6 +443,30 @@ export class UnaryExpressionNode implements ExpressionNode {
     }
 }
 
+export class ConditionalExpressionNode implements ExpressionNode {
+    kind: SyntaxKind = SyntaxKind.ConditionalExpression;
+    parent?: Node;
+    start: number;
+    end: number;
+    condition: ExpressionNode | LiteralNode | IdentifierNode;
+    thenBranch: ExpressionNode | LiteralNode | IdentifierNode;
+    elseBranch?: ExpressionNode | LiteralNode | IdentifierNode;
+
+    constructor(
+        start: number,
+        end: number,
+        condition: ExpressionNode | LiteralNode | IdentifierNode,
+        thenBranch: ExpressionNode | LiteralNode | IdentifierNode,
+        elseBranch?: ExpressionNode | LiteralNode | IdentifierNode
+    ) {
+        this.start = start;
+        this.end = end;
+        this.condition = condition;
+        this.thenBranch = thenBranch;
+        this.elseBranch = elseBranch;
+    }
+}
+
 export class BlockStatementNode extends StatementNode {
     public statements: StatementNode[] = [];
     public endStatement?: StatementNode;
@@ -476,6 +509,7 @@ export class ComplexMethodReferenceNode implements ExpressionNode {
     primaryObject: { type: IdentifierNode, identifier: ExpressionNode | LiteralNode | IdentifierNode };
     pathSpecs: PathSpec[] = [];
     methodName?: IdentifierNode;
+    declare isParenthesized?: boolean;
 
     constructor(start: number, end: number, primaryObject: { type: IdentifierNode, identifier: ExpressionNode | LiteralNode | IdentifierNode }, methodName?: IdentifierNode) {
         this.start = start;

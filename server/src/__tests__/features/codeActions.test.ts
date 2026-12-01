@@ -1,10 +1,10 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { AttributeSymbol, SchemaSymbol, SymbolKind } from 'tally-tdl-shared';
 import { provideCodeActions } from '../../features/codeActions';
 import { CodeActionParams, Diagnostic, CodeActionKind, Range, DiagnosticSeverity } from 'vscode-languageserver';
 import { DiagnosticRules } from '../../diagnostics';
 import { ServerTestHarness } from '../harness/serverTestHarness';
-import { Parser } from '../../core/parser/parser';
-import { TextDocument } from 'vscode-languageserver-textdocument';
+import { createAttributeSymbol } from '../harness/testHelpers';
 
 describe('Code Actions', () => {
     let harness: ServerTestHarness;
@@ -19,42 +19,37 @@ describe('Code Actions', () => {
 
     function setup(tdl: string) {
         const uri = 'file:///test.tdl';
-        
+
         const scopeManager = harness.runtime.services.documentStateStore.getScopeManager(uri);
-        
-        // Setup mock metadata
-        const reportAttrs = new Map<string, any>();
-        reportAttrs.set('form', { name: 'Form' });
-        reportAttrs.set('title', { name: 'Title' });
+
+        const reportAttrs = new Map<string, AttributeSymbol>();
+        reportAttrs.set('form', createAttributeSymbol('Form'));
+        reportAttrs.set('title', createAttributeSymbol('Title'));
         scopeManager.globalScope.attributes.set('report', reportAttrs);
 
-        // Setup mock schemas
-        const voucherSchema: any = {
+        const voucherSchema: SchemaSymbol = {
             name: 'Voucher',
+            kind: SymbolKind.Object,
+            uri: 'global:metadata',
+            start: 0,
+            end: 0,
+            definitionType: 'Schema',
             properties: new Map([
-                ['Party Ledger Name', { Name: 'Party Ledger Name' }]
-            ])
+                ['Party Ledger Name', { Name: 'Party Ledger Name', DataType: 'String', IsComplex: false, IsRepeated: false }]
+            ]),
+            complexProperties: new Map(),
+            isPrimary: true
         };
         scopeManager.globalScope.schemas.set('voucher', voucherSchema);
 
         const { documentStateStore } = harness.runtime.services;
-        
-        const doc = TextDocument.create(uri, 'tdl', 1, tdl);
-        harness.documents.set(uri, doc);
-        
-        const parser = new Parser(tdl);
-        const sourceFile = parser.parse();
-        
-        documentStateStore.setOpen(uri, {
-            sourceFile,
-            document: doc,
-            diagnostics: []
-        });
-        
-        return { 
-            uri, 
-            documentStateStore, 
-            documents: harness.documents 
+        harness.simulateOpen(uri, 'tdl', tdl);
+        harness.runtime.documentLifecycle.processPendingDocuments();
+
+        return {
+            uri,
+            documentStateStore,
+            documents: harness.documents
         };
     }
 

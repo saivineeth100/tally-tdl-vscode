@@ -820,5 +820,24 @@ Set : IsLedgerWise : No`;
 
             harness.dispose();
         });
+
+        it('should format a single-line definition header and attribute cleanly', () => {
+            const input = `[Report: MyReport] Title: "My Title"`;
+            const parser = new Parser(input);
+            const sourceFile = parser.parse();
+
+            const edits = formatDocument(input, sourceFile, {
+                tabSize: 4,
+                insertSpaces: true,
+                trimTrailingWhitespace: true,
+                insertFinalNewline: true,
+                trimFinalNewlines: true
+            }, DEFAULT_FORMATTING_RULES);
+
+            const doc = TextDocument.create('file:///single-line.tdl', 'tdl', 1, input);
+            const result = TextDocument.applyEdits(doc, edits);
+
+            expect(result).toBe(`    [Report: MyReport] Title   : "My Title"\n`);
+        });
     });
 });

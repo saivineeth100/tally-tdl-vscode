@@ -181,7 +181,7 @@ exports[`Lexer Full Tests > Literals 1`] = `
         "text": " ",
       },
     ],
-    "value": "Escaped "" Quote",
+    "value": "Escaped " Quote",
   },
   {
     "kind": "NumberToken",

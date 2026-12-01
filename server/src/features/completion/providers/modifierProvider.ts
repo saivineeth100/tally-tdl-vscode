@@ -76,7 +76,7 @@ export function provideModifierValueCompletions(
             });
 
             if (effectiveScope) {
-                const reachable = scopeManager.getDefinitionsInScope(effectiveScope, expectingDefNameFor);
+                const reachable = scopeManager.getDefinitionsInScope(effectiveScope, expectingDefNameFor, undefined, true);
                 for (const sym of reachable) {
                     if (partial === '' || sym.name.toLowerCase().includes(partial)) {
                         items.push({
@@ -120,7 +120,14 @@ export function provideModifierValueCompletions(
             // 1. Suggest Definition Types
             let defTypes = scopeManager.getDefinitionTypes();
             if (resolved.modifierKind === 'local') {
-                defTypes = ['Form', 'Part', 'Line', 'Field'];
+                defTypes = [
+                    'Form', 'Part', 'Line', 'Field',
+                    'Collection', 'Button', 'Key', 'Menu',
+                    'Style', 'Border', 'Color', 'Variable', 'Table', 'Object'
+                ];
+                if (effectiveDefType && ['report', 'menu'].includes(effectiveDefType.toLowerCase())) {
+                    defTypes.push('Report');
+                }
             }
             items.push(...provideDefinitionTypeCompletions(partial, isXml, defTypes, scopeManager, undefined, context.hasTrailingColon));
 

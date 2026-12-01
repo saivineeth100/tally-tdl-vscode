@@ -135,7 +135,7 @@ exports[`Parser - Procedural Block Success Cases > 1. Conditional Constructs > s
               },
               {
                 "FullStart": 30,
-                "Kind": 600,
+                "Kind": 520,
                 "Leading": [],
                 "Length": 2,
                 "Start": 30,
@@ -214,7 +214,7 @@ exports[`Parser - Procedural Block Success Cases > 1. Conditional Constructs > s
                   ],
                   "Value": "A is greater",
                 },
-                "value": ""A is greater"",
+                "value": "A is greater",
               },
             ],
             "end": 67,
@@ -375,7 +375,7 @@ exports[`Parser - Procedural Block Success Cases > 1. Conditional Constructs > s
                 ],
                 "Value": "A is greater",
               },
-              "value": ""A is greater"",
+              "value": "A is greater",
             },
           ],
           "condition": {
@@ -696,7 +696,7 @@ exports[`Parser - Procedural Block Success Cases > 1. Conditional Constructs > s
     },
     {
       "FullStart": 30,
-      "Kind": 600,
+      "Kind": 520,
       "Leading": [],
       "Length": 2,
       "Start": 30,
@@ -1032,7 +1032,7 @@ exports[`Parser - Procedural Block Success Cases > 1. Conditional Constructs > s
             "tokens": [
               {
                 "FullStart": 32,
-                "Kind": 600,
+                "Kind": 520,
                 "Leading": [],
                 "Length": 2,
                 "Start": 32,
@@ -1260,7 +1260,7 @@ exports[`Parser - Procedural Block Success Cases > 1. Conditional Constructs > s
                 "tokens": [
                   {
                     "FullStart": 144,
-                    "Kind": 600,
+                    "Kind": 522,
                     "Leading": [],
                     "Length": 4,
                     "Start": 144,
@@ -1327,7 +1327,7 @@ exports[`Parser - Procedural Block Success Cases > 1. Conditional Constructs > s
                 "tokens": [
                   {
                     "FullStart": 156,
-                    "Kind": 600,
+                    "Kind": 520,
                     "Leading": [],
                     "Length": 2,
                     "Start": 156,
@@ -1555,7 +1555,7 @@ exports[`Parser - Procedural Block Success Cases > 1. Conditional Constructs > s
                     "tokens": [
                       {
                         "FullStart": 200,
-                        "Kind": 600,
+                        "Kind": 522,
                         "Leading": [],
                         "Length": 4,
                         "Start": 200,
@@ -1784,7 +1784,7 @@ exports[`Parser - Procedural Block Success Cases > 1. Conditional Constructs > s
                     },
                     {
                       "FullStart": 238,
-                      "Kind": 600,
+                      "Kind": 520,
                       "Leading": [],
                       "Length": 2,
                       "Start": 238,
@@ -2048,7 +2048,7 @@ exports[`Parser - Procedural Block Success Cases > 1. Conditional Constructs > s
                 },
                 {
                   "FullStart": 250,
-                  "Kind": 600,
+                  "Kind": 520,
                   "Leading": [],
                   "Length": 2,
                   "Start": 250,
@@ -2148,7 +2148,7 @@ exports[`Parser - Procedural Block Success Cases > 1. Conditional Constructs > s
                 "tokens": [
                   {
                     "FullStart": 54,
-                    "Kind": 600,
+                    "Kind": 520,
                     "Leading": [],
                     "Length": 2,
                     "Start": 54,
@@ -2376,7 +2376,7 @@ exports[`Parser - Procedural Block Success Cases > 1. Conditional Constructs > s
                     "tokens": [
                       {
                         "FullStart": 98,
-                        "Kind": 600,
+                        "Kind": 522,
                         "Leading": [],
                         "Length": 4,
                         "Start": 98,
@@ -2605,7 +2605,7 @@ exports[`Parser - Procedural Block Success Cases > 1. Conditional Constructs > s
                     },
                     {
                       "FullStart": 136,
-                      "Kind": 600,
+                      "Kind": 520,
                       "Leading": [],
                       "Length": 2,
                       "Start": 136,
@@ -3051,7 +3051,7 @@ exports[`Parser - Procedural Block Success Cases > 1. Conditional Constructs > s
     },
     {
       "FullStart": 32,
-      "Kind": 600,
+      "Kind": 520,
       "Leading": [],
       "Length": 2,
       "Start": 32,
@@ -3219,7 +3219,7 @@ exports[`Parser - Procedural Block Success Cases > 1. Conditional Constructs > s
     },
     {
       "FullStart": 54,
-      "Kind": 600,
+      "Kind": 520,
       "Leading": [],
       "Length": 2,
       "Start": 54,
@@ -3503,7 +3503,7 @@ exports[`Parser - Procedural Block Success Cases > 1. Conditional Constructs > s
     },
     {
       "FullStart": 98,
-      "Kind": 600,
+      "Kind": 522,
       "Leading": [],
       "Length": 4,
       "Start": 98,
@@ -3704,7 +3704,7 @@ exports[`Parser - Procedural Block Success Cases > 1. Conditional Constructs > s
     },
     {
       "FullStart": 136,
-      "Kind": 600,
+      "Kind": 520,
       "Leading": [],
       "Length": 2,
       "Start": 136,
@@ -3768,7 +3768,7 @@ exports[`Parser - Procedural Block Success Cases > 1. Conditional Constructs > s
     },
     {
       "FullStart": 144,
-      "Kind": 600,
+      "Kind": 522,
       "Leading": [],
       "Length": 4,
       "Start": 144,
@@ -3832,7 +3832,7 @@ exports[`Parser - Procedural Block Success Cases > 1. Conditional Constructs > s
     },
     {
       "FullStart": 156,
-      "Kind": 600,
+      "Kind": 520,
       "Leading": [],
       "Length": 2,
       "Start": 156,
@@ -4116,7 +4116,7 @@ exports[`Parser - Procedural Block Success Cases > 1. Conditional Constructs > s
     },
     {
       "FullStart": 200,
-      "Kind": 600,
+      "Kind": 522,
       "Leading": [],
       "Length": 4,
       "Start": 200,
@@ -4317,7 +4317,7 @@ exports[`Parser - Procedural Block Success Cases > 1. Conditional Constructs > s
     },
     {
       "FullStart": 238,
-      "Kind": 600,
+      "Kind": 520,
       "Leading": [],
       "Length": 2,
       "Start": 238,
@@ -4402,7 +4402,7 @@ exports[`Parser - Procedural Block Success Cases > 1. Conditional Constructs > s
     },
     {
       "FullStart": 250,
-      "Kind": 600,
+      "Kind": 520,
       "Leading": [],
       "Length": 2,
       "Start": 250,
@@ -4550,7 +4550,7 @@ exports[`Parser - Procedural Block Success Cases > 1. Conditional Constructs > s
             "tokens": [
               {
                 "FullStart": 28,
-                "Kind": 600,
+                "Kind": 520,
                 "Leading": [],
                 "Length": 2,
                 "Start": 28,
@@ -4927,7 +4927,7 @@ exports[`Parser - Procedural Block Success Cases > 1. Conditional Constructs > s
                     ],
                     "Value": "A is greater",
                   },
-                  "value": ""A is greater"",
+                  "value": "A is greater",
                 },
               ],
               "end": 70,
@@ -5159,7 +5159,7 @@ exports[`Parser - Procedural Block Success Cases > 1. Conditional Constructs > s
     },
     {
       "FullStart": 28,
-      "Kind": 600,
+      "Kind": 520,
       "Leading": [],
       "Length": 2,
       "Start": 28,
@@ -7081,7 +7081,7 @@ exports[`Parser - Procedural Block Success Cases > 2. Looping Constructs > shoul
                 "tokens": [
                   {
                     "FullStart": 59,
-                    "Kind": 600,
+                    "Kind": 520,
                     "Leading": [],
                     "Length": 2,
                     "Start": 59,
@@ -7237,7 +7237,7 @@ exports[`Parser - Procedural Block Success Cases > 2. Looping Constructs > shoul
                     },
                     {
                       "FullStart": 116,
-                      "Kind": 600,
+                      "Kind": 520,
                       "Leading": [],
                       "Length": 2,
                       "Start": 116,
@@ -7742,7 +7742,7 @@ exports[`Parser - Procedural Block Success Cases > 2. Looping Constructs > shoul
     },
     {
       "FullStart": 59,
-      "Kind": 600,
+      "Kind": 520,
       "Leading": [],
       "Length": 2,
       "Start": 59,
@@ -7993,7 +7993,7 @@ exports[`Parser - Procedural Block Success Cases > 2. Looping Constructs > shoul
     },
     {
       "FullStart": 116,
-      "Kind": 600,
+      "Kind": 520,
       "Leading": [],
       "Length": 2,
       "Start": 116,
@@ -10923,7 +10923,7 @@ exports[`Parser - Procedural Block Success Cases > 2. Looping Constructs > shoul
                 ],
                 "Value": "Tally : Shopper",
               },
-              "value": ""Tally : Shopper"",
+              "value": "Tally : Shopper",
             },
             {
               "end": 77,
@@ -10951,7 +10951,7 @@ exports[`Parser - Procedural Block Success Cases > 2. Looping Constructs > shoul
                 ],
                 "Value": ":",
               },
-              "value": "":"",
+              "value": ":",
             },
           ],
           "collectionName": {
@@ -10979,7 +10979,7 @@ exports[`Parser - Procedural Block Success Cases > 2. Looping Constructs > shoul
               ],
               "Value": "Tally : Shopper",
             },
-            "value": ""Tally : Shopper"",
+            "value": "Tally : Shopper",
           },
           "end": 114,
           "endStatement": {
@@ -12143,7 +12143,7 @@ exports[`Parser - Procedural Block Success Cases > 2. Looping Constructs > shoul
                 "tokens": [
                   {
                     "FullStart": 69,
-                    "Kind": 600,
+                    "Kind": 520,
                     "Leading": [],
                     "Length": 2,
                     "Start": 69,
@@ -12329,7 +12329,7 @@ exports[`Parser - Procedural Block Success Cases > 2. Looping Constructs > shoul
                     },
                     {
                       "FullStart": 119,
-                      "Kind": 600,
+                      "Kind": 520,
                       "Leading": [],
                       "Length": 2,
                       "Start": 119,
@@ -12900,7 +12900,7 @@ exports[`Parser - Procedural Block Success Cases > 2. Looping Constructs > shoul
     },
     {
       "FullStart": 69,
-      "Kind": 600,
+      "Kind": 520,
       "Leading": [],
       "Length": 2,
       "Start": 69,
@@ -13131,7 +13131,7 @@ exports[`Parser - Procedural Block Success Cases > 2. Looping Constructs > shoul
     },
     {
       "FullStart": 119,
-      "Kind": 600,
+      "Kind": 520,
       "Leading": [],
       "Length": 2,
       "Start": 119,
@@ -15065,7 +15065,7 @@ exports[`Parser - Procedural Block Success Cases > 2. Looping Constructs > shoul
                 "tokens": [
                   {
                     "FullStart": 70,
-                    "Kind": 600,
+                    "Kind": 520,
                     "Leading": [],
                     "Length": 2,
                     "Start": 70,
@@ -15299,7 +15299,7 @@ exports[`Parser - Procedural Block Success Cases > 2. Looping Constructs > shoul
                     },
                     {
                       "FullStart": 186,
-                      "Kind": 600,
+                      "Kind": 520,
                       "Leading": [],
                       "Length": 2,
                       "Start": 186,
@@ -16311,7 +16311,7 @@ exports[`Parser - Procedural Block Success Cases > 2. Looping Constructs > shoul
     },
     {
       "FullStart": 70,
-      "Kind": 600,
+      "Kind": 520,
       "Leading": [],
       "Length": 2,
       "Start": 70,
@@ -16955,7 +16955,7 @@ exports[`Parser - Procedural Block Success Cases > 2. Looping Constructs > shoul
     },
     {
       "FullStart": 186,
-      "Kind": 600,
+      "Kind": 520,
       "Leading": [],
       "Length": 2,
       "Start": 186,
@@ -20133,7 +20133,7 @@ exports[`Parser - Procedural Block Success Cases > 3. Control Constructs & Actio
                     ],
                     "Value": "Inside Block",
                   },
-                  "value": ""Inside Block"",
+                  "value": "Inside Block",
                 },
               ],
               "end": 72,
@@ -20864,7 +20864,7 @@ exports[`Parser - Procedural Block Success Cases > 3. Control Constructs & Actio
                 ],
                 "Value": "Status",
               },
-              "value": ""Status"",
+              "value": "Status",
             },
             {
               "end": 90,
@@ -20892,7 +20892,7 @@ exports[`Parser - Procedural Block Success Cases > 3. Control Constructs & Actio
                 ],
                 "Value": "Message",
               },
-              "value": ""Message"",
+              "value": "Message",
             },
           ],
           "end": 328,
@@ -21062,7 +21062,7 @@ exports[`Parser - Procedural Block Success Cases > 3. Control Constructs & Actio
               ],
               "Value": "Message",
             },
-            "value": ""Message"",
+            "value": "Message",
           },
           "start": 50,
           "statements": [
@@ -21171,7 +21171,7 @@ exports[`Parser - Procedural Block Success Cases > 3. Control Constructs & Actio
                     ],
                     "Value": "Company",
                   },
-                  "value": ""Company"",
+                  "value": "Company",
                 },
                 {
                   "end": 158,
@@ -21198,7 +21198,7 @@ exports[`Parser - Procedural Block Success Cases > 3. Control Constructs & Actio
                     ],
                     "Value": "Creating Ledgers",
                   },
-                  "value": ""Creating Ledgers"",
+                  "value": "Creating Ledgers",
                 },
                 {
                   "end": 174,
@@ -21226,7 +21226,7 @@ exports[`Parser - Procedural Block Success Cases > 3. Control Constructs & Actio
                     ],
                     "Value": "Please wait",
                   },
-                  "value": ""Please wait"",
+                  "value": "Please wait",
                 },
               ],
               "end": 304,
@@ -21742,7 +21742,7 @@ exports[`Parser - Procedural Block Success Cases > 3. Control Constructs & Actio
                             ],
                             "Value": "Doing work",
                           },
-                          "value": ""Doing work"",
+                          "value": "Doing work",
                         },
                       ],
                       "end": 251,
@@ -21809,7 +21809,7 @@ exports[`Parser - Procedural Block Success Cases > 3. Control Constructs & Actio
               ],
               "Value": "Status",
             },
-            "value": ""Status"",
+            "value": "Status",
           },
         },
       ],
@@ -23415,7 +23415,7 @@ exports[`Parser - Procedural Block Success Cases > 3. Control Constructs & Actio
                     ],
                     "Value": "test.zip",
                   },
-                  "value": ""test.zip"",
+                  "value": "test.zip",
                 },
               ],
               "end": 282,
@@ -23620,7 +23620,7 @@ exports[`Parser - Procedural Block Success Cases > 3. Control Constructs & Actio
                         ],
                         "Value": "test.zip",
                       },
-                      "value": ""test.zip"",
+                      "value": "test.zip",
                     },
                   ],
                   "end": 260,
@@ -23770,7 +23770,7 @@ exports[`Parser - Procedural Block Success Cases > 3. Control Constructs & Actio
                       ],
                       "Value": "test.zip",
                     },
-                    "value": ""test.zip"",
+                    "value": "test.zip",
                   },
                   "start": 105,
                   "statements": [
@@ -24008,7 +24008,7 @@ exports[`Parser - Procedural Block Success Cases > 3. Control Constructs & Actio
                                 ],
                                 "Value": "Doing work",
                               },
-                              "value": ""Doing work"",
+                              "value": "Doing work",
                             },
                           ],
                           "end": 206,
@@ -24076,7 +24076,7 @@ exports[`Parser - Procedural Block Success Cases > 3. Control Constructs & Actio
                   ],
                   "Value": "test.zip",
                 },
-                "value": ""test.zip"",
+                "value": "test.zip",
               },
             },
           ],

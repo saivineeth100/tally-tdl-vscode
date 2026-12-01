@@ -1420,7 +1420,7 @@ exports[`Parser - Inline Directives > should not confuse relational operators fo
             "tokens": [
               {
                 "FullStart": 38,
-                "Kind": 600,
+                "Kind": 520,
                 "Leading": [],
                 "Length": 2,
                 "Start": 38,
@@ -1645,7 +1645,7 @@ exports[`Parser - Inline Directives > should not confuse relational operators fo
                 },
                 {
                   "FullStart": 98,
-                  "Kind": 600,
+                  "Kind": 520,
                   "Leading": [],
                   "Length": 2,
                   "Start": 98,
@@ -1801,7 +1801,7 @@ exports[`Parser - Inline Directives > should not confuse relational operators fo
                     ],
                     "Value": "Low",
                   },
-                  "value": ""Low"",
+                  "value": "Low",
                 },
               ],
               "end": 85,
@@ -1882,7 +1882,7 @@ exports[`Parser - Inline Directives > should not confuse relational operators fo
                   ],
                   "Value": "Low",
                 },
-                "value": ""Low"",
+                "value": "Low",
               },
             },
           ],
@@ -2079,7 +2079,7 @@ exports[`Parser - Inline Directives > should not confuse relational operators fo
     },
     {
       "FullStart": 38,
-      "Kind": 600,
+      "Kind": 520,
       "Leading": [],
       "Length": 2,
       "Start": 38,
@@ -2373,7 +2373,7 @@ exports[`Parser - Inline Directives > should not confuse relational operators fo
     },
     {
       "FullStart": 98,
-      "Kind": 600,
+      "Kind": 520,
       "Leading": [],
       "Length": 2,
       "Start": 98,

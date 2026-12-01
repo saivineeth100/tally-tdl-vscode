@@ -1,206 +1,245 @@
-
-import { describe, it, expect } from 'vitest';
+/**
+ * Tests for definition reference resolution (findReferenceAtOffset) and
+ * Base TDL vs. local modifier location filtering (filterDefinitionLocations).
+ */
+import { describe, it, expect, beforeEach } from 'vitest';
 import { findReferenceAtOffset } from '../../features/definition';
-import { SourceFile, DefinitionNode, IdentifierNode, SyntaxKind } from '../../core/ast/ast';
-import { TokenKind } from '../../core/lexer/tokenKind';
-import { DefinitionSymbol } from 'tally-tdl-shared';
-
+import { filterDefinitionLocations } from '../../features/definition/referenceResolver';
+import { SourceFile } from '../../core/ast/ast';
+import { AttributeSymbol, SymbolKind } from 'tally-tdl-shared';
 import { Parser } from '../../core/parser/parser';
-
 import { ScopeManager } from '../../semantics/scopeManager';
+import { createActionSymbol, createAttributeSymbol, createDefinitionSymbol } from '../harness/testHelpers';
 
-// Mock ScopeManager
-const mockScopeManager = new ScopeManager();
-
-// Add 'Form' attribute 'parts'
-const formAttrs = new Map<string, any>();
-formAttrs.set('parts', {
-    name: 'Part',
-    parameters: [
-        { IsList: true, RefersTo: 'Part' }
-    ]
-});
-formAttrs.set('use', {
-    name: 'Use',
-    parameters: [
-        { RefersTo: 'Report' }
-    ]
-});
-mockScopeManager.globalScope.attributes.set('FORM', formAttrs);
-
-function createMockSourceFile(tdl: string): { sourceFile: SourceFile, offset: number } {
-    const parser = new Parser(tdl);
-    const sourceFile = parser.parse();
-    // find offset of cursor marked with |
+function parseWithCursor(tdl: string): { sourceFile: SourceFile; text: string; offset: number } {
     const cursor = tdl.indexOf('|');
-    const cleanTdl = tdl.replace('|', '');
-
-    // Reparse cleanly to get correct offsets
-    const parser2 = new Parser(cleanTdl);
-    return { sourceFile: parser2.parse(), offset: cursor };
+    const text = cursor !== -1 ? tdl.replace('|', '') : tdl;
+    const parser = new Parser(text);
+    return { sourceFile: parser.parse(), text, offset: cursor };
 }
 
 describe('Definition Service - References', () => {
-    it('should find reference in list attribute (Parts: P1, |P2)', () => {
-        const text = `[Form: Test]
-            Parts: P1, P2`;
-        const offset = text.indexOf('P2') + 1; // Middle of P2
+    let scopeManager: ScopeManager;
 
-        const { sourceFile } = createMockSourceFile(text);
+    beforeEach(() => {
+        scopeManager = new ScopeManager();
 
-        const ref = findReferenceAtOffset(sourceFile, offset, text, mockScopeManager);
+        const formAttrs = new Map<string, AttributeSymbol>();
+        formAttrs.set('parts', createAttributeSymbol('Part', [{ IsList: true, RefersTo: 'Part' }]));
+        formAttrs.set('part', createAttributeSymbol('Part', [{ IsList: true, RefersTo: 'Part' }]));
+        formAttrs.set('use', createAttributeSymbol('Use', [{ RefersTo: 'Form' }]));
+        scopeManager.globalScope.attributes.set('form', formAttrs);
+
+        const partAttrs = new Map<string, AttributeSymbol>();
+        partAttrs.set('line', createAttributeSymbol('Line', [{ IsList: true, RefersTo: 'Line' }]));
+        scopeManager.globalScope.attributes.set('part', partAttrs);
+
+        scopeManager.globalScope.actions.set(
+            'alter',
+            createActionSymbol('Alter', [{ RefersTo: 'Definition Type' }, { RefersTo: 'Part' }])
+        );
+    });
+
+    it('should find reference in list attribute (Parts: P1, |P2) with exact range', () => {
+        const raw = `[Form: Test]
+            Parts: P1, |P2`;
+        const { sourceFile, text, offset } = parseWithCursor(raw);
+        const start = text.indexOf('P2');
+
+        const ref = findReferenceAtOffset(sourceFile, offset, text, scopeManager);
 
         expect(ref).toBeDefined();
         expect(ref?.name).toBe('P2');
-        expect(ref?.expectedType).toBe('Part'); // Resolved via List param in mock
+        expect(ref?.expectedType).toBe('Part');
+        expect(ref?.start).toBe(start);
+        expect(ref?.end).toBe(start + 'P2'.length);
     });
 
-    it('should find local formula reference inside an expression (@LF1 + @LF2)', () => {
-        const text = `[Field: Local Formula]
+    it('should find local formula references inside an expression (@LF1 + @LF2) with exact ranges', () => {
+        const raw = `[Field: Local Formula]
             Set As: @LF1 + @LF2
             LF1: "Hello"
             LF2: "World"`;
-        
-        const { sourceFile } = createMockSourceFile(text);
-        
-        // Offset inside @LF1
-        const offsetLF1 = text.indexOf('@LF1') + 2; 
-        const refLF1 = findReferenceAtOffset(sourceFile, offsetLF1, text, mockScopeManager);
+        const { sourceFile, text } = parseWithCursor(raw);
+
+        const startLF1 = text.indexOf('@LF1');
+        const refLF1 = findReferenceAtOffset(sourceFile, startLF1 + 2, text, scopeManager);
         expect(refLF1).toBeDefined();
         expect(refLF1?.name).toBe('LF1');
         expect(refLF1?.expectedType).toBe('Formula');
+        expect(text.slice(refLF1!.start, refLF1!.end)).toBe('@LF1');
 
-        // Offset inside @LF2
-        const offsetLF2 = text.indexOf('@LF2') + 2;
-        const refLF2 = findReferenceAtOffset(sourceFile, offsetLF2, text, mockScopeManager);
+        const startLF2 = text.indexOf('@LF2');
+        const refLF2 = findReferenceAtOffset(sourceFile, startLF2 + 2, text, scopeManager);
         expect(refLF2).toBeDefined();
         expect(refLF2?.name).toBe('LF2');
         expect(refLF2?.expectedType).toBe('Formula');
+        expect(text.slice(refLF2!.start, refLF2!.end)).toBe('@LF2');
     });
 
-    it('should find global formula reference (@@GlobalFormula)', () => {
-        const text = `[Field: Local Formula]
+    it('should find global formula reference (@@GlobalFormula) with exact range', () => {
+        const raw = `[Field: Local Formula]
             Set As: @@GlobalFormula`;
-        
-        const { sourceFile } = createMockSourceFile(text);
-        const offset = text.indexOf('@@GlobalFormula') + 5;
-        
-        const ref = findReferenceAtOffset(sourceFile, offset, text, mockScopeManager);
+        const { sourceFile, text } = parseWithCursor(raw);
+        const start = text.indexOf('@@GlobalFormula');
+
+        const ref = findReferenceAtOffset(sourceFile, start + 5, text, scopeManager);
         expect(ref).toBeDefined();
         expect(ref?.name).toBe('GlobalFormula');
         expect(ref?.expectedType).toBe('Formula');
+        expect(text.slice(ref!.start, ref!.end)).toBe('@@GlobalFormula');
     });
 
-    it('should find reference using alias (Parts -> Part fallback)', () => {
-        const text = `[Form: Test]
-            Parts: MyPart`;
-        const offset = text.indexOf('MyPart') + 1;
+    it('should find reference using normalized attribute metadata (Parts -> Part)', () => {
+        const raw = `[Form: Test]
+            Parts: |MyPart`;
+        const { sourceFile, text, offset } = parseWithCursor(raw);
+        const start = text.indexOf('MyPart');
 
-        const { sourceFile } = createMockSourceFile(text);
-
-        const ref = findReferenceAtOffset(sourceFile, offset, text, mockScopeManager);
+        const ref = findReferenceAtOffset(sourceFile, offset, text, scopeManager);
 
         expect(ref).toBeDefined();
         expect(ref?.name).toBe('MyPart');
-        expect(ref?.expectedType).toBe('Part'); // Resolved via Alias mapping or Metadata param
+        expect(ref?.expectedType).toBe('Part');
+        expect(ref?.start).toBe(start);
+        expect(ref?.end).toBe(start + 'MyPart'.length);
     });
 
-    it('should find reference with spaces in the name', () => {
-        const text = `[Form: Test]
-            Part: My Part Name`;
-        // Put the cursor inside "Part"
-        const offset = text.indexOf('My Part Name') + 4; // inside "Part"
+    it('should find reference with spaces in the name and return full span', () => {
+        const raw = `[Form: Test]
+            Part: My |Part Name`;
+        const { sourceFile, text, offset } = parseWithCursor(raw);
+        const start = text.indexOf('My Part Name');
 
-        const { sourceFile } = createMockSourceFile(text);
-        const ref = findReferenceAtOffset(sourceFile, offset, text, mockScopeManager);
+        const ref = findReferenceAtOffset(sourceFile, offset, text, scopeManager);
 
         expect(ref).toBeDefined();
         expect(ref?.name).toBe('My Part Name');
         expect(ref?.expectedType).toBe('Part');
+        expect(ref?.start).toBe(start);
+        expect(ref?.end).toBe(start + 'My Part Name'.length);
     });
 
-    it('early-exits for offsets outside definition range', () => {
-        const text = `[Form: Test1]
+    it('should resolve reference inside second definition cleanly', () => {
+        const raw = `[Form: Test1]
             Part: P1
         [Form: Test2]
-            Part: P2`;
-        const { sourceFile } = createMockSourceFile(text);
-        
-        // Offset inside Test2
-        const offset = text.indexOf('P2') + 1;
-        
-        // We can't directly assert the early exit since it's an internal optimization,
-        // but we can ensure it still correctly finds the reference.
-        const ref = findReferenceAtOffset(sourceFile, offset, text, mockScopeManager);
-        
+            Part: |P2`;
+        const { sourceFile, text, offset } = parseWithCursor(raw);
+        const start = text.indexOf('P2');
+
+        const ref = findReferenceAtOffset(sourceFile, offset, text, scopeManager);
+
         expect(ref).toBeDefined();
         expect(ref?.name).toBe('P2');
+        expect(ref?.expectedType).toBe('Part');
+        expect(ref?.start).toBe(start);
+        expect(ref?.end).toBe(start + 'P2'.length);
     });
 
     it('should set isModifier to true when clicking on a modifier definition name', () => {
-        const text = `
+        const raw = `
             [#Part: |MyPart]
             Line: MyLine
         `;
-        const { sourceFile, offset } = createMockSourceFile(text);
-        
-        const ref = findReferenceAtOffset(sourceFile, offset, text, mockScopeManager);
-        
+        const { sourceFile, text, offset } = parseWithCursor(raw);
+        const start = text.indexOf('MyPart');
+
+        const ref = findReferenceAtOffset(sourceFile, offset, text, scopeManager);
+
         expect(ref).toBeDefined();
         expect(ref?.name).toBe('MyPart');
         expect(ref?.expectedType).toBe('Part');
         expect(ref?.isModifier).toBe(true);
+        expect(ref?.start).toBe(start);
+        expect(ref?.end).toBe(start + 'MyPart'.length);
     });
 
-    it('should not set isModifier to true when clicking on a base definition name', () => {
-        // Technically clicking on base definition doesn't return a reference for itself in this flow,
-        // but if it did, it shouldn't be a modifier.
-        const text = `
+    it('should not set isModifier to true when clicking on an attribute value reference', () => {
+        const raw = `
             [Part: MyPart]
             Line: |MyLine
         `;
-        const { sourceFile, offset } = createMockSourceFile(text);
-        
-        const ref = findReferenceAtOffset(sourceFile, offset, text, mockScopeManager);
-        
+        const { sourceFile, text, offset } = parseWithCursor(raw);
+        const start = text.indexOf('MyLine');
+
+        const ref = findReferenceAtOffset(sourceFile, offset, text, scopeManager);
+
         expect(ref).toBeDefined();
         expect(ref?.name).toBe('MyLine');
         expect(ref?.expectedType).toBe('Line');
         expect(ref?.isModifier).toBeFalsy();
+        expect(ref?.start).toBe(start);
+        expect(ref?.end).toBe(start + 'MyLine'.length);
+    });
+
+    it('should find reference for multi-word argument in a procedural Function statement', () => {
+        const raw = `
+[Function: My Function]
+    01 : Alter : Part : |My Part Name
+        `;
+        const { sourceFile, text, offset } = parseWithCursor(raw);
+        const start = text.indexOf('My Part Name');
+
+        const ref = findReferenceAtOffset(sourceFile, offset, text, scopeManager);
+
+        expect(ref).toBeDefined();
+        expect(ref?.name).toBe('My Part Name');
+        expect(ref?.expectedType).toBe('Part');
+        expect(ref?.start).toBe(start);
+        expect(ref?.end).toBe(start + 'My Part Name'.length);
     });
 });
 
-import { filterDefinitionLocations } from '../../features/definition/referenceResolver';
-
 describe('Definition Service - Location Filtering', () => {
     it('should exclude Base TDL and return only local modifiers for normal usage', () => {
-        const baseDefs = [{ uri: 'basetdl://base/9.0/Part.tdl' }] as unknown as DefinitionSymbol[];
-        const mods = [{ uri: 'file:///local/PartModifier.tdl' }] as unknown as DefinitionSymbol[];
-        
+        const baseDefs = [
+            createDefinitionSymbol('MyPart', 'Part', SymbolKind.Part, { uri: 'basetdl://base/9.0/Part.tdl' })
+        ];
+        const mods = [
+            createDefinitionSymbol('MyPart', 'Part', SymbolKind.Part, {
+                uri: 'file:///local/PartModifier.tdl',
+                isModifier: true
+            })
+        ];
+
         const result = filterDefinitionLocations(baseDefs, mods, false);
-        
-        expect(result.length).toBe(1);
+
+        expect(result).toHaveLength(1);
         expect(result[0].uri).toBe('file:///local/PartModifier.tdl');
     });
 
     it('should return Base TDL and exclude local modifiers when triggered from a modifier', () => {
-        const baseDefs = [{ uri: 'basetdl://base/9.0/Part.tdl' }] as unknown as DefinitionSymbol[];
-        const mods = [{ uri: 'file:///local/PartModifier.tdl' }] as unknown as DefinitionSymbol[];
-        
+        const baseDefs = [
+            createDefinitionSymbol('MyPart', 'Part', SymbolKind.Part, { uri: 'basetdl://base/9.0/Part.tdl' })
+        ];
+        const mods = [
+            createDefinitionSymbol('MyPart', 'Part', SymbolKind.Part, {
+                uri: 'file:///local/PartModifier.tdl',
+                isModifier: true
+            })
+        ];
+
         const result = filterDefinitionLocations(baseDefs, mods, true);
-        
-        expect(result.length).toBe(1);
+
+        expect(result).toHaveLength(1);
         expect(result[0].uri).toBe('basetdl://base/9.0/Part.tdl');
     });
 
     it('should return local definition and local modifiers for normal usage in project scope', () => {
-        const baseDefs = [{ uri: 'file:///local/Part.tdl' }] as unknown as DefinitionSymbol[];
-        const mods = [{ uri: 'file:///local/PartModifier.tdl' }] as unknown as DefinitionSymbol[];
-        
+        const baseDefs = [
+            createDefinitionSymbol('MyPart', 'Part', SymbolKind.Part, { uri: 'file:///local/Part.tdl' })
+        ];
+        const mods = [
+            createDefinitionSymbol('MyPart', 'Part', SymbolKind.Part, {
+                uri: 'file:///local/PartModifier.tdl',
+                isModifier: true
+            })
+        ];
+
         const result = filterDefinitionLocations(baseDefs, mods, false);
-        
-        // Base definition is in project scope (not basetdl), so it should NOT be excluded
-        expect(result.length).toBe(2);
+
+        expect(result).toHaveLength(2);
         expect(result[0].uri).toBe('file:///local/Part.tdl');
         expect(result[1].uri).toBe('file:///local/PartModifier.tdl');
     });

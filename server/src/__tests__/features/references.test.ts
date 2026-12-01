@@ -1,54 +1,64 @@
-import { describe, it, expect, vi } from 'vitest';
+/**
+ * Tests for the Find All References feature provider.
+ * Verifies same-file, multi-file, closed-file, Local attribute, modifier,
+ * and variable reference discovery with exact URI and range assertions.
+ */
+import { describe, it, expect } from 'vitest';
+import { AttributeSymbol } from 'tally-tdl-shared';
+import { URI } from 'vscode-uri';
 import { findReferences } from '../../features/references';
 import { ServerTestHarness } from '../harness/serverTestHarness';
-import * as fs from 'fs';
+import { createAttributeSymbol } from '../harness/testHelpers';
+import { normalizeUri } from '../../utils/uri';
 
-async function setupHarness(files: Record<string, string>) {
+function setupReferencesHarness(files: Record<string, string>) {
     const harness = new ServerTestHarness();
     let targetUri = '';
     let offset = -1;
-    
-    // Force all files into a single mock project so cross-file tests work without explicit Include statements
-    harness.runtime.services.documentStateStore.projectRegistry.registerTpjProject('file:///mock.tpj', Object.keys(files));
-    harness.runtime.services.includeGraphManager.getProjectNodes = () => new Set(Object.keys(files));
 
-    // Mock schema definitions for attributes on GlobalScopeStore
+    const absoluteFiles: Record<string, string> = {};
+    for (const [uri, content] of Object.entries(files)) {
+        const absUri = uri.startsWith('file:///d:/') ? uri : uri.replace('file:///', 'file:///d:/');
+        absoluteFiles[normalizeUri(absUri)] = content;
+    }
+
+    const uris = Object.keys(absoluteFiles);
+    harness.runtime.services.documentStateStore.projectRegistry.registerTpjProject(
+        normalizeUri('file:///d:/mock.tpj'),
+        uris
+    );
+    harness.runtime.services.includeGraphManager.getProjectNodes = () => new Set(uris);
+
     const globalScope = harness.runtime.services.documentStateStore.globalStore.globalScope;
-    const reportAttrs = new Map<string, any>();
-    reportAttrs.set('use', { name: 'Use', parameters: [{ RefersTo: 'Report' }] });
-    reportAttrs.set('part', { name: 'Part', parameters: [{ RefersTo: 'Part' }] });
-    reportAttrs.set('local', { name: 'Local', parameters: [] });
-    reportAttrs.set('set', { name: 'Set', parameters: [{ RefersTo: 'Variable' }] });
-    reportAttrs.set('set as', { name: 'Set as', parameters: [{ RefersTo: 'Variable' }] });
+    const reportAttrs = new Map<string, AttributeSymbol>();
+    reportAttrs.set('use', createAttributeSymbol('Use', [{ RefersTo: 'Report' }]));
+    reportAttrs.set('part', createAttributeSymbol('Part', [{ RefersTo: 'Part' }]));
+    reportAttrs.set('local', createAttributeSymbol('Local', []));
+    reportAttrs.set('set', createAttributeSymbol('Set', [{ RefersTo: 'Variable' }]));
+    reportAttrs.set('setas', createAttributeSymbol('Set as', [{ RefersTo: 'Variable' }]));
     globalScope.attributes.set('report', reportAttrs);
 
-    const partAttrs = new Map<string, any>();
-    partAttrs.set('line', { name: 'Line', parameters: [{ RefersTo: 'Line' }] });
+    const partAttrs = new Map<string, AttributeSymbol>();
+    partAttrs.set('line', createAttributeSymbol('Line', [{ RefersTo: 'Line' }]));
     globalScope.attributes.set('part', partAttrs);
 
-    const fieldAttrs = new Map<string, any>();
-    fieldAttrs.set('set as', { name: 'Set as', parameters: [{ RefersTo: 'Variable' }] });
+    const fieldAttrs = new Map<string, AttributeSymbol>();
+    fieldAttrs.set('setas', createAttributeSymbol('Set as', [{ RefersTo: 'Variable' }]));
     globalScope.attributes.set('field', fieldAttrs);
-    
-    // Also mock variable definition attribute mapping
-    globalScope.attributes.set('variable', new Map());
+    globalScope.attributes.set('variable', new Map<string, AttributeSymbol>());
 
-    for (const [uri, content] of Object.entries(files)) {
+    for (const [normUri, content] of Object.entries(absoluteFiles)) {
         let cleanContent = content;
-        let fileOffset = -1;
-        
         if (content.includes('|')) {
-            fileOffset = content.indexOf('|');
+            offset = content.indexOf('|');
             cleanContent = content.replace('|', '');
-            targetUri = uri;
-            offset = fileOffset;
+            targetUri = normUri;
         }
-        
-        const fsPath = uri.replace('file:///', ''); // Naive uri to path conversion
+
+        const fsPath = URI.parse(normUri).fsPath;
         const canonicalPath = harness.files.canonicalize(fsPath);
-        
         harness.files.files.set(canonicalPath, cleanContent);
-        harness.simulateOpen(uri, 'tdl', cleanContent);
+        harness.simulateOpen(normUri, 'tdl', cleanContent);
         harness.runtime.documentLifecycle.processPendingDocuments();
     }
 
@@ -56,9 +66,8 @@ async function setupHarness(files: Record<string, string>) {
 }
 
 describe('References Service', () => {
-
-    it('should find references within same file', async () => {
-        const { harness, targetUri, offset } = await setupHarness({
+    it('should find definition and usage references within the same file with exact lines', async () => {
+        const { harness, targetUri, offset } = setupReferencesHarness({
             'file:///test.tdl': `
                 [Report: TestReport]
                 Use: Base|Report
@@ -67,20 +76,27 @@ describe('References Service', () => {
                 Use: AnotherReport
             `
         });
-        
+
         const refs = await findReferences(
-            harness.runtime.services.documentStateStore, 
-            harness.documents, 
-            harness.runtime.services.documentLoader, 
-            harness.runtime.services.includeGraphManager, 
-            targetUri, offset, true);
-        
-        expect(refs).toBeDefined();
-        expect(refs.length).toBe(2); 
+            harness.runtime.services.documentStateStore,
+            harness.documents,
+            harness.runtime.services.documentLoader,
+            harness.runtime.services.includeGraphManager,
+            targetUri,
+            offset,
+            true
+        );
+
+        const doc = harness.documents.get(targetUri)!;
+        expect(refs).toHaveLength(2);
+        expect(refs.every(r => normalizeUri(r.uri) === targetUri)).toBe(true);
+        expect(refs.map(r => r.range.start.line).sort((a, b) => a - b)).toEqual([2, 4]);
+        expect(refs.map(r => doc.getText(r.range))).toEqual(['BaseReport', 'BaseReport']);
+        harness.dispose();
     });
 
-    it('should find references across multiple files', async () => {
-        const { harness, targetUri, offset } = await setupHarness({
+    it('should find references across multiple files with exact URIs and lines', async () => {
+        const { harness, targetUri, offset } = setupReferencesHarness({
             'file:///file1.tdl': `
                 [Report: |BaseReport]
             `,
@@ -89,39 +105,51 @@ describe('References Service', () => {
                 Use: BaseReport
             `
         });
-        
+
         const refs = await findReferences(
-            harness.runtime.services.documentStateStore, 
-            harness.documents, 
-            harness.runtime.services.documentLoader, 
-            harness.runtime.services.includeGraphManager, 
-            targetUri, offset, true);
-        
-        expect(refs).toBeDefined();
-        expect(refs.length).toBe(2);
+            harness.runtime.services.documentStateStore,
+            harness.documents,
+            harness.runtime.services.documentLoader,
+            harness.runtime.services.includeGraphManager,
+            targetUri,
+            offset,
+            true
+        );
+
+        const file1Uri = normalizeUri('file:///d:/file1.tdl');
+        const file2Uri = normalizeUri('file:///d:/file2.tdl');
+        expect(refs).toHaveLength(2);
+        expect(refs.map(r => normalizeUri(r.uri)).sort()).toEqual([file1Uri, file2Uri].sort());
+        expect(refs.find(r => normalizeUri(r.uri) === file1Uri)?.range.start.line).toBe(1);
+        expect(refs.find(r => normalizeUri(r.uri) === file2Uri)?.range.start.line).toBe(2);
+        harness.dispose();
     });
 
-    it('should differentiate between definition names and attribute values', async () => {
-        const { harness, targetUri, offset } = await setupHarness({
+    it('should differentiate between definition types sharing the same name', async () => {
+        const { harness, targetUri, offset } = setupReferencesHarness({
             'file:///test.tdl': `
                 [Report: |MyReport]
                 [Part: MyReport]
             `
         });
-        
+
         const refs = await findReferences(
-            harness.runtime.services.documentStateStore, 
-            harness.documents, 
-            harness.runtime.services.documentLoader, 
-            harness.runtime.services.includeGraphManager, 
-            targetUri, offset, true);
-        
-        expect(refs).toBeDefined();
-        expect(refs.length).toBe(1);
+            harness.runtime.services.documentStateStore,
+            harness.documents,
+            harness.runtime.services.documentLoader,
+            harness.runtime.services.includeGraphManager,
+            targetUri,
+            offset,
+            true
+        );
+
+        expect(refs).toHaveLength(1);
+        expect(refs[0].range.start.line).toBe(1);
+        harness.dispose();
     });
 
     it('should not have false positives for substring matches', async () => {
-        const { harness, targetUri, offset } = await setupHarness({
+        const { harness, targetUri, offset } = setupReferencesHarness({
             'file:///test.tdl': `
                 [Report: |BaseReport]
                 
@@ -129,22 +157,24 @@ describe('References Service', () => {
                 Use: BaseReport123
             `
         });
-        
+
         const refs = await findReferences(
-            harness.runtime.services.documentStateStore, 
-            harness.documents, 
-            harness.runtime.services.documentLoader, 
-            harness.runtime.services.includeGraphManager, 
-            targetUri, offset, true);
-        
-        expect(refs).toBeDefined();
-        expect(refs.length).toBe(1);
-        const refRange = refs[0].range;
-        expect(refRange.start.line).toBe(1); // the definition itself
+            harness.runtime.services.documentStateStore,
+            harness.documents,
+            harness.runtime.services.documentLoader,
+            harness.runtime.services.includeGraphManager,
+            targetUri,
+            offset,
+            true
+        );
+
+        expect(refs).toHaveLength(1);
+        expect(refs[0].range.start.line).toBe(1);
+        harness.dispose();
     });
 
     it('should find references when triggered on an attribute value', async () => {
-        const { harness, targetUri, offset } = await setupHarness({
+        const { harness, targetUri, offset } = setupReferencesHarness({
             'file:///test.tdl': `
                 [Report: TestReport]
                 Use: |BaseReport
@@ -152,53 +182,67 @@ describe('References Service', () => {
                 [Report: BaseReport]
             `
         });
-        
+
         const refs = await findReferences(
-            harness.runtime.services.documentStateStore, 
-            harness.documents, 
-            harness.runtime.services.documentLoader, 
-            harness.runtime.services.includeGraphManager, 
-            targetUri, offset, true);
-        
-        expect(refs).toBeDefined();
-        expect(refs.length).toBe(2);
+            harness.runtime.services.documentStateStore,
+            harness.documents,
+            harness.runtime.services.documentLoader,
+            harness.runtime.services.includeGraphManager,
+            targetUri,
+            offset,
+            true
+        );
+
+        expect(refs).toHaveLength(2);
+        expect(refs.map(r => r.range.start.line).sort((a, b) => a - b)).toEqual([2, 4]);
+        harness.dispose();
     });
 
     it('should handle missing targetUri gracefully', async () => {
-        const { harness } = await setupHarness({});
+        const { harness } = setupReferencesHarness({});
         const refs = await findReferences(
-            harness.runtime.services.documentStateStore, 
-            harness.documents, 
-            harness.runtime.services.documentLoader, 
-            harness.runtime.services.includeGraphManager, 
-            'file:///nonexistent.tdl', 10, true);
+            harness.runtime.services.documentStateStore,
+            harness.documents,
+            harness.runtime.services.documentLoader,
+            harness.runtime.services.includeGraphManager,
+            'file:///d:/nonexistent.tdl',
+            10,
+            true
+        );
         expect(refs).toEqual([]);
+        harness.dispose();
     });
 
-    it('should handle finding references for variables in Set attribute', async () => {
-        const { harness, targetUri, offset } = await setupHarness({
+    it('should find variable references in Set attribute and ##Var expressions', async () => {
+        const { harness, targetUri, offset } = setupReferencesHarness({
             'file:///test.tdl': `
-                [Report: TestReport]
-                Variable: MyVar
-                
                 [System: Variable]
+                MyVar : String
+
+                [Report: TestReport]
                 Set: MyVar: "Hello"
                 Local: Field: Default: Set as: ##|MyVar
             `
         });
+
         const refs = await findReferences(
-            harness.runtime.services.documentStateStore, 
-            harness.documents, 
-            harness.runtime.services.documentLoader, 
-            harness.runtime.services.includeGraphManager, 
-            targetUri, offset, true);
-        
-        expect(refs).toBeDefined();
-        // Variables might not have strict definition tracking without scope manager returning proper scope, but test basic
-        expect(refs.length).toBeGreaterThan(0);
+            harness.runtime.services.documentStateStore,
+            harness.documents,
+            harness.runtime.services.documentLoader,
+            harness.runtime.services.includeGraphManager,
+            targetUri,
+            offset,
+            true
+        );
+
+        const lines = refs.map(r => r.range.start.line).sort((a, b) => a - b);
+        expect(lines).toContain(5);
+        expect(lines).toContain(6);
+        harness.dispose();
     });
-    it('should find references in closed files', async () => {
-        const { harness, targetUri, offset } = await setupHarness({
+
+    it('should find references in closed files via InMemoryFileAccess without fs mocks', async () => {
+        const { harness, targetUri, offset } = setupReferencesHarness({
             'file:///test.tdl': `
                 [Report: |BaseReport]
             `,
@@ -207,35 +251,34 @@ describe('References Service', () => {
                 Use: BaseReport
             `
         });
-        
-        // Simulate closed.tdl being closed
-        const closedUri = 'file:///closed.tdl';
-        const closedContent = harness.documents.get(closedUri)!.getText();
-        harness.documents['docs'].delete(closedUri); // It is not open
-        
-        // We must mock fs.promises.readFile so references.ts can read it.
-        const readFileSpy = vi.spyOn(fs.promises, 'readFile').mockImplementation(async (path: any) => {
-            if (path.replace(/\\\\/g, '/').endsWith('closed.tdl')) {
-                return Buffer.from(closedContent, 'utf-8');
-            }
-            throw new Error('File not found');
-        });
-        
+
+        const closedUri = normalizeUri('file:///d:/closed.tdl');
+        harness.simulateClose(closedUri);
+        await harness.runtime.services.workspaceScanner.indexFile(
+            URI.parse(closedUri).fsPath,
+            new Set(),
+            false,
+            false,
+            true
+        );
+
         const refs = await findReferences(
-            harness.runtime.services.documentStateStore, 
-            harness.documents, 
-            harness.runtime.services.documentLoader, 
-            harness.runtime.services.includeGraphManager, 
-            targetUri, offset, true);
-        
-        expect(refs).toBeDefined();
-        expect(refs.length).toBe(2); // Definition + 1 usage
-        
-        readFileSpy.mockRestore();
+            harness.runtime.services.documentStateStore,
+            harness.documents,
+            harness.runtime.services.documentLoader,
+            harness.runtime.services.includeGraphManager,
+            targetUri,
+            offset,
+            true
+        );
+
+        expect(refs).toHaveLength(2);
+        expect(refs.map(r => normalizeUri(r.uri)).sort()).toEqual([targetUri, closedUri].sort());
+        harness.dispose();
     });
 
-    it('should find references in Local attributes', async () => {
-        const { harness, targetUri, offset } = await setupHarness({
+    it('should find references in Local attributes with exact line numbers', async () => {
+        const { harness, targetUri, offset } = setupReferencesHarness({
             'file:///test.tdl': `
                 [Field: |MyField]
                 Set as: "Hello"
@@ -244,20 +287,24 @@ describe('References Service', () => {
                 Local: Field: MyField: Set as: "World"
             `
         });
-        
+
         const refs = await findReferences(
-            harness.runtime.services.documentStateStore, 
-            harness.documents, 
-            harness.runtime.services.documentLoader, 
-            harness.runtime.services.includeGraphManager, 
-            targetUri, offset, true);
-        
-        expect(refs).toBeDefined();
-        expect(refs.length).toBe(2);
+            harness.runtime.services.documentStateStore,
+            harness.documents,
+            harness.runtime.services.documentLoader,
+            harness.runtime.services.includeGraphManager,
+            targetUri,
+            offset,
+            true
+        );
+
+        expect(refs).toHaveLength(2);
+        expect(refs.map(r => r.range.start.line).sort((a, b) => a - b)).toEqual([1, 5]);
+        harness.dispose();
     });
 
-    it('should count modifiers as references but exclude base definition for Code Lens (includeDeclaration=false)', async () => {
-        const { harness, targetUri, offset } = await setupHarness({
+    it('should count modifiers as references but exclude base definition when includeDeclaration=false', async () => {
+        const { harness, targetUri, offset } = setupReferencesHarness({
             'file:///test.tdl': `
                 [Part: |MyPart]
                 
@@ -269,27 +316,29 @@ describe('References Service', () => {
                 Part: MyPart
             `
         });
-        
-        // Simulate CodeLens which calls with includeDeclaration = false
+
         const refs = await findReferences(
-            harness.runtime.services.documentStateStore, 
-            harness.documents, 
-            harness.runtime.services.documentLoader, 
-            harness.runtime.services.includeGraphManager, 
-            targetUri, offset, false);
-        
-        expect(refs).toBeDefined();
-        // Should find 3 references: 2 modifiers (#Part, !Part) and 1 actual usage (Part: MyPart)
-        expect(refs.length).toBe(3); 
-        
-        const modifiers = refs.filter((r: any) => r.isModifier);
-        const usages = refs.filter((r: any) => !r.isModifier);
-        expect(modifiers.length).toBe(2);
-        expect(usages.length).toBe(1);
+            harness.runtime.services.documentStateStore,
+            harness.documents,
+            harness.runtime.services.documentLoader,
+            harness.runtime.services.includeGraphManager,
+            targetUri,
+            offset,
+            false
+        );
+
+        expect(refs).toHaveLength(3);
+        const modifiers = refs.filter(r => r.isModifier);
+        const usages = refs.filter(r => !r.isModifier);
+        expect(modifiers).toHaveLength(2);
+        expect(usages).toHaveLength(1);
+        expect(modifiers.map(m => m.range.start.line).sort((a, b) => a - b)).toEqual([3, 5]);
+        expect(usages[0].range.start.line).toBe(8);
+        harness.dispose();
     });
 
-    it('should return the exact same reference count when triggered from the modifier', async () => {
-        const { harness, targetUri, offset } = await setupHarness({
+    it('should return the exact same reference count and breakdown when triggered from a modifier', async () => {
+        const { harness, targetUri, offset } = setupReferencesHarness({
             'file:///test.tdl': `
                 [Part: MyPart]
                 
@@ -301,23 +350,22 @@ describe('References Service', () => {
                 Part: MyPart
             `
         });
-        
-        // Simulate CodeLens which calls with includeDeclaration = false
-        const refs = await findReferences(
-            harness.runtime.services.documentStateStore, 
-            harness.documents, 
-            harness.runtime.services.documentLoader, 
-            harness.runtime.services.includeGraphManager, 
-            targetUri, offset, false);
-        
-        expect(refs).toBeDefined();
-        // Should STILL find 3 references (the search is global for the identifier "MyPart")
-        // Base definition is correctly ignored.
-        expect(refs.length).toBe(3); 
 
-        const modifiers = refs.filter((r: any) => r.isModifier);
-        const usages = refs.filter((r: any) => !r.isModifier);
-        expect(modifiers.length).toBe(2);
-        expect(usages.length).toBe(1);
+        const refs = await findReferences(
+            harness.runtime.services.documentStateStore,
+            harness.documents,
+            harness.runtime.services.documentLoader,
+            harness.runtime.services.includeGraphManager,
+            targetUri,
+            offset,
+            false
+        );
+
+        expect(refs).toHaveLength(3);
+        const modifiers = refs.filter(r => r.isModifier);
+        const usages = refs.filter(r => !r.isModifier);
+        expect(modifiers).toHaveLength(2);
+        expect(usages).toHaveLength(1);
+        harness.dispose();
     });
 });

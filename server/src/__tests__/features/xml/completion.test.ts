@@ -1,87 +1,87 @@
+/**
+ * Tests for XML completion context detection (detectXmlCompletionContext)
+ * across Tally XML envelopes, primary schemas, nested collections, and tag attributes.
+ */
 import { describe, it, expect } from 'vitest';
 import { detectXmlCompletionContext } from '../../../features/completion';
-import { DefinitionNode } from '../../../core/ast/ast';
 
-describe('XML Completion Tests', () => {
-    it('Detects definition type context', () => {
-        const xmlContent = '<TDL><TDLMESSAGE><R';
-        const ctx = detectXmlCompletionContext(xmlContent, xmlContent.length);
-        expect(ctx.type).toBe('definition_type');
-        expect(ctx.partial).toBe('R');
+describe('XML Completion Context Detection', () => {
+    it('should detect schema_type context inside TALLYMESSAGE', () => {
+        const xml = `<ENVELOPE>
+                <BODY>
+                    <TALLYMESSAGE>
+                        <
+                    </TALLYMESSAGE>
+                </BODY>
+            </ENVELOPE>`;
+
+        const offset = xml.indexOf('<', xml.indexOf('<TALLYMESSAGE>') + 10) + 1;
+        const context = detectXmlCompletionContext(xml, offset, undefined);
+
+        expect(context.type).toBe('schema_type');
+        expect(context.hasModifier).toBe(false);
     });
 
-    it('Detects attribute context inside a definition', () => {
-        const xmlContent = '<TDL><TDLMESSAGE><REPORT NAME="MyReport"><U';
-        const mockDef = { type: { text: 'REPORT' } } as unknown as DefinitionNode;
-        const ctx = detectXmlCompletionContext(xmlContent, xmlContent.length, mockDef);
-        expect(ctx.type).toBe('attribute');
-        expect(ctx.partial).toBe('U');
+    it('should detect xml_schema_attribute context for primary schema tags', () => {
+        const xml = `<ENVELOPE>
+                <BODY>
+                    <TALLYMESSAGE>
+                        <VOUCHER>
+                            <
+                        </VOUCHER>
+                    </TALLYMESSAGE>
+                </BODY>
+            </ENVELOPE>`;
+
+        const offset = xml.indexOf('<', xml.indexOf('<VOUCHER>') + 5) + 1;
+        const context = detectXmlCompletionContext(xml, offset, undefined);
+
+        expect(context.type).toBe('xml_schema_attribute');
+        expect(context.tagPath).toEqual(['ENVELOPE', 'BODY', 'TALLYMESSAGE', 'VOUCHER']);
     });
 
-    it('Detects attribute value context', () => {
-        const xmlContent = '<TDL><TDLMESSAGE><REPORT NAME="MyReport"><USE>My';
-        const mockDef = { type: { text: 'REPORT' } } as unknown as DefinitionNode;
-        const ctx = detectXmlCompletionContext(xmlContent, xmlContent.length, mockDef);
-        expect(ctx.type).toBe('attribute_value');
-        expect(ctx.partial).toBe('My');
-        if (ctx.type === 'attribute_value') {
-            expect(ctx.attributeName).toBe('USE');
-            expect(ctx.paramIndex).toBe(0);
-        }
+    it('should detect deeply nested xml_schema_attribute context', () => {
+        const xml = `<TALLYMESSAGE>
+                <VOUCHER>
+                    <ALLLEDGERENTRIES.LIST>
+                        <
+                    </ALLLEDGERENTRIES.LIST>
+                </VOUCHER>
+            </TALLYMESSAGE>`;
+
+        const offset = xml.indexOf('<', xml.indexOf('<ALLLEDGERENTRIES.LIST>') + 10) + 1;
+        const context = detectXmlCompletionContext(xml, offset, undefined);
+
+        expect(context.type).toBe('xml_schema_attribute');
+        expect(context.tagPath).toEqual(['TALLYMESSAGE', 'VOUCHER', 'ALLLEDGERENTRIES.LIST']);
     });
 
-    it('Detects function context inside attribute value', () => {
-        const xmlContent = '<TDL><TDLMESSAGE><REPORT NAME="MyReport"><USE>My, $$Str';
-        const mockDef = { type: { text: 'REPORT' } } as unknown as DefinitionNode;
-        const ctx = detectXmlCompletionContext(xmlContent, xmlContent.length, mockDef);
-        expect(ctx.type).toBe('function');
-        expect(ctx.partial).toBe('Str');
-    });
+    describe('Attributes', () => {
+        it('detects attribute value context for tag body content', () => {
+            const xml = `<ENVELOPE><BODY><TALLYMESSAGE><VOUCHER><PARTYLEDGERNAME>Cash`;
+            const offset = xml.indexOf('Cash') + 4;
 
-    it('Ignores spaces and handles empty tags correctly for completions', () => {
-        const xmlContent = '<TDL><TDLMESSAGE><REPORT NAME="MyReport"><USE> ';
-        const mockDef = { type: { text: 'REPORT' } } as unknown as DefinitionNode;
-        const ctx = detectXmlCompletionContext(xmlContent, xmlContent.length, mockDef);
-        expect(ctx.type).toBe('attribute_value');
-        expect(ctx.partial).toBe('');
-        
-        if (ctx.type === 'attribute_value') {
-            expect(ctx.attributeName).toBe('USE');
-            expect(ctx.paramIndex).toBe(0);
-        }
-    });
+            const context = detectXmlCompletionContext(xml, offset, undefined);
 
-    it('Detects unknown context if writing random text between tags', () => {
-        const xmlContent = '<TDL><TDLMESSAGE> random text';
-        const ctx = detectXmlCompletionContext(xmlContent, xmlContent.length);
-        expect(ctx.type).toBe('unknown');
-    });
+            expect(context.type).toBe('attribute_value');
+            expect(context.tagPath).toEqual(['ENVELOPE', 'BODY', 'TALLYMESSAGE', 'VOUCHER', 'PARTYLEDGERNAME']);
+            expect(context.attributeName).toBe('PARTYLEDGERNAME');
+        });
 
-    it('Detects multiple parameter context correctly via commas', () => {
-        const xmlContent = '<TDL><TDLMESSAGE><REPORT NAME="MyReport"><USE>MyReport, MyOtherRep';
-        const mockDef = { type: { text: 'REPORT' } } as unknown as DefinitionNode;
-        const ctx = detectXmlCompletionContext(xmlContent, xmlContent.length, mockDef);
-        expect(ctx.type).toBe('attribute_value');
-        expect(ctx.partial).toBe('MyOtherRep');
-        if (ctx.type === 'attribute_value') {
-            expect(ctx.attributeName).toBe('USE');
-            expect(ctx.paramIndex).toBe(1);
-        }
-    });
+        it('detects xml_schema_attribute context for XML attribute value quotes', () => {
+            const xml = `<TALLYMESSAGE><VOUCHER><ALLLEDGERENTRIES.LIST ISDEEMEDPOSITIVE="`;
+            const context = detectXmlCompletionContext(xml, xml.length, undefined);
 
-    it('Detects attribute context correctly when typing an incomplete tag', () => {
-        const xmlContent = '<TDL><TDLMESSAGE><REPORT NAME="MyReport">\n<U';
-        const mockDef = { type: { text: 'REPORT' } } as unknown as DefinitionNode;
-        const ctx = detectXmlCompletionContext(xmlContent, xmlContent.length, mockDef);
-        expect(ctx.type).toBe('attribute');
-        expect(ctx.partial).toBe('U');
-    });
+            expect(context.type).toBe('xml_schema_attribute');
+            expect(context.tagPath).toEqual(['TALLYMESSAGE', 'VOUCHER']);
+        });
 
-    it('Detects attribute value context correctly when typing an unclosed tag', () => {
-        const xmlContent = '<TDL><TDLMESSAGE><REPORT NAME="MyReport">\n<USE>M';
-        const mockDef = { type: { text: 'REPORT' } } as unknown as DefinitionNode;
-        const ctx = detectXmlCompletionContext(xmlContent, xmlContent.length, mockDef);
-        expect(ctx.type).toBe('attribute_value');
-        expect(ctx.partial).toBe('M');
+        it('handles incomplete tags', () => {
+            const xml = `<VOUCHER><PARTYLEDGERNAME>Cash</PARTYLEDGERNAME><`;
+            const context = detectXmlCompletionContext(xml, xml.length, undefined);
+
+            expect(context.type).toBe('xml_schema_attribute');
+            expect(context.tagPath).toEqual(['VOUCHER']);
+        });
     });
 });

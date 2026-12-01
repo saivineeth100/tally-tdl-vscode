@@ -1,24 +1,19 @@
+/**
+ * Tests for TDL completion context detection across attribute values,
+ * multi-parameter attributes, global formulas (@@), and InUse directives.
+ */
 import { describe, it, expect } from 'vitest';
 import { Parser } from '../../../core/parser/parser';
 import { detectCompletionContext, findDefinitionAtCursor } from '../../../features/completion';
 
 describe('Completion Attribute Value Context', () => {
-
     it('should detect attribute_value context', () => {
-        // [Report: MyReport]
-        //      Form: MyForm
         const input = `[Report: MyReport]\n    Form: My`;
-        const parser = new Parser(input);
-        const sourceFile = parser.parse();
+        const sourceFile = new Parser(input).parse();
         const cursor = input.length;
-        // findDefinitionAtCursor relies on line mapping which might not be perfect with single string
-        // but let's try.
         const currentDef = findDefinitionAtCursor(sourceFile, cursor);
 
-        // Mock textBefore as the line text up to cursor
-        const textBefore = '    Form: My';
-
-        const context = detectCompletionContext(textBefore, sourceFile, cursor, currentDef);
+        const context = detectCompletionContext('    Form: My', sourceFile, cursor, currentDef);
 
         expect(context.type).toBe('attribute_value');
         expect(context.attributeName).toBe('Form');
@@ -27,17 +22,12 @@ describe('Completion Attribute Value Context', () => {
     });
 
     it('should detect attribute_value context for second parameter', () => {
-        // [Report: MyReport]
-        //      Title: "My Title", "Subtitle"
         const input = `[Report: MyReport]\n    Title: "My Title", Sub`;
-        const parser = new Parser(input);
-        const sourceFile = parser.parse();
+        const sourceFile = new Parser(input).parse();
         const cursor = input.length;
         const currentDef = findDefinitionAtCursor(sourceFile, cursor);
 
-        const textBefore = '    Title: "My Title", Sub';
-
-        const context = detectCompletionContext(textBefore, sourceFile, cursor, currentDef);
+        const context = detectCompletionContext('    Title: "My Title", Sub', sourceFile, cursor, currentDef);
 
         expect(context.type).toBe('attribute_value');
         expect(context.attributeName).toBe('Title');
@@ -47,13 +37,11 @@ describe('Completion Attribute Value Context', () => {
 
     it('should detect formula context with @@', () => {
         const input = `[Report: MyReport]\n    Set As : @@My`;
-        const parser = new Parser(input);
-        const sourceFile = parser.parse();
+        const sourceFile = new Parser(input).parse();
         const cursor = input.length;
         const currentDef = findDefinitionAtCursor(sourceFile, cursor);
-        const textBefore = '    Set As : @@My';
 
-        const context = detectCompletionContext(textBefore, sourceFile, cursor, currentDef);
+        const context = detectCompletionContext('    Set As : @@My', sourceFile, cursor, currentDef);
 
         expect(context.type).toBe('global_formula');
         expect(context.partial).toBe('My');
@@ -61,13 +49,11 @@ describe('Completion Attribute Value Context', () => {
 
     it('should detect InUse type or name context', () => {
         const input = `[Report: MyReport]\n    <InUse: Mixin`;
-        const parser = new Parser(input);
-        const sourceFile = parser.parse();
+        const sourceFile = new Parser(input).parse();
         const cursor = input.length;
         const currentDef = findDefinitionAtCursor(sourceFile, cursor);
-        const textBefore = '    <InUse: Mixin';
 
-        const context = detectCompletionContext(textBefore, sourceFile, cursor, currentDef);
+        const context = detectCompletionContext('    <InUse: Mixin', sourceFile, cursor, currentDef);
 
         expect(context.type).toBe('definition_type');
         expect(context.partial).toBe('Mixin');
@@ -75,13 +61,11 @@ describe('Completion Attribute Value Context', () => {
 
     it('should detect InUse name context with type specified', () => {
         const input = `[Report: MyReport]\n    <InUse: Form: Mixin`;
-        const parser = new Parser(input);
-        const sourceFile = parser.parse();
+        const sourceFile = new Parser(input).parse();
         const cursor = input.length;
         const currentDef = findDefinitionAtCursor(sourceFile, cursor);
-        const textBefore = '    <InUse: Form: Mixin';
 
-        const context = detectCompletionContext(textBefore, sourceFile, cursor, currentDef);
+        const context = detectCompletionContext('    <InUse: Form: Mixin', sourceFile, cursor, currentDef);
 
         expect(context.type).toBe('definition_name');
         expect(context.partial).toBe('Mixin');
@@ -91,13 +75,11 @@ describe('Completion Attribute Value Context', () => {
 
     it('should detect InUse context after comma', () => {
         const input = `[Report: MyReport]\n    <InUse: Report: R1, Form: Mixin`;
-        const parser = new Parser(input);
-        const sourceFile = parser.parse();
+        const sourceFile = new Parser(input).parse();
         const cursor = input.length;
         const currentDef = findDefinitionAtCursor(sourceFile, cursor);
-        const textBefore = '    <InUse: Report: R1, Form: Mixin';
 
-        const context = detectCompletionContext(textBefore, sourceFile, cursor, currentDef);
+        const context = detectCompletionContext('    <InUse: Report: R1, Form: Mixin', sourceFile, cursor, currentDef);
 
         expect(context.type).toBe('definition_name');
         expect(context.partial).toBe('Mixin');

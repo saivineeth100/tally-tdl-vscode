@@ -175,21 +175,56 @@ function traverseScopes<T>(context: ResolutionContext, strategy: SearchStrategy<
     return undefined;
 }
 
+const STRUCTURAL_UI_TYPES = new Set(['report', 'form', 'part', 'line', 'field']);
+
+/**
+ * Valid downward structural containment child types for TDL UI definitions.
+ * Prevents drilldown/reference edges (e.g. Field -> Report, Report -> Variable/Collection/Object)
+ * from pulling thousands of unrelated Base TDL definitions into a single UI scope.
+ */
+const STRUCTURAL_UI_CHILDREN: Record<string, ReadonlySet<string>> = {
+    report: new Set(['report', 'form', 'part', 'line', 'field']),
+    form: new Set(['form', 'part', 'line', 'field']),
+    part: new Set(['part', 'line', 'field']),
+    line: new Set(['part', 'line', 'field']), // 'part' via Explode
+    field: new Set(['field']),
+    menu: new Set(['menu'])
+};
+
+/**
+ * Valid upward structural containment parent types for TDL UI definitions.
+ * Report is always a UI root (never climb above Report into Menu/Button/Key/Field/Collection).
+ */
+const STRUCTURAL_UI_PARENTS: Record<string, ReadonlySet<string>> = {
+    field: new Set(['line', 'part', 'form', 'report']),
+    line: new Set(['part', 'form', 'report']),
+    part: new Set(['form', 'part', 'line', 'report']), // 'part'/'line' via Explode
+    form: new Set(['report']),
+    report: new Set()
+};
+
+const MAX_UPWARD_TEMPLATE_FANOUT = 30;
+
+function extractScopeType(scopeId: string): string {
+    const colonIdx = scopeId.indexOf(':');
+    return colonIdx !== -1 ? scopeId.slice(0, colonIdx).toLowerCase() : scopeId.toLowerCase();
+}
+
 /**
  * Resolves all available definitions of a specific type that are "in scope" for a given context.
- * Traverses UP to structural roots then DOWN through Global + Current Project overlays.
+ * When `downwardOnly` is true (e.g. `Local : Field : ...` modifier validation/completion),
+ * traverses strictly downward from the starting definition without climbing to roots.
  */
 export function getDefinitionsInScope(
     context: ResolutionContext,
     targetDefType: string,
     _globalScope?: GlobalScope,
-    _projectScope?: ProjectScope
+    _projectScope?: ProjectScope,
+    downwardOnly: boolean = false
 ): SymbolInfo[] {
     const t0 = Date.now();
     const { state, initialScope } = context;
     const definitions = new Map<string, SymbolInfo>();
-    const visitedParents = new Set<string>();
-    const roots = new Set<string>();
 
     let currentDefId = '';
     let currentScope: Scope | undefined = initialScope;
@@ -202,35 +237,86 @@ export function getDefinitionsInScope(
     }
 
     if (currentDefId) {
-        const findRoots = (id: string, path: Set<string> = new Set()) => {
-            if (path.has(id)) {
-                roots.add(id);
-                return;
-            }
-            if (visitedParents.has(id)) return;
-            visitedParents.add(id);
+        const targetTypeNorm = targetDefType.toLowerCase();
+        const targetDefTypeLower = targetTypeNorm + ':';
 
-            path.add(id);
-            const parents = readParentDefinitions(state, id);
-            if (!parents || parents.size === 0) {
-                roots.add(id);
-            } else {
-                for (const parentId of parents) {
-                    findRoots(parentId, path);
+        // Fast O(1) cache lookup by starting definition BEFORE running findRoots
+        const directCacheKey = `${downwardOnly ? 'down' : 'def'}:${currentDefId}::${targetDefTypeLower}`;
+        if (state.definitionsInScopeCache) {
+            const directCached = state.definitionsInScopeCache.get(directCacheKey);
+            if (directCached) {
+                return directCached;
+            }
+        }
+
+        const roots = new Set<string>();
+        if (downwardOnly) {
+            roots.add(currentDefId);
+        } else {
+            const visitedParents = new Set<string>();
+            const findRoots = (id: string, path: Set<string> = new Set()) => {
+                if (path.has(id)) {
+                    roots.add(id);
+                    return;
                 }
-            }
-            path.delete(id);
-        };
+                if (visitedParents.has(id)) return;
+                visitedParents.add(id);
 
-        findRoots(currentDefId);
+                const nodeType = extractScopeType(id);
+                const isUiNode = STRUCTURAL_UI_TYPES.has(nodeType);
+                if (isUiNode && nodeType === 'report') {
+                    roots.add(id);
+                    return;
+                }
+
+                path.add(id);
+                const parents = readParentDefinitions(state, id);
+                const allowedParentTypes = isUiNode ? STRUCTURAL_UI_PARENTS[nodeType] : undefined;
+
+                let validParents: string[] | undefined;
+                if (parents && parents.size > 0) {
+                    if (isUiNode && parents.size > MAX_UPWARD_TEMPLATE_FANOUT) {
+                        // Reusable Base TDL template (e.g. Simple Field, Long Prompt): only climb
+                        // project-local parents rather than thousands of unrelated Base TDL reports.
+                        const projParents = state.parentDefinitions.get(id);
+                        if (projParents && projParents.size > 0 && projParents.size <= MAX_UPWARD_TEMPLATE_FANOUT) {
+                            validParents = [];
+                            for (const pid of projParents) {
+                                if (!allowedParentTypes || allowedParentTypes.has(extractScopeType(pid))) {
+                                    validParents.push(pid);
+                                }
+                            }
+                        }
+                    } else {
+                        validParents = [];
+                        for (const pid of parents) {
+                            if (!allowedParentTypes || allowedParentTypes.has(extractScopeType(pid))) {
+                                validParents.push(pid);
+                            }
+                        }
+                    }
+                }
+
+                if (!validParents || validParents.length === 0) {
+                    roots.add(id);
+                } else {
+                    for (const parentId of validParents) {
+                        findRoots(parentId, path);
+                    }
+                }
+                path.delete(id);
+            };
+
+            findRoots(currentDefId);
+        }
 
         const rootsArray = Array.from(roots).sort();
-        const targetDefTypeLower = targetDefType.toLowerCase() + ':';
-        const rootsCacheKey = `${rootsArray.join(',')}::${targetDefTypeLower}`;
+        const rootsCacheKey = `${downwardOnly ? 'down-roots' : 'roots'}:${rootsArray.join(',')}::${targetDefTypeLower}`;
 
         if (state.definitionsInScopeCache) {
             const cached = state.definitionsInScopeCache.get(rootsCacheKey);
             if (cached) {
+                state.definitionsInScopeCache.set(directCacheKey, cached);
                 return cached;
             }
         }
@@ -240,16 +326,35 @@ export function getDefinitionsInScope(
             if (visitedChildren.has(id)) return;
             visitedChildren.add(id);
 
-            const defScope = state.findDefinitionScope(id);
-            if (id.startsWith(targetDefTypeLower)) {
+            const nodeType = extractScopeType(id);
+            const matchesTarget = id.startsWith(targetDefTypeLower);
+
+            // Only resolve the full Scope object when needed (matches target or collection lookup)
+            if (matchesTarget) {
+                const defScope = state.findDefinitionScope(id);
                 if (defScope && defScope.kind === ScopeKind.Definition && (defScope as DefinitionScope).definition) {
                     definitions.set(id, (defScope as DefinitionScope).definition!);
                 }
             }
 
+            // Constrain downward child edges for ALL target types:
+            // - From UI nodes: traverse monotonic UI containment children + direct targetTypeNorm children
+            // - From non-UI nodes (e.g. Collection, Button, Key): only follow targetTypeNorm (never jump into Reports/Objects)
+            const allowedUiChildren = STRUCTURAL_UI_CHILDREN[nodeType];
+            const isAllowedChild = (childType: string): boolean => {
+                if (allowedUiChildren) {
+                    return allowedUiChildren.has(childType) || childType === targetTypeNorm;
+                }
+                return childType === targetTypeNorm;
+            };
+
             const children = readChildDefinitions(state, id);
             if (children) {
                 for (const childId of children) {
+                    if (visitedChildren.has(childId)) continue;
+                    if (!isAllowedChild(extractScopeType(childId))) {
+                        continue;
+                    }
                     collectDefinitions(childId);
                 }
             }
@@ -257,6 +362,10 @@ export function getDefinitionsInScope(
             const uses = readUseInheritance(state, id);
             if (uses) {
                 for (const useId of uses) {
+                    if (visitedChildren.has(useId)) continue;
+                    if (extractScopeType(useId) !== nodeType) {
+                        continue;
+                    }
                     collectDefinitions(useId);
                 }
             }
@@ -264,6 +373,10 @@ export function getDefinitionsInScope(
             const inUses = readInUseInheritance(state, id);
             if (inUses) {
                 for (const useId of inUses) {
+                    if (visitedChildren.has(useId)) continue;
+                    if (extractScopeType(useId) !== nodeType) {
+                        continue;
+                    }
                     collectDefinitions(useId);
                 }
             }
@@ -282,6 +395,10 @@ export function getDefinitionsInScope(
                         const modChildren = readChildDefinitions(state, modScopeId);
                         if (modChildren) {
                             for (const childId of modChildren) {
+                                if (visitedChildren.has(childId)) continue;
+                                if (!isAllowedChild(extractScopeType(childId))) {
+                                    continue;
+                                }
                                 collectDefinitions(childId);
                             }
                         }
@@ -289,9 +406,12 @@ export function getDefinitionsInScope(
                 }
             }
 
-            if (defScope && 'collectionScope' in defScope && defScope.collectionScope) {
-                const collId = `collection:${defScope.collectionScope}`.toLowerCase();
-                collectDefinitions(collId);
+            if (targetTypeNorm === 'collection' && allowedUiChildren) {
+                const defScope = state.findDefinitionScope(id);
+                if (defScope && 'collectionScope' in defScope && defScope.collectionScope) {
+                    const collId = `collection:${defScope.collectionScope}`.toLowerCase();
+                    collectDefinitions(collId);
+                }
             }
         };
 
@@ -302,6 +422,7 @@ export function getDefinitionsInScope(
         const resultArray = Array.from(definitions.values());
         if (state.definitionsInScopeCache) {
             state.definitionsInScopeCache.set(rootsCacheKey, resultArray);
+            state.definitionsInScopeCache.set(directCacheKey, resultArray);
         }
         const t1 = Date.now();
         if (t1 - t0 > 100) {

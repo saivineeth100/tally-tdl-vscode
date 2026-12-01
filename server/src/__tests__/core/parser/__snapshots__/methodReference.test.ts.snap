@@ -176,7 +176,7 @@ exports[`Parser Method References Tests > Parse Complex Method Reference with In
                     "Trailing": [],
                     "Value": "Cash",
                   },
-                  "value": ""Cash"",
+                  "value": "Cash",
                 },
                 "type": {
                   "end": 42,
@@ -2988,7 +2988,7 @@ exports[`Parser Method References Tests > Parse Nested Complex Dotted Method Ref
                       "Trailing": [],
                       "Value": "Amount > 10",
                     },
-                    "value": ""Amount > 10"",
+                    "value": "Amount > 10",
                   },
                   "index": {
                     "end": 55,

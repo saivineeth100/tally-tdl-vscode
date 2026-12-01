@@ -3,8 +3,9 @@ import { DocumentLifecycleService } from '../../services/documentLifecycleServic
 import { DocumentStateStore } from '../../services/documentStateStore';
 import { IncludeGraphManager } from '../../services/includeGraphManager';
 import { WorkspaceScanner } from '../../services/workspaceScanner';
-import { MockClientGateway, MockDiagnosticPublisher, DeterministicScheduler, InMemoryFileAccess } from '../harness/testAdapters';
+import { MockClientGateway, MockDiagnosticPublisher, DeterministicScheduler, InMemoryFileAccess, InMemoryDocumentRepository } from '../harness/testAdapters';
 import { TextDocument } from 'vscode-languageserver-textdocument';
+import { Parser } from '../../core/parser/parser';
 
 describe('Phase 3: Document Lifecycle', () => {
     let stateStore: DocumentStateStore;
@@ -93,7 +94,7 @@ describe('Phase 3: Document Lifecycle', () => {
         const doc = TextDocument.create(uri, 'tdl', 1, 'text');
         
         // Set it as open
-        stateStore.setOpen(uri, { sourceFile: {} as any, diagnostics: [] });
+        stateStore.setOpen(uri, { sourceFile: new Parser('').parse(), diagnostics: [] });
         
         lifecycle.onDidClose(doc);
         
@@ -139,11 +140,9 @@ describe('Phase 3: Document Lifecycle', () => {
 
         // Using DocumentContextResolver resolves the updated doc2 immediately
         const { DocumentContextResolver } = await import('../../services/documentContextResolver');
-        const resolver = new DocumentContextResolver(
-            { get: () => doc2 } as any, // Simulate editor document store having doc2
-            stateStore,
-            graphManager
-        );
+        const docRepo = new InMemoryDocumentRepository();
+        docRepo.set(uri, doc2);
+        const resolver = new DocumentContextResolver(docRepo, stateStore, graphManager);
         const resolvedCtx = resolver.resolveParsed(uri);
         expect(resolvedCtx?.document.getText()).toBe('[Report: EditedReport]');
         
@@ -171,7 +170,7 @@ describe('Phase 3: Document Lifecycle', () => {
         expect(graphManager.isUriActive(uriB)).toBe(false);
 
         // 2. Open A. Since no tpj files exist, A and its descendants (B, C) should be active
-        stateStore.setOpen(uriA, { sourceFile: {} as any, diagnostics: [] });
+        stateStore.setOpen(uriA, { sourceFile: new Parser('').parse(), diagnostics: [] });
         graphManager.invalidateCache();
         expect(graphManager.isUriActive(uriA)).toBe(true);
         expect(graphManager.isUriActive(uriB)).toBe(true);

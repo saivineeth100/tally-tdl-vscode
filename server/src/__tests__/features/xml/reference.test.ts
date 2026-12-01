@@ -1,26 +1,29 @@
-import { describe, it, expect } from 'vitest';
-import { DocumentStateStore } from '../../../services/documentStateStore';
-import { ScopeManager } from '../../../semantics/scopeManager';
-import { findReferenceAtOffset } from '../../../features/definition';
-import { parseXmlToAst } from '../../../core/xml/xmlAdapter';
-import { DefinitionScope, ScopeKind } from '../../../semantics/scopeManager/types';
-import { normalizeTypeName } from '../../../utils/normalizeUtils';
-import { SymbolKind } from 'tally-tdl-shared';
+/**
+ * Tests for Find References in TDL XML (.tdlxml) documents.
+ * Validates real end-to-end reference resolution through ServerTestHarness
+ * and findReferences, verifying exact URIs and ranges.
+ */
+import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { findReferences } from '../../../features/references';
+import { ServerTestHarness } from '../../harness/serverTestHarness';
+import { populateMetadata } from '../../test-setup';
+import { normalizeUri } from '../../../utils/uri';
 
-// Create a simple mock connection object
-const mockConnection = {
-    onReferences: () => { },
-    sendDiagnostics: () => { }
-} as any;
+describe('XML Reference Tests', () => {
+    let harness: ServerTestHarness;
 
-// Create a simple mock document manager and documents container
-const mockDocuments = {
-    get: (uri: string) => {
-        if (uri === 'file:///test.tdlxml') {
-            return {
-                uri: 'file:///test.tdlxml',
-                getText: () => `
-<TDL>
+    beforeEach(() => {
+        harness = new ServerTestHarness();
+        populateMetadata(harness);
+    });
+
+    afterEach(() => {
+        harness.dispose();
+    });
+
+    it('should find definition and attribute usage references in XML when triggered on usage', async () => {
+        const uri = normalizeUri('file:///test.tdlxml');
+        const xmlContent = `<TDL>
   <TDLMESSAGE>
     <REPORT NAME="MyReport">
       <USE>MyOtherReport</USE>
@@ -28,118 +31,91 @@ const mockDocuments = {
     <REPORT NAME="MyOtherReport">
     </REPORT>
   </TDLMESSAGE>
-</TDL>`,
-                offsetAt: (pos: any) => 63 // Hardcode offset for <USE>MyOtherReport
-            };
-        }
-        return undefined;
-    },
-    onDidOpen: () => { },
-    onDidChangeContent: () => { },
-    onDidClose: () => { }
-} as any;
+</TDL>`;
 
-describe('XML Reference Tests', () => {
-    it('Indexes XML definitions in ScopeManager correctly to enable reference lookups', () => {
-        const docManager = new DocumentStateStore();
-        const scopeManager = new ScopeManager();
+        const doc = harness.simulateOpen(uri, 'xml', xmlContent);
+        harness.runtime.documentLifecycle.processPendingDocuments();
 
-        const xmlContent = mockDocuments.get('file:///test.tdlxml').getText();
-        const sourceFile = parseXmlToAst(xmlContent);
+        const offset = xmlContent.indexOf('MyOtherReport') + 2; // inside <USE>MyOtherReport</USE>
+        const refs = await findReferences(
+            harness.runtime.services.documentStateStore,
+            harness.documents,
+            harness.runtime.services.documentLoader,
+            harness.runtime.services.includeGraphManager,
+            uri,
+            offset,
+            true
+        );
 
-        for (const def of sourceFile.definitions) {
-            if (def.name) {
-                let typeMap = scopeManager.scopeIndex.get(normalizeTypeName(def.type.text));
-                if (!typeMap) {
-                    typeMap = new Map();
-                    scopeManager.scopeIndex.set(normalizeTypeName(def.type.text), typeMap);
-                }
+        expect(refs).toHaveLength(2);
+        const matchedTexts = refs.map(r => doc.getText(r.range));
+        expect(matchedTexts).toEqual(['MyOtherReport', 'MyOtherReport']);
+        expect(refs.every(r => normalizeUri(r.uri) === uri)).toBe(true);
 
-                const normalizedName = def.name.text.toLowerCase().replace(/\s+/g, '');
-                typeMap.set(normalizedName, [{
-                    kind: ScopeKind.Definition,
-                    definition: {
-                        name: def.name.text,
-                        kind: SymbolKind.Report, // SymbolKind Mock
-                        definitionType: def.type.text,
-                        uri: 'file:///test.tdlxml',
-                        start: def.name.start,
-                        end: def.name.end
-                    },
-                    id: '',
-                    structuralChildren: new Map(),
-                    uses: new Set(),
-                    childScopes: [],
-                    variables: new Map(),
-                    formulas: new Map()
-                }]);
-            }
-        }
-
-        // Find reference
-        const typeMap = scopeManager.scopeIndex.get(normalizeTypeName('REPORT'));
-        const normalizedSearch = 'MyOtherReport'.toLowerCase().replace(/\s+/g, '');
-        const symbol = typeMap?.get(normalizedSearch)?.[0] as DefinitionScope;
-
-        expect(symbol).not.toBeNull();
-        expect(symbol.definition).not.toBeNull();
-        expect(symbol.definition?.name).toBe('MyOtherReport');
-        expect(symbol.definition?.kind).toBe('Report');
+        const lines = refs.map(r => r.range.start.line).sort((a, b) => a - b);
+        expect(lines).toEqual([3, 5]);
     });
 
-    it('Indexes multiple XML definitions with spaces gracefully', () => {
-        const scopeManager = new ScopeManager();
-        const xmlContent = `
-<TDL>
+    it('should find references for multi-word XML definition names without false positives', async () => {
+        const uri = normalizeUri('file:///spaces.tdlxml');
+        const xmlContent = `<TDL>
   <TDLMESSAGE>
     <REPORT NAME="My First Report">
+      <USE>My Second Report</USE>
     </REPORT>
     <REPORT NAME="My Second Report">
     </REPORT>
   </TDLMESSAGE>
 </TDL>`;
-        const sourceFile = parseXmlToAst(xmlContent);
 
-        for (const def of sourceFile.definitions) {
-            if (def.name) {
-                let typeMap = scopeManager.scopeIndex.get(normalizeTypeName(def.type.text));
-                if (!typeMap) {
-                    typeMap = new Map();
-                    scopeManager.scopeIndex.set(normalizeTypeName(def.type.text), typeMap);
-                }
+        const doc = harness.simulateOpen(uri, 'xml', xmlContent);
+        harness.runtime.documentLifecycle.processPendingDocuments();
 
-                const normalizedName = def.name.text.toLowerCase().replace(/\s+/g, '');
-                typeMap.set(normalizedName, [{
-                    kind: ScopeKind.Definition,
-                    definition: {
-                        name: def.name.text,
-                        kind: SymbolKind.Report, // SymbolKind Mock
-                        definitionType: def.type.text,
-                        uri: 'file:///test.tdlxml',
-                        start: def.name.start,
-                        end: def.name.end
-                    },
-                    id: '',
-                    structuralChildren: new Map(),
-                    uses: new Set(),
-                    childScopes: [],
-                    variables: new Map(),
-                    formulas: new Map()
-                }]);
-            }
-        }
+        const defOffset = xmlContent.lastIndexOf('My Second Report') + 2;
+        const refs = await findReferences(
+            harness.runtime.services.documentStateStore,
+            harness.documents,
+            harness.runtime.services.documentLoader,
+            harness.runtime.services.includeGraphManager,
+            uri,
+            defOffset,
+            true
+        );
 
-        const typeMap = scopeManager.scopeIndex.get(normalizeTypeName('REPORT'));
+        expect(refs).toHaveLength(2);
+        expect(refs.map(r => doc.getText(r.range))).toEqual(['My Second Report', 'My Second Report']);
+        const lines = refs.map(r => r.range.start.line).sort((a, b) => a - b);
+        expect(lines).toEqual([3, 5]);
+    });
 
-        const normalizedFirst = 'My First Report'.toLowerCase().replace(/\s+/g, '');
-        const symbols1 = typeMap?.get(normalizedFirst)?.[0] as DefinitionScope;
-        expect(symbols1?.definition).not.toBeNull();
-        expect(symbols1.definition!.name).toBe('My First Report');
+    it('should exclude declaration when includeDeclaration is false', async () => {
+        const uri = normalizeUri('file:///nodecl.tdlxml');
+        const xmlContent = `<TDL>
+  <TDLMESSAGE>
+    <REPORT NAME="MyReport">
+      <USE>TargetReport</USE>
+    </REPORT>
+    <REPORT NAME="TargetReport">
+    </REPORT>
+  </TDLMESSAGE>
+</TDL>`;
 
-        const normalizedSecond = 'mysecondreport'.toLowerCase().replace(/\s+/g, '');
+        const doc = harness.simulateOpen(uri, 'xml', xmlContent);
+        harness.runtime.documentLifecycle.processPendingDocuments();
 
-        const symbols2 = typeMap?.get(normalizedSecond)?.[0] as DefinitionScope;
-        expect(symbols2?.definition).not.toBeNull();
-        expect(symbols2.definition!.name).toBe('My Second Report');
+        const defOffset = xmlContent.lastIndexOf('TargetReport') + 2;
+        const refs = await findReferences(
+            harness.runtime.services.documentStateStore,
+            harness.documents,
+            harness.runtime.services.documentLoader,
+            harness.runtime.services.includeGraphManager,
+            uri,
+            defOffset,
+            false
+        );
+
+        expect(refs).toHaveLength(1);
+        expect(refs[0].range.start.line).toBe(3);
+        expect(doc.getText(refs[0].range)).toBe('TargetReport');
     });
 });

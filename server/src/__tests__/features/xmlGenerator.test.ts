@@ -124,9 +124,9 @@ describe('XML Generator', () => {
         // We mock fs.promises.readFile using vitest spy/mock later if needed, 
         // but since generateXmlInner uses fs.promises.readFile, we need to mock fs
         const fs = await import('fs');
-        const readFileSpy = vi.spyOn(fs.promises, 'readFile').mockImplementation(async (path: any) => {
-            if (path === '/mock/file1.tdl') return input1;
-            if (path === '/mock/file2.tdl') return input2;
+        const readFileSpy = vi.spyOn(fs.promises, 'readFile').mockImplementation(async (filePath) => {
+            if (filePath === '/mock/file1.tdl') return input1;
+            if (filePath === '/mock/file2.tdl') return input2;
             return '';
         });
 

@@ -33,7 +33,7 @@ describe('Modifier Utilities - resolveModifierChain', () => {
         expect(result.effectiveDefType).toBe('Form');
         expect(result.effectiveDefName).toBe('MyForm');
         expect(result.values.length).toBe(1);
-        expect(result.values[0].value).toBe('"My Report"');
+        expect(result.values[0].value).toBe('My Report');
         expect(attr.isAttributeModifier).toBe(false);
         expect(attr.modifierType).toBeUndefined();
     });
@@ -228,7 +228,7 @@ describe('Modifier Utilities - resolveModifierChain', () => {
         
         // Under local modifier, values slice excludes the target attribute node
         expect(result.values.length).toBe(1);
-        expect(result.values[0].value).toBe('"Val"');
+        expect(result.values[0].value).toBe('Val');
 
         expect(attr.isAttributeModifier).toBe(true);
         expect(attr.modifierType).toBe('local');
@@ -321,7 +321,7 @@ describe('Modifier Utilities - resolveModifierChain', () => {
         expect(result.effectiveDefName).toBe('MyField');
         expect(result.targetAttribute?.text).toBe('Set As');
         expect(result.values.length).toBe(1);
-        expect(result.values[0].value).toBe('"Val"');
+        expect(result.values[0].value).toBe('Val');
     });
 
     it('should correctly set isAttributeModifier and modifierType for option, switch, and use', () => {

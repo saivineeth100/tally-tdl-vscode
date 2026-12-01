@@ -60,10 +60,8 @@ async function scanAndParse(dirPath: string, scopeManager: ScopeManager, basePat
         } else if (entry.isFile() && entry.name.toLowerCase().endsWith('.tdl')) {
             try {
                 const content = await fs.promises.readFile(fullPath, 'utf-8');
-                
-                const getFunctionArity = (name: string): number | null => scopeManager.getFunctionArity(name);
 
-                const parser = new Parser(content, undefined, getFunctionArity);
+                const parser = new Parser(content);
                 const sourceFile = parser.parse();
 
                 const relativePath = path.relative(basePath, fullPath).replace(/\\/g, '/');

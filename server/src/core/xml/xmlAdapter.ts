@@ -7,6 +7,7 @@ import { Token } from '../lexer/token';
 import { TokenKind } from '../lexer/tokenKind';
 import { Parser } from '../parser/parser';
 import { ScopeManager } from '../../semantics/scopeManager/index';
+import { shiftAstOffsets } from '../ast/offsetUtils';
 
 function astNodeToText(node: any): string {
     if (!node) return '';
@@ -51,6 +52,17 @@ function astNodeToText(node: any): string {
         const args = (node.arguments || []).map((a: any) => astNodeToText(a)).join(':');
         const prefix = fn.startsWith('$$') ? fn : `$$${fn}`;
         return args ? `${prefix}:${args}` : prefix;
+    }
+
+    if (node.kind === SyntaxKind.ConditionalExpression) {
+        const cond = astNodeToText(node.condition);
+        const thenBranch = astNodeToText(node.thenBranch);
+        const elseBranch = node.elseBranch ? ` ELSE ${astNodeToText(node.elseBranch)}` : '';
+        return `IF ${cond} THEN ${thenBranch}${elseBranch}`.trim();
+    }
+
+    if (node.kind === SyntaxKind.Literal && node.token?.Text !== undefined) {
+        return node.token.Text;
     }
 
     if (node.tokens && Array.isArray(node.tokens) && node.tokens.length > 0) {
@@ -214,7 +226,7 @@ export function parseXmlToAst(xmlText: string, scopeManager?: ScopeManager): Sou
                     const attrs = tempParser.parseStandaloneAttributes();
                     if (attrs.length > 0) {
                         const attr = attrs[0];
-                        adjustNodeOffsets(attr, startPos);
+                        shiftAstOffsets(attr, startPos);
                         activeDefinition.attributes.push(attr);
                     }
                 }
@@ -310,7 +322,7 @@ export function parseXmlToAst(xmlText: string, scopeManager?: ScopeManager): Sou
                             const stmts = tempParser.parseStandaloneStatements();
                             if (stmts.length > 0) {
                                 const stmt = stmts[0];
-                                adjustNodeOffsets(stmt, actualStart);
+                                shiftAstOffsets(stmt, actualStart);
                                 activeDefinition.statements.push(stmt);
                             }
                         } else {
@@ -328,7 +340,7 @@ export function parseXmlToAst(xmlText: string, scopeManager?: ScopeManager): Sou
                                 const nameDelta = openTagStart !== -1 ? openTagStart + 1 : actualStart;
                                 const valueDelta = actualStart - (popped.node.name.text.length + 3);
                                 
-                                if (attr.name) adjustNodeOffsets(attr.name, nameDelta);
+                                if (attr.name) shiftAstOffsets(attr.name, nameDelta);
                                 
                                 if (attr.colon) {
                                     attr.colon.Start += valueDelta;
@@ -336,7 +348,7 @@ export function parseXmlToAst(xmlText: string, scopeManager?: ScopeManager): Sou
                                 }
                                 
                                 for (const val of attr.value) {
-                                    adjustNodeOffsets(val, valueDelta);
+                                    shiftAstOffsets(val, valueDelta);
                                 }
                                 
                                 attr.start = attr.name ? attr.name.start : nameDelta;
@@ -409,7 +421,7 @@ export function parseXmlToAst(xmlText: string, scopeManager?: ScopeManager): Sou
                         const stmts = tempParser.parseStandaloneStatements();
                         if (stmts.length > 0) {
                             const stmt = stmts[0];
-                            adjustNodeOffsets(stmt, activeDefinitionStartTagEnd);
+                            shiftAstOffsets(stmt, activeDefinitionStartTagEnd);
                             activeDefinition.statements.push(stmt);
                         }
                     }
@@ -451,40 +463,6 @@ function computeLineOffsets(text: string): number[] {
         if (text[i] === '\n') offsets.push(i + 1);
     }
     return offsets;
-}
-
-function adjustNodeOffsets(node: any, delta: number) {
-    if (!node) return;
-    if (typeof node.start === 'number') node.start += delta;
-    if (typeof node.end === 'number') node.end += delta;
-    
-    if (node.tokens && Array.isArray(node.tokens)) {
-        for (const t of node.tokens) {
-            t.Start += delta;
-            t.FullStart += delta;
-        }
-    }
-    
-    for (const key of Object.keys(node)) {
-        if (key === 'parent') continue;
-        const val = node[key];
-        if (Array.isArray(val)) {
-            for (const item of val) {
-                if (item && typeof item === 'object') {
-                    adjustNodeOffsets(item, delta);
-                }
-            }
-        } else if (val && typeof val === 'object') {
-            if (typeof val.kind !== 'undefined') {
-                adjustNodeOffsets(val, delta);
-            } else if (typeof val.Kind !== 'undefined' && typeof val.Start === 'number') {
-                val.Start += delta;
-                if (typeof val.FullStart === 'number') {
-                    val.FullStart += delta;
-                }
-            }
-        }
-    }
 }
 
 /**

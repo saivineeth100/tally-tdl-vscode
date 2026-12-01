@@ -9,6 +9,7 @@ import {
   CommentNode} from "../ast/ast";
 import { Token } from "../lexer/token";
 import { TokenKind } from "../lexer/tokenKind";
+import { shiftAstOffsets } from "../ast/offsetUtils";
 
 /**
  * The TDL Parser.
@@ -21,8 +22,8 @@ import { TokenKind } from "../lexer/tokenKind";
 export class Parser extends DefinitionsParser {
   private _oldSourceFile?: SourceFile;
 
-  constructor(text: string, oldSourceFile?: SourceFile, getFunctionArity?: (name: string) => number | null) {
-    super(text, getFunctionArity);
+  constructor(text: string, oldSourceFile?: SourceFile) {
+    super(text);
     this._oldSourceFile = oldSourceFile;
   }
 
@@ -174,7 +175,7 @@ export class Parser extends DefinitionsParser {
           // Chunk is identical! Reuse AST node and shift offsets
           let delta = chunkStartOffset - matchedOldDef.start;
           if (delta !== 0) {
-              this.applyOffsetDelta(matchedOldDef, delta);
+              shiftAstOffsets(matchedOldDef, delta);
           }
           sourceFile.definitions.push(matchedOldDef);
           
@@ -191,50 +192,64 @@ export class Parser extends DefinitionsParser {
             continue;
         }
 
-        const defNode = this.ParseDefinitionStatement();
-        if (defNode) {
-          sourceFile.definitions.push(defNode);
+        if (this.CurrentToken.Kind === TokenKind.OpenSquareBracketToken) {
+          const defNode = this.ParseDefinitionStatement();
+          if (defNode) {
+            sourceFile.definitions.push(defNode);
+          }
         } else {
-          // To avoid infinite loops, move to next token if it's an unrecognized top level token.
-          const token = this.CurrentToken;
-          this.addError(
-            `Unexpected top level token: ${token.Text}`,
-            token.Start,
-            token.Start + token.Length,
-            'TDL1002'
-          );
-          this.MoveToNextToken();
+          // Top-level construct outside any definition: detect stray attributes (TDL1006) vs unexpected token (TDL1002)
+          const firstToken = this.CurrentToken;
+          let hasColonOnLine = false;
+          let lineEnd = firstToken.Start + firstToken.Length;
+          let lookahead = 0;
+          while (this._currentTokenIndex + lookahead < this._tokensLength) {
+            const tok = this.peek(lookahead);
+            if (
+              tok.Kind === TokenKind.EndOfFileToken ||
+              tok.Kind === TokenKind.LineFeed ||
+              tok.Kind === TokenKind.CarriageReturn ||
+              tok.Kind === TokenKind.CarriageReturnLineFeed ||
+              tok.Kind === TokenKind.OpenSquareBracketToken ||
+              tok.Kind === TokenKind.LessThanToken
+            ) {
+              break;
+            }
+            if (lookahead > 0 && (this.HasNewLine(this.peek(lookahead - 1), true) || this.HasNewLine(tok, false))) {
+              break;
+            }
+            if (tok.Kind === TokenKind.ColonToken) {
+              hasColonOnLine = true;
+            }
+            lineEnd = tok.Start + tok.Length;
+            lookahead++;
+          }
+
+          if (hasColonOnLine) {
+            this.addError(
+              `Attribute '${firstToken.Text}' declared outside any definition`,
+              firstToken.Start,
+              lineEnd,
+              'TDL1006'
+            );
+          } else {
+            this.addError(
+              `Unexpected top level token: ${firstToken.Text}`,
+              firstToken.Start,
+              firstToken.Start + firstToken.Length,
+              'TDL1002'
+            );
+          }
+
+          // Advance past the consumed stray line
+          for (let i = 0; i < Math.max(1, lookahead); i++) {
+            if (!this.isAtEnd()) this.MoveToNextToken();
+          }
         }
       }
     }
     sourceFile.errors = this.errors;
     this.setParentReferences(sourceFile);
-  }
-
-  private applyOffsetDelta(node: Node, delta: number) {
-    if (!node) return;
-    if (node.start !== undefined) node.start += delta;
-    if (node.end !== undefined) node.end += delta;
-    
-    // Shift embedded tokens if any
-    if ((node as any).tokens) {
-       for (const t of (node as any).tokens) {
-           t.Start += delta;
-       }
-    }
-    if ((node as any).token) {
-       (node as any).token.Start += delta;
-    }
-    if ((node as any).openBracket) (node as any).openBracket.Start += delta;
-    if ((node as any).closeBracket) (node as any).closeBracket.Start += delta;
-    if ((node as any).colon) (node as any).colon.Start += delta;
-    if ((node as any).modifier) (node as any).modifier.Start += delta;
-
-    for (const child of this.getChildren(node)) {
-        if (child) {
-            this.applyOffsetDelta(child, delta);
-        }
-    }
   }
 
   private setParentReferences(node: Node, parent?: Node) {

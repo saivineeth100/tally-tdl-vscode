@@ -106,7 +106,7 @@ export class InMemoryFileAccess implements FileAccess {
         if (content === undefined) {
             throw new Error(`File not found: ${filePath}`);
         }
-        return content as any;
+        return content;
     }
 
     async readDirectory(dirPath: string): Promise<string[]> {

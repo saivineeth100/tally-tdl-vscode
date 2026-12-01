@@ -5,6 +5,7 @@ import { Diagnostic, DiagnosticSeverity } from 'vscode-languageserver';
 import { SourceFile } from '../core/ast/ast';
 import { Parser } from '../core/parser/parser';
 import { parseXmlToAst } from '../core/xml/xmlAdapter';
+import { bindSourceFileCalls } from '../semantics/functionCallBinder';
 import { normalizeUri } from '../utils/uri';
 import { logger } from '../logger';
 import { validateSourceFileForProjects } from '../validation';
@@ -87,9 +88,6 @@ export class DocumentLifecycleService {
         this.stateStore.deleteOpen(normUri);
 
         const owners = this.stateStore.projectRegistry.getOwningProjects(normUri, document.languageId);
-        for (const owner of owners) {
-            owner.scopeManager.projectScope.referenceIndex.clearFile(normUri);
-        }
 
         this.graphManager.invalidateCache();
 
@@ -100,6 +98,7 @@ export class DocumentLifecycleService {
         if (!stillActive) {
             // Standalone or no-tpj closed unreferenced file should no longer pollute active ProjectScopes
             for (const owner of owners) {
+                owner.scopeManager.projectScope.referenceIndex.clearFile(normUri);
                 if (owner.kind === 'standalone' || owner.kind === 'untitled') {
                     this.stateStore.projectRegistry.removeProject(owner.id);
                 } else {
@@ -145,7 +144,7 @@ export class DocumentLifecycleService {
         if (isXml) {
             sourceFile = parseXmlToAst(text, primaryScopeMgr);
         } else {
-            const parser = new Parser(text, oldSourceFile, primaryScopeMgr.getFunctionArity.bind(primaryScopeMgr));
+            const parser = new Parser(text, oldSourceFile);
             sourceFile = parser.parse();
         }
         const t1 = Date.now();
@@ -170,8 +169,11 @@ export class DocumentLifecycleService {
                 owner.scopeManager.projectScope.referenceIndex.clearFile(normUri);
                 owner.scopeManager.projectScope.referenceIndex.indexFile(normUri, sourceFile);
             }
+            bindSourceFileCalls(sourceFile, primaryScopeMgr);
         } else if (owners.length > 0 && (owners[0].kind === 'standalone' || owners[0].kind === 'untitled')) {
             owners[0].scopeManager.buildFileScope(normUri, sourceFile, !isActive);
+            owners[0].scopeManager.projectScope.referenceIndex.clearFile(normUri);
+            owners[0].scopeManager.projectScope.referenceIndex.indexFile(normUri, sourceFile);
         }
 
         const t2 = Date.now();

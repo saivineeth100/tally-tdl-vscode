@@ -1,7 +1,18 @@
+/**
+ * Tests for TDL modifier chains (`Add`, `Replace`, `Delete`, `Local`, `Option`, `Switch`, `Use`)
+ * across completion context detection, reference resolution, semantic tokens, and validation.
+ */
 import { describe, it, expect } from 'vitest';
+import { TextDocument } from 'vscode-languageserver-textdocument';
 import { Parser } from '../../core/parser/parser';
 import { detectCompletionContext } from '../../features/completion/contextAnalyzer';
 import { findDefinitionAtCursor } from '../../features/completion';
+import { findReferenceAtOffset } from '../../features/definition';
+import { buildFileScope } from '../../semantics/scopeManager/scopeBuilder';
+import { getSemanticTokens } from '../../features/semanticTokens/semanticTokens';
+import { testScopeManager } from '../../__tests__/test-setup';
+import { validateDefinitionAttributes } from '../../validation';
+import { DiagnosticRules } from '../../diagnostics';
 
 describe('Modifier Chains Context Detection', () => {
     it('should detect context for simple Add modifier', () => {
@@ -125,10 +136,6 @@ describe('Modifier Chains Context Detection', () => {
     });
 });
 
-import { findReferenceAtOffset } from '../../features/definition';
-import { ScopeManager } from '../../semantics/scopeManager';
-import { IScopeManager, buildFileScope } from '../../semantics/scopeManager/scopeBuilder';
-
 describe('Modifier Chains Reference Resolution', () => {
     it('should resolve deep target in Local chain', () => {
         const input = `[Form: MyForm]\n    Local : Form : SV Output Medium : Add : Part : Before : Top Part : MyPart`;
@@ -169,10 +176,6 @@ describe('Modifier Chains Reference Resolution', () => {
         expect(ref?.expectedType?.toLowerCase()).toBe('line');
     });
 });
-
-import { getSemanticTokens } from '../../features/semanticTokens/semanticTokens';
-import { SemanticTokenTypes } from 'vscode-languageserver';
-import { testScopeManager } from '../../__tests__/test-setup';
 
 describe('Modifier Chains Semantic Tokens', () => {
     it('should tokenize Local modifier keywords and targets', () => {
@@ -259,29 +262,27 @@ describe('Modifier Chains Semantic Tokens', () => {
     });
 });
 
-import { validateDefinitionAttributes } from '../../validation';
-import { DiagnosticRules } from '../../diagnostics';
-
 describe('Modifier Chains Validation', () => {
-    it('should not throw errors for valid Local modifier chain', () => {
+    it('should not report UnknownAttribute or TypeMismatch for valid Local modifier chain', () => {
         const tdl = `[Form: MyForm]
             Local : Form : SV Output Medium : Add : Part : Before : Top Part : MyPart
         `;
         const parser = new Parser(tdl);
         const sourceFile = parser.parse();
-        const docReal = require('vscode-languageserver-textdocument').TextDocument.create('uri', 'tdl', 1, tdl);
+        const docReal = TextDocument.create('uri', 'tdl', 1, tdl);
         const def = sourceFile.definitions[0];
         const diagnostics = validateDefinitionAttributes(def, docReal, testScopeManager!);
-        
-        const errors = diagnostics.filter(d => 
-            d.code === DiagnosticRules.DefinitionNotInScope.code || 
-            d.code === DiagnosticRules.MissingDefinition.code
+
+        const syntaxOrAttrErrors = diagnostics.filter(
+            d =>
+                d.code === DiagnosticRules.UnknownAttribute.code ||
+                d.code === DiagnosticRules.TypeMismatch.code ||
+                d.code === DiagnosticRules.InvalidKeyword.code
         );
-        // It might be a missing definition because we are in a test suite, but it shouldn't infinite loop.
-        expect(Array.isArray(errors)).toBe(true);
+        expect(syntaxOrAttrErrors).toHaveLength(0);
     });
 
-    it('should validate Option, Switch, and Use modifiers without infinite looping', () => {
+    it('should validate Option, Switch, and Use modifiers without UnknownAttribute or TypeMismatch', () => {
         const tdl = `[Form: MyForm]
             Option : MyOption : $$IsTrue
             Switch : MyCase : "Value" : $$IsTrue
@@ -289,11 +290,16 @@ describe('Modifier Chains Validation', () => {
         `;
         const parser = new Parser(tdl);
         const sourceFile = parser.parse();
-        const docReal = require('vscode-languageserver-textdocument').TextDocument.create('uri', 'tdl', 1, tdl);
+        const docReal = TextDocument.create('uri', 'tdl', 1, tdl);
         const def = sourceFile.definitions[0];
-        
+
         const diagnostics = validateDefinitionAttributes(def, docReal, testScopeManager!);
-        expect(Array.isArray(diagnostics)).toBe(true);
+        const attrErrors = diagnostics.filter(
+            d =>
+                d.code === DiagnosticRules.UnknownAttribute.code ||
+                d.code === DiagnosticRules.TypeMismatch.code
+        );
+        expect(attrErrors).toHaveLength(0);
     });
 
     it('should not validate parameters for delete and replace modifiers', () => {
@@ -304,7 +310,7 @@ describe('Modifier Chains Validation', () => {
         `;
         const parser = new Parser(tdl);
         const sourceFile = parser.parse();
-        const docReal = require('vscode-languageserver-textdocument').TextDocument.create('uri', 'tdl', 1, tdl);
+        const docReal = TextDocument.create('uri', 'tdl', 1, tdl);
         const def = sourceFile.definitions[0];
         
         const diagnostics = validateDefinitionAttributes(def, docReal, testScopeManager!);
@@ -322,20 +328,23 @@ describe('Modifier Chains Validation', () => {
         `;
         const parser = new Parser(tdlInvalid);
         const sourceFile = parser.parse();
-        const docReal = require('vscode-languageserver-textdocument').TextDocument.create('uri', 'tdl', 1, tdlInvalid);
+        const docReal = TextDocument.create('uri', 'tdl', 1, tdlInvalid);
         const def = sourceFile.definitions[0];
         
         const diagnostics = validateDefinitionAttributes(def, docReal, testScopeManager!);
         const invalidTypeErrors = diagnostics.filter(d => d.code === DiagnosticRules.InvalidKeyword.code);
         expect(invalidTypeErrors.length).toBe(1);
-        expect(invalidTypeErrors[0].message).toContain("Expected one of: Form, Part, Line, Field");
+        expect(invalidTypeErrors[0].message).toContain("Expected one of: Form, Part, Line, Field, Collection");
 
         const tdlValid = `[Form: MyForm]
             Local : Part : MyPart : Local : Line : MyLine : Local : Field : MyField : Set As : "Val"
+            Local : Collection : MyColl : Filter : MyFilter
+            Local : Key : MyKey : Title : "Action"
+            Local : Style : Default : Bold : No
         `;
         const parserValid = new Parser(tdlValid);
         const sourceFileValid = parserValid.parse();
-        const docRealValid = require('vscode-languageserver-textdocument').TextDocument.create('uri', 'tdl', 1, tdlValid);
+        const docRealValid = TextDocument.create('uri', 'tdl', 1, tdlValid);
         const defValid = sourceFileValid.definitions[0];
         
         const diagnosticsValid = validateDefinitionAttributes(defValid, docRealValid, testScopeManager!);
@@ -349,7 +358,7 @@ describe('Modifier Chains Validation', () => {
         `;
         const parser = new Parser(tdl);
         const sourceFile = parser.parse();
-        const docReal = require('vscode-languageserver-textdocument').TextDocument.create('uri', 'tdl', 1, tdl);
+        const docReal = TextDocument.create('uri', 'tdl', 1, tdl);
         const def = sourceFile.definitions[0];
         
         const diagnostics = validateDefinitionAttributes(def, docReal, testScopeManager!);
@@ -374,7 +383,7 @@ describe('Modifier Chains Validation', () => {
         const parserWithout = new Parser(tdlWithout);
         const sourceFileWithout = parserWithout.parse();
         buildFileScope(testScopeManager!, 'uri1', sourceFileWithout);
-        const docRealWithout = require('vscode-languageserver-textdocument').TextDocument.create('uri1', 'tdl', 1, tdlWithout);
+        const docRealWithout = TextDocument.create('uri1', 'tdl', 1, tdlWithout);
         const diagnosticsWithout = validateDefinitionAttributes(sourceFileWithout.definitions[0], docRealWithout, testScopeManager!);
         expect(diagnosticsWithout.length).toBe(0);
 
@@ -392,7 +401,7 @@ describe('Modifier Chains Validation', () => {
         const parserWith = new Parser(tdlWith);
         const sourceFileWith = parserWith.parse();
         buildFileScope(testScopeManager!, 'uri2', sourceFileWith);
-        const docRealWith = require('vscode-languageserver-textdocument').TextDocument.create('uri2', 'tdl', 1, tdlWith);
+        const docRealWith = TextDocument.create('uri2', 'tdl', 1, tdlWith);
         const diagnosticsWith = validateDefinitionAttributes(sourceFileWith.definitions[0], docRealWith, testScopeManager!);
         expect(diagnosticsWith.length).toBe(0);
     });
@@ -408,7 +417,7 @@ describe('Modifier Chains Validation', () => {
         const parserWithout = new Parser(tdlWithout);
         const sourceFileWithout = parserWithout.parse();
         buildFileScope(testScopeManager!, 'uri_without', sourceFileWithout);
-        const docRealWithout = require('vscode-languageserver-textdocument').TextDocument.create('uri_without', 'tdl', 1, tdlWithout);
+        const docRealWithout = TextDocument.create('uri_without', 'tdl', 1, tdlWithout);
         const diagnosticsWithout = validateDefinitionAttributes(sourceFileWithout.definitions[0], docRealWithout, testScopeManager!);
         expect(diagnosticsWithout.length).toBe(0);
 
@@ -423,7 +432,7 @@ describe('Modifier Chains Validation', () => {
         const parserWith = new Parser(tdlWith);
         const sourceFileWith = parserWith.parse();
         buildFileScope(testScopeManager!, 'uri_with', sourceFileWith);
-        const docRealWith = require('vscode-languageserver-textdocument').TextDocument.create('uri_with', 'tdl', 1, tdlWith);
+        const docRealWith = TextDocument.create('uri_with', 'tdl', 1, tdlWith);
         const diagnosticsWith = validateDefinitionAttributes(sourceFileWith.definitions[0], docRealWith, testScopeManager!);
         expect(diagnosticsWith.length).toBe(0);
     });
@@ -446,7 +455,7 @@ describe('Modifier Chains Validation', () => {
         const parser = new Parser(tdl);
         const sourceFile = parser.parse();
         buildFileScope(testScopeManager!, 'uri_delete_val', sourceFile);
-        const doc = require('vscode-languageserver-textdocument').TextDocument.create('uri_delete_val', 'tdl', 1, tdl);
+        const doc = TextDocument.create('uri_delete_val', 'tdl', 1, tdl);
         const diagnostics = validateDefinitionAttributes(sourceFile.definitions[0], doc, testScopeManager!);
         expect(diagnostics).toEqual([]);
     });

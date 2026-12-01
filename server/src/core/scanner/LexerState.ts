@@ -39,7 +39,40 @@ export class LexerState {
      * @returns A single character string, or an empty string if at EOF.
      */
     public Peek(): string {
-        return this._pos < this._endOfFilePos ? this._contents.substring(this._pos, this._pos + 1) : "";
+        return this._pos < this._endOfFilePos ? this._contents[this._pos] : "";
+    }
+
+    /**
+     * Retrieves the numeric UTF-16 code unit at `_pos + offset`, or NaN if out of bounds.
+     */
+    public PeekCharCode(offset: number = 0): number {
+        const idx = this._pos + offset;
+        return idx < this._endOfFilePos ? this._contents.charCodeAt(idx) : Number.NaN;
+    }
+
+    /**
+     * Checks whether a `+` character ending at `afterPlusPos` acts as a line continuation
+     * (followed only by horizontal whitespace, optional `/* ... *\/` or `; ...` comments, and a line break or EOF).
+     */
+    public IsLineContinuationAfterPlus(afterPlusPos: number): boolean {
+        let p = afterPlusPos;
+        while (p < this._endOfFilePos) {
+            const ch = this._contents[p];
+            if (ch === ' ' || ch === '\t') {
+                p++;
+            } else if (ch === '\n' || ch === '\r' || ch === ';') {
+                return true;
+            } else if (ch === '/' && p + 1 < this._endOfFilePos && this._contents[p + 1] === '*') {
+                const closeIdx = this._contents.indexOf('*/', p + 2);
+                if (closeIdx === -1) {
+                    return true;
+                }
+                p = closeIdx + 2;
+            } else {
+                return false;
+            }
+        }
+        return true;
     }
 
     /**
@@ -72,10 +105,12 @@ export class LexerState {
      * @param char The character to check.
      */
     public IsNonDigitChar(char: string): boolean {
+        if (char.length === 0) return false;
+        const code = char.charCodeAt(0);
         return (
-            (char >= "a" && char <= "z") ||
-            (char >= "A" && char <= "Z") ||
-            (char === "_")
+            (code >= CharacterCodes.a && code <= CharacterCodes.z) ||
+            (code >= CharacterCodes.A && code <= CharacterCodes.Z) ||
+            code === CharacterCodes.Underscore
         );
     }
 
@@ -84,7 +119,9 @@ export class LexerState {
      * @param char The character to check.
      */
     public IsDigitChar(char: string): boolean {
-        return (char >= "0" && char <= "9");
+        if (char.length === 0) return false;
+        const code = char.charCodeAt(0);
+        return code >= CharacterCodes._0 && code <= CharacterCodes._9;
     }
 
     /**

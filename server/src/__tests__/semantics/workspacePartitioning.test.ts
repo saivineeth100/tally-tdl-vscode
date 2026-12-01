@@ -29,7 +29,7 @@ describe('Workspace Partitioning and isUriActive Propagation', () => {
             child2Formula: 2
         `);
         
-        (harness.client as any).workspaceFolders = [{ uri: 'file:///d:/project', name: 'project' }];
+        harness.client.workspaceFolders = [{ uri: 'file:///d:/project', name: 'project' }];
         
         await harness.runtime.services.workspaceScanner.indexFile(URI.parse(rootUri).fsPath, new Set(), true, false, false);
         await harness.runtime.services.workspaceScanner.indexFile(URI.parse(child1Uri).fsPath, new Set(), true, false, false);
@@ -76,7 +76,7 @@ describe('Workspace Partitioning and isUriActive Propagation', () => {
             [Variable: Var1]
         `);
         
-        (harness.client as any).workspaceFolders = [{ uri: 'file:///d:/project2', name: 'project2' }];
+        harness.client.workspaceFolders = [{ uri: 'file:///d:/project2', name: 'project2' }];
         harness.runtime.services.documentStateStore.projectRegistry.setWorkspaceFolders(['d:/project2']);
         
         // Directly index files (simulating a workspace scan)

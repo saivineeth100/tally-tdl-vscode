@@ -172,7 +172,12 @@ export class CompletionService {
 
             case 'attribute':
                 if (currentDef && currentDef.type) {
-                    items.push(...provideAttributeCompletions(scopeManager, currentDef.type.text, context.partial, isXml, context.hasTrailingColon));
+                    const attrItems = provideAttributeCompletions(scopeManager, currentDef.type.text, context.partial, isXml, context.hasTrailingColon);
+                    if (attrItems.length > 0) {
+                        items.push(...attrItems);
+                    } else if (isXml && context.tagPath && context.tagPath.length > 0) {
+                        items.push(...provideXmlSchemaAttributeCompletions(scopeManager, context.tagPath, context.partial));
+                    }
                 }
                 break;
 

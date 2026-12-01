@@ -1,7 +1,9 @@
+/**
+ * Tests for project vs. non-included workspace completion scope isolation.
+ */
 import { describe, it, expect } from 'vitest';
 import { DocumentStateStore } from '../../../services/documentStateStore';
-import { SymbolKind } from 'tally-tdl-shared';
-import { ScopeKind } from '../../../semantics/scopeManager/types';
+import { Parser } from '../../../core/parser/parser';
 
 describe('Autocomplete & Scope Isolation', () => {
     it('should resolve definitions strictly from active project + global scope without workspaceIndex fallback', () => {
@@ -14,25 +16,13 @@ describe('Autocomplete & Scope Isolation', () => {
         );
         const nonIncMgr = docManager.projectRegistry.getNonIncludedScopeManager('file:///d:/workspace');
 
-        // Populate Project A active symbol
-        projA.scopeManager.scopeIndex.set('report', new Map([
-            ['activereport', [
-                {
-                    kind: ScopeKind.Definition,
-                    definition: { name: 'ActiveReport', kind: SymbolKind.Report, uri: 'file:///d:/workspace/a.tdl', start: 0, end: 10 }
-                } as any
-            ]]
-        ]));
+        // Populate Project A active symbol via real AST parsing and buildFileScope
+        const activeSf = new Parser('[Report: ActiveReport]').parse();
+        projA.scopeManager.buildFileScope('file:///d:/workspace/a.tdl', activeSf);
 
-        // Populate non-included symbol in same workspace folder
-        nonIncMgr.scopeIndex.set('report', new Map([
-            ['looseReport'.toLowerCase(), [
-                {
-                    kind: ScopeKind.Definition,
-                    definition: { name: 'LooseReport', kind: SymbolKind.Report, uri: 'file:///d:/workspace/loose.tdl', start: 0, end: 10 }
-                } as any
-            ]]
-        ]));
+        // Populate non-included symbol in same workspace folder via real AST parsing
+        const looseSf = new Parser('[Report: LooseReport]').parse();
+        nonIncMgr.buildFileScope('file:///d:/workspace/loose.tdl', looseSf);
 
         // Active project lookups never include non-included files
         const activeDefs = projA.scopeManager.getGlobalDefinitionsByType('Report', true);
@@ -40,7 +30,10 @@ describe('Autocomplete & Scope Isolation', () => {
         expect(activeDefs.map(d => d.name)).not.toContain('LooseReport');
 
         // Auto-include candidate lookup surfaces LooseReport with relative path
-        const candidates = docManager.projectRegistry.getNonIncludedCompletionCandidates('file:///d:/workspace/a.tdl', 'Report');
+        const candidates = docManager.projectRegistry.getNonIncludedCompletionCandidates(
+            'file:///d:/workspace/a.tdl',
+            'Report'
+        );
         expect(candidates.some(c => c.name === 'LooseReport' && c.relativePath === 'loose.tdl')).toBe(true);
     });
 });

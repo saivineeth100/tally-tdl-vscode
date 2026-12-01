@@ -1,28 +1,30 @@
-import { describe, it, expect } from 'vitest';
+/**
+ * Tests for reference resolution (Go-to-Definition) in TDL XML documents.
+ * Uses properly normalized lowercase metadata keys and verifies exact offsets.
+ */
+import { describe, it, expect, beforeEach } from 'vitest';
 import { findReferenceAtOffset } from '../../../features/definition';
 import { parseXmlToAst } from '../../../core/xml/xmlAdapter';
 import { ScopeManager } from '../../../semantics/scopeManager';
-// Mock Metadata
-const mockScopeManager = new ScopeManager();
-
-// Add 'use' attribute to REPORT
-const reportAttrs = new Map<string, any>();
-reportAttrs.set('use', {
-    name: 'Use',
-    parameters: [{ RefersTo: 'Report' }]
-});
-mockScopeManager.globalScope.attributes.set('REPORT', reportAttrs);
-
-// Add 'parts' attribute to FORM
-const formAttrs = new Map<string, any>();
-formAttrs.set('parts', {
-    name: 'Parts',
-    parameters: [{ IsList: true, RefersTo: 'Part' }]
-});
-mockScopeManager.globalScope.attributes.set('FORM', formAttrs);
+import { AttributeSymbol } from 'tally-tdl-shared';
+import { createAttributeSymbol } from '../../harness/testHelpers';
 
 describe('XML Definition Tests', () => {
-    it('Finds definition reference for attribute values in XML', () => {
+    let scopeManager: ScopeManager;
+
+    beforeEach(() => {
+        scopeManager = new ScopeManager();
+
+        const reportAttrs = new Map<string, AttributeSymbol>();
+        reportAttrs.set('use', createAttributeSymbol('Use', [{ RefersTo: 'Report' }]));
+        scopeManager.globalScope.attributes.set('report', reportAttrs);
+
+        const formAttrs = new Map<string, AttributeSymbol>();
+        formAttrs.set('parts', createAttributeSymbol('Parts', [{ IsList: true, RefersTo: 'Part' }]));
+        scopeManager.globalScope.attributes.set('form', formAttrs);
+    });
+
+    it('finds definition reference for attribute values in XML with exact offsets', () => {
         const xmlContent = `
 <TDL>
   <TDLMESSAGE>
@@ -31,17 +33,20 @@ describe('XML Definition Tests', () => {
     </REPORT>
   </TDLMESSAGE>
 </TDL>`;
-        
+
         const sourceFile = parseXmlToAst(xmlContent);
-        const offset = xmlContent.indexOf('MyOtherReport') + 2; // inside <USE> tag
-        
-        const ref = findReferenceAtOffset(sourceFile, offset, xmlContent, mockScopeManager);
+        const startIdx = xmlContent.indexOf('MyOtherReport');
+        const offset = startIdx + 2;
+
+        const ref = findReferenceAtOffset(sourceFile, offset, xmlContent, scopeManager);
         expect(ref).toBeDefined();
         expect(ref?.name).toBe('MyOtherReport');
-        expect(ref?.expectedType).toBe('REPORT');
+        expect(ref?.expectedType).toBe('Report');
+        expect(ref?.start).toBe(startIdx);
+        expect(ref?.end).toBe(startIdx + 'MyOtherReport'.length);
     });
 
-    it('Finds definition reference for list item in XML', () => {
+    it('finds definition reference for list item in XML with exact offsets', () => {
         const xmlContent = `
 <TDL>
   <TDLMESSAGE>
@@ -50,17 +55,20 @@ describe('XML Definition Tests', () => {
     </FORM>
   </TDLMESSAGE>
 </TDL>`;
-        
+
         const sourceFile = parseXmlToAst(xmlContent);
-        const offset = xmlContent.indexOf('Part2') + 2; // inside "Part2"
-        
-        const ref = findReferenceAtOffset(sourceFile, offset, xmlContent, mockScopeManager);
+        const startIdx = xmlContent.indexOf('Part2');
+        const offset = startIdx + 2;
+
+        const ref = findReferenceAtOffset(sourceFile, offset, xmlContent, scopeManager);
         expect(ref).toBeDefined();
         expect(ref?.name).toBe('Part2');
         expect(ref?.expectedType).toBe('Part');
+        expect(ref?.start).toBe(startIdx);
+        expect(ref?.end).toBe(startIdx + 'Part2'.length);
     });
 
-    it('Fails gracefully if cursor is outside attribute value', () => {
+    it('returns undefined when cursor is outside attribute value', () => {
         const xmlContent = `
 <TDL>
   <TDLMESSAGE>
@@ -69,11 +77,11 @@ describe('XML Definition Tests', () => {
     </REPORT>
   </TDLMESSAGE>
 </TDL>`;
-        
+
         const sourceFile = parseXmlToAst(xmlContent);
-        const offset = xmlContent.indexOf('<USE>'); // cursor before attribute value
-        
-        const ref = findReferenceAtOffset(sourceFile, offset, xmlContent, mockScopeManager);
+        const offset = xmlContent.indexOf('<USE>');
+
+        const ref = findReferenceAtOffset(sourceFile, offset, xmlContent, scopeManager);
         expect(ref).toBeUndefined();
     });
 });

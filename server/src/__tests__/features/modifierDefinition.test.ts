@@ -6,6 +6,7 @@ import { createTestScopeManager } from '../../__tests__/test-setup';
 import { ScopeKind } from '../../semantics/scopeManager/types';
 import { SymbolKind } from 'tally-tdl-shared';
 import { resolveVariable } from '../../semantics/scopeManager/scopeResolver';
+import { createDefinitionSymbol } from '../harness/testHelpers';
 
 describe('Definition Service - Modifier References', () => {
     /**
@@ -110,7 +111,7 @@ describe('Definition Service - Modifier References', () => {
             expect(ref?.expectedType).toBe('Report');
         });
 
-        it('should detect reference on [!Type: Name] delete modifier', () => {
+        it('should detect reference on [!Type: Name] optional modifier', () => {
             const tdl = `[Field: MyField]
 [!Field: MyField]`;
             const parser = new Parser(tdl);
@@ -124,7 +125,7 @@ describe('Definition Service - Modifier References', () => {
             expect(ref?.expectedType).toBe('Field');
         });
 
-        it('should detect reference on [*Type: Name] optional modifier', () => {
+        it('should detect reference on [*Type: Name] re-initialize modifier', () => {
             const tdl = `[Form: BaseForm]
 [*Form: BaseForm]`;
             const parser = new Parser(tdl);
@@ -290,7 +291,10 @@ describe('Definition Service - Modifier References', () => {
             const manager = createTestScopeManager();
             
             // Mock metadata for default definition 'Daybook'
-            manager.globalScope.definitions.set('report', new Map([['daybook', { name: 'daybook', kind: 0, uri: '', start: 0, end: 0, definitionType: 'report' } as any]]));
+            manager.globalScope.definitions.set(
+                'report',
+                new Map([['daybook', createDefinitionSymbol('daybook', 'report', SymbolKind.Report)]])
+            );
 
             // User modifies the default definition
             const parser = new Parser(`[#Report: Daybook]\n Variable: MyVar`);

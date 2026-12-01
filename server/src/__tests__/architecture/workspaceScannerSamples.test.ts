@@ -16,7 +16,7 @@ describe.runIf(hasSamples)('WorkspaceScanner - Real Samples Folder', () => {
         // Instantiate the test harness but inject a real file system adapter
         // so the scanner can read the actual sample files from disk.
         const harness = new ServerTestHarness({
-            files: new NodeFileAccess() as any
+            files: new NodeFileAccess()
         });
 
         const rootUri = URI.file(SAMPLES_DIR).toString();
@@ -71,7 +71,7 @@ describe.runIf(hasSamples)('WorkspaceScanner - Real Samples Folder', () => {
 
     it('should correctly migrate an already-opened sample file into the project graph', async () => {
         const harness = new ServerTestHarness({
-            files: new NodeFileAccess() as any
+            files: new NodeFileAccess()
         });
 
         const rootUri = URI.file(SAMPLES_DIR).toString();
@@ -163,12 +163,16 @@ describe.runIf(hasSamples)('WorkspaceScanner - Real Samples Folder', () => {
         // It should resolve to the definition in Whats New TallyPrime.txt
         const resolvedLocation = Array.isArray(result) ? result[0] : result;
         expect(resolvedLocation).toBeDefined();
-        const locUri = (resolvedLocation as any).uri || (resolvedLocation as any).targetUri;
-        const locRange = (resolvedLocation as any).range || (resolvedLocation as any).targetRange;
+        const locUri = resolvedLocation && 'targetUri' in resolvedLocation
+            ? resolvedLocation.targetUri
+            : resolvedLocation?.uri;
+        const locRange = resolvedLocation && 'targetRange' in resolvedLocation
+            ? resolvedLocation.targetRange
+            : resolvedLocation?.range;
         expect(decodeURIComponent(locUri?.toLowerCase() || '')).toContain('whats new tallyprime.txt');
-        
+
         // The start line in Whats New TallyPrime.txt should be line 5 (0-indexed line 4)
-        expect(locRange.start.line).toBe(4);
+        expect(locRange?.start.line).toBe(4);
         harness.dispose();
     }, 120000); // Allow up to 2 minutes for this extensive scan
 });

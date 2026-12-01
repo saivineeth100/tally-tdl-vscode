@@ -37,6 +37,9 @@ export enum TokenKind {
     DotToken = 212,
     OpenParenToken = 213,
     CloseParenToken = 214,
+    BackSlashToken = 215,
+    AmpersandToken = 216,
+    TildeToken = 217,
 
 
     MinusToken = 300,
@@ -65,6 +68,16 @@ export enum TokenKind {
     InToken = 503,
     NullToken = 504,
     BetweenToken = 505,
+    EqualToken = 506,
+    EqualsKeywordToken = 507,
+    LessToken = 508,
+    LesserToken = 509,
+    GreaterToken = 513,
+    MoreToken = 514,
+    ThanToken = 515,
+    IfToken = 520,
+    ThenToken = 521,
+    ElseToken = 522,
 
     ContainsToken = 550,
     ContainingToken = 551,
@@ -73,6 +86,10 @@ export enum TokenKind {
     EndingToken = 554,
     EndingWithToken = 555,
     LikeToken = 556,
+    BeginningToken = 557,
+    BeginsToken = 558,
+    WithToken = 559,
+    BeginningWithToken = 560,
 
 
 

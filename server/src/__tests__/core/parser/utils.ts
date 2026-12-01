@@ -1,19 +1,17 @@
-export function cleanAST(node: any): any {
+/**
+ * Strips circular `parent` links from AST nodes before snapshot serialization.
+ */
+export function cleanAST(node: unknown): unknown {
     if (Array.isArray(node)) {
         return node.map(cleanAST);
     }
     if (node !== null && typeof node === 'object') {
-        const copy: any = {};
-        for (const key in node) {
-            // Remove parent to avoid circular references
-            // Optional: remove start/end if you don't want positional data in snapshots,
-            // but usually start/end are good for verifying boundaries.
+        const copy: Record<string, unknown> = {};
+        for (const [key, value] of Object.entries(node)) {
             if (key === 'parent') continue;
-            
-            copy[key] = cleanAST(node[key]);
+            copy[key] = cleanAST(value);
         }
         return copy;
     }
     return node;
 }
-

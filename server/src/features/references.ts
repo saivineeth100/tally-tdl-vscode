@@ -14,6 +14,10 @@ import { ScopeManager } from '../semantics/scopeManager';
 import { DocumentLoader } from '../services/documentLoader';
 import { IncludeGraphManager } from '../services/includeGraphManager';
 
+export interface TdlReferenceLocation extends Location {
+    isModifier?: boolean;
+}
+
 export async function findReferences(
     stateStore: DocumentStateStore,
     docs: DocumentRepository,
@@ -23,8 +27,8 @@ export async function findReferences(
     offset: number,
     includeDeclaration: boolean = true,
     scopeUri?: string
-): Promise<Location[]> {
-    const locations: Location[] = [];
+): Promise<TdlReferenceLocation[]> {
+    const locations: TdlReferenceLocation[] = [];
     const normUri = normalizeUri(uri);
     const sourceDoc = docs.get(uri);
     const sourceDocState = stateStore.get(normUri);
@@ -193,7 +197,7 @@ export async function findReferences(
                                 end: positionAt(matchRefInfo.end, docState.sourceFile.lineOffsets)
                             },
                             isModifier: matchRefInfo.isModifier === true
-                        } as any);
+                        });
                     }
                 }
             }
@@ -207,7 +211,7 @@ export async function findReferences(
 
 
 
-function filterDuplicateLocations(locations: Location[]): Location[] {
+function filterDuplicateLocations(locations: TdlReferenceLocation[]): TdlReferenceLocation[] {
     const seen = new Set<string>();
     return locations.filter(loc => {
         const key = `${loc.uri}:${loc.range.start.line}:${loc.range.start.character}-${loc.range.end.line}:${loc.range.end.character}`;

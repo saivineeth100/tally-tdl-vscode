@@ -1,14 +1,19 @@
+/**
+ * Lexer integration tests against TallyPrime Developer sample files when installed locally.
+ */
 import { describe, expect, test } from 'vitest';
 import { Lexer } from '../../../core/lexer/lexer';
 import { TokenKind } from '../../../core/lexer/tokenKind';
 import * as fs from 'fs';
 import * as path from 'path';
 
-const samplesDir = path.resolve(
-    process.env.TDL_SAMPLES_DIR 
-        ? path.join(process.env.TDL_SAMPLES_DIR, 'Symbols & Prefixes')
-        : 'c:/Program Files/TallyPrimeDeveloper_6/Samples/Symbols & Prefixes'
-);
+const candidateDirs = [
+    process.env.TDL_SAMPLES_DIR ? path.join(process.env.TDL_SAMPLES_DIR, 'Symbols & Prefixes') : undefined,
+    'c:/Program Files/TallyPrimeDeveloper_7/Samples/Symbols & Prefixes',
+    'c:/Program Files/TallyPrimeDeveloper_6/Samples/Symbols & Prefixes',
+].filter((dir): dir is string => Boolean(dir));
+
+const samplesDir = path.resolve(candidateDirs.find((dir) => fs.existsSync(dir)) ?? candidateDirs[0]);
 const hasSamples = fs.existsSync(samplesDir);
 
 describe.skipIf(!hasSamples)('Lexer Samples Verification', () => {

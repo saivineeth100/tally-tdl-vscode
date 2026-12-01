@@ -1,101 +1,165 @@
+/**
+ * Tests for function arity, action arity, and getArityBounds parameter calculations.
+ */
 import { describe, it, expect } from 'vitest';
+import { Diagnostic } from 'vscode-languageserver';
+import { TextDocument } from 'vscode-languageserver-textdocument';
 import { getArityBounds, validateFunctionArity, validateActionArity } from '../../validation/arityValidation';
 import { ScopeManager } from '../../semantics/scopeManager';
-import { FunctionCallNode, StatementNode, IdentifierNode, SyntaxKind } from '../../core/ast/ast';
+import { FunctionCallNode, StatementNode, IdentifierNode, LiteralNode, ExpressionNode } from '../../core/ast/ast';
+import { Token } from '../../core/lexer/token';
+import { TokenKind } from '../../core/lexer/tokenKind';
+import { createActionSymbol, createFunctionSymbol, createParameter } from '../harness/testHelpers';
 
-function createMockDoc() {
-    return {
-        uri: 'file:///test.tdl',
-        positionAt: (offset: number) => ({ line: 0, character: offset }),
-        getText: () => '',
-        lineCount: 1,
-        version: 1
-    } as any;
+function createTestDoc(content: string = ' '.repeat(40)): TextDocument {
+    return TextDocument.create('file:///test.tdl', 'tdl', 1, content);
+}
+
+function makeToken(kind: TokenKind, text: string, start: number = 0): Token {
+    const token = new Token(kind, start, start, text.length);
+    token.Text = text;
+    return token;
+}
+
+function makeIdentifier(text: string, start: number = 0): IdentifierNode {
+    return new IdentifierNode([makeToken(TokenKind.IdentifierToken, text, start)], text);
+}
+
+function makeFunctionCall(name: string, args: ExpressionNode[], end: number = 20): FunctionCallNode {
+    const node = new FunctionCallNode(0, end, makeIdentifier(name, 0));
+    node.arguments = args;
+    return node;
 }
 
 describe('Function arity validation', () => {
     it('reports too few args for function', () => {
-                const scopeManager = new ScopeManager();
-        scopeManager.getScopeAt = () => scopeManager.globalScope as any;
-        scopeManager.globalScope.functions.set('myfunc', {
-            name: 'myfunc',
-            parameters: [
-                { ParameterType: 'P1', IsMandatory: true } as any,
-                { ParameterType: 'P2', IsMandatory: true } as any
-            ]
-        } as any);
+        const scopeManager = new ScopeManager();
+        scopeManager.globalScope.functions.set(
+            'myfunc',
+            createFunctionSymbol('MyFunc', [
+                { ParameterType: 'P1', IsMandatory: true },
+                { ParameterType: 'P2', IsMandatory: true }
+            ])
+        );
 
-        const doc = createMockDoc();
-        const diagnostics: any[] = [];
-        const funcNode: FunctionCallNode = {
-            kind: SyntaxKind.FunctionCall,
-            start: 0, end: 10,
-            functionName: { text: '$$MyFunc', start: 0, end: 8 } as any,
-            arguments: [{ kind: SyntaxKind.Identifier } as any] // 1 argument
-        };
+        const doc = createTestDoc();
+        const diagnostics: Diagnostic[] = [];
+        const funcNode = makeFunctionCall('$$MyFunc', [makeIdentifier('Arg1', 9)], 15);
 
         validateFunctionArity(funcNode, doc, scopeManager, diagnostics);
-        
-        expect(diagnostics.length).toBe(1);
-        expect(diagnostics[0].code).toBe('TDL021'); // MissingParameters
+
+        expect(diagnostics).toHaveLength(1);
+        expect(diagnostics[0].code).toBe('TDL021');
     });
 
+    it('reports too many args (TDL020) for fixed-arity function', () => {
+        const scopeManager = new ScopeManager();
+        scopeManager.globalScope.functions.set(
+            'myfunc',
+            createFunctionSymbol('MyFunc', [
+                { ParameterType: 'P1', IsMandatory: true },
+                { ParameterType: 'P2', IsMandatory: false }
+            ])
+        );
+
+        const doc = createTestDoc();
+        const diagnostics: Diagnostic[] = [];
+        const funcNode = makeFunctionCall(
+            '$$MyFunc',
+            [makeIdentifier('A', 9), makeIdentifier('B', 11), makeIdentifier('C', 13)],
+            15
+        );
+
+        validateFunctionArity(funcNode, doc, scopeManager, diagnostics);
+
+        expect(diagnostics).toHaveLength(1);
+        expect(diagnostics[0].code).toBe('TDL020');
+    });
+
+    it('reports too many args (TDL020) for zero-arg function', () => {
+        const scopeManager = new ScopeManager();
+        scopeManager.globalScope.functions.set('lastresult', createFunctionSymbol('LastResult', []));
+
+        const doc = createTestDoc();
+        const diagnostics: Diagnostic[] = [];
+        const funcNode = makeFunctionCall('$$LastResult', [makeIdentifier('Extra', 13)], 18);
+
+        validateFunctionArity(funcNode, doc, scopeManager, diagnostics);
+
+        expect(diagnostics).toHaveLength(1);
+        expect(diagnostics[0].code).toBe('TDL020');
+    });
+
+    it('allows unlimited args for IsVariableArgument function', () => {
+        const scopeManager = new ScopeManager();
+        scopeManager.globalScope.functions.set(
+            'sprintf',
+            createFunctionSymbol('Sprintf', [
+                { ParameterType: 'Format', IsMandatory: true, IsVariableArgument: false },
+                { ParameterType: 'Args', IsMandatory: false, IsVariableArgument: true }
+            ])
+        );
+
+        const doc = createTestDoc();
+        const diagnostics: Diagnostic[] = [];
+        const formatLit = new LiteralNode(makeToken(TokenKind.StringLiteralToken, '"%s"', 10));
+        const funcNode = makeFunctionCall(
+            '$$Sprintf',
+            [formatLit, makeIdentifier('A', 15), makeIdentifier('B', 18), makeIdentifier('C', 21)],
+            25
+        );
+
+        validateFunctionArity(funcNode, doc, scopeManager, diagnostics);
+
+        expect(diagnostics).toHaveLength(0);
+    });
 });
 
 describe('Action arity validation', () => {
     it('reports missing mandatory args for action', () => {
-                const scopeManager = new ScopeManager();
-        scopeManager.globalScope.actions.set('myaction', {
-            name: 'MyAction',
-            parameters: [
-                { ParameterType: 'P1', IsMandatory: true } as any
-            ]
-        } as any);
+        const scopeManager = new ScopeManager();
+        scopeManager.globalScope.actions.set(
+            'myaction',
+            createActionSymbol('MyAction', [{ ParameterType: 'P1', IsMandatory: true }])
+        );
 
-        const doc = createMockDoc();
-        const diagnostics: any[] = [];
-        const stmtNode: StatementNode = {
-            kind: SyntaxKind.Statement,
-            start: 0, end: 10,
-            action: { text: 'MyAction', start: 0, end: 8 } as any,
-            args: [], // 0 arguments
-            label: undefined
-        } as any;
+        const doc = createTestDoc();
+        const diagnostics: Diagnostic[] = [];
+        const stmtNode = new StatementNode(undefined, makeIdentifier('MyAction', 0), []);
 
         validateActionArity(stmtNode, doc, scopeManager, diagnostics);
-        
-        expect(diagnostics.length).toBe(1);
-        expect(diagnostics[0].code).toBe('TDL021'); // MissingParameters
+
+        expect(diagnostics).toHaveLength(1);
+        expect(diagnostics[0].code).toBe('TDL021');
     });
 });
 
 describe('getArityBounds', () => {
     it('returns min=0 max=0 for empty params', () => {
-        const bounds = getArityBounds([]);
-        expect(bounds).toEqual({ min: 0, max: 0 });
+        expect(getArityBounds([])).toEqual({ min: 0, max: 0 });
     });
 
     it('returns min=2 for params [mandatory, mandatory, optional]', () => {
         const bounds = getArityBounds([
-            { ParameterType: 'A', IsMandatory: true } as any,
-            { ParameterType: 'B', IsMandatory: true } as any,
-            { ParameterType: 'C', IsMandatory: false } as any
+            createParameter({ ParameterType: 'A', IsMandatory: true }),
+            createParameter({ ParameterType: 'B', IsMandatory: true }),
+            createParameter({ ParameterType: 'C', IsMandatory: false })
         ]);
         expect(bounds).toEqual({ min: 2, max: 3 });
     });
 
-    it('returns max=null for params with IsList', () => {
+    it('returns bounded colon max for params with IsList (comma-list in one colon slot)', () => {
         const bounds = getArityBounds([
-            { ParameterType: 'A', IsMandatory: true } as any,
-            { ParameterType: 'B', IsList: true } as any
+            createParameter({ ParameterType: 'A', IsMandatory: true }),
+            createParameter({ ParameterType: 'B', IsList: true })
         ]);
-        expect(bounds).toEqual({ min: 1, max: null });
+        expect(bounds).toEqual({ min: 1, max: 2 });
     });
 
     it('returns max=null for params with IsVariableArgument', () => {
         const bounds = getArityBounds([
-            { ParameterType: 'A', IsMandatory: true } as any,
-            { ParameterType: 'B', IsVariableArgument: true } as any
+            createParameter({ ParameterType: 'A', IsMandatory: true }),
+            createParameter({ ParameterType: 'B', IsVariableArgument: true })
         ]);
         expect(bounds).toEqual({ min: 1, max: null });
     });

@@ -231,16 +231,6 @@ export class ScopeManager implements IScopeManager, IScopeResolverState {
         return this.globalScope.interchangeableAttributesMap?.get(normalizedAttributeName);
     }
 
-    public getFunctionArity(name: string): number | null {
-        const func = this.resolveFunction(name, this.projectScope);
-        if (!func || !func.parameters) return null;
-        let hasVarArgs = false;
-        for (const p of func.parameters) {
-            if (p.IsList || p.IsVariableArgument) hasVarArgs = true;
-        }
-        return hasVarArgs ? null : func.parameters.length;
-    }
-
     initializeGlobalScope(): void {
         // Handled by GlobalScopeStore / metadataLoader
     }
@@ -951,21 +941,35 @@ export class ScopeManager implements IScopeManager, IScopeResolverState {
         );
     }
 
+    private static readonly EMPTY_MODIFIERS: ModifierContribution[] = [];
+
     public getModifierContributions(defId: string): ModifierContribution[] {
         const normId = this.normalizeScopeId(defId);
+        const isReinit = this.reinitializedDefinitions.has(normId);
+        const baseMods = isReinit ? undefined : this.globalStore.baseModifierContributions.get(normId);
+        const projMods = this.modifierContributions.get(normId);
+        const layers = this.getAllExternalLayers();
+
+        // Zero-allocation fast paths
+        if (layers.length === 0) {
+            if (!projMods || projMods.length === 0) {
+                return baseMods && baseMods.length > 0 ? baseMods : ScopeManager.EMPTY_MODIFIERS;
+            }
+            if (!baseMods || baseMods.length === 0) {
+                return projMods;
+            }
+        }
+
         const results: ModifierContribution[] = [];
+        if (baseMods) results.push(...baseMods);
 
-        if (!this.reinitializedDefinitions.has(normId)) {
-            const baseMods = this.globalStore.baseModifierContributions.get(normId);
-            if (baseMods) results.push(...baseMods);
-
-            for (const layer of this.getAllExternalLayers()) {
+        if (!isReinit && layers.length > 0) {
+            for (const layer of layers) {
                 const extMods = layer.modifierContributions.get(normId);
                 if (extMods) results.push(...extMods);
             }
         }
 
-        const projMods = this.modifierContributions.get(normId);
         if (projMods) results.push(...projMods);
 
         return results;
@@ -1459,9 +1463,14 @@ export class ScopeManager implements IScopeManager, IScopeResolverState {
         return getReachableChildren(this, scope, targetType);
     }
 
-    public getDefinitionsInScope(initialScope: Scope, targetDefType: string, callerContext?: ResolutionContext): SymbolInfo[] {
+    public getDefinitionsInScope(
+        initialScope: Scope,
+        targetDefType: string,
+        callerContext?: ResolutionContext,
+        downwardOnly: boolean = false
+    ): SymbolInfo[] {
         const context: ResolutionContext = { visitedScopes: new Set(), state: this, initialScope, caller: callerContext };
-        return getDefinitionsInScope(context, targetDefType);
+        return getDefinitionsInScope(context, targetDefType, undefined, undefined, downwardOnly);
     }
 
     /**

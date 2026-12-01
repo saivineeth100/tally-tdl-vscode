@@ -191,7 +191,7 @@ export function findReferenceAtOffset(
     }
 
     // Also check if we are on an argument in statements (blocks)
-    if (uri && def.statements) {
+    if (def.statements) {
         const stmt = findStatementAtOffset(def, offset);
         if (stmt) {
             for (let i = 0; i < stmt.args.length; i++) {
@@ -202,7 +202,7 @@ export function findReferenceAtOffset(
                         if (foundText.startsWith('##') || foundText.startsWith('#')) {
                             const isVariable = foundText.startsWith('##');
                             const varName = foundText.replace(/^##?/, '');
-                            if (scopeManager) {
+                            if (scopeManager && uri) {
                                 const scope = scopeManager.getScopeAt(uri, offset);
                                 if (scope) {
                                     let resolved;

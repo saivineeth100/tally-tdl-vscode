@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { ScopeManager, ScopeKind } from '../../semantics/scopeManager';
+import { ScopeManager, DefinitionScope } from '../../semantics/scopeManager';
 import { SymbolKind } from 'tally-tdl-shared';
 import { SourceFile, SyntaxKind, IdentifierNode } from '../../core/ast/ast';
 import { Parser } from '../../core/parser/parser';
@@ -77,12 +77,12 @@ describe('ScopeManager - Schema Integration', () => {
         } as unknown as SourceFile;
 
         const scope = manager.buildFileScope('file://test.tdl', mockSourceFile);
-        const collScope = scope.childScopes[0] as any;
+        const collScope = scope.childScopes[0] as DefinitionScope;
         
         // 1. Verify objectScope, fetchedFields, computedFields are parsed correctly
         expect(collScope.objectScope).toBe('Ledger');
-        expect(collScope.fetchedFields.has('name')).toBe(true);
-        expect(collScope.computedFields.has('mycomputedfield')).toBe(true);
+        expect(collScope.fetchedFields?.has('name')).toBe(true);
+        expect(collScope.computedFields?.has('mycomputedfield')).toBe(true);
 
         // 2. Verify schema field resolution respects fetchedFields
         const state = {
@@ -151,7 +151,7 @@ describe('ScopeManager - Schema Integration', () => {
         } as unknown as SourceFile;
 
         const scope = manager.buildFileScope('file://test2.tdl', mockSourceFile);
-        const collScope = scope.childScopes[0] as any;
+        const collScope = scope.childScopes[0] as DefinitionScope;
         
         expect(collScope.objectScope).toBe('Ledger');
         expect(collScope.fetchedFields).toBeUndefined();

@@ -516,7 +516,7 @@ export class WorkspaceScanner {
                 if (isXml) {
                     sourceFile = parseXmlToAst(content, targetScopeManager);
                 } else {
-                    const parser = new Parser(content, undefined, targetScopeManager.getFunctionArity.bind(targetScopeManager));
+                    const parser = new Parser(content);
                     sourceFile = parser.parse();
                 }
 

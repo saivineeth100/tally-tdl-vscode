@@ -283,29 +283,25 @@ describe('Incremental Parsing', () => {
     });
 
     it('should deeply shift all embedded tokens within reused AST nodes', () => {
-        const text1 = `[A: 1]
-[B: 2]
+        const text1 = `[Report: A]
+[Function: B]
     01: SET: MyVar: "Value"`;
-        const text2 = `[A: 1 Edit]
-[B: 2]
+        const text2 = `[Report: A Edit]
+[Function: B]
     01: SET: MyVar: "Value"`;
-        
-        const parser1 = new Parser(text1);
-        const file1 = parser1.parse();
 
-        const parser2 = new Parser(text2, file1);
-        const file2 = parser2.parse();
+        const file1 = new Parser(text1).parse();
+        const file2 = new Parser(text2, file1).parse();
 
-        // B is reused
+        // Function B is reused
         const reusedB = file2.definitions[1];
         expect(reusedB).toBe(file1.definitions[1]);
-        
-        // Deep nested statement in B
-        const statement = reusedB.attributes[0];
-        const action = (statement as any).action;
-        
-        // Wait, action is an AST node, so it has 'start', not token!
-        // Actually, the token is action.token or similar. Let's just check statement.start!
+
+        // Deep nested statement and embedded tokens in reused Function B must align with text2
+        expect(reusedB.statements).toHaveLength(1);
+        const statement = reusedB.statements[0];
         expect(text2.substring(statement.start, statement.start + 2)).toBe('01');
+        expect(text2.substring(statement.action.start, statement.action.end)).toBe('SET');
+        expect(statement.action.tokens[0].GetText(text2)).toBe('SET');
     });
 });

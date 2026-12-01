@@ -32,6 +32,7 @@ export class TriviaScanner {
                 case '\v':
                 case '\f':
                 case '\u001A':
+                case '\uFEFF':
                     tokens.push(this.ScanWhitespace());
                     break;
                 case '\r':
@@ -70,6 +71,7 @@ export class TriviaScanner {
                 case '\v':
                 case '\f':
                 case '\u001A':
+                case '\uFEFF':
                 case ' ':
                     this.state._pos++;
                     continue;

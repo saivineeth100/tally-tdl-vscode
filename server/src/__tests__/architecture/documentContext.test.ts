@@ -1,89 +1,69 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { DocumentContextResolver } from '../../services/documentContextResolver';
+/**
+ * Tests for DocumentContextResolver, DocumentLoader, and IncludePathResolver.
+ * Verifies URI normalization, parsed context lookup, offset resolution,
+ * disk fallback loading, and include path resolution using ServerTestHarness.
+ */
+import { describe, it, expect, beforeEach } from 'vitest';
 import { DocumentLoader } from '../../services/documentLoader';
 import { IncludePathResolver } from '../../services/includePathResolver';
 import { InMemoryDocumentRepository, InMemoryFileAccess } from '../harness/testAdapters';
+import { ServerTestHarness } from '../harness/serverTestHarness';
 import { TextDocument } from 'vscode-languageserver-textdocument';
 import { Position } from 'vscode-languageserver/node';
-import * as path from 'path';
+import { URI } from 'vscode-uri';
 import { normalizeUri } from '../../utils/uri';
 
-// Mock dependencies since we only need getters
-const mockStateStore = {
-    get: vi.fn(),
-    getOpen: vi.fn(),
-    getScopeManager: vi.fn(),
-    projectRegistry: {
-        getActiveProject: (uri: string) => ({
-            id: 'test-project',
-            name: 'test-project',
-            kind: 'standalone',
-            scopeManager: mockStateStore.getScopeManager(uri)
-        })
-    }
-} as any;
-
-const mockIncludeGraph = {
-    getProjectNodes: vi.fn()
-} as any;
-
 describe('Document Context and File Access', () => {
+    let harness: ServerTestHarness;
     let repo: InMemoryDocumentRepository;
     let fileAccess: InMemoryFileAccess;
 
     beforeEach(() => {
+        harness = new ServerTestHarness();
         repo = new InMemoryDocumentRepository();
         fileAccess = new InMemoryFileAccess();
-        vi.clearAllMocks();
     });
 
     describe('DocumentContextResolver', () => {
         it('resolveOpen() finds existing documents and normalizes URIs', () => {
-            const resolver = new DocumentContextResolver(repo, mockStateStore, mockIncludeGraph);
-            const doc = TextDocument.create('file:///Test.tdl', 'tally', 1, 'text');
-            // InMemoryDocumentRepository doesn't automatically normalize when setting.
-            // We'll set it with the URI we expect the resolver to query.
-            const normUri = normalizeUri('file:///Test.tdl');
-            repo.set(normUri, doc);
+            const uri = 'file:///Test.tdl';
+            const normUri = normalizeUri(uri);
+            const doc = harness.simulateOpen(normUri, 'tdl', '[Report: Sample]');
 
-            const ctx = resolver.resolveOpen('file:///Test.tdl');
+            const ctx = harness.runtime.services.contextResolver.resolveOpen(uri);
             expect(ctx).toBeDefined();
             expect(ctx?.uri).toBe(normUri);
             expect(ctx?.document).toBe(doc);
         });
 
-        it('resolveParsed() returns context with AST and scope', () => {
-            const resolver = new DocumentContextResolver(repo, mockStateStore, mockIncludeGraph);
-            const doc = TextDocument.create('file:///test.tdl', 'tally', 1, 'text');
-            repo.set('file:///test.tdl', doc);
-
-            const mockSourceFile = {} as any;
-            const mockScopeManager = {} as any;
-            const mockProjectNodes = new Set(['file:///test.tdl']);
-
-            vi.spyOn(mockStateStore, 'get').mockReturnValue({ sourceFile: mockSourceFile, diagnostics: [] } as any);
-            vi.spyOn(mockStateStore, 'getScopeManager').mockReturnValue(mockScopeManager);
-            vi.spyOn(mockIncludeGraph, 'getProjectNodes').mockReturnValue(mockProjectNodes);
-
-            const ctx = resolver.resolveParsed('file:///test.tdl');
-            expect(ctx).toBeDefined();
-            expect(ctx?.sourceFile).toBe(mockSourceFile);
-            expect(ctx?.scopeManager).toBe(mockScopeManager);
-            expect(ctx?.projectNodes).toBe(mockProjectNodes);
+        it('resolveOpen() returns undefined when document is not open', () => {
+            const ctx = harness.runtime.services.contextResolver.resolveOpen('file:///missing.tdl');
+            expect(ctx).toBeUndefined();
         });
 
-        it('resolveAtPosition() calculates offset', () => {
-            const resolver = new DocumentContextResolver(repo, mockStateStore, mockIncludeGraph);
-            const doc = TextDocument.create('file:///test.tdl', 'tally', 1, 'hello world\nsecond line');
-            repo.set('file:///test.tdl', doc);
+        it('resolveParsed() returns context with parsed AST, scope manager, and project nodes', () => {
+            const uri = 'file:///test.tdl';
+            const content = '[Report: MyReport]\n    Form: MyForm';
+            harness.simulateOpen(uri, 'tdl', content);
+            harness.runtime.documentLifecycle.processPendingDocuments();
 
-            vi.spyOn(mockStateStore, 'getOpen').mockReturnValue({ sourceFile: {} as any, diagnostics: [] } as any);
-            vi.spyOn(mockStateStore, 'getScopeManager').mockReturnValue({} as any);
-            vi.spyOn(mockIncludeGraph, 'getProjectNodes').mockReturnValue(new Set());
+            const ctx = harness.runtime.services.contextResolver.resolveParsed(uri);
+            expect(ctx).toBeDefined();
+            expect(ctx?.sourceFile.definitions).toHaveLength(1);
+            expect(ctx?.sourceFile.definitions[0].name?.text).toBe('MyReport');
+            expect(ctx?.scopeManager).toBeDefined();
+            expect(ctx?.projectNodes).toBeInstanceOf(Set);
+        });
+
+        it('resolveAtPosition() calculates exact offset independently without prior test state', () => {
+            const uri = 'file:///position-test.tdl';
+            const content = 'hello world\nsecond line';
+            harness.simulateOpen(uri, 'tdl', content);
+            harness.runtime.documentLifecycle.processPendingDocuments();
 
             const pos = Position.create(1, 2); // 'second line', character 2 ('c')
-            const ctx = resolver.resolveAtPosition('file:///test.tdl', pos);
-            
+            const ctx = harness.runtime.services.contextResolver.resolveAtPosition(uri, pos);
+
             expect(ctx).toBeDefined();
             expect(ctx?.position).toEqual(pos);
             expect(ctx?.offset).toBe(14); // 11 + 1 (newline) + 2
@@ -93,7 +73,7 @@ describe('Document Context and File Access', () => {
     describe('DocumentLoader', () => {
         it('returns open document if available', async () => {
             const loader = new DocumentLoader(repo, fileAccess);
-            const doc = TextDocument.create('file:///test.tdl', 'tally', 1, 'open text');
+            const doc = TextDocument.create('file:///test.tdl', 'tdl', 1, 'open text');
             repo.set('file:///test.tdl', doc);
 
             const loaded = await loader.loadDocument('file:///test.tdl');
@@ -103,20 +83,17 @@ describe('Document Context and File Access', () => {
 
         it('reads from disk if not open and sets language correctly', async () => {
             const loader = new DocumentLoader(repo, fileAccess);
-            
-            // Note: The loader asks fileAccess for fsPath.
-            // URI.parse('file:///test.xml').fsPath -> '/test.xml' or 'C:\test.xml' depending on OS.
-            // For tests, we'll use a standard path and canonicalize it the same way InMemoryFileAccess does.
+
             const uri = 'file:///test.xml';
-            const fsPath = require('vscode-uri').URI.parse(uri).fsPath;
+            const fsPath = URI.parse(uri).fsPath;
             const canonicalPath = fileAccess.canonicalize(fsPath);
-            
+
             fileAccess.files.set(canonicalPath, '<xml></xml>');
 
             const loaded = await loader.loadDocument(uri);
             expect(loaded).toBeDefined();
             expect(loaded?.version).toBe(0);
-            expect(loaded?.languageId).toBe('xml'); // Because it ends in .xml
+            expect(loaded?.languageId).toBe('xml');
             expect(loaded?.getText()).toBe('<xml></xml>');
         });
     });
@@ -124,11 +101,11 @@ describe('Document Context and File Access', () => {
     describe('IncludePathResolver', () => {
         it('resolves relative to current file first', async () => {
             const resolver = new IncludePathResolver(fileAccess, () => []);
-            
+
             const currentFilePath = fileAccess.canonicalize('/workspace/folder/main.tdl');
             const includeName = 'utils.tdl';
             const expectedPath = fileAccess.canonicalize('/workspace/folder/utils.tdl');
-            
+
             fileAccess.files.set(expectedPath, 'content');
 
             const result = await resolver.resolveIncludePath(currentFilePath, includeName);
@@ -138,24 +115,23 @@ describe('Document Context and File Access', () => {
         it('resolves relative to workspace roots if not found locally', async () => {
             const workspaceRoots = ['/workspace/root1', '/workspace/root2'];
             const resolver = new IncludePathResolver(fileAccess, () => workspaceRoots);
-            
+
             const currentFilePath = fileAccess.canonicalize('/workspace/other/main.tdl');
             const includeName = 'global.tdl';
-            
-            // Not in /workspace/other/
+
             const expectedPath = fileAccess.canonicalize('/workspace/root2/global.tdl');
             fileAccess.files.set(expectedPath, 'content');
 
             const result = await resolver.resolveIncludePath(currentFilePath, includeName);
             expect(result).toBe(expectedPath);
         });
-        
+
         it('returns null if file is nowhere to be found', async () => {
             const resolver = new IncludePathResolver(fileAccess, () => ['/workspace/root']);
-            
+
             const currentFilePath = fileAccess.canonicalize('/workspace/folder/main.tdl');
             const result = await resolver.resolveIncludePath(currentFilePath, 'missing.tdl');
-            
+
             expect(result).toBeNull();
         });
     });

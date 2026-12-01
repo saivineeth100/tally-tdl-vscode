@@ -1,3 +1,6 @@
+/**
+ * Parser inline and file-level directive tests (<InUse>, <DefType>, error handling).
+ */
 import { describe, expect, it } from "vitest";
 import { Parser } from "../../../core/parser/parser";
 import { cleanAST } from "./utils";
@@ -69,5 +72,29 @@ describe("Parser - Inline Directives", () => {
         expect(def.type.text).toBe("Variable");
 
         expect(cleanAST(sourceFile)).toMatchSnapshot();
+    });
+
+    it("should inherit shared definition type in multi-target InUse directives", () => {
+        const tdl = `[Report: MainRep]
+    <InUse: Report: SubRep1, SubRep2, Form: MainForm>
+    Form: MainForm`;
+        const sourceFile = new Parser(tdl).parse();
+
+        expect(sourceFile.errors).toEqual([]);
+        const dir = sourceFile.definitions[0].directives[0] as InUseDirectiveNode;
+        expect(dir.targets).toHaveLength(3);
+        expect(dir.targets.map(t => ({ typeName: t.typeName, defName: t.defName }))).toEqual([
+            { typeName: "Report", defName: "SubRep1" },
+            { typeName: "Report", defName: "SubRep2" },
+            { typeName: "Form", defName: "MainForm" },
+        ]);
+    });
+
+    it("should emit TDL1003 error on unclosed directive before newline or EOF", () => {
+        const unclosedEol = new Parser("[Report: BadDir]\n    <InUse: Report: Rep1\n    Title: \"After\"").parse();
+        expect(unclosedEol.errors.some(e => e.code === "TDL1003")).toBe(true);
+
+        const unclosedEof = new Parser("<Deftype: Variable").parse();
+        expect(unclosedEof.errors.some(e => e.code === "TDL1003")).toBe(true);
     });
 });

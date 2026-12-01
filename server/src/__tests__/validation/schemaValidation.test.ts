@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest';
+import { TextDocument } from 'vscode-languageserver-textdocument';
 import { validateSourceFile } from '../../validation';
 import { SourceFile, DefinitionNode, AttributeNode, IdentifierNode, ComplexObjectNode } from '../../core/ast/ast';
 import { Token } from '../../core/lexer/token';
@@ -50,14 +51,8 @@ describe('XML Schema Validation', () => {
         mockScopeManager.globalScope.schemas.set('ledgerentry', ledgerSchema);
     });
 
-    const createDummyDoc = () => ({
-        getText: () => '',
-        positionAt: (pos: number) => ({ line: 0, character: pos }),
-        uri: 'file:///test.xml',
-        languageId: 'xml',
-        version: 1,
-        lineCount: 1
-    } as any);
+    const createDummyDoc = (): TextDocument =>
+        TextDocument.create('file:///test.xml', 'xml', 1, ' '.repeat(100));
 
     it('reports no errors for valid properties and nested objects', async () => {
         const sourceFile = new SourceFile(0, 100);

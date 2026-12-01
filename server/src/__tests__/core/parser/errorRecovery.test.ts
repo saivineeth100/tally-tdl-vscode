@@ -56,6 +56,7 @@ describe('Parser Error Recovery', () => {
             expect(cleanAST(sourceFile)).toMatchSnapshot();
         });
 
+        // '!' is the TDL Optional definition modifier
         it('should parse ! modifier', () => {
             const tdl = '[!Report: ToDelete]';
             const parser = new Parser(tdl);
@@ -63,6 +64,7 @@ describe('Parser Error Recovery', () => {
             expect(cleanAST(sourceFile)).toMatchSnapshot();
         });
 
+        // '*' is the TDL Re-initialize definition modifier
         it('should parse * modifier', () => {
             const tdl = '[*Report: Optional]';
             const parser = new Parser(tdl);

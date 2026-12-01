@@ -20,18 +20,29 @@ export class ParserState {
   /** Collection of syntax errors encountered during parsing */
   public errors: DiagnosticError[] = [];
 
-  public _getFunctionArity?: (name: string) => number | null;
+  /** True while parsing colon-separated arguments of an outer $$Func:... call */
+  protected _inColonArgList: boolean = false;
+
+  /** True when inside ConditionalExpression or prefix reference where operators/keywords must stop identifiers */
+  protected _stopAtExpressionKeywords: boolean = false;
 
   /**
    * Initializes the ParserState by running the Lexer on the provided input text.
    * @param input The raw TDL source code string.
    */
-  constructor(input: string, getFunctionArity?: (name: string) => number | null) {
+  constructor(input: string) {
     this._text = input;
     const lexer = new Lexer(input);
     this._tokens = lexer.Generate();
     this._tokensLength = this._tokens.length;
-    this._getFunctionArity = getFunctionArity;
+    for (const diag of lexer.diagnostics) {
+      this.errors.push({
+        message: diag.message,
+        start: diag.start,
+        end: diag.start + diag.length,
+        code: diag.code || 'TDL1000'
+      });
+    }
   }
 
   /**
@@ -151,13 +162,40 @@ export class ParserState {
       return true;
     if (kind >= 700) return true; // DefTypes like Form, Report
     if (kind >= 400 && kind < 500) return true; // Keywords like True, False, And, Or
+    if (kind === TokenKind.WithToken) return true; // Allow everyday word "With" inside multi-word names unless stopped
     return false;
   }
 
   public IsKeywordToken(kind: TokenKind): boolean {
-    if (kind >= 503 && kind <= 505) return true; // Keywords like In, Null, Between
-    if (kind >= 550 && kind <= 556) return true; // Keywords like Contains, Starting, Like
+    if (kind >= 503 && kind <= 525) return true; // In, Null, Between, Equal, Less, Greater, If, Then, Else...
+    if (kind >= 550 && kind <= 565) return true; // Contains, Starting, Ending, Beginning, Begins, With, Like
     return false;
+  }
+
+  /**
+   * Tokens that terminate prefix references and conditional sub-expressions cleanly.
+   */
+  public IsExpressionStopToken(kind: TokenKind): boolean {
+    return (
+      kind === TokenKind.AndToken ||
+      kind === TokenKind.OrToken ||
+      kind === TokenKind.NotToken ||
+      kind === TokenKind.ExclamationToken ||
+      kind === TokenKind.IfToken ||
+      kind === TokenKind.ThenToken ||
+      kind === TokenKind.ElseToken ||
+      kind === TokenKind.InToken ||
+      kind === TokenKind.BetweenToken ||
+      kind === TokenKind.NullToken ||
+      kind === TokenKind.EqualToken ||
+      kind === TokenKind.EqualsKeywordToken ||
+      kind === TokenKind.LessToken ||
+      kind === TokenKind.LesserToken ||
+      kind === TokenKind.GreaterToken ||
+      kind === TokenKind.MoreToken ||
+      kind === TokenKind.ThanToken ||
+      (kind >= 550 && kind <= 565)
+    );
   }
 
   /**

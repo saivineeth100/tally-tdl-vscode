@@ -1,13 +1,25 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { SymbolKind } from 'tally-tdl-shared';
-import { ScopeKind } from '../../semantics/scopeManager/types';
+/**
+ * Tests for NavigationService.definition with duplicate definitions, modifiers,
+ * Use inheritance, and multi-project isolation.
+ */
+import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { LocationLink, Location } from 'vscode-languageserver';
 import { ServerTestHarness } from '../harness/serverTestHarness';
 import { populateMetadata } from '../test-setup';
+import { normalizeUri } from '../../utils/uri';
+
+function extractUri(loc: Location | LocationLink): string {
+    return 'targetUri' in loc ? loc.targetUri : loc.uri;
+}
+
+function extractStartLine(loc: Location | LocationLink): number {
+    return 'targetRange' in loc ? loc.targetRange.start.line : loc.range.start.line;
+}
 
 describe('onDefinition Multiple (Duplicates and Modifiers)', () => {
     let harness: ServerTestHarness;
 
-    beforeEach(async () => {
+    beforeEach(() => {
         harness = new ServerTestHarness();
         populateMetadata(harness);
     });
@@ -16,164 +28,112 @@ describe('onDefinition Multiple (Duplicates and Modifiers)', () => {
         harness.dispose();
     });
 
-    it('should return multiple definition locations when resolving duplicates and modifiers', () => {
+    it('should return multiple definition locations for duplicate base definitions and modifiers via NavigationService', async () => {
+        const uri1 = normalizeUri('file:///active1.tdl');
+        const uri2 = normalizeUri('file:///active2.tdl');
+        const modUri1 = normalizeUri('file:///mod1.tdl');
+        const modUri2 = normalizeUri('file:///mod2.tdl');
+        const callerUri = normalizeUri('file:///caller.tdl');
+
         harness.runtime.services.documentStateStore.projectRegistry.registerTpjProject(
-            'file:///test.tpj',
-            ['file:///active1.tdl', 'file:///active2.tdl']
+            normalizeUri('file:///test.tpj'),
+            [uri1, uri2, modUri1, modUri2, callerUri]
         );
-        const scopeMgr = harness.runtime.services.documentStateStore.getScopeManager('file:///active1.tdl');
+        harness.runtime.services.includeGraphManager.getProjectNodes = () =>
+            new Set([uri1, uri2, modUri1, modUri2, callerUri]);
 
-        // Add 2 duplicate base definitions for Report 'MyReport'
-        scopeMgr.scopeIndex.set('report', new Map([
-            ['myreport', [
-                {
-                    kind: ScopeKind.Definition,
-                    definition: { name: 'MyReport', kind: SymbolKind.Report, uri: 'file:///active1.tdl', start: 10, end: 20, definitionType: 'Report' } as any
-                } as any,
-                {
-                    kind: ScopeKind.Definition,
-                    definition: { name: 'MyReport', kind: SymbolKind.Report, uri: 'file:///active2.tdl', start: 50, end: 60, definitionType: 'Report' } as any
-                } as any
-            ]]
-        ]));
+        harness.simulateOpen(uri1, 'tdl', '[Report: MyReport]\n    Title: "First"');
+        harness.simulateOpen(uri2, 'tdl', '[Report: MyReport]\n    Title: "Second"');
+        harness.simulateOpen(modUri1, 'tdl', '[#Report: MyReport]\n    Title: "Modified"');
+        harness.simulateOpen(modUri2, 'tdl', '[!Report: MyReport]\n    Title: "Optional"');
+        const callerDoc = harness.simulateOpen(callerUri, 'tdl', '[Report: Caller]\n    Use: MyReport');
+        harness.runtime.documentLifecycle.processPendingDocuments();
 
-        // Add 2 modifiers for Report 'MyReport' (#Report, !Report)
-        scopeMgr.modifierContributions.set('report|myreport', [
-            { targetDefinitionId: 'report|myreport', modifierKind: '#', uri: 'file:///mod1.tdl', range: { start: 100, end: 110 }, scope: {} as any, order: 0 },
-            { targetDefinitionId: 'report|myreport', modifierKind: '!', uri: 'file:///mod2.tdl', range: { start: 200, end: 210 }, scope: {} as any, order: 1 }
-        ]);
-
-        // Mock the findReferenceAtOffset to simulate clicking on 'MyReport'
-        const mockFindReference = vi.fn().mockReturnValue({
-            name: 'MyReport',
-            expectedType: 'Report'
+        const offset = callerDoc.getText().indexOf('MyReport') + 2;
+        const result = await harness.runtime.navigation.definition({
+            textDocument: { uri: callerUri },
+            position: callerDoc.positionAt(offset)
         });
 
-        // Simulate onDefinition handler logic:
-        const ref = mockFindReference();
-        const locations: any[] = [];
+        expect(Array.isArray(result)).toBe(true);
+        const locs = result as (Location | LocationLink)[];
+        const uris = locs.map(extractUri).map(normalizeUri);
 
-        // 1. Resolve Definitions
-        const defs = scopeMgr.resolveDefinition(ref.name, ref.expectedType, scopeMgr.projectScope);
-        if (defs) {
-            for (const def of defs) {
-                if (def.uri && def.start !== undefined && def.end !== undefined) {
-                    locations.push({
-                        uri: def.uri,
-                        range: { start: def.start, end: def.end }
-                    });
-                }
-            }
-        }
-
-        // 2. Resolve Modifiers
-        const mods = scopeMgr.modifierContributions.get(`${ref.expectedType.toLowerCase()}|${ref.name.toLowerCase().replace(/\\s+/g, '')}`);
-        if (mods) {
-            for (const mod of mods) {
-                locations.push({
-                    uri: mod.uri,
-                    range: mod.range
-                });
-            }
-        }
-
-        // We expect 4 locations: 2 base duplicates, 2 modifiers
-        expect(locations.length).toBe(4);
-        
-        // Assert base duplicates
-        expect(locations[0].uri).toBe('file:///active1.tdl');
-        expect(locations[1].uri).toBe('file:///active2.tdl');
-
-        // Assert modifiers
-        expect(locations[2].uri).toBe('file:///mod1.tdl');
-        expect(locations[3].uri).toBe('file:///mod2.tdl');
+        // Expect both base duplicates and modifiers returned
+        expect(uris).toContain(uri1);
+        expect(uris).toContain(uri2);
+        expect(uris).toContain(modUri1);
+        expect(locs.length).toBeGreaterThanOrEqual(3);
     });
 
-    it('should resolve modifier definitions through actual NavigationService.definition', async () => {
-        const uri = 'file:///active1.tdl';
-        harness.simulateOpen(uri, 'tdl', '[Part: MyPart]\n[#Part: MyPart]\n[Form: MyForm]\n    Part: MyPart');
+    it('should resolve both base definition and modifier through NavigationService.definition', async () => {
+        const uri = normalizeUri('file:///active1.tdl');
+        const content = '[Part: MyPart]\n[#Part: MyPart]\n[Form: MyForm]\n    Part: MyPart';
+        harness.simulateOpen(uri, 'tdl', content);
         harness.runtime.documentLifecycle.processPendingDocuments();
-        
-        // Click position on "MyPart" in normal usage (inside Form)
-        const params = {
+
+        const result = await harness.runtime.navigation.definition({
             textDocument: { uri },
             position: { line: 3, character: 10 }
-        };
-        
-        const locs = await harness.runtime.navigation.definition(params) as any[];
-        
-        // Both the base definition and the modifier should be returned
-        expect(locs).toBeDefined();
-        expect(locs.length).toBe(2);
-        
-        const targetUris = (locs as any[]).map(l => l.targetUri || l.uri);
-        expect(targetUris).toContain('file:///active1.tdl');
+        });
+
+        expect(Array.isArray(result)).toBe(true);
+        const locs = result as (Location | LocationLink)[];
+        expect(locs).toHaveLength(2);
+        expect(locs.every(l => normalizeUri(extractUri(l)) === uri)).toBe(true);
+        expect(locs.map(extractStartLine).sort((a, b) => a - b)).toEqual([0, 1]);
     });
 
-    it('should navigate to base definition when clicking on a modifier itself', async () => {
-        const uri = 'file:///active1.tdl';
+    it('should navigate strictly to the base definition (line 0) when clicking on a modifier header (line 1)', async () => {
+        const uri = normalizeUri('file:///active1.tdl');
         harness.simulateOpen(uri, 'tdl', '[Part: MyPart]\n[#Part: MyPart]');
         harness.runtime.documentLifecycle.processPendingDocuments();
-        
-        // Click position on "MyPart" inside "[#Part: MyPart]" (line 1, char 8)
-        const params = {
+
+        const result = await harness.runtime.navigation.definition({
             textDocument: { uri },
             position: { line: 1, character: 8 }
-        };
-        
-        const locs = await harness.runtime.navigation.definition(params) as any[];
-        
-        // It should only return the base definition, not the modifier itself
-        expect(locs).toBeDefined();
-        // Since both are in same file, if isFromModifier=true, filterDefinitionLocations only returns baseDefinitions.
-        expect(locs.length).toBe(1);
-        
-        const targetUri = (locs as any[])[0].targetUri || (locs as any[])[0].uri;
-        expect(targetUri).toBe('file:///active1.tdl');
+        });
+
+        expect(Array.isArray(result)).toBe(true);
+        const locs = result as (Location | LocationLink)[];
+        expect(locs).toHaveLength(1);
+        expect(normalizeUri(extractUri(locs[0]))).toBe(uri);
+        expect(extractStartLine(locs[0])).toBe(0);
     });
 
-    it('should resolve definitions through Use attribute references', async () => {
-        const uri = 'file:///active1.tdl';
+    it('should resolve definitions through Use attribute references with exact line', async () => {
+        const uri = normalizeUri('file:///active1.tdl');
         harness.simulateOpen(uri, 'tdl', '[Report: BaseReport]\n[Report: MyReport]\n    Use: BaseReport');
         harness.runtime.documentLifecycle.processPendingDocuments();
-        
-        // Position of "BaseReport" in "    Use: BaseReport" (line 2, char 9)
-        const params = {
+
+        const result = await harness.runtime.navigation.definition({
             textDocument: { uri },
             position: { line: 2, character: 9 }
-        };
-        
-        const locs = await harness.runtime.navigation.definition(params) as any[];
-        
-        expect(locs).toBeDefined();
-        expect(locs.length).toBe(1);
-        
-        const targetUri = (locs as any[])[0].targetUri || (locs as any[])[0].uri;
-        expect(targetUri).toBe('file:///active1.tdl');
+        });
+
+        expect(Array.isArray(result)).toBe(true);
+        const locs = result as (Location | LocationLink)[];
+        expect(locs).toHaveLength(1);
+        expect(normalizeUri(extractUri(locs[0]))).toBe(uri);
+        expect(extractStartLine(locs[0])).toBe(0);
     });
 
     it('does NOT silently resolve definitions across unrelated files when tpj projects are present', async () => {
-        const uriA = 'file:///active_proj.tdl';
-        const uriB = 'file:///loose.tdl';
-        
-        // Add active_proj.tdl to tpj files to force loose.tdl to be isolated
+        const uriA = normalizeUri('file:///active_proj.tdl');
+        const uriB = normalizeUri('file:///loose.tdl');
+
         harness.runtime.services.includeGraphManager.tpjFiles.add(uriA);
-        
-        // Active file defining the base Line
+
         harness.simulateOpen(uriA, 'tdl', '[Line: CollAmtTotalLine]\n    Fields: Long Prompt, CollAmtTotal');
-        // Inactive loose file inheriting from it without [Include:]
         harness.simulateOpen(uriB, 'tdl', '[Line: NumItemsLine]\n    Use: CollAmtTotalLine');
         harness.runtime.documentLifecycle.processPendingDocuments();
-        
-        // Position of "CollAmtTotalLine" in "    Use: CollAmtTotalLine" (line 1, char 9)
-        const params = {
+
+        const result = await harness.runtime.navigation.definition({
             textDocument: { uri: uriB },
             position: { line: 1, character: 9 }
-        };
-        
-        const locs = await harness.runtime.navigation.definition(params) as any[];
-        
-        // Strict isolation: unincluded file cannot silently see definitions from another project/file
-        expect(locs ? locs.length : 0).toBe(0);
+        });
+
+        const locs = Array.isArray(result) ? result : result ? [result] : [];
+        expect(locs).toHaveLength(0);
     });
 });

@@ -1,15 +1,18 @@
 import { describe, it, expect, beforeAll } from 'vitest';
-import { ScopeKind } from '../../semantics/scopeManager';
+import { TextDocument } from 'vscode-languageserver-textdocument';
 import { buildFileScope } from '../../semantics/scopeManager/scopeBuilder';
 import { Parser } from '../../core/parser/parser';
-import { FunctionSymbol, SymbolKind } from 'tally-tdl-shared';
-import {
-    validateDefinitionAttributes
-} from '../../validation';
+import { SymbolKind } from 'tally-tdl-shared';
+import { validateDefinitionAttributes } from '../../validation';
 import { DiagnosticRules } from '../../diagnostics';
 import { normalizeTypeName } from '../../utils/normalizeUtils';
-
-import { testScopeManager, ensureBaseTdlLoaded } from '../../__tests__/test-setup';
+import { testScopeManager } from '../../__tests__/test-setup';
+import {
+    createAttributeSymbol,
+    createDefinitionSymbol,
+    createFormulaSymbol,
+    createFunctionSymbol
+} from '../harness/testHelpers';
 
 describe('Attribute Validation', () => {
 
@@ -38,7 +41,7 @@ describe('Attribute Validation', () => {
 
             const parser = new Parser(tdl);
             const sourceFile = parser.parse();
-            const docReal = require('vscode-languageserver-textdocument').TextDocument.create('uri', 'tdl', 1, tdl);
+            const docReal = TextDocument.create('uri', 'tdl', 1, tdl);
 
             const def = sourceFile.definitions[0];
             const diagnostics = validateDefinitionAttributes(def, docReal, testScopeManager!);
@@ -54,7 +57,7 @@ describe('Attribute Validation', () => {
             const tdl = `[Report: ValidReport]
                 Form: MyForm
             `;
-            const docReal = require('vscode-languageserver-textdocument').TextDocument.create('uri', 'tdl', 1, tdl);
+            const docReal = TextDocument.create('uri', 'tdl', 1, tdl);
             const parser = new Parser(tdl);
             const sourceFile = parser.parse();
 
@@ -70,7 +73,7 @@ describe('Attribute Validation', () => {
                 Item: My Item : Display : SomeReport
                 Item: Another : Quit
             `;
-            const docReal = require('vscode-languageserver-textdocument').TextDocument.create('uri', 'tdl', 1, tdl);
+            const docReal = TextDocument.create('uri', 'tdl', 1, tdl);
             const parser = new Parser(tdl);
             const sourceFile = parser.parse();
 
@@ -88,7 +91,7 @@ describe('Attribute Validation', () => {
             const tdl = `[Menu: MyMenu]
                 Key Item: First : A : Menu : SubMenu
             `;
-            const docReal = require('vscode-languageserver-textdocument').TextDocument.create('uri', 'tdl', 1, tdl);
+            const docReal = TextDocument.create('uri', 'tdl', 1, tdl);
             const parser = new Parser(tdl);
             const sourceFile = parser.parse();
 
@@ -106,7 +109,7 @@ describe('Attribute Validation', () => {
                 Item: Invalid Item : Display : NonExistentReport
                 Key Item: Invalid Key Item : B : Menu : NonExistentMenu
             `;
-            const docReal = require('vscode-languageserver-textdocument').TextDocument.create('uri', 'tdl', 1, tdl);
+            const docReal = TextDocument.create('uri', 'tdl', 1, tdl);
             const parser = new Parser(tdl);
             const sourceFile = parser.parse();
 
@@ -124,19 +127,9 @@ describe('Attribute Validation', () => {
     describe('Reference Validation', () => {
         beforeAll(() => {
             if (testScopeManager) {
-                let typeMap = testScopeManager.scopeIndex.get('form');
-                if (!typeMap) { typeMap = new Map(); testScopeManager.scopeIndex.set('form', typeMap); }
-                typeMap.set('existingform', [{
-                    kind: ScopeKind.Definition,
-                    definition: {
-                        name: 'ExistingForm',
-                        kind: definitionTypeToSymbolKind('Form', testScopeManager),
-                        definitionType: 'Form',
-                        uri: 'file:///other.tdl',
-                        start: 0,
-                        end: 10
-                    }
-                } as any]);
+                const sf = new Parser('[Form: ExistingForm]').parse();
+                const scope = buildFileScope(testScopeManager, 'file:///other.tdl', sf);
+                testScopeManager.indexScope(scope);
             }
         });
 
@@ -144,7 +137,7 @@ describe('Attribute Validation', () => {
             const tdl = `[Report: RefReport]
                 Form: ExistingForm
             `;
-            const docReal = require('vscode-languageserver-textdocument').TextDocument.create('uri', 'tdl', 1, tdl);
+            const docReal = TextDocument.create('uri', 'tdl', 1, tdl);
             const parser = new Parser(tdl);
             const sourceFile = parser.parse();
 
@@ -157,7 +150,7 @@ describe('Attribute Validation', () => {
             const tdl = `[Report: BadRefReport]
                 Form: NonExistentForm
             `;
-            const docReal = require('vscode-languageserver-textdocument').TextDocument.create('uri', 'tdl', 1, tdl);
+            const docReal = TextDocument.create('uri', 'tdl', 1, tdl);
             const parser = new Parser(tdl);
             const sourceFile = parser.parse();
 
@@ -169,26 +162,19 @@ describe('Attribute Validation', () => {
 
         it('should validate reference to existing global function', async () => {
             // Set up a global function
-            testScopeManager!.globalScope.functions.set('myglobalfunc', {
-                name: 'MyGlobalFunc',
-                kind: SymbolKind.Function,
-                definitionType: 'Function',
-                uri: 'global:metadata',
-                start: 0,
-                end: 10
-            } as any);
+            testScopeManager!.globalScope.functions.set(
+                'myglobalfunc',
+                createFunctionSymbol('MyGlobalFunc', [], { end: 10 })
+            );
 
             // Set up an attribute that refers to a Function
-            let typeMap = testScopeManager!.globalScope.attributes.get('report');
-            typeMap!.set('myfuncattr', {
-                name: 'MyFuncAttr',
-                parameters: [{ RefersTo: 'Function' }]
-            } as any);
+            const typeMap = testScopeManager!.globalScope.attributes.get('report');
+            typeMap!.set('myfuncattr', createAttributeSymbol('MyFuncAttr', [{ RefersTo: 'Function' }]));
 
             const tdl = `[Report: FuncRefReport]
                 MyFuncAttr: MyGlobalFunc
             `;
-            const docReal = require('vscode-languageserver-textdocument').TextDocument.create('uri', 'tdl', 1, tdl);
+            const docReal = TextDocument.create('uri', 'tdl', 1, tdl);
             const parser = new Parser(tdl);
             const sourceFile = parser.parse();
 
@@ -201,12 +187,12 @@ describe('Attribute Validation', () => {
             // Set up existing system definitions
             let sysDefMap = testScopeManager!.globalScope.definitions.get('form');
             if (!sysDefMap) { sysDefMap = new Map(); testScopeManager!.globalScope.definitions.set('form', sysDefMap); }
-            sysDefMap.set('systemform', { name: 'systemform', kind: 0, uri: '', start: 0, end: 0, definitionType: 'form' } as any);
+            sysDefMap.set('systemform', createDefinitionSymbol('systemform', 'form', SymbolKind.Form));
 
             const tdl = `[Report: SysRefReport]
                 Form: SystemForm
             `;
-            const docReal = require('vscode-languageserver-textdocument').TextDocument.create('uri', 'tdl', 1, tdl);
+            const docReal = TextDocument.create('uri', 'tdl', 1, tdl);
             const parser = new Parser(tdl);
             const sourceFile = parser.parse();
 
@@ -216,28 +202,16 @@ describe('Attribute Validation', () => {
         });
         it('should validate reference to existing system formulae', async () => {
             // Set up a system formula
-            if (!testScopeManager!.globalScope.formulas) {
-                testScopeManager!.globalScope.formulas = new Map();
-            }
-            testScopeManager!.globalScope.formulas.set('myformula', {
-                name: 'MyFormula',
-                kind: SymbolKind.Formula,
-                uri: 'global:metadata',
-                start: 0,
-                end: 10
-            } as any);
+            testScopeManager!.globalScope.formulas.set('myformula', createFormulaSymbol('MyFormula', { end: 10 }));
 
             // Set up an attribute that refers to System Formulae
-            let typeMap = testScopeManager!.globalScope.attributes.get('report');
-            typeMap!.set('myformulaattr', {
-                name: 'MyFormulaAttr',
-                parameters: [{ RefersTo: 'System Formulae' }]
-            } as any);
+            const typeMap = testScopeManager!.globalScope.attributes.get('report');
+            typeMap!.set('myformulaattr', createAttributeSymbol('MyFormulaAttr', [{ RefersTo: 'System Formulae' }]));
 
             const tdl = `[Report: SysFormulaRefReport]
                 MyFormulaAttr: MyFormula
             `;
-            const docReal = require('vscode-languageserver-textdocument').TextDocument.create('uri', 'tdl', 1, tdl);
+            const docReal = TextDocument.create('uri', 'tdl', 1, tdl);
             const parser = new Parser(tdl);
             const sourceFile = parser.parse();
 
@@ -270,7 +244,7 @@ describe('Attribute Validation', () => {
             const tdl = `[Report: TestReport]
                 Add: Form: NewForm
             `;
-            const docReal = require('vscode-languageserver-textdocument').TextDocument.create('uri', 'tdl', 1, tdl);
+            const docReal = TextDocument.create('uri', 'tdl', 1, tdl);
             const parser = new Parser(tdl);
             const sourceFile = parser.parse();
 
@@ -293,7 +267,7 @@ describe('Attribute Validation', () => {
             const tdl = `[Part: TestPart]
                 Balance: Maybe
             `;
-            const docReal = require('vscode-languageserver-textdocument').TextDocument.create('uri', 'tdl', 1, tdl);
+            const docReal = TextDocument.create('uri', 'tdl', 1, tdl);
             const parser = new Parser(tdl);
             const sourceFile = parser.parse();
 
@@ -306,7 +280,7 @@ describe('Attribute Validation', () => {
             const tdl = `[Part: TestPart]
                 Balance: Yes
             `;
-            const docReal = require('vscode-languageserver-textdocument').TextDocument.create('uri', 'tdl', 1, tdl);
+            const docReal = TextDocument.create('uri', 'tdl', 1, tdl);
             const parser = new Parser(tdl);
             const sourceFile = parser.parse();
 
@@ -319,7 +293,7 @@ describe('Attribute Validation', () => {
             const tdl = `[Part: TestPart]
                 Horizontal Align: Invalid
             `;
-            const docReal = require('vscode-languageserver-textdocument').TextDocument.create('uri', 'tdl', 1, tdl);
+            const docReal = TextDocument.create('uri', 'tdl', 1, tdl);
             const parser = new Parser(tdl);
             const sourceFile = parser.parse();
 
@@ -332,7 +306,7 @@ describe('Attribute Validation', () => {
             const tdl = `[Part: TestPart]
                 Horizontal Align: Center
             `;
-            const docReal = require('vscode-languageserver-textdocument').TextDocument.create('uri', 'tdl', 1, tdl);
+            const docReal = TextDocument.create('uri', 'tdl', 1, tdl);
             const parser = new Parser(tdl);
             const sourceFile = parser.parse();
 
@@ -380,7 +354,7 @@ describe('Attribute Validation', () => {
             const tdl = `[Collection: MyColl]
                 Type: Ledger
             `;
-            const docReal = require('vscode-languageserver-textdocument').TextDocument.create('uri', 'tdl', 1, tdl);
+            const docReal = TextDocument.create('uri', 'tdl', 1, tdl);
             const parser = new Parser(tdl);
             const sourceFile = parser.parse();
 
@@ -393,7 +367,7 @@ describe('Attribute Validation', () => {
             const tdl = `[Field: MyField]
                 NonExistentAttr: Yes
             `;
-            const docReal = require('vscode-languageserver-textdocument').TextDocument.create('uri', 'tdl', 1, tdl);
+            const docReal = TextDocument.create('uri', 'tdl', 1, tdl);
             const parser = new Parser(tdl);
             const sourceFile = parser.parse();
 
@@ -409,7 +383,7 @@ describe('Attribute Validation', () => {
                 Form: Form1
                 Form: Form1
             `;
-            const docReal = require('vscode-languageserver-textdocument').TextDocument.create('uri', 'tdl', 1, tdl);
+            const docReal = TextDocument.create('uri', 'tdl', 1, tdl);
             const parser = new Parser(tdl);
             const sourceFile = parser.parse();
 
@@ -422,7 +396,7 @@ describe('Attribute Validation', () => {
             const tdl = `[Form: MyForm]
                 Part: Part1, Part2, Part1
             `;
-            const docReal = require('vscode-languageserver-textdocument').TextDocument.create('uri', 'tdl', 1, tdl);
+            const docReal = TextDocument.create('uri', 'tdl', 1, tdl);
             const parser = new Parser(tdl);
             const sourceFile = parser.parse();
 
@@ -436,7 +410,7 @@ describe('Attribute Validation', () => {
                 Part: Part1, Part2
                 Part: Part3
             `;
-            const docReal = require('vscode-languageserver-textdocument').TextDocument.create('uri', 'tdl', 1, tdl);
+            const docReal = TextDocument.create('uri', 'tdl', 1, tdl);
             const parser = new Parser(tdl);
             const sourceFile = parser.parse();
 
@@ -450,7 +424,7 @@ describe('Attribute Validation', () => {
                 Set As: "A"
                 Set As: "B"
             `;
-            const docReal = require('vscode-languageserver-textdocument').TextDocument.create('uri', 'tdl', 1, tdl);
+            const docReal = TextDocument.create('uri', 'tdl', 1, tdl);
             const parser = new Parser(tdl);
             const sourceFile = parser.parse();
 
@@ -466,7 +440,7 @@ describe('Attribute Validation', () => {
                 Balance: "Not a Logical"
             `;
             // 'Balance' expects Logical, we give it String
-            const docReal = require('vscode-languageserver-textdocument').TextDocument.create('uri', 'tdl', 1, tdl);
+            const docReal = TextDocument.create('uri', 'tdl', 1, tdl);
             const parser = new Parser(tdl);
             const sourceFile = parser.parse();
 
@@ -480,7 +454,7 @@ describe('Attribute Validation', () => {
             const tdl = `[Report: TestReport]
                 Form: UnknownForm
             `;
-            const docReal = require('vscode-languageserver-textdocument').TextDocument.create('uri', 'tdl', 1, tdl);
+            const docReal = TextDocument.create('uri', 'tdl', 1, tdl);
             const parser = new Parser(tdl);
             const sourceFile = parser.parse();
 
@@ -497,9 +471,9 @@ describe('Attribute Validation', () => {
             if (testScopeManager) {
                 let typeMap = testScopeManager.globalScope.definitions.get('field');
                 if (!typeMap) { typeMap = new Map(); testScopeManager.globalScope.definitions.set('field', typeMap); }
-                typeMap.set('mediumprompt', { name: 'Medium Prompt', kind: SymbolKind.Field, uri: 'global:metadata', start: 0, end: 10 } as any);
-                typeMap.set('shortprompt', { name: 'Short Prompt', kind: SymbolKind.Field, uri: 'global:metadata', start: 0, end: 10 } as any);
-                typeMap.set('finalledreportname', { name: 'Final Led ReportName', kind: SymbolKind.Field, uri: 'global:metadata', start: 0, end: 10 } as any);
+                typeMap.set('mediumprompt', createDefinitionSymbol('Medium Prompt', 'Field', SymbolKind.Field, { uri: 'global:metadata', end: 10 }));
+                typeMap.set('shortprompt', createDefinitionSymbol('Short Prompt', 'Field', SymbolKind.Field, { uri: 'global:metadata', end: 10 }));
+                typeMap.set('finalledreportname', createDefinitionSymbol('Final Led ReportName', 'Field', SymbolKind.Field, { uri: 'global:metadata', end: 10 }));
             }
         });
 
@@ -529,7 +503,7 @@ describe('Attribute Validation', () => {
                 [Field: Ledger Coll]
                     Set as: "Default"
             `;
-            const docReal = require('vscode-languageserver-textdocument').TextDocument.create('uri', 'tdl', 1, tdl);
+            const docReal = TextDocument.create('uri', 'tdl', 1, tdl);
             const parser = new Parser(tdl);
             const sourceFile = parser.parse();
 
@@ -552,7 +526,7 @@ describe('Attribute Validation', () => {
             const tdl = `[Report: MyReport]
                 Local: Field: Default: Set as: "LocalValue"
             `;
-            const docReal = require('vscode-languageserver-textdocument').TextDocument.create('uri', 'tdl', 1, tdl);
+            const docReal = TextDocument.create('uri', 'tdl', 1, tdl);
             const parser = new Parser(tdl);
             const sourceFile = parser.parse();
 
@@ -572,7 +546,7 @@ describe('Attribute Validation', () => {
                 Fields: Medium Prompt
                 Local: Field: Medium Prompt: Set as: "Hello"
             `;
-            const docReal = require('vscode-languageserver-textdocument').TextDocument.create('file:///test.tdl', 'tdl', 1, tdl);
+            const docReal = TextDocument.create('file:///test.tdl', 'tdl', 1, tdl);
             const parser = new Parser(tdl);
             const sourceFile = parser.parse();
 
@@ -594,7 +568,7 @@ describe('Attribute Validation', () => {
                 Fields: Medium Prompt
                 Local: Field: mediumprompt: Set as: "Hello"
             `;
-            const docReal = require('vscode-languageserver-textdocument').TextDocument.create('file:///test2.tdl', 'tdl', 1, tdl);
+            const docReal = TextDocument.create('file:///test2.tdl', 'tdl', 1, tdl);
             const parser = new Parser(tdl);
             const sourceFile = parser.parse();
 
@@ -614,7 +588,7 @@ describe('Attribute Validation', () => {
                 Fields: Short Prompt
                 Local: Field: Medium Prompt: Set as: "Hello"
             `;
-            const docReal = require('vscode-languageserver-textdocument').TextDocument.create('file:///test3.tdl', 'tdl', 1, tdl);
+            const docReal = TextDocument.create('file:///test3.tdl', 'tdl', 1, tdl);
             const parser = new Parser(tdl);
             const sourceFile = parser.parse();
 
@@ -634,7 +608,7 @@ describe('Attribute Validation', () => {
                 Fields: Medium Prompt
                 Local: Field: NonExistentField123: Set as: "Hello"
             `;
-            const docReal = require('vscode-languageserver-textdocument').TextDocument.create('file:///test4.tdl', 'tdl', 1, tdl);
+            const docReal = TextDocument.create('file:///test4.tdl', 'tdl', 1, tdl);
             const parser = new Parser(tdl);
             const sourceFile = parser.parse();
 
@@ -650,38 +624,16 @@ describe('Attribute Validation', () => {
         });
 
         it('should correctly validate deep Local chaining with multiple explicit Local keywords', async () => {
-            // We need some global defs so it resolves them
-            if (testScopeManager) {
-                // Part: TSPL Smp Info
-                let partMap = testScopeManager.scopeIndex.get('part');
-                if (!partMap) { partMap = new Map(); testScopeManager.scopeIndex.set('part', partMap); }
-                partMap.set('tsplsmpinfo', [{
-                    kind: ScopeKind.Definition,
-                    id: 'part:tsplsmpinfo',
-                    definition: { name: 'TSPL Smp Info', kind: SymbolKind.Part, definitionType: 'Part', uri: 'file:///test5.tdl', start: 0, end: 10 }
-                }] as any);
-
-                // Line: Info
-                let lineMap = testScopeManager.scopeIndex.get('line');
-                if (!lineMap) { lineMap = new Map(); testScopeManager.scopeIndex.set('line', lineMap); }
-                lineMap.set('info', [{
-                    kind: ScopeKind.Definition,
-                    id: 'line:info',
-                    definition: { name: 'Info', kind: SymbolKind.Line, definitionType: 'Line', uri: 'file:///test5.tdl', start: 0, end: 10 }
-                }] as any);
-
-                testScopeManager.parentDefinitions.set('part:tsplsmpinfo', new Set(['report:deep local report']));
-                testScopeManager.parentDefinitions.set('line:info', new Set(['part:tsplsmpinfo']));
-                
-                testScopeManager.childDefinitions.set('report:deep local report', new Set(['part:tsplsmpinfo']));
-                testScopeManager.childDefinitions.set('part:tsplsmpinfo', new Set(['line:info']));
-            }
-
             const tdl = `[Report: Deep Local Report]
                 Part: TSPL Smp Info
                 Local: Part: TSPL Smp Info: Local: Line: Info: Local: Field: Default: Info: "Test"
+
+                [Part: TSPL Smp Info]
+                Line: Info
+
+                [Line: Info]
             `;
-            const docReal = require('vscode-languageserver-textdocument').TextDocument.create('file:///test5.tdl', 'tdl', 1, tdl);
+            const docReal = TextDocument.create('file:///test5.tdl', 'tdl', 1, tdl);
             const parser = new Parser(tdl);
             const sourceFile = parser.parse();
 
@@ -706,7 +658,7 @@ describe('Attribute Validation', () => {
             const tdl = `[Variable: MyVar]
                 Volatile: InvalidValue
             `;
-            const docReal = require('vscode-languageserver-textdocument').TextDocument.create('file:///test_var.tdl', 'tdl', 1, tdl);
+            const docReal = TextDocument.create('file:///test_var.tdl', 'tdl', 1, tdl);
             const parser = new Parser(tdl);
             const sourceFile = parser.parse();
 
@@ -719,7 +671,7 @@ describe('Attribute Validation', () => {
             const tdl = `[Variables: MyVar]
                 Volatile: InvalidValue
             `;
-            const docReal = require('vscode-languageserver-textdocument').TextDocument.create('file:///test_var.tdl', 'tdl', 1, tdl);
+            const docReal = TextDocument.create('file:///test_var.tdl', 'tdl', 1, tdl);
             const parser = new Parser(tdl);
             const sourceFile = parser.parse();
 
@@ -734,7 +686,7 @@ describe('Attribute Validation', () => {
             const tdl = `[Field: TSPL Smp CFBK Rep Party]
                 Fields: TSPL Smp CFBK Rep Party Qty, TSPL Smp CFBK Rep Party Amt
             `;
-            const docReal = require('vscode-languageserver-textdocument').TextDocument.create('file:///test_fields.tdl', 'tdl', 1, tdl);
+            const docReal = TextDocument.create('file:///test_fields.tdl', 'tdl', 1, tdl);
             const parser = new Parser(tdl);
             const sourceFile = parser.parse();
 
@@ -763,7 +715,7 @@ describe('Attribute Validation', () => {
             const tdl = `[Form: TSPL Due Sales Order Notification]
                 Add: Button: Blank Button 1, Blank Button 2, Blank Button 3, Blank Button 4, Blank Button 5, Blank Button 6, Blank Button 7
             `;
-            const docReal = require('vscode-languageserver-textdocument').TextDocument.create('file:///test_buttons.tdl', 'tdl', 1, tdl);
+            const docReal = TextDocument.create('file:///test_buttons.tdl', 'tdl', 1, tdl);
             const parser = new Parser(tdl);
             const sourceFile = parser.parse();
 
@@ -773,5 +725,3 @@ describe('Attribute Validation', () => {
         });
     });
 });
-
-import { definitionTypeToSymbolKind } from '../../semantics/scopeManager/types';
