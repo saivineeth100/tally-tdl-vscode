@@ -1,0 +1,71 @@
+{
+  "Properties": {
+    "ColumnName": {
+      "Name": "ColumnName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "CombineType": {
+      "Name": "CombineType",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Condition": {
+      "Name": "Condition",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "HeaderName": {
+      "Name": "HeaderName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "UnitColumnFixedValue": {
+      "Name": "UnitColumnFixedValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "UnitColumnName": {
+      "Name": "UnitColumnName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "UnitHeaderName": {
+      "Name": "UnitHeaderName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Value": {
+      "Name": "Value",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {},
+  "Name": "ComputeValue"
+}

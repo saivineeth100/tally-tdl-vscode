@@ -1,55 +1,55 @@
 {
   "Properties": {
-    "Classname": {
-      "Name": "Classname",
+    "Class Name": {
+      "Name": "Class Name",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Impairmentloss Value": {
-      "Name": "Impairmentloss Value",
+    "ImpairmentLoss Value": {
+      "Name": "ImpairmentLoss Value",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Impairmentlossreval Value": {
-      "Name": "Impairmentlossreval Value",
+    "ImpairmentLossReval Value": {
+      "Name": "ImpairmentLossReval Value",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Lineitem Note": {
-      "Name": "Lineitem Note",
+    "LineItem Note": {
+      "Name": "LineItem Note",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Revimpairmentloss Value": {
-      "Name": "Revimpairmentloss Value",
+    "RevImpairmentLoss Value": {
+      "Name": "RevImpairmentLoss Value",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Revimpairmentlossreval Value": {
-      "Name": "Revimpairmentlossreval Value",
+    "RevImpairmentLossReval Value": {
+      "Name": "RevImpairmentLossReval Value",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Revlineitem Note": {
-      "Name": "Revlineitem Note",
+    "RevLineItem Note": {
+      "Name": "RevLineItem Note",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -57,9 +57,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Mcaimpairments"
+  "Name": "MCAImpairments"
 }

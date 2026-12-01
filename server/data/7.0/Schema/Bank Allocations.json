@@ -24,8 +24,8 @@
         "Datatype": "Amount"
       }
     },
-    "Approvalcode": {
-      "Name": "Approvalcode",
+    "ApprovalCode": {
+      "Name": "ApprovalCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -37,7 +37,8 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Cost Centre"
       }
     },
     "Bank Location": {
@@ -61,19 +62,20 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Ledger"
       }
     },
-    "Bankcode": {
-      "Name": "Bankcode",
+    "BankCode": {
+      "Name": "BankCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Bankderivedstatus": {
-      "Name": "Bankderivedstatus",
+    "BankDerivedStatus": {
+      "Name": "BankDerivedStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -96,134 +98,136 @@
         "Datatype": "String"
       }
     },
-    "Bankersstatus": {
-      "Name": "Bankersstatus",
+    "BankersStatus": {
+      "Name": "BankersStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Bankid": {
-      "Name": "Bankid",
+    "BankID": {
+      "Name": "BankID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Bankkeyvaluescrc": {
-      "Name": "Bankkeyvaluescrc",
+    "BankKeyValuesCrc": {
+      "Name": "BankKeyValuesCrc",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Banklinkexternaltransids": {
-      "Name": "Banklinkexternaltransids",
+    "BankLinkExternalTransIds": {
+      "Name": "BankLinkExternalTransIds",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "Yes",
         "Datatype": "Number (Integer)"
       }
     },
-    "Banklinkreconstatus": {
-      "Name": "Banklinkreconstatus",
+    "BankLinkReconStatus": {
+      "Name": "BankLinkReconStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Banklinkrecordid": {
-      "Name": "Banklinkrecordid",
+    "BankLinkRecordId": {
+      "Name": "BankLinkRecordId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Bankmanualstatus": {
-      "Name": "Bankmanualstatus",
+    "BankManualStatus": {
+      "Name": "BankManualStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Bankoperationreference": {
-      "Name": "Bankoperationreference",
+    "BankOperationReference": {
+      "Name": "BankOperationReference",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Bankotherreferences": {
-      "Name": "Bankotherreferences",
+    "BankOtherReferences": {
+      "Name": "BankOtherReferences",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Bank Otherrefs"
+        "Object Name": "Bank OtherRefs",
+        "Is Repeated": "Yes"
       }
     },
-    "Bankportalreference": {
-      "Name": "Bankportalreference",
+    "BankPortalReference": {
+      "Name": "BankPortalReference",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Bankreconstatus": {
-      "Name": "Bankreconstatus",
+    "BankReconStatus": {
+      "Name": "BankReconStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Bankreference": {
-      "Name": "Bankreference",
+    "BankReference": {
+      "Name": "BankReference",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Bankrefnumber": {
-      "Name": "Bankrefnumber",
+    "BankRefNumber": {
+      "Name": "BankRefNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Bankstatus": {
-      "Name": "Bankstatus",
+    "BankStatus": {
+      "Name": "BankStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Bankstatusinfo": {
-      "Name": "Bankstatusinfo",
+    "BankStatusInfo": {
+      "Name": "BankStatusInfo",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Bankstatusinfo"
+        "Object Name": "BankStatusInfo",
+        "Is Repeated": "Yes"
       }
     },
-    "Banktransactionreference": {
-      "Name": "Banktransactionreference",
+    "BankTransactionReference": {
+      "Name": "BankTransactionReference",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Batchnumber": {
-      "Name": "Batchnumber",
+    "BatchNumber": {
+      "Name": "BatchNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -238,56 +242,56 @@
         "Datatype": "String"
       }
     },
-    "Beneficiarybankcharges": {
-      "Name": "Beneficiarybankcharges",
+    "BeneficiaryBankCharges": {
+      "Name": "BeneficiaryBankCharges",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Beoperationreference": {
-      "Name": "Beoperationreference",
+    "BEOperationReference": {
+      "Name": "BEOperationReference",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Betransactionreference": {
-      "Name": "Betransactionreference",
+    "BETransactionReference": {
+      "Name": "BETransactionReference",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Branchname": {
-      "Name": "Branchname",
+    "Branch Name": {
+      "Name": "Branch Name",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Brsgroupid": {
-      "Name": "Brsgroupid",
+    "BRSGroupID": {
+      "Name": "BRSGroupID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Cardnumber": {
-      "Name": "Cardnumber",
+    "CardNumber": {
+      "Name": "CardNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Cashdenomination": {
-      "Name": "Cashdenomination",
+    "CashDenomination": {
+      "Name": "CashDenomination",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -310,8 +314,8 @@
         "Datatype": "Number"
       }
     },
-    "Chequerange": {
-      "Name": "Chequerange",
+    "ChequeRange": {
+      "Name": "ChequeRange",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -326,19 +330,20 @@
         "Datatype": "String"
       }
     },
-    "Clearingbankcode": {
-      "Name": "Clearingbankcode",
+    "ClearingBankCode": {
+      "Name": "ClearingBankCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Contractdetails": {
-      "Name": "Contractdetails",
+    "ContractDetails": {
+      "Name": "ContractDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Contractdetails"
+        "Object Name": "ContractDetails",
+        "Is Repeated": "Yes"
       }
     },
     "Date": {
@@ -365,56 +370,56 @@
         "Datatype": "String"
       }
     },
-    "Draweebankcode": {
-      "Name": "Draweebankcode",
+    "DraweeBankCode": {
+      "Name": "DraweeBankCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Duplicatereference": {
-      "Name": "Duplicatereference",
+    "DuplicateReference": {
+      "Name": "DuplicateReference",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Email": {
-      "Name": "Email",
+    "EMail": {
+      "Name": "EMail",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Errorcode": {
-      "Name": "Errorcode",
+    "ErrorCode": {
+      "Name": "ErrorCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Filereference": {
-      "Name": "Filereference",
+    "FileReference": {
+      "Name": "FileReference",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Ifs Code": {
-      "Name": "Ifs Code",
+    "IFS Code": {
+      "Name": "IFS Code",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Imbcode": {
-      "Name": "Imbcode",
+    "IMBCode": {
+      "Name": "IMBCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -445,85 +450,88 @@
         "Datatype": "Date"
       }
     },
-    "Invoicenumber": {
-      "Name": "Invoicenumber",
+    "InvoiceNumber": {
+      "Name": "InvoiceNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Isacceptedwithwarning": {
-      "Name": "Isacceptedwithwarning",
+    "IsAcceptedWithWarning": {
+      "Name": "IsAcceptedWithWarning",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isconnectedpayment": {
-      "Name": "Isconnectedpayment",
+    "IsConnectedPayment": {
+      "Name": "IsConnectedPayment",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Iscontractused": {
-      "Name": "Iscontractused",
+    "IsContractUsed": {
+      "Name": "IsContractUsed",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Issplit": {
-      "Name": "Issplit",
+    "IsSplit": {
+      "Name": "IsSplit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Istransforced": {
-      "Name": "Istransforced",
+    "IsTransForced": {
+      "Name": "IsTransForced",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Linkedobjectsdetails": {
-      "Name": "Linkedobjectsdetails",
+    "LinkedObjectsDetails": {
+      "Name": "LinkedObjectsDetails",
       "IsComplex": false,
-      "Meta": {}
+      "Meta": {
+        "Is Repeated": "Yes",
+        "Datatype": "Aggregate"
+      }
     },
-    "Localbankcharges": {
-      "Name": "Localbankcharges",
+    "LocalBankCharges": {
+      "Name": "LocalBankCharges",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Manualstatusremarks": {
-      "Name": "Manualstatusremarks",
+    "ManualStatusRemarks": {
+      "Name": "ManualStatusRemarks",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Merchant Id": {
-      "Name": "Merchant Id",
+    "MerchantId": {
+      "Name": "MerchantId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Micrcode": {
-      "Name": "Micrcode",
+    "MICR Code": {
+      "Name": "MICR Code",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -535,7 +543,8 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Link Master Reference)"
+        "Datatype": "String (Link Master Reference)",
+        "Object Name": "PayLink"
       }
     },
     "Narration": {
@@ -554,8 +563,8 @@
         "Datatype": "String"
       }
     },
-    "Payablelocationcode": {
-      "Name": "Payablelocationcode",
+    "PayableLocationCode": {
+      "Name": "PayableLocationCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -578,24 +587,24 @@
         "Datatype": "String (Sysname)"
       }
     },
-    "Paymentgateway": {
-      "Name": "Paymentgateway",
+    "PaymentGateway": {
+      "Name": "PaymentGateway",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Pdcactualdate": {
-      "Name": "Pdcactualdate",
+    "PDCActualDate": {
+      "Name": "PDCActualDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Pdcremarks": {
-      "Name": "Pdcremarks",
+    "PDCRemarks": {
+      "Name": "PDCRemarks",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -610,56 +619,56 @@
         "Datatype": "String"
       }
     },
-    "Printlocationcode": {
-      "Name": "Printlocationcode",
+    "PrintLocationCode": {
+      "Name": "PrintLocationCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Pymtadvicestatus": {
-      "Name": "Pymtadvicestatus",
+    "PymtAdviceStatus": {
+      "Name": "PymtAdviceStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Reservationstatus": {
-      "Name": "Reservationstatus",
+    "ReservationStatus": {
+      "Name": "ReservationStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Secamount": {
-      "Name": "Secamount",
+    "SecAmount": {
+      "Name": "SecAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Secondarystatus": {
-      "Name": "Secondarystatus",
+    "SecondaryStatus": {
+      "Name": "SecondaryStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Setid": {
-      "Name": "Setid",
+    "SetId": {
+      "Name": "SetId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Settleamount": {
-      "Name": "Settleamount",
+    "SettleAmount": {
+      "Name": "SettleAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -674,24 +683,24 @@
         "Datatype": "Logical"
       }
     },
-    "Terminalid": {
-      "Name": "Terminalid",
+    "TerminalId": {
+      "Name": "TerminalId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Tipamount": {
-      "Name": "Tipamount",
+    "TipAmount": {
+      "Name": "TipAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Tipremarks": {
-      "Name": "Tipremarks",
+    "TipRemarks": {
+      "Name": "TipRemarks",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -714,24 +723,24 @@
         "Datatype": "String (Sysname)"
       }
     },
-    "Transactiondigest": {
-      "Name": "Transactiondigest",
+    "TransactionDigest": {
+      "Name": "TransactionDigest",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Transactionid": {
-      "Name": "Transactionid",
+    "TransactionId": {
+      "Name": "TransactionId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Transactionindex": {
-      "Name": "Transactionindex",
+    "TransactionIndex": {
+      "Name": "TransactionIndex",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -746,8 +755,8 @@
         "Datatype": "String"
       }
     },
-    "Typeoftransaction": {
-      "Name": "Typeoftransaction",
+    "TypeOfTransaction": {
+      "Name": "TypeOfTransaction",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -762,16 +771,16 @@
         "Datatype": "String"
       }
     },
-    "Virtualpaymentaddress": {
-      "Name": "Virtualpaymentaddress",
+    "VirtualPaymentAddress": {
+      "Name": "VirtualPaymentAddress",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Voidamount": {
-      "Name": "Voidamount",
+    "VoidAmount": {
+      "Name": "VoidAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -780,13 +789,12 @@
     }
   },
   "Meta": {
-    "SDF Id": "STR",
-    "Is Primary": "No"
+    "SDF Id": "STR"
   },
   "ComplexProperties": {
-    "Bankotherreferences": "Bank Otherrefs",
-    "Bankstatusinfo": "Bankstatusinfo",
-    "Contractdetails": "Contractdetails"
+    "BankOtherReferences": "Bank OtherRefs",
+    "BankStatusInfo": "BankStatusInfo",
+    "ContractDetails": "ContractDetails"
   },
   "Name": "Bank Allocations"
 }

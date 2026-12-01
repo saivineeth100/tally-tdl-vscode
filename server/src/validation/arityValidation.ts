@@ -66,7 +66,7 @@ export function validateActionArity(
 ): void {
     if (!stmt.action) return;
     const actionName = stmt.action.text;
-    const action = scopeManager.globalScope.actions.get(normalizeTypeName(actionName));
+    const action = scopeManager.resolveAction(actionName, scopeManager.projectScope);
     if (!action || !action.parameters) return;
 
     const { min, max } = getArityBounds(action.parameters);

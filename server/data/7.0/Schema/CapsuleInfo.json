@@ -1,0 +1,31 @@
+{
+  "Properties": {
+    "CapId": {
+      "Name": "CapId",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "CapRevision": {
+      "Name": "CapRevision",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "CapUseCount": {
+      "Name": "CapUseCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {},
+  "Name": "CapsuleInfo"
+}

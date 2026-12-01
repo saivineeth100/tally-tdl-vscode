@@ -1,0 +1,31 @@
+{
+  "Properties": {
+    "Schedule Day": {
+      "Name": "Schedule Day",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "Schedule Time": {
+      "Name": "Schedule Time",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Time"
+      }
+    },
+    "Schedule Type": {
+      "Name": "Schedule Type",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {},
+  "Name": "Data Backup Schedule Detail"
+}

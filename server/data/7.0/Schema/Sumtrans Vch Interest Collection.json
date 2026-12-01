@@ -1,31 +1,32 @@
 {
   "Properties": {
-    "Sumvch Amount": {
-      "Name": "Sumvch Amount",
+    "SumVch Amount": {
+      "Name": "SumVch Amount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sumvch Name": {
-      "Name": "Sumvch Name",
+    "SumVch Name": {
+      "Name": "SumVch Name",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Link Master Reference)"
+        "Datatype": "String (Link Master Reference)",
+        "Object Name": "Bill"
       }
     },
-    "Sumvch Sumname": {
-      "Name": "Sumvch Sumname",
+    "SumVch SumName": {
+      "Name": "SumVch SumName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Year End": {
-      "Name": "Sumvch Year End",
+    "SumVch Year End": {
+      "Name": "SumVch Year End",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -33,9 +34,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Sumtrans Vch Interest Collection"
+  "Name": "SumTrans Vch Interest Collection"
 }

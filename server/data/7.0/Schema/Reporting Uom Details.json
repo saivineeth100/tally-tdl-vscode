@@ -1,25 +1,24 @@
 {
   "Properties": {
-    "Applicablefrom": {
-      "Name": "Applicablefrom",
+    "ApplicableFrom": {
+      "Name": "ApplicableFrom",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Reporting Uomname": {
-      "Name": "Reporting Uomname",
+    "Reporting UOMName": {
+      "Name": "Reporting UOMName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Unit"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Reporting Uom Details"
+  "Name": "Reporting UOM Details"
 }

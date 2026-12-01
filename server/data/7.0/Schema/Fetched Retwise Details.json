@@ -1,14 +1,15 @@
 {
   "Properties": {
-    "Addlqualifiers": {
-      "Name": "Addlqualifiers",
+    "Addl qualifiers": {
+      "Name": "Addl qualifiers",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Content Qualifier"
+        "Object Name": "Content Qualifier",
+        "Is Repeated": "Yes"
       }
     },
-    "Generateonlyuserdata": {
-      "Name": "Generateonlyuserdata",
+    "GenerateOnlyUserData": {
+      "Name": "GenerateOnlyUserData",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -23,32 +24,32 @@
         "Datatype": "Date"
       }
     },
-    "Returndocdate": {
-      "Name": "Returndocdate",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "Date"
-      }
-    },
-    "Returnextdatainfoid": {
-      "Name": "Returnextdatainfoid",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "Number (Integer)"
-      }
-    },
-    "Returnname": {
-      "Name": "Returnname",
+    "Return Name": {
+      "Name": "Return Name",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Sectionname": {
-      "Name": "Sectionname",
+    "ReturnDocDate": {
+      "Name": "ReturnDocDate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Date"
+      }
+    },
+    "ReturnExtDataInfoId": {
+      "Name": "ReturnExtDataInfoId",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "Section Name": {
+      "Name": "Section Name",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -56,11 +57,9 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Addlqualifiers": "Content Qualifier"
+    "Addl qualifiers": "Content Qualifier"
   },
   "Name": "Fetched Retwise Details"
 }

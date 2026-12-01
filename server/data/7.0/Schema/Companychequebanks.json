@@ -1,255 +1,255 @@
 {
   "Properties": {
-    "Cheque2ndlinewordsstart": {
-      "Name": "Cheque2ndlinewordsstart",
+    "Cheque2ndLineWordsStart": {
+      "Name": "Cheque2ndLineWordsStart",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Chequedatebottom": {
-      "Name": "Chequedatebottom",
+    "ChequeDateBottom": {
+      "Name": "ChequeDateBottom",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Chequedateseperator": {
-      "Name": "Chequedateseperator",
+    "ChequeDateSeperator": {
+      "Name": "ChequeDateSeperator",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Chequedateseperatorwidth": {
-      "Name": "Chequedateseperatorwidth",
+    "ChequeDateSeperatorWidth": {
+      "Name": "ChequeDateSeperatorWidth",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Chequedatespace": {
-      "Name": "Chequedatespace",
+    "ChequeDateSpace": {
+      "Name": "ChequeDateSpace",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Chequedatestart": {
-      "Name": "Chequedatestart",
+    "ChequeDateStart": {
+      "Name": "ChequeDateStart",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Chequedatestyle": {
-      "Name": "Chequedatestyle",
+    "ChequeDateStyle": {
+      "Name": "ChequeDateStyle",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Chequefiguresbottom": {
-      "Name": "Chequefiguresbottom",
+    "ChequeFiguresBottom": {
+      "Name": "ChequeFiguresBottom",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Chequefiguresstart": {
-      "Name": "Chequefiguresstart",
+    "ChequeFiguresStart": {
+      "Name": "ChequeFiguresStart",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Chequefigureswidth": {
-      "Name": "Chequefigureswidth",
+    "ChequeFiguresWidth": {
+      "Name": "ChequeFiguresWidth",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Chequeheight": {
-      "Name": "Chequeheight",
+    "ChequeHeight": {
+      "Name": "ChequeHeight",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Chequepartybottom": {
-      "Name": "Chequepartybottom",
+    "ChequePartyBottom": {
+      "Name": "ChequePartyBottom",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Chequepartystart": {
-      "Name": "Chequepartystart",
+    "ChequePartyStart": {
+      "Name": "ChequePartyStart",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Chequepartywidth": {
-      "Name": "Chequepartywidth",
+    "ChequePartyWidth": {
+      "Name": "ChequePartyWidth",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Chequesignatoryleft": {
-      "Name": "Chequesignatoryleft",
+    "ChequeSignatoryLeft": {
+      "Name": "ChequeSignatoryLeft",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Chequesignatoryright": {
-      "Name": "Chequesignatoryright",
+    "ChequeSignatoryRight": {
+      "Name": "ChequeSignatoryRight",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Chequesignbottom": {
-      "Name": "Chequesignbottom",
+    "ChequeSignBottom": {
+      "Name": "ChequeSignBottom",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Chequesignheight": {
-      "Name": "Chequesignheight",
+    "ChequeSignHeight": {
+      "Name": "ChequeSignHeight",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Chequesignstart": {
-      "Name": "Chequesignstart",
+    "ChequeSignStart": {
+      "Name": "ChequeSignStart",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Chequesignwidth": {
-      "Name": "Chequesignwidth",
+    "ChequeSignWidth": {
+      "Name": "ChequeSignWidth",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Chequewidth": {
-      "Name": "Chequewidth",
+    "ChequeWidth": {
+      "Name": "ChequeWidth",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Chequewordsbottom": {
-      "Name": "Chequewordsbottom",
+    "ChequeWordsBottom": {
+      "Name": "ChequeWordsBottom",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Chequewordslineheight": {
-      "Name": "Chequewordslineheight",
+    "ChequeWordsLineHeight": {
+      "Name": "ChequeWordsLineHeight",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Chequewordsstart": {
-      "Name": "Chequewordsstart",
+    "ChequeWordsStart": {
+      "Name": "ChequeWordsStart",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Chequewordswidth": {
-      "Name": "Chequewordswidth",
+    "ChequeWordsWidth": {
+      "Name": "ChequeWordsWidth",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Companychequebanks": {
-      "Name": "Companychequebanks",
+    "CompanyChequeBanks": {
+      "Name": "CompanyChequeBanks",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Crosschequebottom": {
-      "Name": "Crosschequebottom",
+    "CrossChequeBottom": {
+      "Name": "CrossChequeBottom",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Crosschequestart": {
-      "Name": "Crosschequestart",
+    "CrossChequeStart": {
+      "Name": "CrossChequeStart",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Printbasedon": {
-      "Name": "Printbasedon",
+    "PrintBasedOn": {
+      "Name": "PrintBasedOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Printcompanyname": {
-      "Name": "Printcompanyname",
+    "PrintCompanyName": {
+      "Name": "PrintCompanyName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Printcurrname": {
-      "Name": "Printcurrname",
+    "PrintCurrName": {
+      "Name": "PrintCurrName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Printcurrsymbol": {
-      "Name": "Printcurrsymbol",
+    "PrintCurrSymbol": {
+      "Name": "PrintCurrSymbol",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -257,9 +257,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Companychequebanks"
+  "Name": "CompanyChequeBanks"
 }

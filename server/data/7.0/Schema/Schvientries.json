@@ -1,15 +1,15 @@
 {
   "Properties": {
-    "Schviamount": {
-      "Name": "Schviamount",
+    "SchVIAmount": {
+      "Name": "SchVIAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Schviparent": {
-      "Name": "Schviparent",
+    "SchVIParent": {
+      "Name": "SchVIParent",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -17,9 +17,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Schvientries"
+  "Name": "SchVIEntries"
 }

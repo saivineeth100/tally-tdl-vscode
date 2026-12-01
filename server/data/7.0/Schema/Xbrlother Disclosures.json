@@ -1,86 +1,87 @@
 {
   "Properties": {
-    "Acquisitiondisposaldetail": {
-      "Name": "Acquisitiondisposaldetail",
+    "AcquisitionDisposalDetail": {
+      "Name": "AcquisitionDisposalDetail",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Acquisitiondisposaldetail"
+        "Object Name": "AcquisitionDisposalDetail",
+        "Is Repeated": "Yes"
       }
     },
-    "Detailsofinv": {
-      "Name": "Detailsofinv",
+    "DetailsOfInv": {
+      "Name": "DetailsOfInv",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Incomefrominvnote": {
-      "Name": "Incomefrominvnote",
+    "IncomeFromInvNote": {
+      "Name": "IncomeFromInvNote",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Invmktvalue": {
-      "Name": "Invmktvalue",
+    "InvMktValue": {
+      "Name": "InvMktValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Mortgagesofloannote": {
-      "Name": "Mortgagesofloannote",
+    "MortgagesofLoanNote": {
+      "Name": "MortgagesofLoanNote",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Mortgagesofslnote": {
-      "Name": "Mortgagesofslnote",
+    "MortgagesofSLNote": {
+      "Name": "MortgagesofSLNote",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Mortgagesofunslnote": {
-      "Name": "Mortgagesofunslnote",
+    "MortgagesofUnSLNote": {
+      "Name": "MortgagesofUnSLNote",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Otherdisclosures": {
-      "Name": "Otherdisclosures",
+    "OtherDisclosures": {
+      "Name": "OtherDisclosures",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Otherdisclosureshtml": {
-      "Name": "Otherdisclosureshtml",
+    "OtherDisclosuresHtml": {
+      "Name": "OtherDisclosuresHtml",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Realisabilityofinvnote": {
-      "Name": "Realisabilityofinvnote",
+    "RealisabilityofInvNote": {
+      "Name": "RealisabilityofInvNote",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Rightofownershipnote": {
-      "Name": "Rightofownershipnote",
+    "RightofOwnershipNote": {
+      "Name": "RightofOwnershipNote",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -88,11 +89,9 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Acquisitiondisposaldetail": "Acquisitiondisposaldetail"
+    "AcquisitionDisposalDetail": "AcquisitionDisposalDetail"
   },
-  "Name": "Xbrlother Disclosures"
+  "Name": "XBRLOther Disclosures"
 }

@@ -1,0 +1,71 @@
+{
+  "Properties": {
+    "Adapter Description": {
+      "Name": "Adapter Description",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Adapter Type": {
+      "Name": "Adapter Type",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "IsActive": {
+      "Name": "IsActive",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "IsConnected": {
+      "Name": "IsConnected",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "MAC Address": {
+      "Name": "MAC Address",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Name": {
+      "Name": "Name",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Net Ipv4 Address": {
+      "Name": "Net Ipv4 Address",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Net Ipv6 Address": {
+      "Name": "Net Ipv6 Address",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {},
+  "Name": "Net Adapter Item"
+}

@@ -1,6 +1,7 @@
 import * as path from 'path';
 import { ExtensionContext, window, workspace, commands, Uri, OutputChannel, Location, Position, Range } from 'vscode';
 import { LanguageClient } from 'vscode-languageclient/node';
+import type { ProjectSummaryDTO } from 'tally-tdl-shared';
 import { spawn } from 'child_process';
 import { setupTallyPath, setupOdbcPort } from './onboarding';
 import { ResponsePanel } from './responsePanel';
@@ -13,10 +14,9 @@ import { getStoredVariables, updatePanelVariables } from './xmlVariables';
 export function registerCommands(
     context: ExtensionContext,
     outputChannel: OutputChannel,
-    getDefaultClient: () => LanguageClient | undefined,
-    getClients: () => Map<string, LanguageClient>,
-    getOuterMostWorkspaceFolder: (folder: any) => any,
-    restartServers: () => Promise<void>
+    getClient: () => LanguageClient | undefined,
+    restartServer: () => Promise<void>,
+    onActiveProjectChanged?: () => Promise<void> | void
 ) {
     context.subscriptions.push(
         commands.registerCommand('tally-tdl.runCurrentFile', () => {
@@ -63,14 +63,9 @@ export function registerCommands(
                 window.showErrorMessage('No active editor found.');
                 return;
             }
-            
+
             const uri = editor.document.uri.toString();
-            let client = getDefaultClient();
-            const folder = workspace.getWorkspaceFolder(editor.document.uri);
-            if (folder) {
-                client = getClients().get(folder.uri.toString()) || client;
-            }
-            
+            const client = getClient();
             if (client) {
                 await ScopeExplorer.show(client, uri, context);
             }
@@ -86,8 +81,7 @@ export function registerCommands(
             const fileUri = await window.showOpenDialog(options);
             if (fileUri && fileUri[0]) {
                 const folderPath = fileUri[0].fsPath;
-                let client = getDefaultClient();
-                // Send notification to language server to build it
+                const client = getClient();
                 if (client) {
                     client.sendNotification('tdl/buildCustomLibraryCache', { folderPath });
                     window.showInformationMessage(`Building cache for ${folderPath}... Please check the Output window for progress.`);
@@ -110,13 +104,7 @@ export function registerCommands(
                 return;
             }
 
-            let client = getDefaultClient();
-            const folder = workspace.getWorkspaceFolder(document.uri);
-            if (folder) {
-                const outerFolder = getOuterMostWorkspaceFolder(folder);
-                client = getClients().get(outerFolder.uri.toString()) || client;
-            }
-
+            const client = getClient();
             if (!client) {
                 window.showErrorMessage('TDL Language Server is not running.');
                 return;
@@ -291,7 +279,40 @@ export function registerCommands(
 
         commands.registerCommand('tally-tdl.setupTallyPath', setupTallyPath),
         commands.registerCommand('tally-tdl.setupOdbcPort', setupOdbcPort),
-        commands.registerCommand('tally-tdl.restartServer', restartServers),
+        commands.registerCommand('tally-tdl.restartServer', restartServer),
+        commands.registerCommand('tally-tdl.selectActiveProject', async () => {
+            const editor = window.activeTextEditor;
+            const client = getClient();
+            if (!editor || !client) {
+                window.showInformationMessage('Open a TDL or XML file to select its active project context.');
+                return;
+            }
+            const uri = editor.document.uri.toString();
+            const res = await client.sendRequest<{ projects: ProjectSummaryDTO[]; activeProjectId?: string }>(
+                'tdl/getProjectsForUri',
+                { uri }
+            );
+            if (!res || !res.projects || res.projects.length === 0) {
+                window.showInformationMessage('No TDL project context found for this file.');
+                return;
+            }
+            const picked = await window.showQuickPick(
+                res.projects.map(p => ({
+                    label: p.name,
+                    description: p.kind === 'tpj' ? 'Tally Project (.tpj)' : p.kind,
+                    detail: p.tpjUri || p.workspaceFolderUri,
+                    picked: p.id === res.activeProjectId,
+                    projectId: p.id
+                })),
+                { placeHolder: 'Select active TDL project context for this editor' }
+            );
+            if (!picked) return;
+
+            await client.sendRequest('tdl/setActiveProjectForUri', { uri, projectId: picked.projectId });
+            if (onActiveProjectChanged) {
+                await onActiveProjectChanged();
+            }
+        }),
         commands.registerCommand('tally-tdl.showReferences', (uriStr: string, position: any, locations: any[]) => {
             const uri = Uri.parse(uriStr);
             const pos = new Position(position.line, position.character);
@@ -315,16 +336,17 @@ export function registerCommands(
         }),
 
         commands.registerCommand('tally-tdl.openApiPlayground', async () => {
-            const client = getDefaultClient();
+            const client = getClient();
             if (!client) {
                 window.showErrorMessage('TDL Language Server is not running.');
                 return;
             }
-            await ApiPlaygroundPanel.createOrShow(context, client);
+            const activeUri = window.activeTextEditor?.document.uri.toString();
+            await ApiPlaygroundPanel.createOrShow(context, client, undefined, activeUri);
         }),
 
         commands.registerCommand('tally-tdl.openInPlayground', async (resourceUri?: Uri) => {
-            const client = getDefaultClient();
+            const client = getClient();
             if (!client) {
                 window.showErrorMessage('TDL Language Server is not running.');
                 return;
@@ -333,6 +355,7 @@ export function registerCommands(
             let xmlText = '';
             let linkedFilePath: string | undefined;
             let linkedFileName: string | undefined;
+            const targetUri = resourceUri?.toString() || window.activeTextEditor?.document.uri.toString();
 
             if (resourceUri) {
                 try {
@@ -354,7 +377,7 @@ export function registerCommands(
                 initialState.linkedFilePath = linkedFilePath;
                 initialState.linkedFileName = linkedFileName;
             }
-            await ApiPlaygroundPanel.createOrShow(context, client, initialState);
+            await ApiPlaygroundPanel.createOrShow(context, client, initialState, targetUri);
         })
     );
 }

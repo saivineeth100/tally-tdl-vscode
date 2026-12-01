@@ -8,8 +8,8 @@
         "Datatype": "String"
       }
     },
-    "Applicablefrom": {
-      "Name": "Applicablefrom",
+    "Applicable From": {
+      "Name": "Applicable From",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -32,8 +32,8 @@
         "Datatype": "String"
       }
     },
-    "Pin Code": {
-      "Name": "Pin Code",
+    "PIN Code": {
+      "Name": "PIN Code",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -49,9 +49,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
   "Name": "Led Mailing Details"
 }

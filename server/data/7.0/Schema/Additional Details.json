@@ -1,15 +1,15 @@
 {
   "Properties": {
-    "Addlalloctype": {
-      "Name": "Addlalloctype",
+    "AddlAllocType": {
+      "Name": "AddlAllocType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Addlledpos": {
-      "Name": "Addlledpos",
+    "AddlLedPos": {
+      "Name": "AddlLedPos",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -29,7 +29,8 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Ledger"
       }
     },
     "Rate": {
@@ -40,8 +41,8 @@
         "Datatype": "Number"
       }
     },
-    "Svaddlcostname": {
-      "Name": "Svaddlcostname",
+    "SVAddlCostName": {
+      "Name": "SVAddlCostName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -53,13 +54,12 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Tax Classification"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
   "Name": "Additional Details"
 }

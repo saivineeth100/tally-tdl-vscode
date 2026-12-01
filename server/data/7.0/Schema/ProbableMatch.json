@@ -1,0 +1,15 @@
+{
+  "Properties": {
+    "MatchingObjs": {
+      "Name": "MatchingObjs",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "Yes",
+        "Datatype": "Aggregate"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {},
+  "Name": "ProbableMatch"
+}

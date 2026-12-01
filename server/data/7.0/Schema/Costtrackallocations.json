@@ -1,39 +1,41 @@
 {
   "Properties": {
-    "Dynamiccstno": {
-      "Name": "Dynamiccstno",
+    "DynamicCstNo": {
+      "Name": "DynamicCstNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Link Master Reference)"
+        "Datatype": "String (Link Master Reference)",
+        "Object Name": "ItemDynamicCst"
       }
     },
-    "Dynamiccstparentitem": {
-      "Name": "Dynamiccstparentitem",
+    "DynamicCstParentItem": {
+      "Name": "DynamicCstParentItem",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Stock Item"
       }
     },
-    "Dynamiccstquantity": {
-      "Name": "Dynamiccstquantity",
+    "DynamicCstQuantity": {
+      "Name": "DynamicCstQuantity",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Quantity"
       }
     },
-    "Dynamiccstrate": {
-      "Name": "Dynamiccstrate",
+    "DynamicCstRate": {
+      "Name": "DynamicCstRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Rate"
       }
     },
-    "Dynamiccstvalue": {
-      "Name": "Dynamiccstvalue",
+    "DynamicCstValue": {
+      "Name": "DynamicCstValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -48,16 +50,17 @@
         "Datatype": "Logical"
       }
     },
-    "Stock Item Name": {
-      "Name": "Stock Item Name",
+    "StockItemName": {
+      "Name": "StockItemName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Stock Item"
       }
     },
-    "Sumdynamiccstno": {
-      "Name": "Sumdynamiccstno",
+    "SumDynamicCstNo": {
+      "Name": "SumDynamicCstNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -65,9 +68,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Costtrackallocations"
+  "Name": "CostTrackAllocations"
 }

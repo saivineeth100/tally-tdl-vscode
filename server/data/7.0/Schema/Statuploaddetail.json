@@ -1,26 +1,25 @@
 {
   "Properties": {
-    "Stattype": {
-      "Name": "Stattype",
+    "StatType": {
+      "Name": "StatType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Uploadentries": {
-      "Name": "Uploadentries",
+    "UploadEntries": {
+      "Name": "UploadEntries",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Uploadentries"
+        "Object Name": "UploadEntries",
+        "Is Repeated": "Yes"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Uploadentries": "Uploadentries"
+    "UploadEntries": "UploadEntries"
   },
-  "Name": "Statuploaddetail"
+  "Name": "StatUploadDetail"
 }

@@ -13,7 +13,7 @@
       "IsComplex": true,
       "Meta": {
         "Object Name": "Last Number List",
-        "Schema Missing": "Yes"
+        "Is Repeated": "Yes"
       }
     },
     "Period Beginnig Num": {
@@ -33,9 +33,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
     "Last Number List": "Last Number List"
   },

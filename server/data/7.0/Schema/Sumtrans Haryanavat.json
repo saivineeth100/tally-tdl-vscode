@@ -1,7 +1,7 @@
 {
   "Properties": {
-    "Sumvch Harvchsubclass": {
-      "Name": "Sumvch Harvchsubclass",
+    "SumVch HARVCHSubClass": {
+      "Name": "SumVch HARVCHSubClass",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -9,9 +9,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Sumtrans Haryanavat"
+  "Name": "SumTrans HaryanaVAT"
 }

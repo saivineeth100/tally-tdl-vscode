@@ -1,0 +1,214 @@
+{
+  "Properties": {
+    "AlteredBy": {
+      "Name": "AlteredBy",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "AlterID": {
+      "Name": "AlterID",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "EnteredBy": {
+      "Name": "EnteredBy",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "ErrInfo": {
+      "Name": "ErrInfo",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Error Info",
+        "Is Repeated": "Yes"
+      }
+    },
+    "ErrKey": {
+      "Name": "ErrKey",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "ExternalDataBatchTaxUnit": {
+      "Name": "ExternalDataBatchTaxUnit",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Master Reference)",
+        "Object Name": "TaxUnit"
+      }
+    },
+    "ExternalDataDownloadBatchId": {
+      "Name": "ExternalDataDownloadBatchId",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "ExternalDataFirstContriDate": {
+      "Name": "ExternalDataFirstContriDate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Date"
+      }
+    },
+    "ExternalDataLastContriDate": {
+      "Name": "ExternalDataLastContriDate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Date"
+      }
+    },
+    "ExternalDataPurpose": {
+      "Name": "ExternalDataPurpose",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "ExternalDataReturnType": {
+      "Name": "ExternalDataReturnType",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "Is Security On When Entered": {
+      "Name": "Is Security On When Entered",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "IsDeleted": {
+      "Name": "IsDeleted",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "IsMstFromSync": {
+      "Name": "IsMstFromSync",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "IsUpdatingTargetId": {
+      "Name": "IsUpdatingTargetId",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "Language Name": {
+      "Name": "Language Name",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "LanguageName",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Name": {
+      "Name": "Name",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "Yes",
+        "Datatype": "String"
+      }
+    },
+    "ObjectUpdateAction": {
+      "Name": "ObjectUpdateAction",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "RemoteAlterID": {
+      "Name": "RemoteAlterID",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "RemoteAltGUID": {
+      "Name": "RemoteAltGUID",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "RemoteGUID": {
+      "Name": "RemoteGUID",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Sort Position": {
+      "Name": "Sort Position",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "TargetRemoteId": {
+      "Name": "TargetRemoteId",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "Yes",
+        "Datatype": "String"
+      }
+    },
+    "TypeOfUpdateActivity": {
+      "Name": "TypeOfUpdateActivity",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "UpdatedDateTime": {
+      "Name": "UpdatedDateTime",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "DateTime"
+      }
+    }
+  },
+  "Meta": {
+    "SDF Id": "EI",
+    "Is Primary": "Yes"
+  },
+  "ComplexProperties": {
+    "ErrInfo": "Error Info",
+    "Language Name": "LanguageName"
+  },
+  "Name": "ExternalDataInfo"
+}

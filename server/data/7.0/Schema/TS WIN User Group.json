@@ -1,0 +1,33 @@
+{
+  "Properties": {
+    "Name": {
+      "Name": "Name",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "TS Users": {
+      "Name": "TS Users",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "TS User",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Win User Group ID": {
+      "Name": "Win User Group ID",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {
+    "TS Users": "TS User"
+  },
+  "Name": "TS WIN User Group"
+}

@@ -1,15 +1,15 @@
 {
   "Properties": {
-    "Lastsynctime": {
-      "Name": "Lastsynctime",
+    "Last Sync Time": {
+      "Name": "Last Sync Time",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "Yes",
         "Datatype": "DateTime"
       }
     },
-    "Purposetype": {
-      "Name": "Purposetype",
+    "PurposeType": {
+      "Name": "PurposeType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -17,9 +17,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Last Update Time Info"
+  "Name": "LAST Update Time Info"
 }

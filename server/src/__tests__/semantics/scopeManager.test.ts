@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { ScopeManager, ScopeKind, symbolKindToLSPSymbolKind, hasFunctionsAndActions, hasDefinitions, hasAttributes, hasSchemas, getFieldsInScope } from '../../semantics/scopeManager';
+import { ScopeManager, ScopeKind, Scope, DefinitionScope, symbolKindToLSPSymbolKind, hasFunctionsAndActions, hasDefinitions, hasAttributes, hasSchemas, getFieldsInScope } from '../../semantics/scopeManager';
 import { SymbolKind as LSPSymbolKind } from 'vscode-languageserver';
-import { SymbolKind } from 'tally-tdl-shared';
+import { SymbolKind, DefinitionSymbol } from 'tally-tdl-shared';
 import { SourceFile, SyntaxKind } from '../../core/ast/ast';
 import { Parser } from '../../core/parser/parser';
 import { testScopeManager, createTestScopeManager } from '../../__tests__/test-setup';
@@ -20,7 +20,6 @@ describe('ScopeManager', () => {
     it('should resolve symbols from global metadata', () => {
                 const manager = createTestScopeManager();
 
-        manager.initializeGlobalScope();
         manager.globalScope.functions.set('date', {
             name: 'Date',
             parameters: [],
@@ -425,7 +424,8 @@ describe('ScopeManager', () => {
             expect(hasFunctionsAndActions(projectScope)).toBe(false);
             
             expect(manager.scopeIndex).toBeDefined();
-            expect((projectScope as any).functions).toBeUndefined();
+            expect(projectScope.functions).toBeDefined();
+            expect((projectScope as any).actions).toBeUndefined();
         });
 
         it('DefinitionScope has structuralChildren and uses', () => {
@@ -660,7 +660,8 @@ describe('ScopeManager', () => {
             expect(hasFunctionsAndActions(projectScope)).toBe(false);
             
             expect(manager.scopeIndex).toBeDefined();
-            expect((projectScope as any).functions).toBeUndefined();
+            expect(projectScope.functions).toBeDefined();
+            expect((projectScope as any).actions).toBeUndefined();
         });
 
         it('DefinitionScope has structuralChildren and uses', () => {
@@ -890,7 +891,7 @@ describe('ScopeManager', () => {
         });
 
         it('should return all schemas when requesting SchemasCategory', () => {
-            const manager = createTestScopeManager();
+            const manager = new ScopeManager();
             
             manager.globalScope.schemas.set('schema1', { name: 'Schema1', kind: SymbolKind.Object } as any);
             manager.globalScope.schemas.set('schema2', { name: 'Schema2', kind: SymbolKind.Object } as any);
@@ -956,7 +957,7 @@ describe('ScopeManager', () => {
         });
         
         it('should extract correct scope ID when passed Category suffix', () => {
-            const manager = createTestScopeManager();
+            const manager = new ScopeManager();
             manager.globalScope.attributes = new Map();
             
             manager.globalScope.schemas.set('schema1', { name: 'Schema1', kind: SymbolKind.Object } as any);
@@ -1133,6 +1134,69 @@ describe('ScopeManager', () => {
             expect(fields.find(f => f.name.toLowerCase() === 'rfield1')).toBeDefined();
             expect(fields.find(f => f.name.toLowerCase() === 'locfield1')).toBeDefined();
             expect(fields.find(f => f.name.toLowerCase() === 'nfield1')).toBeDefined();
+        });
+
+        it('resolves Base TDL and large project hierarchies in O(1) per lookup without scanning file trees', () => {
+            const manager = createTestScopeManager();
+
+            // Simulate a large project (4,000+ file definitions with blocks) and a Base TDL subgraph
+            for (let i = 0; i < 50; i++) {
+                const defs: string[] = [];
+                for (let j = 0; j < 80; j++) {
+                    defs.push(`[Part: BulkPart_${i}_${j}]\n    Line: BulkLine_${i}_${j}`);
+                }
+                const bulkAst = new Parser(defs.join('\n')).parse();
+                manager.buildFileScope(`file:///bulk_${i}.tdl`, bulkAst);
+            }
+
+            // Add Base TDL definitions and edges in globalStore (not present in project scopeIndex)
+            const baseUri = 'basetdl://7.0/perf.tdl';
+            const baseDefs = new Map<string, Scope[]>();
+            for (let k = 0; k < 200; k++) {
+                const fieldSym: DefinitionSymbol = {
+                    name: `BaseField_${k}`,
+                    kind: SymbolKind.Field,
+                    uri: baseUri,
+                    start: 0,
+                    end: 10,
+                    definitionType: 'Field'
+                };
+                const scope: DefinitionScope = {
+                    id: `Field:BaseField_${k}`,
+                    kind: ScopeKind.Definition,
+                    parent: manager.globalScope,
+                    childScopes: [],
+                    variables: new Map(),
+                    formulas: new Map(),
+                    structuralChildren: new Map(),
+                    uses: new Set(),
+                    uri: baseUri,
+                    range: { start: 0, end: 10 },
+                    definition: fieldSym
+                };
+                baseDefs.set(`basefield_${k}`, [scope]);
+            }
+            manager.globalStore.baseScopeIndex.set('field', baseDefs);
+
+            const lineId = 'line:perftestline';
+            const childSet = new Set<string>();
+            for (let k = 0; k < 200; k++) {
+                childSet.add(`field:basefield_${k}`);
+            }
+            manager.globalStore.baseChildDefinitions.set(lineId, childSet);
+
+            const localAst = new Parser(`[Line: PerfTestLine]\n    LocalField: Name Field`).parse();
+            manager.buildFileScope('file:///perf_local.tdl', localAst);
+
+            const startScope = manager.findDefinitionScope(lineId);
+            expect(startScope).toBeDefined();
+
+            const t0 = Date.now();
+            const fields = manager.getDefinitionsInScope(startScope!, 'field');
+            const elapsed = Date.now() - t0;
+
+            expect(fields).toHaveLength(200);
+            expect(elapsed).toBeLessThan(100);
         });
     });
 });

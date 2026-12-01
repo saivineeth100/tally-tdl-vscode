@@ -35,6 +35,19 @@
     },
     "Name": "BlankSiblings"
   },
+  "CanScrollDown": {
+    "Description": "This function is used to check if there is any scrollable line below the current line of the report in display mode.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "GUI",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "CanScrollDown"
+  },
   "CurrentTableItemExplodeOwner": {
     "Description": "This function evaluates the method in the context of the explode owner of the selected item.",
     "Parameters": [
@@ -131,8 +144,111 @@
     },
     "Name": "FocusedTileTitle"
   },
+  "FoundInObjects": {
+    "Description": "This function returns list of objects and its methods with which the filter matched.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "GUI",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "FoundInObjects"
+  },
+  "GetDiskImageFileName": {
+    "Description": "This function is used to give the file name of field's image present in disk.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "GUI",
+      "Execution Mode": "Client",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetDiskImageFileName"
+  },
+  "GetDiskImagePath": {
+    "Description": "This function is used to give the path of field's image present in disk.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "GUI",
+      "Execution Mode": "Client",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetDiskImagePath"
+  },
+  "GetEditFieldProperty": {
+    "Description": "This function is used to get the current edit field's property based on the keyword passed.",
+    "Parameters": [
+      {
+        "Description": "Type of field property",
+        "Parameter Type": "Keyword",
+        "Is Mandatory": "Yes",
+        "Keyword Set": "Field Property",
+        "Keywords": "Alignment, Background Color, BG, Bold Font, FG, Font Color, Font Name, Font Size, Italic Font, Label Visibility, Value",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Category": "GUI",
+      "Execution Mode": "Client",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetEditFieldProperty"
+  },
+  "GetFilterMode": {
+    "Description": "This function returns whether Filter report opened in Simple/Multi/Query Mode.",
+    "Parameters": [
+      {
+        "Description": "This is an expression which evaluates to sys name Range Filter/Value Filter.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "0",
+      "Category": "GUI",
+      "Execution Mode": "Client",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetFilterMode"
+  },
+  "GetFilterObjType": {
+    "Description": "This function returns object type stored in first filter object.",
+    "Parameters": [
+      {
+        "Description": "This is an expression which evaluates to sys name Range Filter/Value Filter.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Category": "GUI",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetFilterObjType"
+  },
   "GetLongestLineLength": {
-    "Description": "This function gives the length of the longest line in the given text. In text separated by \u0027\\n\u0027, it\u0027ll give length of longest text block without a newline.",
+    "Description": "This function gives the length of the longest line in the given text. In text separated by '\\n', it'll give length of longest text block without a newline.",
     "Parameters": [
       {
         "Description": "This can be any expression which evaluates to a string.",
@@ -149,6 +265,19 @@
       "Return Type": "String"
     },
     "Name": "GetLongestLineLength"
+  },
+  "HasHideableLabel": {
+    "Description": "This function is used to check if the field has hideable label.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "GUI",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "HasHideableLabel"
   },
   "HasLinesDeleted": {
     "Description": "This function is used for verifying whether any lines are deleted from the report.",
@@ -187,7 +316,7 @@
     "Name": "InAcceptMode"
   },
   "InAlterMode": {
-    "Description": "This function returns \u0027Yes\u0027 only if the Report is accessed through a Menu/Button/Key with the action as \u0027Alter\u0027.",
+    "Description": "This function returns 'Yes' only if the Report is accessed through a Menu/Button/Key with the action as 'Alter'.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -199,7 +328,7 @@
     "Name": "InAlterMode"
   },
   "InAppendMode": {
-    "Description": "If you are creating a new voucher in append mode (Alt \u002B A) from Day book or any voucher Register, then it checks whether the current Voucher Creation is in Append mode or not. The new voucher number will be an incremental number of the voucher from where it is appended.",
+    "Description": "If you are creating a new voucher in append mode (Alt + A) from Day book or any voucher Register, then it checks whether the current Voucher Creation is in Append mode or not. The new voucher number will be an incremental number of the voucher from where it is appended.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -210,8 +339,21 @@
     },
     "Name": "InAppendMode"
   },
+  "InAscentMode": {
+    "Description": "This function checks whether the view is ascent view or the classic view (refers to Tally).",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "GUI",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "InAscentMode"
+  },
   "InBrowserExport": {
-    "Description": "It checks if the report is being displayed in the browser. It returns \u0027yes\u0027 if the report is being displayed.",
+    "Description": "It checks if the report is being displayed in the browser. It returns 'yes' if the report is being displayed.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -223,7 +365,7 @@
     "Name": "InBrowserExport"
   },
   "InBrowserPeriodChange": {
-    "Description": "It checks if the report is being displayed in the browser after a period change. It returns \u0027yes\u0027 if the report is being displayed.",
+    "Description": "It checks if the report is being displayed in the browser after a period change. It returns 'yes' if the report is being displayed.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -247,7 +389,7 @@
     "Name": "InChangeView"
   },
   "InCreateMode": {
-    "Description": "This function returns \u0027Yes\u0027 only if the report is Created through a Menu/Button/Key with the action as \u0027Create\u0027.",
+    "Description": "This function returns 'Yes' only if the report is Created through a Menu/Button/Key with the action as 'Create'.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -258,8 +400,21 @@
     },
     "Name": "InCreateMode"
   },
+  "InDebugMode": {
+    "Description": "This function checks whether a Debug version of Tally is running or a Release version.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "GUI",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "InDebugMode"
+  },
   "InDisplayMode": {
-    "Description": "This function returns \u0027Yes\u0027 only if a particular report is accessed through a Menu/Button/Key with the action as \u0027Display\u0027.",
+    "Description": "This function returns 'Yes' only if a particular report is accessed through a Menu/Button/Key with the action as 'Display'.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -271,7 +426,7 @@
     "Name": "InDisplayMode"
   },
   "InDuplicateMode": {
-    "Description": "This function returns \u0027Yes\u0027 only if the voucher is created through a Button/Key with the action as \u0027Duplicate\u0027. In Day book or any voucher Register, if we create a duplicate voucher (Alt \u002B 2), then this function returns \u0027Yes\u0027. It checks whether the current Voucher is in Duplication Mode.",
+    "Description": "This function returns 'Yes' only if the voucher is created through a Button/Key with the action as 'Duplicate'. In Day book or any voucher Register, if we create a duplicate voucher (Alt + 2), then this function returns 'Yes'. It checks whether the current Voucher is in Duplication Mode.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -342,6 +497,19 @@
     },
     "Name": "InExportMode"
   },
+  "InfoHelpId": {
+    "Description": "This function gives the Help Id for QueryBox and Msg Box info widgets.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "GUI",
+      "Execution Mode": "Client",
+      "Return Type": "Long",
+      "Is Internal": "Yes"
+    },
+    "Name": "InfoHelpId"
+  },
   "InfoParam": {
     "Description": "This function extracts the value of the string from the actions message report and query report which is to be set in Query or Message box.",
     "Parameters": [],
@@ -366,8 +534,21 @@
     },
     "Name": "InfoString"
   },
+  "InGoToMode": {
+    "Description": "This function returns whether the report is opened from GoTo Report Action.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "GUI",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "InGoToMode"
+  },
   "InInsertMode": {
-    "Description": "In Day book or any Voucher Register, if we are creating a new voucher in Insert mode (Alt \u002B I), It checks whether the current Voucher Creation is in Insert mode or not. The new voucher number will be a decremented number of the voucher from where it is inserted.",
+    "Description": "In Day book or any Voucher Register, if we are creating a new voucher in Insert mode (Alt + I), It checks whether the current Voucher Creation is in Insert mode or not. The new voucher number will be a decremented number of the voucher from where it is inserted.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -379,7 +560,7 @@
     "Name": "InInsertMode"
   },
   "InMailAction": {
-    "Description": "This function returns \u0027Yes\u0027 only if the Report is accessed through a Button/Key with the action as \u0027Mail Report\u0027.",
+    "Description": "This function returns 'Yes' only if the Report is accessed through a Button/Key with the action as 'Mail Report'.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -403,7 +584,7 @@
     "Name": "InMailMode"
   },
   "InMobileBrowserExport": {
-    "Description": "It checks if the report is being displayed in a mobile browser. It returns \u0027yes\u0027 if the report is being displayed.",
+    "Description": "It checks if the report is being displayed in a mobile browser. It returns 'yes' if the report is being displayed.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -426,8 +607,34 @@
     },
     "Name": "InPrintAction"
   },
+  "InSampleDisplayMode": {
+    "Description": "This function returns 'Yes' only if a particular report is accessed through a Menu/Button/Key with the action as 'Sample Display'.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "GUI",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "InSampleDisplayMode"
+  },
+  "InSwitchToMode": {
+    "Description": "This function returns whether the report is opened from SwitchTo Report Action.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "GUI",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "InSwitchToMode"
+  },
   "InTrueColorMode": {
-    "Description": "If the current color quality for the Monitor is set to \u0027True Color\u0027 (e.g. 24bit, 32 bit etc) then the function returns \u0027Yes\u0027 else if the color quality is set to \u002716 bit\u0027, \u0027256 colors\u0027 etc., then it returns \u0027No\u0027.",
+    "Description": "If the current color quality for the Monitor is set to 'True Color' (e.g. 24bit, 32 bit etc) then the function returns 'Yes' else if the color quality is set to '16 bit', '256 colors' etc., then it returns 'No'.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -439,7 +646,7 @@
     "Name": "InTrueColorMode"
   },
   "InUploadAction": {
-    "Description": "This function returns \u0027Yes\u0027 only if the Report is accessed through a Button/Key with the action as \u0027Upload Report\u0027.",
+    "Description": "This function returns 'Yes' only if the Report is accessed through a Button/Key with the action as 'Upload Report'.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -474,6 +681,45 @@
     },
     "Name": "InWhatsAppMode"
   },
+  "IsAppInMaximizeMode": {
+    "Description": "This function is used to return whether the application is maximized or not.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "GUI",
+      "Execution Mode": "Hybrid",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsAppInMaximizeMode"
+  },
+  "IsAscentGUI": {
+    "Description": "This function checks whether the current GUI is Tally Ascent GUI or Classic GUI. ",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "GUI",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsAscentGUI"
+  },
+  "IsCalculatorShown": {
+    "Description": "This function checks whether the Calculator is Hidden or not.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "GUI",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsCalculatorShown"
+  },
   "IsCaseToggled": {
     "Description": "This function is used to check if the field case has been toggled or not.",
     "Parameters": [
@@ -506,8 +752,21 @@
     },
     "Name": "IsCheckAlwaysInDashboardTiles"
   },
+  "IsEditableLabel": {
+    "Description": "This function is used to check if the field is a an editable label.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "GUI",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsEditableLabel"
+  },
   "IsEdited": {
-    "Description": "The value of the field changed manualy it returns \u0027Yes\u0027 else returns \u0027No\u0027.",
+    "Description": "The value of the field changed manualy it returns 'Yes' else returns 'No'.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -519,7 +778,7 @@
     "Name": "IsEdited"
   },
   "IsExploded": {
-    "Description": "This function checks whether the passed part name is exploded or not. If the part is exploded then it returns \u0027Yes\u0027 else \u0027No\u0027. It also checks whether the current part is exploded or not if no parameter is passed.",
+    "Description": "This function checks whether the passed part name is exploded or not. If the part is exploded then it returns 'Yes' else 'No'. It also checks whether the current part is exploded or not if no parameter is passed.",
     "Parameters": [
       {
         "Description": "To specify the Part name.",
@@ -570,8 +829,29 @@
     },
     "Name": "IsFieldEdited"
   },
+  "IsFilterApplied": {
+    "Description": "This function specifies whether any filter applied on report.",
+    "Parameters": [
+      {
+        "Description": "This is an expression which evaluates to sys name Range Filter/Value Filter.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "0",
+      "Category": "GUI",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsFilterApplied"
+  },
   "IsFirstChildOnNextPage": {
-    "Description": "This function returns a logical expression \u0027Yes\u0027 if a line is exploded and if first child or sub object apparently prints on the next page.",
+    "Description": "This function returns a logical expression 'Yes' if a line is exploded and if first child or sub object apparently prints on the next page.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -583,7 +863,7 @@
     "Name": "IsFirstChildOnNextPage"
   },
   "IsFirstInPart": {
-    "Description": "This function checks if the line in the part is first. This returns \u0027Yes\u0027 in case it is true.",
+    "Description": "This function checks if the line in the part is first. This returns 'Yes' in case it is true.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -595,7 +875,7 @@
     "Name": "IsFirstInPart"
   },
   "IsFromTriggerReport": {
-    "Description": "This function returns whether a \u0027trigger\u0027 report was opened for context selection before opening the current report.",
+    "Description": "This function returns whether a 'trigger' report was opened for context selection before opening the current report.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -605,6 +885,66 @@
       "Return Type": "Logical"
     },
     "Name": "IsFromTriggerReport"
+  },
+  "IsImageField": {
+    "Description": "This function is used to identify if the field is an image field.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "GUI",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsImageField"
+  },
+  "IsLastEditReportRejected": {
+    "Description": "This function returns whether last edit report was rejected or accepted by the user.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "GUI",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsLastEditReportRejected"
+  },
+  "IsLastFieldInLine": {
+    "Description": "This function is used to check if this field is the last field in current line or not.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "GUI",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsLastFieldInLine"
+  },
+  "IsLastFieldInPart": {
+    "Description": "This function is used to check if this field is the last field in part or not.",
+    "Parameters": [
+      {
+        "Description": "If Yes, it will check whether this field is the last field in all the parts of root part of the field.",
+        "Parameter Type": "Value",
+        "Datatype": "Logical",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "0",
+      "Category": "GUI",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsLastFieldInPart"
   },
   "IsLastLine": {
     "Description": "This function is used to check is this the last scroll line in printing.",
@@ -642,8 +982,34 @@
     },
     "Name": "IsLastVertPart"
   },
+  "IsLogoShown": {
+    "Description": "This function checks whether the Logo is displayed or not.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "GUI",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsLogoShown"
+  },
+  "IsMainWinShown": {
+    "Description": "This function checks whether the MainWin is Hidden or not.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "GUI",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsMainWinShown"
+  },
   "IsNextActiveSibling": {
-    "Description": "To check if the subsequent object is the object of the current collection used in the current explosion.(Ignores removed lines (Alt\u002BR))",
+    "Description": "To check if the subsequent object is the object of the current collection used in the current explosion.(Ignores removed lines (Alt+R))",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -665,6 +1031,27 @@
       "Return Type": "Logical"
     },
     "Name": "IsNextSibling"
+  },
+  "IsNotificationOn": {
+    "Description": "This function returns whether Notification should be shown or not.",
+    "Parameters": [
+      {
+        "Description": "To specify the Notification name.",
+        "Parameter Type": "Identifier",
+        "Is Mandatory": "Yes",
+        "Refers To": "Notification ",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Category": "GUI",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsNotificationOn"
   },
   "IsOpeningBal": {
     "Description": "To check whether this line is opening line added due to OpeningBal attribute defined in Form for balancing. ",
@@ -689,6 +1076,19 @@
       "Return Type": "Logical"
     },
     "Name": "IsRepeatColumnContext"
+  },
+  "IsReportEdited": {
+    "Description": "This function states if the report has been edited or not.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "GUI",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsReportEdited"
   },
   "IsReportInEditMode": {
     "Description": "To check if the report is in edit mode.",
@@ -734,8 +1134,21 @@
     },
     "Name": "IsSiblingExploded"
   },
+  "IsStatusBarShown": {
+    "Description": "This function checks whether the StatusBar is Hidden or not.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "GUI",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsStatusBarShown"
+  },
   "IsTriggerReport": {
-    "Description": "This function returns whether the report is opened from \u0027Trigger\u0027 attribute of collection while doing actions like Display Collection, Alter Collection etc.",
+    "Description": "This function returns whether the report is opened from 'Trigger' attribute of collection while doing actions like Display Collection, Alter Collection etc.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -811,7 +1224,7 @@
     "Name": "Loword"
   },
   "NextActiveSibling": {
-    "Description": "To refer to Next Line\u0027s Field Name or Method Name.(Ignores removed lines (Alt\u002BR))",
+    "Description": "To refer to Next Line's Field Name or Method Name.(Ignores removed lines (Alt+R))",
     "Parameters": [
       {
         "Description": "To specify Field/Method Name.",
@@ -829,7 +1242,7 @@
     "Name": "NextActiveSibling"
   },
   "NextSibling": {
-    "Description": "To refer to Next Line\u0027s Field Name or Method Name.",
+    "Description": "To refer to Next Line's Field Name or Method Name.",
     "Parameters": [
       {
         "Description": "To specify Field Name.",
@@ -907,7 +1320,7 @@
     "Name": "ParentIsMenu"
   },
   "PrevLine": {
-    "Description": "To refer to previous Line\u0027s Field Name or Method Name.",
+    "Description": "To refer to previous Line's Field Name or Method Name.",
     "Parameters": [
       {
         "Description": "To specify Field Name.",
@@ -947,6 +1360,19 @@
     },
     "Name": "PrevLineVisible"
   },
+  "ShowIndicationOnNotificationIcon": {
+    "Description": "This function returns the status on whether the indication on notification should appear or not.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "GUI",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "ShowIndicationOnNotificationIcon"
+  },
   "TableExplodeLevel": {
     "Description": "This function returns the level of Explosion for the current Table Item.",
     "Parameters": [],
@@ -978,7 +1404,7 @@
     "Name": "TableExplodeOwner"
   },
   "TopLine": {
-    "Description": "To refer to Top Line\u0027s Field Name or Method Name.",
+    "Description": "To refer to Top Line's Field Name or Method Name.",
     "Parameters": [
       {
         "Description": "To specify Field Name.",

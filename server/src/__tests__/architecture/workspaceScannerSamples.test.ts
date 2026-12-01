@@ -56,7 +56,9 @@ describe.runIf(hasSamples)('WorkspaceScanner - Real Samples Folder', () => {
         // Process any pending documents that might have been queued
         harness.runtime.documentLifecycle.processPendingDocuments();
 
-        const symbolCount = harness.runtime.services.documentStateStore.tdlScopeManager.getSymbolCount();
+        const symbolCount = harness.runtime.services.documentStateStore
+            .getAllProjectContexts()
+            .reduce((acc, proj) => acc + proj.scopeManager.getSymbolCount(), 0);
         const docsCount = Array.from(harness.runtime.services.documentStateStore.getAllDocs()).length;
 
         console.log(`[WorkspaceScanner] Scanned samples folder in ${duration}ms`);
@@ -64,6 +66,7 @@ describe.runIf(hasSamples)('WorkspaceScanner - Real Samples Folder', () => {
         console.log(`[WorkspaceScanner] Total documents tracked: ${docsCount}`);
 
         expect(symbolCount).toBeGreaterThan(0);
+        harness.dispose();
     }, 120000); // Allow up to 2 minutes for this extensive scan
 
     it('should correctly migrate an already-opened sample file into the project graph', async () => {
@@ -111,11 +114,12 @@ describe.runIf(hasSamples)('WorkspaceScanner - Real Samples Folder', () => {
         console.log(`[WorkspaceScanner Migration] Scanned samples folder in ${duration}ms`);
 
         // Because Samples.txt is referenced in Samples.tpj, it should be marked as active and placed in the project scope
-        const isWorkspaceScope = harness.runtime.services.documentStateStore.tdlScopeManager.isFileWorkspaceScope(samplesTxtUri);
-        expect(isWorkspaceScope).toBe(false); 
-        
-        // Ensure its definitions are accessible globally via project scope
-        const defs = harness.runtime.services.documentStateStore.tdlScopeManager.getGlobalDefinitionsByType('report', true);
+        const samplesMgr = harness.runtime.services.documentStateStore.getScopeManager(samplesTxtUri);
+        const isWorkspaceScope = samplesMgr.isFileWorkspaceScope(samplesTxtUri);
+        expect(isWorkspaceScope).toBe(false);
+
+        // Ensure its definitions are accessible via its ProjectScope
+        const defs = samplesMgr.getGlobalDefinitionsByType('report', true);
         expect(defs.length).toBeGreaterThan(0);
         
         // 5. Verify getScopeAt
@@ -165,5 +169,6 @@ describe.runIf(hasSamples)('WorkspaceScanner - Real Samples Folder', () => {
         
         // The start line in Whats New TallyPrime.txt should be line 5 (0-indexed line 4)
         expect(locRange.start.line).toBe(4);
+        harness.dispose();
     }, 120000); // Allow up to 2 minutes for this extensive scan
 });

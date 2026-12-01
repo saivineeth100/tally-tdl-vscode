@@ -1,39 +1,39 @@
 {
   "Properties": {
-    "Balanceamount": {
-      "Name": "Balanceamount",
+    "BalanceAmount": {
+      "Name": "BalanceAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Balancetype": {
-      "Name": "Balancetype",
+    "BalanceType": {
+      "Name": "BalanceType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Isaltered": {
-      "Name": "Isaltered",
+    "IsAltered": {
+      "Name": "IsAltered",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Totalvercount": {
-      "Name": "Totalvercount",
+    "TotalVerCount": {
+      "Name": "TotalVerCount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Vercount": {
-      "Name": "Vercount",
+    "VerCount": {
+      "Name": "VerCount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -41,9 +41,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Bankledgerbalancedetails"
+  "Name": "BankLedgerBalanceDetails"
 }

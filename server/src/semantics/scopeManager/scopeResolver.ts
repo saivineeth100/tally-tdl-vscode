@@ -1,5 +1,17 @@
-import { SymbolInfo, SymbolKind, FunctionSymbol, VariableSymbol, FormulaSymbol, DefinitionSymbol, AttributeSymbol, ActionSymbol, SchemaSymbol } from 'tally-tdl-shared';
-import { Scope, ScopeKind, hasFunctionsAndActions, hasDefinitions, hasAttributes, hasSchemas, GlobalScope, ProjectScope } from './types';
+import {
+    SymbolInfo,
+    SymbolKind,
+    FunctionSymbol,
+    VariableSymbol,
+    FormulaSymbol,
+    DefinitionSymbol,
+    AttributeSymbol,
+    ActionSymbol,
+    SchemaSymbol,
+    UdfSymbol
+} from 'tally-tdl-shared';
+import { Scope, ScopeKind, hasAttributes, GlobalScope, ProjectScope, ModifierContribution, DefinitionScope, FunctionScope } from './types';
+import { ExternalLibraryLayer, GlobalScopeStore } from './globalScopeStore';
 import { normalizeTypeName } from '../../utils/normalizeUtils';
 import { normalizeUri } from '../../utils/uri';
 
@@ -12,10 +24,10 @@ export interface IScopeResolverState {
     projectScope: ProjectScope;
     metadata?: any;
 
-    modifierContributions?: Map<string, import('./types').ModifierContribution[]>;
-    
-    definitionsInScopeCache?: Map<string, import('tally-tdl-shared').SymbolInfo[]>;
-    
+    modifierContributions?: Map<string, ModifierContribution[]>;
+    definitionsInScopeCache?: Map<string, SymbolInfo[]>;
+    globalStore?: GlobalScopeStore;
+
     findDefinitionScope(id: string): Scope | undefined;
     findGlobalSymbolsByName(name: string, projectScope?: Set<string>): SymbolInfo[];
     getCanonicalTypeName(normalizedType: string): string;
@@ -23,6 +35,15 @@ export interface IScopeResolverState {
     getProjectDefinition(defType: string, name: string): DefinitionSymbol[];
     getWorkspaceDefinition(defType: string, name: string): DefinitionSymbol[];
 
+    // Optional layered accessors implemented by ScopeManager (fall back gracefully for plain test states)
+    getModifierContributions?(defId: string): ModifierContribution[];
+    getChildDefinitions?(defId: string): Set<string> | undefined;
+    getParentDefinitions?(defId: string): Set<string> | undefined;
+    getUseInheritance?(defId: string): Set<string> | undefined;
+    getInUseInheritance?(defId: string): Set<string> | undefined;
+    getEffectiveSchema?(name: string): SchemaSymbol | undefined;
+    getAllExternalLayers?(): ExternalLibraryLayer[];
+    getObjectExtensionVariables?(objectName: string): VariableSymbol[];
 }
 
 export interface ResolutionContext {
@@ -37,6 +58,30 @@ export interface ResolutionContext {
 type SearchStrategy<T> = (scope: Scope) => T | undefined;
 type VisitorStrategy = (scope: Scope) => void;
 
+function readUseInheritance(state: IScopeResolverState, scopeId: string): Set<string> | undefined {
+    return state.getUseInheritance ? state.getUseInheritance(scopeId) : state.useInheritance.get(scopeId.toLowerCase());
+}
+
+function readInUseInheritance(state: IScopeResolverState, scopeId: string): Set<string> | undefined {
+    return state.getInUseInheritance ? state.getInUseInheritance(scopeId) : state.inUseInheritance.get(scopeId.toLowerCase());
+}
+
+function readParentDefinitions(state: IScopeResolverState, scopeId: string): Set<string> | undefined {
+    return state.getParentDefinitions ? state.getParentDefinitions(scopeId) : state.parentDefinitions.get(scopeId.toLowerCase());
+}
+
+function readChildDefinitions(state: IScopeResolverState, scopeId: string): Set<string> | undefined {
+    return state.getChildDefinitions ? state.getChildDefinitions(scopeId) : state.childDefinitions.get(scopeId.toLowerCase());
+}
+
+function readModifierContributions(state: IScopeResolverState, scopeId: string): ModifierContribution[] | undefined {
+    if (state.getModifierContributions) {
+        const list = state.getModifierContributions(scopeId);
+        return list.length > 0 ? list : undefined;
+    }
+    return state.modifierContributions?.get(scopeId.toLowerCase());
+}
+
 /**
  * Core traversal engine that walks up the lexical and structural scope chains.
  */
@@ -44,8 +89,6 @@ function traverseScopes<T>(context: ResolutionContext, strategy: SearchStrategy<
     const { visitedScopes, state, initialScope } = context;
 
     const searchScopeAndParents = (scope: Scope, isUseChain: boolean = false): T | undefined => {
-        // We use a composite key for visited to allow a scope to be visited structurally 
-        // even if it was previously visited via a use chain (though rare).
         const visitKey = `${scope.id}|${isUseChain}`;
         if (visitedScopes.has(visitKey)) return undefined;
         visitedScopes.add(visitKey);
@@ -53,8 +96,8 @@ function traverseScopes<T>(context: ResolutionContext, strategy: SearchStrategy<
         const result = strategy(scope);
         if (result !== undefined) return result;
 
-        // Check Use inheritance first
-        const uses = state.useInheritance.get(scope.id.toLowerCase());
+        // Check Use inheritance
+        const uses = readUseInheritance(state, scope.id);
         if (uses) {
             for (const useId of uses) {
                 const useScope = state.findDefinitionScope(useId);
@@ -64,9 +107,9 @@ function traverseScopes<T>(context: ResolutionContext, strategy: SearchStrategy<
                 }
             }
         }
-        
+
         // Check InUse inheritance
-        const inUses = state.inUseInheritance.get(scope.id.toLowerCase());
+        const inUses = readInUseInheritance(state, scope.id);
         if (inUses) {
             for (const useId of inUses) {
                 const useScope = state.findDefinitionScope(useId);
@@ -76,20 +119,17 @@ function traverseScopes<T>(context: ResolutionContext, strategy: SearchStrategy<
                 }
             }
         }
-        
-        // Check Modifier contributions
-        if (state.modifierContributions) {
-            const modifiers = state.modifierContributions.get(scope.id.toLowerCase());
-            if (modifiers) {
-                // Sort by order so earlier modifiers are visited first
-                const sortedMods = [...modifiers].sort((a, b) => a.order - b.order);
-                for (const mod of sortedMods) {
-                    const res = searchScopeAndParents(mod.scope, isUseChain);
-                    if (res !== undefined) return res;
-                }
+
+        // Check Modifier contributions (strictly Global + Current Project)
+        const modifiers = readModifierContributions(state, scope.id);
+        if (modifiers) {
+            const sortedMods = [...modifiers].sort((a, b) => a.order - b.order);
+            for (const mod of sortedMods) {
+                const res = searchScopeAndParents(mod.scope, isUseChain);
+                if (res !== undefined) return res;
             }
         }
-        
+
         // Check collectionScope link
         if ('collectionScope' in scope && scope.collectionScope) {
             const collId = `collection:${scope.collectionScope}`.toLowerCase();
@@ -99,12 +139,10 @@ function traverseScopes<T>(context: ResolutionContext, strategy: SearchStrategy<
                 if (res !== undefined) return res;
             }
         }
-        
-        // Structurally search upwards
-        // CRITICAL FIX: Only traverse structural parents if we are NOT inside a Use/Inheritance chain.
-        // If A uses B, B's structural parents are irrelevant to A and would cause a massive fan-out.
+
+        // Structurally search upwards (only when not inside a Use chain)
         if (!isUseChain && scope.kind === ScopeKind.Definition) {
-            const parentIds = state.parentDefinitions.get(scope.id.toLowerCase());
+            const parentIds = readParentDefinitions(state, scope.id);
             if (parentIds) {
                 for (const pid of parentIds) {
                     const parentScope = state.findDefinitionScope(pid);
@@ -130,7 +168,6 @@ function traverseScopes<T>(context: ResolutionContext, strategy: SearchStrategy<
         current = current.parent;
     }
 
-    // Follow caller context if provided
     if (context.caller) {
         return traverseScopes(context.caller, strategy);
     }
@@ -140,25 +177,26 @@ function traverseScopes<T>(context: ResolutionContext, strategy: SearchStrategy<
 
 /**
  * Resolves all available definitions of a specific type that are "in scope" for a given context.
- * Traverses UP to the structural roots (e.g., Form, Report) then DOWN to collect all matches.
- * Follows structural parents, Use/InUse inheritance, modifier contributions, and collectionScope links.
+ * Traverses UP to structural roots then DOWN through Global + Current Project overlays.
  */
-export function getDefinitionsInScope(context: ResolutionContext, targetDefType: string, globalScope?: GlobalScope, projectScope?: ProjectScope): SymbolInfo[] {
+export function getDefinitionsInScope(
+    context: ResolutionContext,
+    targetDefType: string,
+    _globalScope?: GlobalScope,
+    _projectScope?: ProjectScope
+): SymbolInfo[] {
     const t0 = Date.now();
     const { state, initialScope } = context;
     const definitions = new Map<string, SymbolInfo>();
     const visitedParents = new Set<string>();
     const roots = new Set<string>();
-    
-    // We start traversal from the definition ID containing the scope
+
     let currentDefId = '';
-    
-    // Find the nearest definition scope
     let currentScope: Scope | undefined = initialScope;
     while (currentScope && currentScope.kind !== ScopeKind.Definition) {
         currentScope = currentScope.parent;
     }
-    
+
     if (currentScope && currentScope.kind === ScopeKind.Definition) {
         currentDefId = state.normalizeScopeId(currentScope.id);
     }
@@ -166,35 +204,26 @@ export function getDefinitionsInScope(context: ResolutionContext, targetDefType:
     if (currentDefId) {
         const findRoots = (id: string, path: Set<string> = new Set()) => {
             if (path.has(id)) {
-                // Cycle detected, add this node as a root to break the cycle
                 roots.add(id);
                 return;
             }
             if (visitedParents.has(id)) return;
             visitedParents.add(id);
-            
+
             path.add(id);
-
-            const parents = state.parentDefinitions.get(id);
-            const hasParents = (parents && parents.size > 0);
-
-            if (!hasParents) {
+            const parents = readParentDefinitions(state, id);
+            if (!parents || parents.size === 0) {
                 roots.add(id);
             } else {
-                // Walk structural parents
-                if (parents) {
-                    for (const parentId of parents) {
-                        findRoots(parentId, path);
-                    }
+                for (const parentId of parents) {
+                    findRoots(parentId, path);
                 }
             }
-            
             path.delete(id);
         };
 
         findRoots(currentDefId);
 
-        // --- CACHE CHECK ---
         const rootsArray = Array.from(roots).sort();
         const targetDefTypeLower = targetDefType.toLowerCase() + ':';
         const rootsCacheKey = `${rootsArray.join(',')}::${targetDefTypeLower}`;
@@ -202,79 +231,64 @@ export function getDefinitionsInScope(context: ResolutionContext, targetDefType:
         if (state.definitionsInScopeCache) {
             const cached = state.definitionsInScopeCache.get(rootsCacheKey);
             if (cached) {
-                const t1 = Date.now();
-                if (t1 - t0 > 100) {
-                    import('../../logger').then(m => m.logger.trace(`[Perf] getDefinitionsInScope (CACHED) for ${targetDefType} starting from ${currentDefId} took ${t1 - t0}ms`));
-                }
                 return cached;
             }
         }
-        // -------------------
 
         const visitedChildren = new Set<string>();
         const collectDefinitions = (id: string) => {
             if (visitedChildren.has(id)) return;
             visitedChildren.add(id);
 
+            const defScope = state.findDefinitionScope(id);
             if (id.startsWith(targetDefTypeLower)) {
-                const scope = state.findDefinitionScope(id);
-                if (scope && scope.kind === ScopeKind.Definition && (scope as import('./types').DefinitionScope).definition) {
-                    definitions.set(id, (scope as import('./types').DefinitionScope).definition!);
+                if (defScope && defScope.kind === ScopeKind.Definition && (defScope as DefinitionScope).definition) {
+                    definitions.set(id, (defScope as DefinitionScope).definition!);
                 }
             }
 
-            // Follow structural children
-            const children = state.childDefinitions.get(id);
+            const children = readChildDefinitions(state, id);
             if (children) {
                 for (const childId of children) {
                     collectDefinitions(childId);
                 }
             }
 
-            // Follow Use inheritance
-            const uses = state.useInheritance.get(id);
+            const uses = readUseInheritance(state, id);
             if (uses) {
                 for (const useId of uses) {
                     collectDefinitions(useId);
                 }
             }
 
-            // Follow InUse inheritance
-            const inUses = state.inUseInheritance.get(id);
+            const inUses = readInUseInheritance(state, id);
             if (inUses) {
                 for (const useId of inUses) {
                     collectDefinitions(useId);
                 }
             }
 
-            // Follow modifier contributions
-            if (state.modifierContributions) {
-                const modifiers = state.modifierContributions.get(id);
-                if (modifiers) {
-                    for (const mod of modifiers) {
-                        const modScopeId = state.normalizeScopeId(mod.scope.id);
-                        if (!visitedChildren.has(modScopeId)) {
-                            visitedChildren.add(modScopeId);
-                            // Check if the modifier scope itself matches
-                            if (modScopeId.startsWith(targetDefTypeLower)) {
-                                if (mod.scope.kind === ScopeKind.Definition && (mod.scope as import('./types').DefinitionScope).definition) {
-                                    definitions.set(modScopeId, (mod.scope as import('./types').DefinitionScope).definition!);
-                                }
+            const modifiers = readModifierContributions(state, id);
+            if (modifiers) {
+                for (const mod of modifiers) {
+                    const modScopeId = state.normalizeScopeId(mod.scope.id);
+                    if (!visitedChildren.has(modScopeId)) {
+                        visitedChildren.add(modScopeId);
+                        if (modScopeId.startsWith(targetDefTypeLower)) {
+                            if (mod.scope.kind === ScopeKind.Definition && (mod.scope as DefinitionScope).definition) {
+                                definitions.set(modScopeId, (mod.scope as DefinitionScope).definition!);
                             }
-                            // Collect from modifier's children
-                            const modChildren = state.childDefinitions.get(modScopeId);
-                            if (modChildren) {
-                                for (const childId of modChildren) {
-                                    collectDefinitions(childId);
-                                }
+                        }
+                        const modChildren = readChildDefinitions(state, modScopeId);
+                        if (modChildren) {
+                            for (const childId of modChildren) {
+                                collectDefinitions(childId);
                             }
                         }
                     }
                 }
             }
 
-            // Follow collectionScope link
-            const defScope = state.findDefinitionScope(id);
             if (defScope && 'collectionScope' in defScope && defScope.collectionScope) {
                 const collId = `collection:${defScope.collectionScope}`.toLowerCase();
                 collectDefinitions(collId);
@@ -285,11 +299,15 @@ export function getDefinitionsInScope(context: ResolutionContext, targetDefType:
             collectDefinitions(root);
         }
 
-        // --- CACHE STORE ---
+        const resultArray = Array.from(definitions.values());
         if (state.definitionsInScopeCache) {
-            state.definitionsInScopeCache.set(rootsCacheKey, Array.from(definitions.values()));
+            state.definitionsInScopeCache.set(rootsCacheKey, resultArray);
         }
-        // -------------------
+        const t1 = Date.now();
+        if (t1 - t0 > 100) {
+            import('../../logger').then(m => m.logger.trace(`[Perf] getDefinitionsInScope for ${targetDefType} starting from ${currentDefId} took ${t1 - t0}ms`));
+        }
+        return resultArray;
     }
 
     const t1 = Date.now();
@@ -300,34 +318,34 @@ export function getDefinitionsInScope(context: ResolutionContext, targetDefType:
 }
 
 /**
- * Resolves all available Fields that are "in scope" for a given context.
- * Useful for resolving `#FieldName` references.
- * Traverses UP to the structural roots (e.g., Form, Report) then DOWN to collect all Fields.
- * If the current definition is a Collection/Function, falls back to all fields in the project.
+ * Resolves all available Fields (and schema / #Object / UDF methods) that are "in scope".
  */
-export function getFieldsInScope(context: ResolutionContext, globalScope?: GlobalScope, projectScope?: ProjectScope): SymbolInfo[] {
+export function getFieldsInScope(
+    context: ResolutionContext,
+    globalScope?: GlobalScope,
+    projectScope?: ProjectScope
+): SymbolInfo[] {
     const { state, initialScope } = context;
     const fieldsArray = getDefinitionsInScope(context, 'field', globalScope, projectScope);
     const fields = new Map<string, SymbolInfo>();
-    
+
     for (const field of fieldsArray) {
         fields.set(`field:${field.name.toLowerCase()}`, field);
     }
 
-
-    // Also collect schema properties from objectScope/collectionScope
     traverseScopes(context, scope => {
         if ('objectScope' in scope && scope.objectScope) {
             const schema = resolveSchema(state, scope.objectScope, initialScope, undefined, context);
             if (schema) {
                 const isFetched = (fieldName: string, fetchedFields?: Set<string>, computedFields?: Set<string>) => {
                     if (!fetchedFields && !computedFields) return true;
-                    if (computedFields?.has(fieldName)) return true;
-                    if (fetchedFields?.has(fieldName)) return true;
+                    const norm = fieldName.toLowerCase();
+                    if (computedFields?.has(norm)) return true;
+                    if (fetchedFields?.has(norm)) return true;
                     if (fetchedFields) {
                         for (const f of fetchedFields) {
                             if (f === '*') return true;
-                            if (f.endsWith('.*') && fieldName.toLowerCase().startsWith(f.substring(0, f.length - 2).toLowerCase())) {
+                            if (f.endsWith('.*') && norm.startsWith(f.substring(0, f.length - 2).toLowerCase())) {
                                 return true;
                             }
                         }
@@ -336,47 +354,29 @@ export function getFieldsInScope(context: ResolutionContext, globalScope?: Globa
                 };
 
                 for (const [propName, prop] of schema.properties.entries()) {
-                    if (isFetched(prop.Name, (scope as any).fetchedFields, (scope as any).computedFields) || 
-                        isFetched('$' + prop.Name, (scope as any).fetchedFields, (scope as any).computedFields)) {
-                        
-                        fields.set(`schema:${propName}`, {
-                            name: '$' + prop.Name, // Field references use $ prefix
-                            kind: SymbolKind.Field,
-                            uri: schema.uri,
-                            start: schema.start,
-                            end: schema.end,
-                            definitionType: 'SchemaProperty'
+                    if (
+                        isFetched(prop.Name, (scope as any).fetchedFields, (scope as any).computedFields) ||
+                        isFetched('$' + prop.Name, (scope as any).fetchedFields, (scope as any).computedFields)
+                    ) {
+                        fields.set(`schema:${normalizeTypeName(propName)}`, {
+                            name: '$' + prop.Name,
+                            kind: prop.UdfId !== undefined ? SymbolKind.UDF : SymbolKind.Field,
+                            uri: prop.Uri || schema.uri,
+                            start: prop.Start ?? schema.start,
+                            end: prop.End ?? schema.end,
+                            definitionType: prop.IsExtension ? 'ObjectExtension' : 'SchemaProperty'
                         });
                     }
                 }
             }
-            
-            // Add #Object extensions
-            const globalSymbols = state.findGlobalSymbolsByName(scope.objectScope, undefined);
-            const objDefs = globalSymbols.filter(s => s.definitionType?.toLowerCase() === 'object' || s.kind === SymbolKind.Object);
-            for (const objDef of objDefs) {
-                const objScope = state.findDefinitionScope(`object:${objDef.name}`.toLowerCase());
-                if (objScope) {
-                    if (objScope.formulas) {
-                        for (const [formulaName, sym] of objScope.formulas.entries()) {
-                            // formulas in #Object act as fields
-                            fields.set(`objExt:${formulaName}`, {
-                                name: '$' + (sym.name || formulaName),
-                                kind: SymbolKind.Field,
-                                uri: sym.uri,
-                                start: sym.start,
-                                end: sym.end,
-                                definitionType: 'ObjectExtension'
-                            });
-                        }
-                    }
-                    for (const [varName, sym] of objScope.variables.entries()) {
-                        fields.set(`objExtVar:${varName}`, sym);
-                    }
+
+            if (state.getObjectExtensionVariables) {
+                for (const v of state.getObjectExtensionVariables(scope.objectScope)) {
+                    fields.set(`objExtVar:${normalizeTypeName(v.name)}`, v);
                 }
             }
         }
-        return undefined; // Continue traversal to find all scopes
+        return undefined;
     });
 
     return Array.from(fields.values());
@@ -397,8 +397,7 @@ function visitScopes(context: ResolutionContext, visitor: VisitorStrategy, local
 
         if (localOnly) return;
 
-        // Check Use inheritance
-        const uses = state.useInheritance.get(scope.id.toLowerCase());
+        const uses = readUseInheritance(state, scope.id);
         if (uses) {
             for (const useId of uses) {
                 const useScope = state.findDefinitionScope(useId);
@@ -408,8 +407,7 @@ function visitScopes(context: ResolutionContext, visitor: VisitorStrategy, local
             }
         }
 
-        // Check InUse inheritance
-        const inUses = state.inUseInheritance.get(scope.id.toLowerCase());
+        const inUses = readInUseInheritance(state, scope.id);
         if (inUses) {
             for (const useId of inUses) {
                 const useScope = state.findDefinitionScope(useId);
@@ -419,21 +417,16 @@ function visitScopes(context: ResolutionContext, visitor: VisitorStrategy, local
             }
         }
 
-        // Check Modifier contributions
-        if (state.modifierContributions) {
-            const modifiers = state.modifierContributions.get(scope.id.toLowerCase());
-            if (modifiers) {
-                const sortedMods = [...modifiers].sort((a, b) => a.order - b.order);
-                for (const mod of sortedMods) {
-                    walkScopeAndParents(mod.scope, isUseChain);
-                }
+        const modifiers = readModifierContributions(state, scope.id);
+        if (modifiers) {
+            const sortedMods = [...modifiers].sort((a, b) => a.order - b.order);
+            for (const mod of sortedMods) {
+                walkScopeAndParents(mod.scope, isUseChain);
             }
         }
-        
-        // Structurally search upwards
-        // Only traverse structural parents if we are NOT inside a Use/Inheritance chain.
+
         if (!isUseChain && scope.kind === ScopeKind.Definition) {
-            const parentIds = state.parentDefinitions.get(scope.id.toLowerCase());
+            const parentIds = readParentDefinitions(state, scope.id);
             if (parentIds) {
                 for (const pid of parentIds) {
                     const parentScope = state.findDefinitionScope(pid);
@@ -450,13 +443,9 @@ function visitScopes(context: ResolutionContext, visitor: VisitorStrategy, local
         if (localOnly && (current.kind === ScopeKind.File || current.kind === ScopeKind.Project || current.kind === ScopeKind.Global)) {
             break;
         }
-
         if (current.kind === ScopeKind.Global) {
-            // GlobalScope is excluded from standard traversal to prevent global symbols
-            // from bypassing projectScope filtering. All global resolution MUST happen via fallbacks.
             break;
         }
-
         if (current.kind === ScopeKind.Definition) {
             walkScopeAndParents(current);
         } else {
@@ -465,33 +454,32 @@ function visitScopes(context: ResolutionContext, visitor: VisitorStrategy, local
         current = current.parent;
     }
 
-    // Follow caller context if provided
     if (context.caller) {
         visitScopes(context.caller, visitor);
     }
 }
 
-// ---- SPECIFIC RESOLVERS ----
+// ---- SPECIFIC RESOLVERS (Strict 2-Tier: Project -> External Libs -> Global Scope) ----
 
 export function resolveVariable(
-    state: IScopeResolverState, 
-    name: string, 
-    initialScope: Scope, 
+    state: IScopeResolverState,
+    name: string,
+    initialScope: Scope,
     projectScope?: Set<string>,
     callerContext?: ResolutionContext
 ): VariableSymbol | undefined {
     const normalizedName = normalizeTypeName(name);
     const context: ResolutionContext = { visitedScopes: new Set(), state, initialScope, caller: callerContext };
-    
+
     const isFetched = (fieldName: string, fetchedFields?: Set<string>, computedFields?: Set<string>) => {
         if (!fetchedFields && !computedFields) return true;
-        if (computedFields?.has(fieldName)) return true;
-        if (fetchedFields?.has(fieldName)) return true;
-        
+        const lower = fieldName.toLowerCase();
+        if (computedFields?.has(lower)) return true;
+        if (fetchedFields?.has(lower)) return true;
         if (fetchedFields) {
             for (const f of fetchedFields) {
                 if (f === '*') return true;
-                if (f.endsWith('.*') && fieldName.toLowerCase().startsWith(f.substring(0, f.length - 2).toLowerCase())) {
+                if (f.endsWith('.*') && lower.startsWith(f.substring(0, f.length - 2).toLowerCase())) {
                     return true;
                 }
             }
@@ -499,48 +487,40 @@ export function resolveVariable(
         return false;
     };
 
-    // 1. Traverse structured scopes
+    // 1. Traverse structured lexical/parent/modifier scopes
     const match = traverseScopes(context, scope => {
-        let sym = scope.variables.get(normalizedName);
+        const sym = scope.variables.get(normalizedName);
         if (sym) return sym;
 
         if ('objectScope' in scope && scope.objectScope) {
             const fieldNameWithoutDollar = normalizedName.startsWith('$') ? normalizedName.substring(1) : normalizedName;
-            
-            if (isFetched(fieldNameWithoutDollar, (scope as any).fetchedFields, (scope as any).computedFields) || 
-                isFetched(normalizedName, (scope as any).fetchedFields, (scope as any).computedFields)) {
-                
-                // 1. Schema properties
+
+            if (
+                isFetched(fieldNameWithoutDollar, (scope as any).fetchedFields, (scope as any).computedFields) ||
+                isFetched(normalizedName, (scope as any).fetchedFields, (scope as any).computedFields)
+            ) {
+                // Schema properties + project #Object methods + project System: UDFs
                 const schema = resolveSchema(state, scope.objectScope, initialScope, projectScope, callerContext);
-                if (schema && schema.properties.has(fieldNameWithoutDollar)) {
-                    return {
-                        name: name,
-                        kind: SymbolKind.Field,
-                        uri: schema.uri,
-                        start: schema.start,
-                        end: schema.end,
-                        definitionType: 'SchemaProperty'
-                    } as VariableSymbol;
+                if (schema) {
+                    const prop = findSchemaProperty(schema, fieldNameWithoutDollar);
+                    if (prop) {
+                        return {
+                            name,
+                            kind: prop.UdfId !== undefined ? SymbolKind.UDF : SymbolKind.Field,
+                            uri: prop.Uri || schema.uri,
+                            start: prop.Start ?? schema.start,
+                            end: prop.End ?? schema.end,
+                            definitionType: prop.IsExtension ? 'ObjectExtension' : 'SchemaProperty'
+                        } as VariableSymbol;
+                    }
                 }
 
-                // 2. #Object extensions
-                const globalSymbols = state.findGlobalSymbolsByName(scope.objectScope, projectScope);
-                const objDefs = globalSymbols.filter(s => s.definitionType?.toLowerCase() === 'object' || s.kind === SymbolKind.Object);
-                for (const objDef of objDefs) {
-                    const objScope = state.findDefinitionScope(`object:${objDef.name}`.toLowerCase());
-                    if (objScope) {
-                        if (objScope.variables.has(normalizedName)) return objScope.variables.get(normalizedName);
-                        if (objScope.formulas && objScope.formulas.has(fieldNameWithoutDollar)) {
-                            return {
-                                name: name,
-                                kind: SymbolKind.Field,
-                                uri: objDef.uri,
-                                start: objDef.start,
-                                end: objDef.end,
-                                definitionType: 'ObjectExtension'
-                            } as VariableSymbol;
-                        }
-                    }
+                // Variables declared directly inside [#Object: ...] / [Object: ...]
+                if (state.getObjectExtensionVariables) {
+                    const objVar = state.getObjectExtensionVariables(scope.objectScope).find(
+                        v => normalizeTypeName(v.name) === normalizedName
+                    );
+                    if (objVar) return objVar;
                 }
             }
         }
@@ -548,104 +528,133 @@ export function resolveVariable(
     });
     if (match) return match;
 
-    // 2. Global fallback
+    // 2. Project-level [System: Variable] / [Variable: ...]
+    const projSysVar = state.projectScope.variables.get(normalizedName);
+    if (projSysVar && (!projectScope || !projSysVar.uri || projectScope.has(normalizeUri(projSysVar.uri)))) {
+        return projSysVar;
+    }
+
     const canonicalVarType = state.getCanonicalTypeName('variable');
-    const globalMatch = state.findGlobalSymbolsByName(name, projectScope).find(s => {
+    const projectVarDef = state.findGlobalSymbolsByName(name, projectScope).find(s => {
         if (s.kind !== SymbolKind.Variable) return false;
         if (s.definitionType) {
             return canonicalVarType === state.getCanonicalTypeName(normalizeTypeName(s.definitionType));
         }
         return true;
     }) as VariableSymbol | undefined;
-    if (globalMatch) return globalMatch;
+    if (projectVarDef) return projectVarDef;
 
-    // 3. Metadata fallback for system definitions
-    const checkName = normalizeTypeName(name);
+    // 3. External Libraries (Project External -> Global External)
+    const layers = state.getAllExternalLayers ? state.getAllExternalLayers() : [];
+    for (const layer of layers) {
+        const extVar = layer.variables.get(normalizedName);
+        if (extVar) return extVar;
+    }
+
+    // 4. Global Scope (Metadata & Base TDL)
     const typesToCheck = [canonicalVarType, 'system_variable', 'system_variables'];
-    const globalDefMatch = typesToCheck.map(t => {
+    for (const t of typesToCheck) {
         const typeSet = state.globalScope.definitions.get(t);
-        if (typeSet && typeSet.has(checkName)) {
-            return typeSet.get(checkName) as VariableSymbol;
+        if (typeSet && typeSet.has(normalizedName)) {
+            return typeSet.get(normalizedName) as VariableSymbol;
         }
-        if (state.globalScope.variables?.has(checkName)) {
-            return state.globalScope.variables.get(checkName) as VariableSymbol;
-        }
-        return undefined;
-    }).find(s => s !== undefined);
-    if (globalDefMatch) return globalDefMatch;
-    
+    }
+    if (state.globalScope.variables?.has(normalizedName)) {
+        return state.globalScope.variables.get(normalizedName);
+    }
+
     return undefined;
 }
 
 export function resolveFormula(
-    state: IScopeResolverState, 
-    name: string, 
-    initialScope: Scope, 
+    state: IScopeResolverState,
+    name: string,
+    initialScope: Scope,
     projectScope?: Set<string>,
     callerContext?: ResolutionContext
 ): FormulaSymbol | undefined {
     const normalizedName = normalizeTypeName(name);
     const context: ResolutionContext = { visitedScopes: new Set(), state, initialScope, caller: callerContext };
-    
-    // 1. Traverse structured scopes
+
+    // 1. Traverse structured lexical/parent/modifier scopes
     const match = traverseScopes(context, scope => {
         if ('formulas' in scope) {
-            let sym = scope.formulas.get(normalizedName);
+            const sym = scope.formulas.get(normalizedName);
             if (sym) return sym;
         }
         return undefined;
     });
     if (match) return match;
 
-    // 2. Global fallback
+    // 2. Project-level [System: Formula]
+    const projFormula = state.projectScope.formulas.get(normalizedName);
+    if (projFormula && (!projectScope || !projFormula.uri || projectScope.has(normalizeUri(projFormula.uri)))) {
+        return projFormula;
+    }
+
     const canonicalFormType = state.getCanonicalTypeName('formula');
-    const globalMatch = state.findGlobalSymbolsByName(name, projectScope).find(s => {
+    const projectFormulaMatch = state.findGlobalSymbolsByName(name, projectScope).find(s => {
         if (s.kind !== SymbolKind.Formula) return false;
         if (s.definitionType) {
             return canonicalFormType === state.getCanonicalTypeName(normalizeTypeName(s.definitionType));
         }
         return true;
     }) as FormulaSymbol | undefined;
-    if (globalMatch) return globalMatch;
+    if (projectFormulaMatch) return projectFormulaMatch;
 
-    // 3. Metadata fallback for system definitions
-    const checkName = normalizeTypeName(name);
+    // 3. External Libraries
+    const layers = state.getAllExternalLayers ? state.getAllExternalLayers() : [];
+    for (const layer of layers) {
+        const extFormula = layer.formulas.get(normalizedName);
+        if (extFormula) return extFormula;
+    }
+
+    // 4. Global Scope (Base TDL & Metadata)
     const typesToCheckF = [canonicalFormType, 'system_formula', 'system_formulae', 'system_formulas'];
-    const globalDefMatchF = typesToCheckF.map(t => {
+    for (const t of typesToCheckF) {
         const typeSet = state.globalScope.definitions.get(t);
-        if (typeSet && typeSet.has(checkName)) {
-            return typeSet.get(checkName) as FormulaSymbol;
+        if (typeSet && typeSet.has(normalizedName)) {
+            return typeSet.get(normalizedName) as FormulaSymbol;
         }
-        if (state.globalScope.formulas?.has(checkName)) {
-            return state.globalScope.formulas.get(checkName) as FormulaSymbol;
-        }
-        return undefined;
-    }).find(s => s !== undefined);
-    if (globalDefMatchF) return globalDefMatchF;
-    
+    }
+    if (state.globalScope.formulas?.has(normalizedName)) {
+        return state.globalScope.formulas.get(normalizedName);
+    }
+
     return undefined;
 }
 
 export function resolveFunction(
-    state: IScopeResolverState, 
-    name: string, 
-    initialScope: Scope, 
+    state: IScopeResolverState,
+    name: string,
+    _initialScope: Scope,
     projectScope?: Set<string>,
-    callerContext?: ResolutionContext
+    _callerContext?: ResolutionContext
 ): FunctionSymbol | undefined {
     const normalizedName = normalizeTypeName(name);
 
-    // 1. User definitions (Workspace / Project scope index)
+    // 1. Current Project [Function: ...]
+    if (state.projectScope.functions) {
+        const projFn = state.projectScope.functions.get(normalizedName);
+        if (projFn && (!projectScope || !projFn.uri || projectScope.has(normalizeUri(projFn.uri)))) {
+            return projFn;
+        }
+    }
+
     let syms = state.getProjectDefinition('function', name);
     if (projectScope && syms.length > 0) {
         syms = syms.filter(s => s.uri && projectScope.has(normalizeUri(s.uri)));
     }
     if (syms && syms.length > 0) return syms[0] as unknown as FunctionSymbol;
 
-    const wsSyms = state.getWorkspaceDefinition('function', name);
-    if (wsSyms && wsSyms.length > 0) return wsSyms[0] as unknown as FunctionSymbol;
+    // 2. External Libraries
+    const layers = state.getAllExternalLayers ? state.getAllExternalLayers() : [];
+    for (const layer of layers) {
+        const extFn = layer.functions.get(normalizedName);
+        if (extFn) return extFn;
+    }
 
-    // 2. Metadata fallback for system functions
+    // 3. Global Scope (Base TDL & Built-in Metadata Functions)
     if (state.globalScope.functions?.has(normalizedName)) {
         return state.globalScope.functions.get(normalizedName);
     }
@@ -654,25 +663,20 @@ export function resolveFunction(
 }
 
 export function resolveAction(
-    state: IScopeResolverState, 
-    name: string, 
-    initialScope: Scope, 
+    state: IScopeResolverState,
+    name: string,
+    _initialScope: Scope,
     projectScope?: Set<string>,
-    callerContext?: ResolutionContext
+    _callerContext?: ResolutionContext
 ): ActionSymbol | undefined {
     const normalizedName = normalizeTypeName(name);
 
-    // 1. User definitions (Workspace / Project scope index)
     let syms = state.getProjectDefinition('action', name);
     if (projectScope && syms.length > 0) {
         syms = syms.filter(s => s.uri && projectScope.has(normalizeUri(s.uri)));
     }
     if (syms && syms.length > 0) return syms[0] as unknown as ActionSymbol;
 
-    const wsSyms = state.getWorkspaceDefinition('action', name);
-    if (wsSyms && wsSyms.length > 0) return wsSyms[0] as unknown as ActionSymbol;
-
-    // 2. Metadata fallback for system actions
     if (state.globalScope.actions?.has(normalizedName)) {
         return state.globalScope.actions.get(normalizedName);
     }
@@ -680,44 +684,65 @@ export function resolveAction(
     return undefined;
 }
 
+export function resolveUdf(state: IScopeResolverState, name: string): UdfSymbol | undefined {
+    const normalizedName = normalizeTypeName(name);
+    if (state.projectScope.udfs?.has(normalizedName)) {
+        return state.projectScope.udfs.get(normalizedName);
+    }
+    const layers = state.getAllExternalLayers ? state.getAllExternalLayers() : [];
+    for (const layer of layers) {
+        if (layer.udfs.has(normalizedName)) {
+            return layer.udfs.get(normalizedName);
+        }
+    }
+    if (state.globalScope.udfs?.has(normalizedName)) {
+        return state.globalScope.udfs.get(normalizedName);
+    }
+    return undefined;
+}
+
 export function resolveDefinition(
-    state: IScopeResolverState, 
-    name: string, 
-    defType: string, 
-    initialScope: Scope, 
+    state: IScopeResolverState,
+    name: string,
+    defType: string,
+    _initialScope: Scope,
     projectScope?: Set<string>,
-    callerContext?: ResolutionContext
+    _callerContext?: ResolutionContext
 ): DefinitionSymbol[] {
     const normalizedName = normalizeTypeName(name);
     const normalizedType = normalizeTypeName(defType);
     const canonicalType = state.getCanonicalTypeName(normalizedType);
 
-    // 1. User definitions (Workspace / Project scope index)
+    // 1. Current Project Definitions (strictly filtered if projectScope provided)
     let syms = state.getProjectDefinition(canonicalType, normalizedName);
     if (projectScope && syms.length > 0) {
-        // If projectScope is specified, filter by active URIs
         syms = syms.filter(s => s.uri && projectScope.has(normalizeUri(s.uri)));
     }
     if (syms && syms.length > 0) return syms;
 
-    // Check workspace definition index
-    const wsSyms = state.getWorkspaceDefinition(canonicalType, normalizedName);
-    if (wsSyms && wsSyms.length > 0) return wsSyms;
-
-    // 2. Metadata fallback for system definitions
+    // 2. External Libraries (Project External -> Global External)
+    const layers = state.getAllExternalLayers ? state.getAllExternalLayers() : [];
     const targetTypes = state.globalScope.interchangeableTypesAliasesMap?.get(canonicalType) || [canonicalType];
-    for (const type of targetTypes) {
-        const typeSet = state.globalScope.definitions.get(type);
+    for (const layer of layers) {
+        for (const t of targetTypes) {
+            const extMap = layer.definitions.get(t);
+            if (extMap && extMap.has(normalizedName)) {
+                return [extMap.get(normalizedName)!];
+            }
+        }
+    }
+
+    // 3. Global Scope (Base TDL & Metadata)
+    for (const t of targetTypes) {
+        const typeSet = state.globalScope.definitions.get(t);
         if (typeSet && typeSet.has(normalizedName)) {
             return [typeSet.get(normalizedName) as DefinitionSymbol];
         }
     }
 
-    // Functions/Actions/Formulas fallbacks
     if (canonicalType === state.getCanonicalTypeName('function')) {
-        if (state.globalScope.functions?.has(normalizedName)) {
-            return [state.globalScope.functions.get(normalizedName) as unknown as DefinitionSymbol];
-        }
+        const fn = resolveFunction(state, name, _initialScope, projectScope);
+        if (fn) return [fn as unknown as DefinitionSymbol];
     }
     if (canonicalType === state.getCanonicalTypeName('action')) {
         if (state.globalScope.actions?.has(normalizedName)) {
@@ -725,24 +750,36 @@ export function resolveDefinition(
         }
     }
     if (canonicalType === state.getCanonicalTypeName('formula')) {
+        if (state.projectScope.formulas?.has(normalizedName)) {
+            return [state.projectScope.formulas.get(normalizedName) as unknown as DefinitionSymbol];
+        }
         if (state.globalScope.formulas?.has(normalizedName)) {
             return [state.globalScope.formulas.get(normalizedName) as unknown as DefinitionSymbol];
         }
     }
+    if (canonicalType === 'udf') {
+        const udf = resolveUdf(state, name);
+        if (udf) return [udf as unknown as DefinitionSymbol];
+    }
+    if (canonicalType === state.getCanonicalTypeName('variable')) {
+        if (state.projectScope.variables?.has(normalizedName)) {
+            return [state.projectScope.variables.get(normalizedName) as unknown as DefinitionSymbol];
+        }
+        if (state.globalScope.variables?.has(normalizedName)) {
+            return [state.globalScope.variables.get(normalizedName) as unknown as DefinitionSymbol];
+        }
+    }
 
-    // 3. Fallback to ProjectScope (scopeIndex) unfiltered if not found in active project scope
-    const unfilteredSyms = state.getProjectDefinition(canonicalType, normalizedName);
-    if (unfilteredSyms && unfilteredSyms.length > 0) return unfilteredSyms;
-
+    // Strict project isolation: NO fallback to unfiltered scopeIndex or loose workspaceIndex!
     return [];
 }
 
 export function resolveAttribute(
-    state: IScopeResolverState, 
-    name: string, 
-    defType: string, 
-    initialScope: Scope, 
-    projectScope?: Set<string>,
+    state: IScopeResolverState,
+    name: string,
+    defType: string,
+    initialScope: Scope,
+    _projectScope?: Set<string>,
     callerContext?: ResolutionContext
 ): AttributeSymbol | undefined {
     const normalizedName = normalizeTypeName(name);
@@ -750,7 +787,7 @@ export function resolveAttribute(
     const canonicalType = state.getCanonicalTypeName(normalizedType);
 
     const context: ResolutionContext = { visitedScopes: new Set(), state, initialScope, caller: callerContext };
-    
+
     const match = traverseScopes(context, scope => {
         if (hasAttributes(scope)) {
             const sym = scope.attributes.get(canonicalType)?.get(normalizedName);
@@ -760,31 +797,48 @@ export function resolveAttribute(
     });
     if (match) return match;
 
-    // Metadata fallback for system attributes (since traverseScopes no longer hits GlobalScope)
     const globalTypeSet = state.globalScope.attributes?.get(canonicalType);
     if (globalTypeSet && globalTypeSet.has(normalizedName)) {
         return globalTypeSet.get(normalizedName);
     }
 
-    return undefined; // Attributes are fully cached in scopes, no global SymbolTable fallback needed
+    return undefined;
+}
+
+function findSchemaProperty(schema: SchemaSymbol, normalizedPropName: string) {
+    const direct = schema.properties.get(normalizedPropName);
+    if (direct) return direct;
+    for (const [key, prop] of schema.properties.entries()) {
+        if (normalizeTypeName(prop.Name || key) === normalizedPropName) {
+            return prop;
+        }
+    }
+    return undefined;
 }
 
 export function resolveSchema(
-    state: IScopeResolverState, 
-    name: string, 
-    initialScope: Scope, 
-    projectScope?: Set<string>,
-    callerContext?: ResolutionContext
+    state: IScopeResolverState,
+    name: string,
+    _initialScope: Scope,
+    _projectScope?: Set<string>,
+    _callerContext?: ResolutionContext
 ): SchemaSymbol | undefined {
+    if (state.getEffectiveSchema) {
+        return state.getEffectiveSchema(name);
+    }
     const normalizedName = normalizeTypeName(name);
     if (state.globalScope.schemas?.has(normalizedName)) {
         return state.globalScope.schemas.get(normalizedName);
+    }
+    const aliasTarget = state.globalScope.schemaAliases?.get(normalizedName);
+    if (aliasTarget && state.globalScope.schemas?.has(aliasTarget)) {
+        return state.globalScope.schemas.get(aliasTarget);
     }
     return undefined;
 }
 
 export function getAllVariablesInScope(
-    state: IScopeResolverState, 
+    state: IScopeResolverState,
     initialScope: Scope,
     callerContext?: ResolutionContext
 ): Map<string, VariableSymbol> {
@@ -803,7 +857,7 @@ export function getAllVariablesInScope(
 }
 
 export function getAllFormulasInScope(
-    state: IScopeResolverState, 
+    state: IScopeResolverState,
     initialScope: Scope,
     callerContext?: ResolutionContext,
     localOnly: boolean = false
@@ -811,15 +865,19 @@ export function getAllFormulasInScope(
     const formulas = new Map<string, FormulaSymbol>();
     const context: ResolutionContext = { visitedScopes: new Set(), state, initialScope, caller: callerContext };
 
-    visitScopes(context, scope => {
-        if ('formulas' in scope) {
-            for (const [key, sym] of scope.formulas) {
-                if (!formulas.has(key)) {
-                    formulas.set(key, sym);
+    visitScopes(
+        context,
+        scope => {
+            if ('formulas' in scope) {
+                for (const [key, sym] of scope.formulas) {
+                    if (!formulas.has(key)) {
+                        formulas.set(key, sym);
+                    }
                 }
             }
-        }
-    }, localOnly);
+        },
+        localOnly
+    );
 
     return formulas;
 }
@@ -829,8 +887,6 @@ export function getReachableChildren(state: IScopeResolverState, scope: Scope, t
     const visitedScopes = new Set<string>();
     const targetTypeLower = targetType.toLowerCase();
 
-    // Note: getReachableChildren walks DOWNWARDS (childDefinitions) instead of upwards, 
-    // so it uses a custom traversal instead of the generic visitScopes.
     const collectChildren = (currentScope: Scope) => {
         if (visitedScopes.has(currentScope.id)) return;
         visitedScopes.add(currentScope.id);
@@ -849,7 +905,7 @@ export function getReachableChildren(state: IScopeResolverState, scope: Scope, t
             });
         }
 
-        const uses = state.useInheritance.get(currentScope.id.toLowerCase());
+        const uses = readUseInheritance(state, currentScope.id);
         if (uses) {
             for (const useId of uses) {
                 const useScope = state.findDefinitionScope(useId);
@@ -859,7 +915,7 @@ export function getReachableChildren(state: IScopeResolverState, scope: Scope, t
             }
         }
 
-        const childIds = state.childDefinitions.get(currentScope.id.toLowerCase());
+        const childIds = readChildDefinitions(state, currentScope.id);
         if (childIds) {
             for (const cid of childIds) {
                 const childScope = state.findDefinitionScope(cid);
@@ -873,5 +929,3 @@ export function getReachableChildren(state: IScopeResolverState, scope: Scope, t
     collectChildren(scope);
     return results;
 }
-
-import { definitionTypeToSymbolKind } from '../../semantics/scopeManager/types';

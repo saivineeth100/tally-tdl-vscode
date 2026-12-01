@@ -16,24 +16,24 @@
         "Datatype": "Date"
       }
     },
-    "Alteredby": {
-      "Name": "Alteredby",
+    "AlteredBy": {
+      "Name": "AlteredBy",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Alterid": {
-      "Name": "Alterid",
+    "AlterID": {
+      "Name": "AlterID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Asoriginal": {
-      "Name": "Asoriginal",
+    "AsOriginal": {
+      "Name": "AsOriginal",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -44,7 +44,8 @@
       "Name": "Budget Periods",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Budget Periods"
+        "Object Name": "Budget Periods",
+        "Is Repeated": "Yes"
       }
     },
     "Can Delete": {
@@ -63,23 +64,24 @@
         "Datatype": "Number"
       }
     },
-    "Enteredby": {
-      "Name": "Enteredby",
+    "EnteredBy": {
+      "Name": "EnteredBy",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Errinfo": {
-      "Name": "Errinfo",
+    "ErrInfo": {
+      "Name": "ErrInfo",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Error Info"
+        "Object Name": "Error Info",
+        "Is Repeated": "Yes"
       }
     },
-    "Errkey": {
-      "Name": "Errkey",
+    "ErrKey": {
+      "Name": "ErrKey",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -90,34 +92,36 @@
       "Name": "Exclude List",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Budget Vouchertype List"
+        "Object Name": "Budget VoucherType List",
+        "Is Repeated": "Yes"
       }
     },
-    "Exclude Unaccounted List": {
-      "Name": "Exclude Unaccounted List",
+    "Exclude UnAccounted List": {
+      "Name": "Exclude UnAccounted List",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Budget Vouchertype List"
+        "Object Name": "Budget VoucherType List",
+        "Is Repeated": "Yes"
       }
     },
-    "Excludeforex": {
-      "Name": "Excludeforex",
+    "ExcludeForex": {
+      "Name": "ExcludeForex",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Excludetracking": {
-      "Name": "Excludetracking",
+    "ExcludeTracking": {
+      "Name": "ExcludeTracking",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Guid": {
-      "Name": "Guid",
+    "GUID": {
+      "Name": "GUID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -128,22 +132,16 @@
       "Name": "Include List",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Budget Vouchertype List"
+        "Object Name": "Budget VoucherType List",
+        "Is Repeated": "Yes"
       }
     },
-    "Include Unaccounted List": {
-      "Name": "Include Unaccounted List",
+    "Include UnAccounted List": {
+      "Name": "Include UnAccounted List",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Budget Vouchertype List"
-      }
-    },
-    "Is Deemed Positive": {
-      "Name": "Is Deemed Positive",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "Logical"
+        "Object Name": "Budget VoucherType List",
+        "Is Repeated": "Yes"
       }
     },
     "Is Security On When Entered": {
@@ -154,32 +152,40 @@
         "Datatype": "Logical"
       }
     },
-    "Isdeleted": {
-      "Name": "Isdeleted",
+    "IsDeemedPositive": {
+      "Name": "IsDeemedPositive",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Ismstfromsync": {
-      "Name": "Ismstfromsync",
+    "IsDeleted": {
+      "Name": "IsDeleted",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isscenario": {
-      "Name": "Isscenario",
+    "IsMstFromSync": {
+      "Name": "IsMstFromSync",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isupdatingtargetid": {
-      "Name": "Isupdatingtargetid",
+    "IsScenario": {
+      "Name": "IsScenario",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "IsUpdatingTargetId": {
+      "Name": "IsUpdatingTargetId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -190,11 +196,12 @@
       "Name": "Language Name",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Language Name"
+        "Object Name": "LanguageName",
+        "Is Repeated": "Yes"
       }
     },
-    "Masterid": {
-      "Name": "Masterid",
+    "MasterId": {
+      "Name": "MasterId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -217,32 +224,32 @@
         "Datatype": "String"
       }
     },
-    "Objectupdateaction": {
-      "Name": "Objectupdateaction",
+    "ObjectUpdateAction": {
+      "Name": "ObjectUpdateAction",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Originaldepth": {
-      "Name": "Originaldepth",
+    "OriginalDepth": {
+      "Name": "OriginalDepth",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Originalname": {
-      "Name": "Originalname",
+    "OriginalName": {
+      "Name": "OriginalName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Originalsortposition": {
-      "Name": "Originalsortposition",
+    "OriginalSortPosition": {
+      "Name": "OriginalSortPosition",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -254,7 +261,8 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Budget"
       }
     },
     "Parent Hierarchy": {
@@ -265,32 +273,32 @@
         "Datatype": "String"
       }
     },
-    "Remotealterid": {
-      "Name": "Remotealterid",
+    "RemoteAlterID": {
+      "Name": "RemoteAlterID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Remotealtguid": {
-      "Name": "Remotealtguid",
+    "RemoteAltGUID": {
+      "Name": "RemoteAltGUID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Remoteguid": {
-      "Name": "Remoteguid",
+    "RemoteGUID": {
+      "Name": "RemoteGUID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Requestorrule": {
-      "Name": "Requestorrule",
+    "RequestorRule": {
+      "Name": "RequestorRule",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -305,32 +313,32 @@
         "Datatype": "Number (Integer)"
       }
     },
-    "Targetremoteid": {
-      "Name": "Targetremoteid",
+    "TargetRemoteId": {
+      "Name": "TargetRemoteId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "Yes",
         "Datatype": "String"
       }
     },
-    "Typeofupdateactivity": {
-      "Name": "Typeofupdateactivity",
+    "TypeOfUpdateActivity": {
+      "Name": "TypeOfUpdateActivity",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Updateddatetime": {
-      "Name": "Updateddatetime",
+    "UpdatedDateTime": {
+      "Name": "UpdatedDateTime",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "DateTime"
       }
     },
-    "Useactuals": {
-      "Name": "Useactuals",
+    "UseActuals": {
+      "Name": "UseActuals",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -345,12 +353,12 @@
   },
   "ComplexProperties": {
     "Budget Periods": "Budget Periods",
-    "Errinfo": "Error Info",
-    "Exclude List": "Budget Vouchertype List",
-    "Exclude Unaccounted List": "Budget Vouchertype List",
-    "Include List": "Budget Vouchertype List",
-    "Include Unaccounted List": "Budget Vouchertype List",
-    "Language Name": "Language Name"
+    "ErrInfo": "Error Info",
+    "Exclude List": "Budget VoucherType List",
+    "Exclude UnAccounted List": "Budget VoucherType List",
+    "Include List": "Budget VoucherType List",
+    "Include UnAccounted List": "Budget VoucherType List",
+    "Language Name": "LanguageName"
   },
   "Name": "Budget"
 }

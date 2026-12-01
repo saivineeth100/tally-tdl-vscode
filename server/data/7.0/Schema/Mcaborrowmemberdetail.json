@@ -1,63 +1,63 @@
 {
   "Properties": {
-    "Borrdetailaddlnote": {
-      "Name": "Borrdetailaddlnote",
+    "BorrDetailAddlNote": {
+      "Name": "BorrDetailAddlNote",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Borrdetaildate": {
-      "Name": "Borrdetaildate",
+    "BorrDetailDate": {
+      "Name": "BorrDetailDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Borrdetailid": {
-      "Name": "Borrdetailid",
+    "BorrDetailId": {
+      "Name": "BorrDetailId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Borrdetailnote": {
-      "Name": "Borrdetailnote",
+    "BorrDetailNote": {
+      "Name": "BorrDetailNote",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Borrltsecured Value": {
-      "Name": "Borrltsecured Value",
+    "BorrLTSecured Value": {
+      "Name": "BorrLTSecured Value",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Borrltunsecured Value": {
-      "Name": "Borrltunsecured Value",
+    "BorrLTUnSecured Value": {
+      "Name": "BorrLTUnSecured Value",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Borrstsecured Value": {
-      "Name": "Borrstsecured Value",
+    "BorrSTSecured Value": {
+      "Name": "BorrSTSecured Value",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Borrstunsecured Value": {
-      "Name": "Borrstunsecured Value",
+    "BorrSTUnSecured Value": {
+      "Name": "BorrSTUnSecured Value",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -65,9 +65,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Mcaborrowmemberdetail"
+  "Name": "MCABorrowMemberDetail"
 }

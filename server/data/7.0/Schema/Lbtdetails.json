@@ -5,7 +5,8 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "LBTClassification"
       }
     },
     "Zone": {
@@ -13,11 +14,12 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "State"
       }
     },
-    "Zonename": {
-      "Name": "Zonename",
+    "ZoneName": {
+      "Name": "ZoneName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -25,9 +27,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Lbtdetails"
+  "Name": "LBTDetails"
 }

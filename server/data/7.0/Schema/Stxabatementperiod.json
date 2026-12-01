@@ -1,47 +1,47 @@
 {
   "Properties": {
-    "Stxabatementrate": {
-      "Name": "Stxabatementrate",
+    "STXAbatementRate": {
+      "Name": "STXAbatementRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Stxapplicablefrom": {
-      "Name": "Stxapplicablefrom",
+    "STXApplicableFrom": {
+      "Name": "STXApplicableFrom",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Stxcessrate": {
-      "Name": "Stxcessrate",
+    "STXCessRate": {
+      "Name": "STXCessRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Stxnotificationno": {
-      "Name": "Stxnotificationno",
+    "STXNotificationNo": {
+      "Name": "STXNotificationNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Stxseccessrate": {
-      "Name": "Stxseccessrate",
+    "STXSecCessRate": {
+      "Name": "STXSecCessRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Stxservicetaxrate": {
-      "Name": "Stxservicetaxrate",
+    "STXServiceTaxRate": {
+      "Name": "STXServiceTaxRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -49,9 +49,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Stxabatementperiod"
+  "Name": "STXAbatementPeriod"
 }

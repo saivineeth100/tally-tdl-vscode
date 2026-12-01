@@ -12,15 +12,14 @@
       "Name": "Cost Centre Allocations",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Cmp Cost Centre Allocations"
+        "Object Name": "CMP Cost Centre Allocations",
+        "Is Repeated": "Yes"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Cost Centre Allocations": "Cmp Cost Centre Allocations"
+    "Cost Centre Allocations": "CMP Cost Centre Allocations"
   },
-  "Name": "Cmp Category Allocations"
+  "Name": "CMP Category Allocations"
 }

@@ -1,57 +1,57 @@
 {
   "Properties": {
-    "Sumvch Addlalloctype": {
-      "Name": "Sumvch Addlalloctype",
+    "SumVch AddlAllocType": {
+      "Name": "SumVch AddlAllocType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Sumvch Addlledpos": {
-      "Name": "Sumvch Addlledpos",
+    "SumVch AddlLedPos": {
+      "Name": "SumVch AddlLedPos",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Sumvch Amount": {
-      "Name": "Sumvch Amount",
+    "SumVch Amount": {
+      "Name": "SumVch Amount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sumvch Name": {
-      "Name": "Sumvch Name",
+    "SumVch Name": {
+      "Name": "SumVch Name",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Ledger"
       }
     },
-    "Sumvch Rate": {
-      "Name": "Sumvch Rate",
+    "SumVch Rate": {
+      "Name": "SumVch Rate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Sumvch Tax Classification Name": {
-      "Name": "Sumvch Tax Classification Name",
+    "SumVch Tax Classification Name": {
+      "Name": "SumVch Tax Classification Name",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Tax Classification"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Sumtrans Additional Details"
+  "Name": "SumTrans Additional Details"
 }

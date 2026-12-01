@@ -1,6 +1,6 @@
 {
   "ColumnVarValue": {
-    "Description": "This function is used to get variable\u0027s value at current column of auto report\u0027s context.",
+    "Description": "This function is used to get variable's value at current column of auto report's context.",
     "Parameters": [
       {
         "Description": "To specify variable name.",
@@ -77,7 +77,7 @@
     "Name": "HighValue"
   },
   "IsActualsVar": {
-    "Description": "The function $$IsActualsVar is used to verify whether the content of the variable which is passed as a parameter has a content \u0027Actuals\u0027 or not. If the content of the variable is \u0027Actuals\u0027 then it returns a logical value \u0027Yes\u0027 otherwise returns a logical value \u0027No\u0027.",
+    "Description": "The function $$IsActualsVar is used to verify whether the content of the variable which is passed as a parameter has a content 'Actuals' or not. If the content of the variable is 'Actuals' then it returns a logical value 'Yes' otherwise returns a logical value 'No'.",
     "Parameters": [
       {
         "Description": "To specify Variable name.",
@@ -117,7 +117,7 @@
     "Name": "IsCommon"
   },
   "IsCurrentVar": {
-    "Description": "This function will returns FALSE if variable value is blank or sysname or \u0027Stock-In-Hand\u0027 or otherwise it will return TRUE.",
+    "Description": "This function will returns FALSE if variable value is blank or sysname or 'Stock-In-Hand' or otherwise it will return TRUE.",
     "Parameters": [
       {
         "Description": "To specify Variable name.",
@@ -137,7 +137,7 @@
     "Name": "IsCurrentVar"
   },
   "IsDefaultVar": {
-    "Description": "This function will return FALSE if variable value is blank or \u0027Default\u0027 otherwise it will return TRUE.",
+    "Description": "This function will return FALSE if variable value is blank or 'Default' otherwise it will return TRUE.",
     "Parameters": [
       {
         "Description": "To specify Variable name.",
@@ -157,7 +157,7 @@
     "Name": "IsDefaultVar"
   },
   "IsSysNameVar": {
-    "Description": "The function $$IsSysNameVar is to check whether the specified variable name is system variable name or not.  If the Variable is a System Variable then it returns a logical value \u0027Yes\u0027 otherwise it returns a logical value \u0027No\u0027.",
+    "Description": "The function $$IsSysNameVar is to check whether the specified variable name is system variable name or not.  If the Variable is a System Variable then it returns a logical value 'Yes' otherwise it returns a logical value 'No'.",
     "Parameters": [
       {
         "Description": "To specify Variable name.",

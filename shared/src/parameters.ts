@@ -20,4 +20,9 @@ export interface TDLSchemaProperty {
     IsRepeated: boolean;
     DataType?: string;
     ObjectName?: string;
+    IsExtension?: boolean;
+    UdfId?: number;
+    Uri?: string;
+    Start?: number;
+    End?: number;
 }

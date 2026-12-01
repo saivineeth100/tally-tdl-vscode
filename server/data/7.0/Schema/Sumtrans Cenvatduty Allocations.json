@@ -1,46 +1,47 @@
 {
   "Properties": {
-    "Sumvch Cenvatbillname": {
-      "Name": "Sumvch Cenvatbillname",
+    "SumVch CENVATBillName": {
+      "Name": "SumVch CENVATBillName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Cenvatduty Itemallocations": {
-      "Name": "Sumvch Cenvatduty Itemallocations",
+    "SumVch CENVATDuty ItemAllocations": {
+      "Name": "SumVch CENVATDuty ItemAllocations",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Sumtrans Cenvatduty Itemallocations"
+        "Object Name": "SumTrans CENVATDuty ItemAllocations",
+        "Is Repeated": "Yes"
       }
     },
-    "Sumvch Partyledger": {
-      "Name": "Sumvch Partyledger",
+    "SumVch PartyLedger": {
+      "Name": "SumVch PartyLedger",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Partyledgermstid": {
-      "Name": "Sumvch Partyledgermstid",
+    "SumVch PartyLedgerMstId": {
+      "Name": "SumVch PartyLedgerMstId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Sumvch Taxamount": {
-      "Name": "Sumvch Taxamount",
+    "SumVch TaxAmount": {
+      "Name": "SumVch TaxAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sumvch Taxunitname": {
-      "Name": "Sumvch Taxunitname",
+    "SumVch TaxUnitName": {
+      "Name": "SumVch TaxUnitName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -48,11 +49,9 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Sumvch Cenvatduty Itemallocations": "Sumtrans Cenvatduty Itemallocations"
+    "SumVch CENVATDuty ItemAllocations": "SumTrans CENVATDuty ItemAllocations"
   },
-  "Name": "Sumtrans Cenvatduty Allocations"
+  "Name": "SumTrans CENVATDuty Allocations"
 }

@@ -1,175 +1,175 @@
 {
   "Properties": {
-    "Sumvch Distance": {
-      "Name": "Sumvch Distance",
+    "SumVch Distance": {
+      "Name": "SumVch Distance",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Sumvch Document Date": {
-      "Name": "Sumvch Document Date",
+    "SumVch Document Date": {
+      "Name": "SumVch Document Date",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Sumvch Document Number": {
-      "Name": "Sumvch Document Number",
+    "SumVch Document Number": {
+      "Name": "SumVch Document Number",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Ignore Partb Validation": {
-      "Name": "Sumvch Ignore Partb Validation",
+    "SumVch Ignore PartB Validation": {
+      "Name": "SumVch Ignore PartB Validation",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Sumvch Ignore Transid Validation": {
-      "Name": "Sumvch Ignore Transid Validation",
+    "SumVch Ignore TransID Validation": {
+      "Name": "SumVch Ignore TransID Validation",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Sumvch Ignorevehiclenovalidation": {
-      "Name": "Sumvch Ignorevehiclenovalidation",
+    "SumVch IgnoreVehicleNoValidation": {
+      "Name": "SumVch IgnoreVehicleNoValidation",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Sumvch Is Exported For Partb": {
-      "Name": "Sumvch Is Exported For Partb",
+    "SumVch Is Exported for PartB": {
+      "Name": "SumVch Is Exported for PartB",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Sumvch Is Exported For Transporterid": {
-      "Name": "Sumvch Is Exported For Transporterid",
+    "SumVch Is Exported for TransporterID": {
+      "Name": "SumVch Is Exported for TransporterID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Sumvch Ispartbpending": {
-      "Name": "Sumvch Ispartbpending",
+    "SumVch IsPartbPending": {
+      "Name": "SumVch IsPartbPending",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Sumvch Ispartbupdated": {
-      "Name": "Sumvch Ispartbupdated",
+    "SumVch IsPartbUpdated": {
+      "Name": "SumVch IsPartbUpdated",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Sumvch Istransidpending": {
-      "Name": "Sumvch Istransidpending",
+    "SumVch IsTransIdPending": {
+      "Name": "SumVch IsTransIdPending",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Sumvch Istransidupdated": {
-      "Name": "Sumvch Istransidupdated",
+    "SumVch IsTransIdUpdated": {
+      "Name": "SumVch IsTransIdUpdated",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Sumvch Oldvehicletype": {
-      "Name": "Sumvch Oldvehicletype",
+    "SumVch OldVehicleType": {
+      "Name": "SumVch OldVehicleType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Sumvch Place Of Change": {
-      "Name": "Sumvch Place Of Change",
+    "SumVch Place of Change": {
+      "Name": "SumVch Place of Change",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Reason Of Change": {
-      "Name": "Sumvch Reason Of Change",
+    "SumVch Reason of Change": {
+      "Name": "SumVch Reason of Change",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Remarks": {
-      "Name": "Sumvch Remarks",
+    "SumVch Remarks": {
+      "Name": "SumVch Remarks",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch State Of Change": {
-      "Name": "Sumvch State Of Change",
+    "SumVch State of Change": {
+      "Name": "SumVch State of Change",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Transporter Id": {
-      "Name": "Sumvch Transporter Id",
+    "SumVch Transporter Id": {
+      "Name": "SumVch Transporter Id",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Transportername": {
-      "Name": "Sumvch Transportername",
+    "SumVch TransporterName": {
+      "Name": "SumVch TransporterName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Transportmode": {
-      "Name": "Sumvch Transportmode",
+    "SumVch TransportMode": {
+      "Name": "SumVch TransportMode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Vehicle Number": {
-      "Name": "Sumvch Vehicle Number",
+    "SumVch Vehicle Number": {
+      "Name": "SumVch Vehicle Number",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Vehicletype": {
-      "Name": "Sumvch Vehicletype",
+    "SumVch VehicleType": {
+      "Name": "SumVch VehicleType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -177,9 +177,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Sumtrans Transporter Details"
+  "Name": "SumTrans Transporter Details"
 }

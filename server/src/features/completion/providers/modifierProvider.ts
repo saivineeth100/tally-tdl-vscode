@@ -24,7 +24,7 @@ export function provideModifierValueCompletions(
 
     const modName = context.modifierName.toLowerCase();
     const partial = context.partial.toLowerCase();
-    const scopeManager = isXml ? stateStore.xmlScopeManager : stateStore.getScopeManager(uri);
+    const scopeManager = stateStore.getScopeManager(uri, isXml ? 'xml' : 'tdl');
     
     if (['local', 'add', 'replace', 'delete'].includes(modName)) {
         let currentScopeDefType = currentDef.type?.text || '';

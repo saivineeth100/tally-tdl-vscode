@@ -430,14 +430,16 @@ describe('Modifier Chains Validation', () => {
 
     it('should validate top-level and nested Delete modifiers', () => {
         const tdl = `[Form: MyForm]
-            Part: MyPart
+            Part: MyPart, OtherPart
             Delete : Border
-            Delete : Part : MyPart
+            Delete : Part : OtherPart
             Local : Part : MyPart : Delete : Line
             Local : Part : MyPart : Delete : Line : MyLine
 
         [Part: MyPart]
             Line: MyLine
+
+        [Part: OtherPart]
 
         [Line: MyLine]
         `;
@@ -446,7 +448,7 @@ describe('Modifier Chains Validation', () => {
         buildFileScope(testScopeManager!, 'uri_delete_val', sourceFile);
         const doc = require('vscode-languageserver-textdocument').TextDocument.create('uri_delete_val', 'tdl', 1, tdl);
         const diagnostics = validateDefinitionAttributes(sourceFile.definitions[0], doc, testScopeManager!);
-        expect(diagnostics.length).toBe(0);
+        expect(diagnostics).toEqual([]);
     });
 });
 

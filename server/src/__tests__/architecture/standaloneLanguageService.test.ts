@@ -39,27 +39,30 @@ describe('Standalone Language Service', () => {
         expect(docState).toBeDefined();
         expect(docState?.sourceFile).toBeDefined();
         
-        const scopeMgr = harness.runtime.services.documentStateStore.getScopeManager(uri, 'tdl');
-        expect(scopeMgr).toBe(harness.runtime.services.documentStateStore.tdlScopeManager);
+        const tdlMgr = harness.runtime.services.documentStateStore.getScopeManager(uri, 'tdl');
+        expect(tdlMgr).toBeDefined();
 
-        // Check that definitions are added to TDL scope manager
-        const defs = scopeMgr.getGlobalDefinitionsByType('report', true);
+        // Check that definitions are added to this standalone project's ScopeManager
+        const defs = tdlMgr.getGlobalDefinitionsByType('report', true);
         const standaloneReportDef = defs.find(d => d.name.toLowerCase() === 'standalonereport');
         expect(standaloneReportDef).toBeDefined();
     });
 
-    it('should select XML scope manager for a non-xml filename with language ID xml', async () => {
-        const uri = 'file:///test_workspace/test.dat';
-        const content = '<Form Name="XmlForm"></Form>';
-        
-        harness.simulateOpen(uri, 'xml', content);
+    it('should isolate standalone XML document scope from standalone TDL document scope while sharing GlobalScopeStore', async () => {
+        const tdlUri = 'file:///test_workspace/standalone.tdl';
+        const xmlUri = 'file:///test_workspace/test.dat';
+
+        harness.simulateOpen(tdlUri, 'tdl', '[Report: TdlOnlyReport]');
+        harness.simulateOpen(xmlUri, 'xml', '<Form Name="XmlForm"></Form>');
         harness.runtime.documentLifecycle.processPendingDocuments();
 
-        const scopeMgr = harness.runtime.services.documentStateStore.getScopeManager(uri, 'xml');
-        expect(scopeMgr).toBe(harness.runtime.services.documentStateStore.xmlScopeManager);
+        const tdlMgr = harness.runtime.services.documentStateStore.getScopeManager(tdlUri, 'tdl');
+        const xmlMgr = harness.runtime.services.documentStateStore.getScopeManager(xmlUri, 'xml');
+        expect(xmlMgr).not.toBe(tdlMgr);
+        expect(xmlMgr.globalStore).toBe(tdlMgr.globalStore);
     });
 
-    it('should select TDL scope manager for a non-tdl filename with language ID tdl', async () => {
+    it('should index non-tdl filename with language ID tdl when opened', async () => {
         const uri = 'file:///test_workspace/test.abc';
         const content = '[Report: MyReport]';
         
@@ -67,7 +70,7 @@ describe('Standalone Language Service', () => {
         harness.runtime.documentLifecycle.processPendingDocuments();
 
         const scopeMgr = harness.runtime.services.documentStateStore.getScopeManager(uri, 'tdl');
-        expect(scopeMgr).toBe(harness.runtime.services.documentStateStore.tdlScopeManager);
+        expect(scopeMgr.getGlobalDefinitionsByType('report', true).some(d => d.name === 'MyReport')).toBe(true);
     });
 
     it('should support untitled TDL and XML documents immediately after initialization', async () => {
@@ -82,7 +85,7 @@ describe('Standalone Language Service', () => {
         expect(docState?.sourceFile).toBeDefined();
         
         const scopeMgr = harness.runtime.services.documentStateStore.getScopeManager(uri, 'tdl');
-        expect(scopeMgr).toBe(harness.runtime.services.documentStateStore.tdlScopeManager);
+        expect(scopeMgr.getGlobalDefinitionsByType('report', true).some(d => d.name === 'UntitledReport')).toBe(true);
     });
 
     it('should make included/imported files active in a no-.tpj workspace', async () => {

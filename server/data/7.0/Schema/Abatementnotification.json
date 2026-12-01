@@ -1,15 +1,15 @@
 {
   "Properties": {
-    "Abatementnotificationnum": {
-      "Name": "Abatementnotificationnum",
+    "AbatementNotificationNum": {
+      "Name": "AbatementNotificationNum",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Abatementnotificationslnum": {
-      "Name": "Abatementnotificationslnum",
+    "AbatementNotificationSlNum": {
+      "Name": "AbatementNotificationSlNum",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -17,9 +17,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Abatementnotification"
+  "Name": "AbatementNotification"
 }

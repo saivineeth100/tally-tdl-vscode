@@ -29,7 +29,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify Payroll Bank ledger name.",
+        "Description": "The From date of that period.",
         "Parameter Type": "Value",
         "Datatype": "Date",
         "Is Mandatory": "Yes",
@@ -43,7 +43,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "The To date of that period.",
+        "Description": "To Ignore attendance.",
         "Parameter Type": "Value",
         "Datatype": "Logical",
         "Is Mandatory": "No",
@@ -77,6 +77,48 @@
       "Return Type": "Amount"
     },
     "Name": "AddlColumnValue"
+  },
+  "AggregateEffectiveDate": {
+    "Description": "Function returns applicable Effective Date based on 'Date Parameter' and the Date Range for which Aggregate Values are generated. When it generated for disk - it always return 1st of Month and when generated for the Query it is based on the Date Range including Eff Date Range in the context of Query",
+    "Parameters": [
+      {
+        "Description": "This parameter specifies return date of transaction.",
+        "Parameter Type": "Value",
+        "Datatype": "Date",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Category": "Business",
+      "Execution Mode": "Client",
+      "Return Type": "Date",
+      "Is Internal": "Yes"
+    },
+    "Name": "AggregateEffectiveDate"
+  },
+  "AggregateVchDate": {
+    "Description": "Function returns applicable Stat Date based on 'Date Parameter' and the Date Range for which Aggregate Values are generated. When it generated for disk - it always return 1st of Month and when generated for the Query it is based on the Date Range including Eff Date Range in the context of Query",
+    "Parameters": [
+      {
+        "Description": "This parameter specifies Vch date of transaction.",
+        "Parameter Type": "Value",
+        "Datatype": "Date",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Category": "Business",
+      "Execution Mode": "Client",
+      "Return Type": "Date",
+      "Is Internal": "Yes"
+    },
+    "Name": "AggregateVchDate"
   },
   "Alias": {
     "Description": "This function returns the alias name of the current object.For every object there is an alias name.This can be entered in master level.By this function that name is retrieved.",
@@ -187,7 +229,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Whether active should be considered or not.",
+        "Description": "Company name. If this argument is empty, Current company is considered.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "No",
@@ -214,7 +256,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Specify the Type (sysname). Default is Any. Currently supported SysName is Any. We can extend it to UnRead, UnSeen when needed",
+        "Description": "To specify name of Company",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "No",
@@ -231,7 +273,7 @@
     "Name": "AnyGSTNotificationPending"
   },
   "AttdFor": {
-    "Description": "This function is used to fetch the number of days an employee is Absent or present for a specific period.Here parameter passed \u0027Absent\u0027 is an attendance type.",
+    "Description": "This function is used to fetch the number of days an employee is Absent or present for a specific period.Here parameter passed 'Absent' is an attendance type.",
     "Parameters": [
       {
         "Description": "To specify Employee name.",
@@ -248,7 +290,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify From date.",
+        "Description": "To specify To date.",
         "Parameter Type": "Value",
         "Datatype": "Date",
         "Is Mandatory": "Yes",
@@ -282,8 +324,169 @@
     },
     "Name": "BankersDate"
   },
+  "BankStmtLastAvblRunningBalance": {
+    "Description": "This functions returns the Dr/Cr running balance of the last external data object starting from a given date. If both are not present then it returns zero.",
+    "Parameters": [
+      {
+        "Description": "To specify the bank ledger name. If not specified then by default company is considered.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the starting date.",
+        "Parameter Type": "Value",
+        "Datatype": "Date",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "2",
+      "Total Mandatory Parameters": "2",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Return Type": "Amount",
+      "Is Internal": "Yes"
+    },
+    "Name": "BankStmtLastAvblRunningBalance"
+  },
+  "BankStmtLastAvblRunningBalanceDate": {
+    "Description": "This functions returns the date of the last external data object which has Dr/Cr running balance available starting from a given date. If both are not present then it returns zero.",
+    "Parameters": [
+      {
+        "Description": "To specify the bank ledger name. If not specified then by default company is considered.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the starting date.",
+        "Parameter Type": "Value",
+        "Datatype": "Date",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "2",
+      "Total Mandatory Parameters": "2",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Return Type": "Date",
+      "Is Internal": "Yes"
+    },
+    "Name": "BankStmtLastAvblRunningBalanceDate"
+  },
+  "BeforeMigNumErrorObj": {
+    "Description": "This function provides the total number of errored account before migration. Return type is number.",
+    "Parameters": [
+      {
+        "Description": "This is an expression which evaluates to Voucher Type Name.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Category": "Business",
+      "Execution Mode": "Client",
+      "Return Type": "Number",
+      "Is Internal": "Yes"
+    },
+    "Name": "BeforeMigNumErrorObj"
+  },
+  "BeforeMigNumErrorVch": {
+    "Description": "This function provides the total number of error voucher before migration. Return type is number.",
+    "Parameters": [
+      {
+        "Description": "This is an expression which evaluates to Voucher Type Name.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "0",
+      "Category": "Business",
+      "Execution Mode": "Client",
+      "Return Type": "Number",
+      "Is Internal": "Yes"
+    },
+    "Name": "BeforeMigNumErrorVch"
+  },
+  "BeforeMigNumObj": {
+    "Description": "This function provides the total number of accounts before migration. Return type is number.",
+    "Parameters": [
+      {
+        "Description": "This is an expression which evaluates to Voucher Type Name.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "0",
+      "Category": "Business",
+      "Execution Mode": "Client",
+      "Return Type": "Number",
+      "Is Internal": "Yes"
+    },
+    "Name": "BeforeMigNumObj"
+  },
+  "BeforeMigNumUncategorizedVch": {
+    "Description": "This function provides the total number of uncategorized voucher before migration. Return type is number.",
+    "Parameters": [
+      {
+        "Description": "This is an expression which evaluates to Voucher Type Name.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "0",
+      "Category": "Business",
+      "Execution Mode": "Client",
+      "Return Type": "Number",
+      "Is Internal": "Yes"
+    },
+    "Name": "BeforeMigNumUncategorizedVch"
+  },
+  "BeforeMigNumVch": {
+    "Description": "This function provides the total number of voucher before migration. Return type is number.",
+    "Parameters": [
+      {
+        "Description": "This is an expression which evaluates to Voucher Type Name.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "0",
+      "Category": "Business",
+      "Execution Mode": "Client",
+      "Return Type": "Number",
+      "Is Internal": "Yes"
+    },
+    "Name": "BeforeMigNumVch"
+  },
   "BillValue": {
-    "Description": "This function is used to retrieve the bill value of an object by passing or not passing multiple parameters. Passing without parameters, retrieves the net bill amount.Passing a logical value \u0027Yes\u0027, retrieves the Debit bill amount. Passing a logical value \u0027No\u0027, retrieves the credit bill value. Passing a logical value  retrieves either overdue bills, From age, To Age or the due date values.",
+    "Description": "This function is used to retrieve the bill value of an object by passing or not passing multiple parameters. Passing without parameters, retrieves the net bill amount.Passing a logical value 'Yes', retrieves the Debit bill amount. Passing a logical value 'No', retrieves the credit bill value. Passing a logical value  retrieves either overdue bills, From age, To Age or the due date values.",
     "Parameters": [
       {
         "Description": "This is an expression which evaluates to Logical Value.Yes for debit bill amount.",
@@ -300,7 +503,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify Overdue bills.",
+        "Description": "To specify From age.",
         "Parameter Type": "Value",
         "Datatype": "Number",
         "Is Mandatory": "No",
@@ -314,7 +517,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify To age.",
+        "Description": "To specify Due date values.",
         "Parameter Type": "Value",
         "Datatype": "Logical",
         "Is Mandatory": "No",
@@ -341,7 +544,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify Date for which specified rate of exchange is to be find for buying.",
+        "Description": "To specify the name of currency.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "No",
@@ -595,7 +798,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify the Group name.",
+        "Description": "Consider children also.",
         "Parameter Type": "Value",
         "Datatype": "Logical",
         "Is Mandatory": "No",
@@ -622,7 +825,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify the Ledger name.",
+        "Description": "To specify the Group name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -663,7 +866,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify the Group name.",
+        "Description": "Consider children also.",
         "Parameter Type": "Value",
         "Datatype": "Logical",
         "Is Mandatory": "No",
@@ -690,7 +893,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify the Ledger name.",
+        "Description": "To specify the Group name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -731,7 +934,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Group name",
+        "Description": "Consider children also",
         "Parameter Type": "Value",
         "Datatype": "Logical",
         "Is Mandatory": "No",
@@ -758,7 +961,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Ledger name",
+        "Description": "Group name",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -799,7 +1002,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Group name",
+        "Description": "Consider children also",
         "Parameter Type": "Value",
         "Datatype": "Logical",
         "Is Mandatory": "No",
@@ -826,7 +1029,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Ledger name",
+        "Description": "Group name",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -867,7 +1070,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Group name",
+        "Description": "Consider children also",
         "Parameter Type": "Value",
         "Datatype": "Logical",
         "Is Mandatory": "No",
@@ -894,7 +1097,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Ledger name",
+        "Description": "Group name",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -935,7 +1138,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Group name",
+        "Description": "Consider children also",
         "Parameter Type": "Value",
         "Datatype": "Logical",
         "Is Mandatory": "No",
@@ -962,7 +1165,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Ledger name",
+        "Description": "Group name",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -1016,7 +1219,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify the Voucher Type name.",
+        "Description": "To specify the Voucher class name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -1039,7 +1242,7 @@
     "Name": "ClassLogicalValue"
   },
   "CmpExistsOnDisk": {
-    "Description": "This function is used to check availability of companies in the given path.Current path is the path given in company selection prompt.If in the path any companies exist,this function returns the logical value \u0027yes\u0027 else it will return \u0027no\u0027.",
+    "Description": "This function is used to check availability of companies in the given path.Current path is the path given in company selection prompt.If in the path any companies exist,this function returns the logical value 'yes' else it will return 'no'.",
     "Parameters": [
       {
         "Description": "To specify the path to be searched for companies.",
@@ -1102,6 +1305,32 @@
     },
     "Name": "CompanyBaseCurrency"
   },
+  "CompareMethodsForMismatch": {
+    "Description": "This functions evaluates the given set of methods across all objects in the collection and returns FlagSet, if any method has conflicting/different value across all objects, then at particular index of flagset will be set as TRUE, otherwise if all values are same it will be set as FALSE",
+    "Parameters": [
+      {
+        "Description": "To specify the name of the collection.",
+        "Parameter Type": "Value",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Specify comma separate list of methods that need to be compared across objects of given collection.",
+        "Parameter Type": "Value",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "2",
+      "Total Mandatory Parameters": "2",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Return Type": "FlagSet",
+      "Is Internal": "Yes"
+    },
+    "Name": "CompareMethodsForMismatch"
+  },
   "CopyFrom": {
     "Description": "This function is used to copy the content of entire object.",
     "Parameters": [
@@ -1121,6 +1350,47 @@
       "Return Type": "Logical"
     },
     "Name": "CopyFrom"
+  },
+  "CurrentUserSelectedAccId": {
+    "Description": "This function does not accept any parameter. It returns the selected acc id of the current user",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "Business",
+      "Execution Mode": "Client",
+      "Return Type": "Long",
+      "Is Internal": "Yes"
+    },
+    "Name": "CurrentUserSelectedAccId"
+  },
+  "DerivedString": {
+    "Description": "Generates derived value for a given input string.",
+    "Parameters": [
+      {
+        "Description": "Seed String.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Input String.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "2",
+      "Total Mandatory Parameters": "2",
+      "Category": "Business",
+      "Execution Mode": "Client",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "DerivedString"
   },
   "DirectAllVch": {
     "Description": "This function provides the total number of vouchers for the specified voucher type name.",
@@ -1182,6 +1452,27 @@
     },
     "Name": "DirectOptionalVch"
   },
+  "DirectTotalMaster": {
+    "Description": "This function provides the total number of accounts after migration. Return type is number.",
+    "Parameters": [
+      {
+        "Description": "This is an expression which evaluates to Voucher Type Name.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Category": "Business",
+      "Execution Mode": "Client",
+      "Return Type": "Number",
+      "Is Internal": "Yes"
+    },
+    "Name": "DirectTotalMaster"
+  },
   "DirectTotalVch": {
     "Description": "This function provides the total number of vouchers saved for a particular voucher type.Retirn type is number.",
     "Parameters": [
@@ -1206,13 +1497,13 @@
     "Description": "This function checks if the permission is allowed to view a report etc. explicitly for a user, who otherwise would not have access by default.",
     "Parameters": [
       {
-        "Description": "This takes mode name \u0027Display\u0027.",
+        "Description": "This takes mode name 'Display'.",
         "Parameter Type": "Value",
         "Is Mandatory": "Yes",
         "Variable Argument": "No"
       },
       {
-        "Description": "This takes mode name \u0027Display\u0027.",
+        "Description": "This takes the Family name mentioned at report level.",
         "Parameter Type": "Value",
         "Is Mandatory": "Yes",
         "Variable Argument": "No"
@@ -1238,7 +1529,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to Name of the Tax classification.",
+        "Description": "This is a system formula without prefixing @@.",
         "Parameter Type": "Identifier",
         "Is Mandatory": "Yes",
         "Refers To": "System Formulae",
@@ -1265,7 +1556,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to Name of the Tax classification.",
+        "Description": "This is a system formula without prefixing @@.",
         "Parameter Type": "Identifier",
         "Is Mandatory": "Yes",
         "Refers To": "System Formulae",
@@ -1282,7 +1573,7 @@
     "Name": "FilterVATTaxAmt"
   },
   "FirstContraAcc": {
-    "Description": "This function retrieves first contra Ledger Name against the selected Ledger / Group. This is basically used in Ledger / Group Voucher report. Typically in a Voucher, if first amount is \u0027Debit\u0027 then it would return First \u0027Credit\u0027 Ledger Name in the voucher.",
+    "Description": "This function retrieves first contra Ledger Name against the selected Ledger / Group. This is basically used in Ledger / Group Voucher report. Typically in a Voucher, if first amount is 'Debit' then it would return First 'Credit' Ledger Name in the voucher.",
     "Parameters": [
       {
         "Description": "Logical expression.If debit it returns first credit ledger name in the voucher and vice versa",
@@ -1302,7 +1593,7 @@
     "Name": "FirstContraAcc"
   },
   "FirstContraInv": {
-    "Description": "This function retrieves first contra Stock Item Name against the selected Stock Item. This is used in Stock Voucher report. Typically in a Stock Journal Voucher, there is an inward and outward movement of Stock. In such case a Stock Item\u0027s Stock Journals are displayed. If the selected Stock Item has inward movement it would retrieve the First Stock Item Name in the Outward movement.",
+    "Description": "This function retrieves first contra Stock Item Name against the selected Stock Item. This is used in Stock Voucher report. Typically in a Stock Journal Voucher, there is an inward and outward movement of Stock. In such case a Stock Item's Stock Journals are displayed. If the selected Stock Item has inward movement it would retrieve the First Stock Item Name in the Outward movement.",
     "Parameters": [
       {
         "Description": "Stock item name",
@@ -1340,6 +1631,381 @@
       "Return Type": "String"
     },
     "Name": "FirstPartyName"
+  },
+  "FirstUnsignedGSTPeriod": {
+    "Description": "This function returns the first unsigned period for given return",
+    "Parameters": [
+      {
+        "Description": " This parameter specifies return type",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "This parameter specifies the tax unit",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "2",
+      "Total Mandatory Parameters": "1",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Return Type": "Date",
+      "Is Internal": "Yes"
+    },
+    "Name": "FirstUnsignedGSTPeriod"
+  },
+  "GetAcceptAsIsCRC": {
+    "Description": "Returns CRC for given Accept As Is Type, considering the set of data/method values used by respective flag.",
+    "Parameters": [
+      {
+        "Description": "This param denotes type of 'Accept As Is' for which CRC is needed.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Category": "Business",
+      "Execution Mode": "Hybrid",
+      "Return Type": "Long",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetAcceptAsIsCRC"
+  },
+  "GetBankReconAmount": {
+    "Description": "This function returns total amount of paylink or external data for given recon statuses. Period can be specified to check within the date range.",
+    "Parameters": [
+      {
+        "Description": "To specify the object type Paylink of External Data.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the bank ledger. If not specified then company will be considered.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the Recon statuses. If not specified then all Recon statuses will be considered.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the type of entry Debit Credit or Both.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the From Date of the period.",
+        "Parameter Type": "Value",
+        "Datatype": "Date",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the To Date of the period. It is mandatory if From date is provided.",
+        "Parameter Type": "Value",
+        "Datatype": "Date",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify if only opening brs should be considered.",
+        "Parameter Type": "Value",
+        "Datatype": "Logical",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the Primary Statuses incase of Paylink. If not specified then all Primary Statuses will be considered for Paylink.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify if optional Paylink records to be considered. By default optional Paylink records are not considered",
+        "Parameter Type": "Value",
+        "Datatype": "Logical",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "9",
+      "Total Mandatory Parameters": "1",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Return Type": "Amount",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetBankReconAmount"
+  },
+  "GetBankReconAmtAfterDate": {
+    "Description": "This function returns total amount of paylink and external data records which are reconciled after the given date.",
+    "Parameters": [
+      {
+        "Description": "To specify the bank ledger.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the Date. Total amount after the given date is considered.",
+        "Parameter Type": "Value",
+        "Datatype": "Date",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the type of entry Debit Credit or Both.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the Recon status parameter.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "4",
+      "Total Mandatory Parameters": "2",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Return Type": "Amount",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetBankReconAmtAfterDate"
+  },
+  "GetBankReconCount": {
+    "Description": "This function counts the number of paylink or external data for given recon statuses. Period can be specified to check within the date range.",
+    "Parameters": [
+      {
+        "Description": "To specify the object type Paylink of External Data.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the bank ledger. If not specified then company will be considered.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the Recon statuses. If not specified then all Recon statuses will be considered.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the type of entry Debit Credit or Both.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the From Date of the period.",
+        "Parameter Type": "Value",
+        "Datatype": "Date",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the To Date of the period. It is mandatory if From date is provided.",
+        "Parameter Type": "Value",
+        "Datatype": "Date",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify if only opening brs should be considered.",
+        "Parameter Type": "Value",
+        "Datatype": "Logical",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the Primary Statuses incase of Paylink. If not specified then all Primary Statuses will be considered for Paylink.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify if optional Paylink records to be considered. By default optional Paylink records are not considered",
+        "Parameter Type": "Value",
+        "Datatype": "Logical",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "9",
+      "Total Mandatory Parameters": "1",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Return Type": "Long",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetBankReconCount"
+  },
+  "GetBaseQtyInNum": {
+    "Description": "This function returns the given quantity as number in its Base Unit. Example: Let us assume that - item selected has Base UoM as 'Dz of 12 No' and qty provided is 1-3 Dz (1 Dz and 3 No) in item line. When we evaluate the expression '$$GetBaseQtyInNum:$InventoryEntries[1].billedqty' it returns 1.25",
+    "Parameters": [
+      {
+        "Description": "specify the quantity.",
+        "Parameter Type": "Value",
+        "Datatype": "Quantity",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Category": "Business",
+      "Execution Mode": "Client",
+      "Return Type": "Number",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetBaseQtyInNum"
+  },
+  "GetBatchInfoFromHierarchy": {
+    "Description": "This function gets the value from the hierachy(Parent) according to the date specified from the class or from the main level",
+    "Parameters": [
+      {
+        "Description": "Name of the master",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Type of the master",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Storage Name",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Date",
+        "Parameter Type": "Value",
+        "Datatype": "Date",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Tax Type",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Rate in case of VAT",
+        "Parameter Type": "Value",
+        "Datatype": "Number",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Duty Head",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Rate in case of GST including expenses",
+        "Parameter Type": "Value",
+        "Datatype": "Number",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "8",
+      "Total Mandatory Parameters": "5",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetBatchInfoFromHierarchy"
+  },
+  "GetBatchInfoResult": {
+    "Description": "Returns the result at the array index for the getbatchinfofrom hierarchy",
+    "Parameters": [
+      {
+        "Description": "Batch Info Result Row Index",
+        "Parameter Type": "Value",
+        "Datatype": "Number",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Batch Info Result Column Index",
+        "Parameter Type": "Value",
+        "Datatype": "Number",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "2",
+      "Total Mandatory Parameters": "1",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetBatchInfoResult"
+  },
+  "GetBatchSubObjectCount": {
+    "Description": "This function returns the number of excise duty head objects present in an object of excise tariff details which has qualified using the function GetInfoFromHierarchy/getbatchinfofromhierarchy.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "Business",
+      "Execution Mode": "Client",
+      "Return Type": "Number",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetBatchSubObjectCount"
   },
   "GetChequeRange": {
     "Description": "It gives the last available cheque no.",
@@ -1425,7 +2091,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Specify the Return Period.",
+        "Description": "Specify the Return Name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -1448,8 +2114,29 @@
     },
     "Name": "GetDateExprValueFromPrevSignedReturn"
   },
+  "GetDependentVchCountForMst": {
+    "Description": "This function gives the count of the dependent vouchers on an altered master based on purpose type",
+    "Parameters": [
+      {
+        "Description": "Specifies the purpose type based on which the pending re-computation voucher count on an altered master will be calculated. Providing purpose type is optional. Default ALL_PURPOSES is taken if params is not passed.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "0",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Return Type": "Long",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetDependentVchCountForMst"
+  },
   "GetDiscountFromLevel": {
-    "Description": "To get a discount value for specified Price Level, Date \u0026 Quantity.",
+    "Description": "To get a discount value for specified Price Level, Date & Quantity.",
     "Parameters": [
       {
         "Description": "This is an expression which evaluates to Name of Stock Item.",
@@ -1466,7 +2153,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to Name of Price Level.",
+        "Description": "This is an expression which evaluates to Date.",
         "Parameter Type": "Value",
         "Datatype": "Date",
         "Is Mandatory": "Yes",
@@ -1488,6 +2175,174 @@
       "Return Type": "Number"
     },
     "Name": "GetDiscountFromLevel"
+  },
+  "GetEPaymentAmount": {
+    "Description": "This function returns total Amount of E-Payment paylinks. Period can be specified to check within the date range.",
+    "Parameters": [
+      {
+        "Description": "To specify the bank ledger name. If not specified then by default company is considered.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the Primary statuses. If not specified then all primary statuses will be considered.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the transaction Type. If not specified then all Trnasection Types will be considered.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the Secondary statuses. If not specified then all Secondary statuses will be considered.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the Recon statuses. If not specified then all Recon statuses will be considered.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the Transfer Modes. If not specified then all Transfer Modes will be considered.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the From Date of the period.",
+        "Parameter Type": "Value",
+        "Datatype": "Date",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the To Date of the period. It is mandatory if From date is provided.",
+        "Parameter Type": "Value",
+        "Datatype": "Date",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify if only opening brs should be considered.",
+        "Parameter Type": "Value",
+        "Datatype": "Logical",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify if optional Paylink records to be considered. By default optional Paylink records are not considered",
+        "Parameter Type": "Value",
+        "Datatype": "Logical",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "10",
+      "Total Mandatory Parameters": "0",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Return Type": "Amount",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetEPaymentAmount"
+  },
+  "GetEPaymentCount": {
+    "Description": "This function counts the number of E-Payment paylinks. Period can be specified to check within the date range.",
+    "Parameters": [
+      {
+        "Description": "To specify the bank ledger name. If not specified then by default company is considered.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the Primary statuses. If not specified then all primary statuses will be considered.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the transaction Type. If not specified then all Trnasection Types will be considered.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the Secondary statuses. If not specified then all Secondary statuses will be considered.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the Recon statuses. If not specified then all Recon statuses will be considered.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the Transfer Modes. If not specified then all Transfer Modes will be considered.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the From Date of the period.",
+        "Parameter Type": "Value",
+        "Datatype": "Date",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the To Date of the period. It is mandatory if From date is provided.",
+        "Parameter Type": "Value",
+        "Datatype": "Date",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify if only opening brs should be considered.",
+        "Parameter Type": "Value",
+        "Datatype": "Logical",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify if optional Paylink records to be considered. By default optional Paylink records are not considered",
+        "Parameter Type": "Value",
+        "Datatype": "Logical",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "10",
+      "Total Mandatory Parameters": "0",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Return Type": "Long",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetEPaymentCount"
   },
   "GetExtDataFirstContriDate": {
     "Description": "Returns the first contri date of the batch. If the tax unit is given returns for the specific tax unit. If not given it returns the first contri date among all tax units present.",
@@ -1548,6 +2403,143 @@
     },
     "Name": "GetForexAmount"
   },
+  "GetFromDateAcrossCompanies": {
+    "Description": "This function returns the value of minimum of books start date across open companies.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Return Type": "Date",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetFromDateAcrossCompanies"
+  },
+  "GetGSTReturnPeriodicity": {
+    "Description": "This function is used to determine periodicity of the return for given registration type and date.",
+    "Parameters": [
+      {
+        "Description": "This parameter specifies the Registration Type",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "This parameter specifies the Date",
+        "Parameter Type": "Value",
+        "Datatype": "Date",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "This parameter specifies the Return Type",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "3",
+      "Total Mandatory Parameters": "3",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetGSTReturnPeriodicity"
+  },
+  "GetImpactedVchCntDueToVNS": {
+    "Description": "This function gives the count of the vouchers that needs to be reaccepted due to change in VNS configuration",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Return Type": "Long",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetImpactedVchCntDueToVNS"
+  },
+  "GetInfoFromHierarchy": {
+    "Description": "This function gets the value from the hierachy(Parent) according to the date specified from the class or from the main level",
+    "Parameters": [
+      {
+        "Description": "Name of the master",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Type of the master",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Storage Name",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Date",
+        "Parameter Type": "Value",
+        "Datatype": "Date",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Tax Type",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Rate in case of VAT",
+        "Parameter Type": "Value",
+        "Datatype": "Number",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Duty Head",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "State Name in case of GST",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Rate in case of GST including expenses",
+        "Parameter Type": "Value",
+        "Datatype": "Number",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "9",
+      "Total Mandatory Parameters": "5",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetInfoFromHierarchy"
+  },
   "GetItemQuantity": {
     "Description": "This function returns the quantity as per specified UOM and for the specified item with number of decimals specified.",
     "Parameters": [
@@ -1559,7 +2551,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "specify the stock Item Name.",
+        "Description": "Provide Quantity Expression.",
         "Parameter Type": "Value",
         "Datatype": "Quantity",
         "Is Mandatory": "Yes",
@@ -1573,7 +2565,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Specify the unit.",
+        "Description": "Specify the Number Of Decimals.",
         "Parameter Type": "Value",
         "Datatype": "Number",
         "Is Mandatory": "No",
@@ -1600,7 +2592,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify the Purpose Type",
+        "Description": "To specify the TaxUnit Name. Blank / SysId:Any for all",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "No",
@@ -1614,7 +2606,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify name of Return. Provide syaname",
+        "Description": "To specify action such as Upload / Download / Send / Recv, Provide syaname",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "No",
@@ -1641,7 +2633,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify the Party ledger name.",
+        "Description": "To specify the expression for pincode 1",
         "Parameter Type": "Value",
         "Datatype": "Number",
         "Is Mandatory": "Yes",
@@ -1695,7 +2687,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify the object type name.",
+        "Description": "To specify the master name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -1735,7 +2727,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Specify the Return Period.",
+        "Description": "Specify the Return Name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -1775,7 +2767,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify the Compare String.",
+        "Description": "To specify the Voucher Type Name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "No",
@@ -1789,7 +2781,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify Applicable Master for Stock Item Category specify Applicable Ledger else default is Any Party or for Unit category specify Applicable StockItem. For other categories it is set as empty.",
+        "Description": "To specify to return Compare String only if no mapped master found if it evaluates to Yes else will return the empty string value. By default it will be set to Yes.",
         "Parameter Type": "Value",
         "Datatype": "Logical",
         "Is Mandatory": "No",
@@ -1805,6 +2797,171 @@
     },
     "Name": "GetMappedMaster"
   },
+  "GetMigRewCompanyVersion": {
+    "Description": "This function provides before and after Migration/Rewrite company version number. Return type is number.",
+    "Parameters": [
+      {
+        "Description": "This is an expression which evaluates to Voucher Type Name.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Category": "Business",
+      "Execution Mode": "Client",
+      "Return Type": "Number",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetMigRewCompanyVersion"
+  },
+  "GetMstTotalSearchResultsCount": {
+    "Description": "This function returns the value of given flag during Physical migration",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Return Type": "Number",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetMstTotalSearchResultsCount"
+  },
+  "GetNonEmptyValFromHierarchy": {
+    "Description": "This function gets the value from the hierachy(Parent) according to the date specified from the class or from the main level. It looks for value in provided objects in this order Classification, Ledger, Ledger Group, Stock Item, Stock Group, Tax Unit",
+    "Parameters": [
+      {
+        "Description": "Tax Type",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Date",
+        "Parameter Type": "Value",
+        "Datatype": "Date",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Classification Master Name. Specify empty if not applicable / not available",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Ledger Master Name. Specify empty if not applicable / not available",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "StockItem Master Name. Specify empty if not applicable / not available",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Tax Unit Master Name. Specify empty if not applicable / not available",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "State Name for which to extract the details",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Storage Name",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "8",
+      "Total Mandatory Parameters": "7",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetNonEmptyValFromHierarchy"
+  },
+  "GetObjMstId": {
+    "Description": "This function returns the master id of the master/voucher object for a given identifier key string.",
+    "Parameters": [
+      {
+        "Description": "This parameter is used to specify the Object type Name.",
+        "Parameter Type": "Value",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the identifier keyword.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the identifier.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "3",
+      "Total Mandatory Parameters": "3",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Return Type": "Number",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetObjMstId"
+  },
+  "GetOpeningBalanceVchKey": {
+    "Description": "This functions returns the key to fetch the required voucher.",
+    "Parameters": [
+      {
+        "Description": "To specify the purpose of opening balance voucher",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the bank ledger name.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "2",
+      "Total Mandatory Parameters": "2",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetOpeningBalanceVchKey"
+  },
   "GetPartyGSTINs": {
     "Description": "This function returns comma (or any other character specified in optional parameter) separated list of GSTINs configured in the Given Ledger Master. If the Ledger specifies is not found, then return Empty String",
     "Parameters": [
@@ -1816,7 +2973,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify the Ledger name.",
+        "Description": "To specify the separator character. If not specified, then Comma is used as separator.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "No",
@@ -1832,8 +2989,78 @@
     },
     "Name": "GetPartyGSTINs"
   },
+  "GetPartyNameByGSTIN": {
+    "Description": "This functin returns the name of the first Party based on Master Id for the given GSTIN.",
+    "Parameters": [
+      {
+        "Description": "GSTIN against which party name should be returned.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetPartyNameByGSTIN"
+  },
+  "GetPendingOptionalRecompVchCount": {
+    "Description": "This function gives the count of the total number of vouchers pending in Optional Tree for recomputation based on purpose type",
+    "Parameters": [
+      {
+        "Description": "Specifies the purpose type based on which the total pending re-computation voucher count will be calculated. Providing purpose type is optional. Default ALL_PURPOSES is taken if params is not passed.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Specify date from which to conisder the vouchers for Re-Compute count. If not specified then all vouchers from Books beginning are considered",
+        "Parameter Type": "Value",
+        "Datatype": "Date",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Specify date till which to conisder the vouchers for Re-Compute count. If not specified then all vouchers upto last voucher entry date are considered",
+        "Parameter Type": "Value",
+        "Datatype": "Date",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Specify Return Type. When specified only the vouchers applicable for given Return Type are considered",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Specify Tax Registration name. When specified only the vouchers belonging to specified Tax Registration are considered",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "5",
+      "Total Mandatory Parameters": "0",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Return Type": "Long",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetPendingOptionalRecompVchCount"
+  },
   "GetPriceFromLevel": {
-    "Description": "To get a price for a specified Price Level, Date \u0026 Quantity.",
+    "Description": "To get a price for a specified Price Level, Date & Quantity.",
     "Parameters": [
       {
         "Description": "This is an expression which evaluates to Name of Stock Item.",
@@ -1843,7 +3070,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to Name of Stock Item.",
+        "Description": "This is an expression which evaluates to Name of Price level.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -1857,7 +3084,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to Date.",
+        "Description": "This is an expression which evaluates to Quantity.",
         "Parameter Type": "Value",
         "Datatype": "Quantity",
         "Is Mandatory": "Yes",
@@ -1884,7 +3111,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to Name of Stock Item.",
+        "Description": "This is an expression which evaluates to Name of Price level.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -1907,6 +3134,103 @@
     },
     "Name": "GetPricePrevDate"
   },
+  "GetQtyByUnit": {
+    "Description": "This function return the quantity in the specified unit and for the specified item.",
+    "Parameters": [
+      {
+        "Description": "specify the stock Item Name.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "specify the quantity method.",
+        "Parameter Type": "Value",
+        "Datatype": "Quantity",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Specify the unit.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "3",
+      "Total Mandatory Parameters": "3",
+      "Category": "Business",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetQtyByUnit"
+  },
+  "GetRetIdOfRetTrans": {
+    "Description": "This function returns the id of return transaction based on key",
+    "Parameters": [
+      {
+        "Description": "This parameter specifies the return transaction purpose",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "This parameter specifies the tax unit",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": " This parameter specifies return type",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "This parameter specifies return from date.",
+        "Parameter Type": "Value",
+        "Datatype": "Date",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "This parameter specifies return to date.",
+        "Parameter Type": "Value",
+        "Datatype": "Date",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "5",
+      "Total Mandatory Parameters": "5",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Return Type": "Long",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetRetIdOfRetTrans"
+  },
+  "GetSearchQueryExpression": {
+    "Description": "This function returns the value of query expression searched by the user",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetSearchQueryExpression"
+  },
   "GetSysIdExprValueFromPrevSignedReturn": {
     "Description": "This function searches for signed returnwise details with given return, section and period less than the given, parses the given expression in that object context and returns the sysid. In case of any failure/signed version not found then Empty value is returned",
     "Parameters": [
@@ -1924,7 +3248,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Specify the Return Period.",
+        "Description": "Specify the Return Name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -1965,7 +3289,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify Name Of PartyLedgerName.",
+        "Description": "To specify the Name Of Category.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "No",
@@ -1980,6 +3304,159 @@
       "Return Type": "Amount"
     },
     "Name": "GetTaxObjPartyValue"
+  },
+  "GetToDateAcrossCompanies": {
+    "Description": "This function returns the value of maximum of voucher entry date across open companies.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Return Type": "Date",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetToDateAcrossCompanies"
+  },
+  "GetTotalPendingAmount": {
+    "Description": "Use this function to get Total Pending amount of all the ledgers, Passing the first paramenter 'Yes' or 'No', retrieves the 'Debit' or 'Credit' bill amount Correspondingly. Similarly second Parameter 'Yes'/'No' specifies whether it's a Overdue Bill or not.",
+    "Parameters": [
+      {
+        "Description": "Parameter takes Logical expression as input. Specify 'Yes' for debit bill amount, 'No' for credit bill amount.",
+        "Parameter Type": "Value",
+        "Datatype": "Logical",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Parameter takes Logical expression as input. Specify 'Yes' for Overdue bills, 'No' for all bills.",
+        "Parameter Type": "Value",
+        "Datatype": "Logical",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "2",
+      "Total Mandatory Parameters": "2",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Return Type": "Amount",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetTotalPendingAmount"
+  },
+  "GetTotalPendingOrder": {
+    "Description": "Use this function to get Total Pending Order Quantity/Value for Sales / Purchase orders across all Stock Items. By default it will retrieve total pending orders, by specifying the parameters, it can also retrieve only due orders.",
+    "Parameters": [
+      {
+        "Description": "Parameter takes Logical expression as input. Specify 'Yes' for Sales Order, 'No' for Purchase Order.",
+        "Parameter Type": "Value",
+        "Datatype": "Logical",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Parameter takes Logical expression as input. Specify 'Yes' for Quantity, 'No' for Value.",
+        "Parameter Type": "Value",
+        "Datatype": "Logical",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Parameter takes Logical expression as input. Specify Yes for due order, No for non due orders. Default value is 'No'",
+        "Parameter Type": "Value",
+        "Datatype": "Logical",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "3",
+      "Total Mandatory Parameters": "2",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Return Type": "Amount",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetTotalPendingOrder"
+  },
+  "GetTotalPendingRecompVchCount": {
+    "Description": "This function gives the count of the total number of vouchers pending for recomputation based on purpose type",
+    "Parameters": [
+      {
+        "Description": "Specifies the purpose type based on which the total pending re-computation voucher count will be calculated. Providing purpose type is optional. Default ALL_PURPOSES is taken if params is not passed.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Specifies whether to include optional voucher count. If params passed as No do not give optional voucher count. If params is YES, include optional voucher count. Default No is taken if params is not passed.",
+        "Parameter Type": "Value",
+        "Datatype": "Logical",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Specify date from which to conisder the vouchers for Re-Compute count. If not specified then all vouchers from Books beginning are considered",
+        "Parameter Type": "Value",
+        "Datatype": "Date",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Specify date till which to conisder the vouchers for Re-Compute count. If not specified then all vouchers upto last voucher entry date are considered",
+        "Parameter Type": "Value",
+        "Datatype": "Date",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Specify Return Type. When specified only the vouchers applicable for given Return Type are considered",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Specify Tax Registration name. When specified only the vouchers belonging to specified Tax Registration are considered",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "6",
+      "Total Mandatory Parameters": "0",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Return Type": "Long",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetTotalPendingRecompVchCount"
+  },
+  "GetTotalRecompVchCountForMst": {
+    "Description": "This function gives the count of vouchers which will be recomputed on accepting the altered master",
+    "Parameters": [
+      {
+        "Description": "Specifies the purpose type based on which voucher count will be calculated. Providing purpose type is optional. ALL_PURPOSES is taken if purposetype is not passed.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "0",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Return Type": "Long",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetTotalRecompVchCountForMst"
   },
   "GetTSServerName": {
     "Description": "This function return the server name for a given end point.",
@@ -2002,7 +3479,7 @@
     "Name": "GetTSServerName"
   },
   "GetVchCount": {
-    "Description": "This function provides the total number of  voucher counts between specified \u0027from date\u0027 and \u0027to date\u0027. It includes \u0027regular\u0027, \u0027optional\u0027 and \u0027cancelled\u0027 vouchers. \u0027From Date\u0027 \u0026 \u0027To Date\u0027 parameters needs to be specified for this calculation .",
+    "Description": "This function provides the total number of  voucher counts between specified 'from date' and 'to date'. It includes 'regular', 'optional' and 'cancelled' vouchers. 'From Date' & 'To Date' parameters needs to be specified for this calculation .",
     "Parameters": [
       {
         "Description": "Parameter takes Date expression as input.To specify starting Date of counting vouchers.",
@@ -2028,8 +3505,62 @@
     },
     "Name": "GetVchCount"
   },
+  "GetVchIdListByStatKey": {
+    "Description": "Gives the list of comma separated voucher master ids for a given stat key and purpose type.",
+    "Parameters": [
+      {
+        "Description": "To specify the stat key.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the purpose id.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "If specified ignore the STAT referring to the given voucher id",
+        "Parameter Type": "Value",
+        "Datatype": "Number",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify System formula with logical status expression",
+        "Parameter Type": "Identifier",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "4",
+      "Total Mandatory Parameters": "2",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetVchIdListByStatKey"
+  },
+  "GetVchTotalSearchResultsCount": {
+    "Description": "This function returns the value of given flag during Physical migration",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Return Type": "Number",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetVchTotalSearchResultsCount"
+  },
   "GlobalAllow": {
-    "Description": "This function checks whether the current user has the right to an operation of the family across all the loaded companies or not. It will return \u0027Yes\u0027 if the operation is allowed in at least one company.",
+    "Description": "This function checks whether the current user has the right to an operation of the family across all the loaded companies or not. It will return 'Yes' if the operation is allowed in at least one company.",
     "Parameters": [
       {
         "Description": "To specify the type of permission.",
@@ -2044,7 +3575,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "The family on which the permission needs to be checked.",
+        "Description": "Name of the Company.",
         "Parameter Type": "Value",
         "Is Mandatory": "No",
         "Variable Argument": "No"
@@ -2063,13 +3594,13 @@
     "Description": "This function checks whether the permission is allowed explicitly for a user or not. By default, this user will not have access to all the loaded companies.",
     "Parameters": [
       {
-        "Description": "This takes mode name \u0027Display\u0027.",
+        "Description": "This takes mode name 'Display'.",
         "Parameter Type": "Value",
         "Is Mandatory": "Yes",
         "Variable Argument": "No"
       },
       {
-        "Description": "This takes mode name \u0027Display\u0027.",
+        "Description": "This takes the Family name mentioned at report level.",
         "Parameter Type": "Value",
         "Is Mandatory": "Yes",
         "Variable Argument": "No"
@@ -2109,7 +3640,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to Stock Group Name.",
+        "Description": "This has to be a method name.",
         "Parameter Type": "Value",
         "Is Mandatory": "Yes",
         "Variable Argument": "No"
@@ -2141,7 +3672,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to Stock Item Name.",
+        "Description": "This can be method name or system formulae.",
         "Parameter Type": "Value",
         "Is Mandatory": "Yes",
         "Variable Argument": "No"
@@ -2166,7 +3697,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to Cost centre name.",
+        "Description": "This is an expression which evaluates to Ledger name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -2180,7 +3711,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to From date.",
+        "Description": "This is an expression which evaluates to To date.",
         "Parameter Type": "Value",
         "Datatype": "Date",
         "Is Mandatory": "Yes",
@@ -2194,7 +3725,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "A logical formula evaluating to whether Attendance requires to be ignored. This is an optional parameter. By Default it is No.",
+        "Description": "'Ignore date' Which date.",
         "Parameter Type": "Value",
         "Datatype": "Logical",
         "Is Mandatory": "No",
@@ -2221,7 +3752,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Ledger name",
+        "Description": "list of payhead alloactions name and amount",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -2235,7 +3766,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "CostCentre Name",
+        "Description": "SVFromdate",
         "Parameter Type": "Value",
         "Datatype": "Date",
         "Is Mandatory": "Yes",
@@ -2249,7 +3780,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "SVTodate",
+        "Description": "If yes then ignore attendance otherwise not",
         "Parameter Type": "Value",
         "Datatype": "Logical",
         "Is Mandatory": "No",
@@ -2263,7 +3794,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "If yes then ignore date otherwise not",
+        "Description": "If yes then this function is being called from vch emp entry",
         "Parameter Type": "Value",
         "Datatype": "Logical",
         "Is Mandatory": "No",
@@ -2290,7 +3821,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to Group Name.",
+        "Description": "This is an expression which evaluates to Stock Item Name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -2317,7 +3848,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to Group Name.",
+        "Description": "This is an expression which evaluates to Stock Item Name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -2344,7 +3875,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to Group Name.",
+        "Description": "This is an expression which evaluates to Stock Item Name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -2371,7 +3902,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to Group Name.",
+        "Description": "This is an expression which evaluates to Stock Item Name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -2398,7 +3929,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to Group Name.",
+        "Description": "This is an expression which evaluates to Stock Item Name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -2425,7 +3956,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to Group Name.",
+        "Description": "This is an expression which evaluates to Stock Item Name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -2452,7 +3983,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to Group Name.",
+        "Description": "This is an expression which evaluates to Stock Item Name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -2479,7 +4010,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to Group Name.",
+        "Description": "This is an expression which evaluates to Stock Item Name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -2506,7 +4037,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to Group Name.",
+        "Description": "This is an expression which evaluates to Stock Item Name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -2522,6 +4053,241 @@
     },
     "Name": "GrpSaleValue"
   },
+  "GSTIsReturnAnyVersionSigned": {
+    "Description": "This function check if any version of given Return, Period and Section for a current stat is part of signed return",
+    "Parameters": [
+      {
+        "Description": "To specify the Return Name.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the Section Name.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the Period.",
+        "Parameter Type": "Value",
+        "Datatype": "Date",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify number of Additional Qualifer",
+        "Parameter Type": "Value",
+        "Datatype": "Number",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Colon separated list of Additional qualifier Datatype and Value",
+        "Parameter Type": "Value",
+        "Is Mandatory": "No",
+        "Variable Argument": "Yes"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "5",
+      "Total Mandatory Parameters": "3",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "GSTIsReturnAnyVersionSigned"
+  },
+  "GSTIsSummarySigned": {
+    "Description": "This function searches the System Summary for the given key values and returns the Signed status of section identified based on Period and Section given.",
+    "Parameters": [
+      {
+        "Description": "To specify the Return Name.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the TaxUnit Name",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the Return From date.",
+        "Parameter Type": "Value",
+        "Datatype": "Date",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the Return To date.",
+        "Parameter Type": "Value",
+        "Datatype": "Date",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the Summary-Section Name.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the Place of Supply",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify eCommerce Supply (TRUE/FALSE).",
+        "Parameter Type": "Value",
+        "Datatype": "Logical",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the eCommerce GSTIN.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the Period.",
+        "Parameter Type": "Value",
+        "Datatype": "Date",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the Return-Section Name.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify number of Additional Qualifer",
+        "Parameter Type": "Value",
+        "Datatype": "Number",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Colon separated list of Additional qualifier Datatype and Value",
+        "Parameter Type": "Value",
+        "Is Mandatory": "No",
+        "Variable Argument": "Yes"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "12",
+      "Total Mandatory Parameters": "10",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "GSTIsSummarySigned"
+  },
+  "GstMstInfoByDate": {
+    "Description": "This function gets the value from the given master from the path gievn based on the effective date if given else from the latest sub-object",
+    "Parameters": [
+      {
+        "Description": "Type of the master",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Name of the master",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Storage Name",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Path from where to get the method in the given master",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Effective date- to filter the path based on the date",
+        "Parameter Type": "Value",
+        "Datatype": "Date",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "5",
+      "Total Mandatory Parameters": "3",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Is Internal": "Yes"
+    },
+    "Name": "GstMstInfoByDate"
+  },
+  "GSTReturnSignedStatus": {
+    "Description": "This function is used to get the aggregated status for a return transaction. It returns the Signed status of a given return.",
+    "Parameters": [
+      {
+        "Description": "Specify the return name (sysname)",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Specify the tax unit",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Specify from date. When From Date is specified then To Date is mandatory",
+        "Parameter Type": "Value",
+        "Datatype": "Date",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Specify to date.",
+        "Parameter Type": "Value",
+        "Datatype": "Date",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "4",
+      "Total Mandatory Parameters": "1",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "GSTReturnSignedStatus"
+  },
   "HasCommonUnit": {
     "Description": "This function checks whether the unit entered and the unit available at the master is same.",
     "Parameters": [
@@ -2533,7 +4299,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to the unit entered.",
+        "Description": "This is an expression which evaluates to base unit at the master.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -2790,7 +4556,7 @@
     "Name": "IsAccountingVch"
   },
   "IsAdjustmentClassification": {
-    "Description": "To check the if the Current object is of type \u0027IsAdjustmentClassification\u0027. The function $$IsAdjustmentClassification is used to check whether the Current object is of type \u0027IsAdjustmentClassification\u0027.This function does not accept any parameter and returns a logical value of ?Yes? if Current object is of type \u0027IsAdjustmentClassification\u0027 otherwise it returns a logical value \u0027No\u0027.",
+    "Description": "To check the if the Current object is of type 'IsAdjustmentClassification'. The function $$IsAdjustmentClassification is used to check whether the Current object is of type 'IsAdjustmentClassification'.This function does not accept any parameter and returns a logical value of ?Yes? if Current object is of type 'IsAdjustmentClassification' otherwise it returns a logical value 'No'.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -2800,6 +4566,32 @@
       "Return Type": "Logical"
     },
     "Name": "IsAdjustmentClassification"
+  },
+  "IsAllowedInAllCmp": {
+    "Description": "This function checks whether the current user has the right to an operation of the family across all the loaded companies or not. It will return 'No' if the operation is not allowed in at least one company.",
+    "Parameters": [
+      {
+        "Description": "To specify the type of permission.",
+        "Parameter Type": "Value",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "The family on which the permission needs to be checked.",
+        "Parameter Type": "Value",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "2",
+      "Total Mandatory Parameters": "2",
+      "Category": "Business",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsAllowedInAllCmp"
   },
   "IsAnyFetchedDataReset": {
     "Description": "This function checks to see if any Fetched Data is reset for given Purpose, Tax Unit, Return and Date Range. Even if any data was reset for sub-set of given period then Returns as Yes",
@@ -2812,7 +4604,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify the Purpose Type",
+        "Description": "To specify the TaxUnit Name",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -2826,7 +4618,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify Return Name",
+        "Description": "From Date of the period specified",
         "Parameter Type": "Value",
         "Datatype": "Date",
         "Is Mandatory": "Yes",
@@ -2848,6 +4640,135 @@
       "Return Type": "Logical"
     },
     "Name": "IsAnyFetchedDataReset"
+  },
+  "IsAnyMethodValueMismatched": {
+    "Description": "This functions evaluates the given set of methods across all objects in the collection and returns TRUE if any method has conflicting/different value across all objects, otherwise if all values are same it returns FALSE",
+    "Parameters": [
+      {
+        "Description": "To specify the name of the collection.",
+        "Parameter Type": "Value",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Specify comma separate list of methods that need to be compared across objects of given collection.",
+        "Parameter Type": "Value",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "2",
+      "Total Mandatory Parameters": "2",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsAnyMethodValueMismatched"
+  },
+  "IsAnyMstPresent": {
+    "Description": "This function returns if any master of given type is present that matches given condition. It takes 2 optional parameters which can be used to send the Aggregate collection name and the expression to be evaluated on the sub-object",
+    "Parameters": [
+      {
+        "Description": "Type of the master",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Specify Expression to be evaluated on master of given type",
+        "Parameter Type": "Value",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Name of the Aggregate collection Storage on which to walk to evaluate Expression",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Specify Expression to be evaluated on master aggreate sub-object",
+        "Parameter Type": "Value",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "4",
+      "Total Mandatory Parameters": "2",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsAnyMstPresent"
+  },
+  "IsAnyPendingRecompVchPresent": {
+    "Description": "This function return whether any vouchers pending for recomputation based on purpose type",
+    "Parameters": [
+      {
+        "Description": "Specifies the purpose type based on which the total pending re-computation vouchers will be checked. Providing purpose type is optional. Default ALL_PURPOSES is taken if params is not passed.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "0",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Return Type": "Long",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsAnyPendingRecompVchPresent"
+  },
+  "IsAnyRecompVchPresentForMst": {
+    "Description": "This function returns if there are vouchers which will be recomputed on accepting the altered master",
+    "Parameters": [
+      {
+        "Description": "Specifies the purpose type based on which presence of vouchers is checked. Providing purpose type is optional. ALL_PURPOSES is taken if purposetype is not passed.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "0",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Return Type": "Long",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsAnyRecompVchPresentForMst"
+  },
+  "IsAPIKeyPresentInPhoneNumber": {
+    "Description": "Return true if API key field present in a phone number object for a given identifier.",
+    "Parameters": [
+      {
+        "Description": "Expression for phone number string.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Category": "Business",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsAPIKeyPresentInPhoneNumber"
   },
   "IsAttdTypeValid": {
     "Description": "To filter Valid Attendance Type for an Employee in the Attendance Voucher.",
@@ -2897,7 +4818,7 @@
     "Name": "IsAttendance"
   },
   "IsAttendanceType": {
-    "Description": "The function returns \u0027Yes\u0027 if the current object is \u0027Attendance\u0027 otherwise it returns a \u0027No\u0027. This function is used to identify the \u0027Voucher Type\u0027 master.Returns a logical value",
+    "Description": "The function returns 'Yes' if the current object is 'Attendance' otherwise it returns a 'No'. This function is used to identify the 'Voucher Type' master.Returns a logical value",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -2945,7 +4866,7 @@
     "Name": "IsAuthAsAuditor"
   },
   "IsBatch": {
-    "Description": "This function will check whether the current object  is of the type Batch or Batches.  If it is Batch or Batches it will return \u0027Yes\u0027 otherwise \u0027No\u0027.",
+    "Description": "This function will check whether the current object  is of the type Batch or Batches.  If it is Batch or Batches it will return 'Yes' otherwise 'No'.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -2969,7 +4890,7 @@
     "Name": "IsBill"
   },
   "IsBudget": {
-    "Description": "To check if the current object is of type \u0027Budget\u0027.It return logical \u0027Yes\u0027 if current object is of type budget else it returns a logical value \u0027No\u0027.",
+    "Description": "To check if the current object is of type 'Budget'.It return logical 'Yes' if current object is of type budget else it returns a logical value 'No'.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -2993,7 +4914,7 @@
     "Name": "IsBudgetReport"
   },
   "IsCompany": {
-    "Description": "To check if the current object is of type company or not.It returns a Logical value \u0027Yes\u0027 if current object is of type company, else it returns a \u0027No\u0027.",
+    "Description": "To check if the current object is of type company or not.It returns a Logical value 'Yes' if current object is of type company, else it returns a 'No'.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -3003,6 +4924,19 @@
       "Return Type": "Logical"
     },
     "Name": "IsCompany"
+  },
+  "IsCompanyIndexedForSearch": {
+    "Description": "This function checks whether the searched companies are indexed or not. If any company is not indexed the function returns FALSE",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "Business",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsCompanyIndexedForSearch"
   },
   "IsContra": {
     "Description": "This function is used to check if the Voucher Type is Contra or not.",
@@ -3121,7 +5055,7 @@
     "Name": "IsDebitNote"
   },
   "IsDeducteeType": {
-    "Description": "The Function  checks whether the dedcutee type is enabled or not. The Function $$IsDedcuteeType is used to check whether the object seleted is of type Deductee type is or not. This is used in TDS module. This function does not accept any parameter and returns a logical value \u0027Yes\u0027 if the object is of type  Deductee type  otherwise it returns \u0027No\u0027.",
+    "Description": "The Function  checks whether the dedcutee type is enabled or not. The Function $$IsDedcuteeType is used to check whether the object seleted is of type Deductee type is or not. This is used in TDS module. This function does not accept any parameter and returns a logical value 'Yes' if the object is of type  Deductee type  otherwise it returns 'No'.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -3263,6 +5197,55 @@
     },
     "Name": "IsDuplicateTaxRegistration"
   },
+  "IsDuplicateVchNumberBySeries": {
+    "Description": "This functions checks if the voucher number is duplicate. The intent of taking all values as parameters is to support Remote",
+    "Parameters": [
+      {
+        "Description": "This is an expression which evaluates to Voucher number string.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "This is an expression which evaluates to Voucher Type Name",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "This is an expression which evaluates to Voucher Number Series Name",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "This is an expression which evaluates to Voucher date.",
+        "Parameter Type": "Value",
+        "Datatype": "Date",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Provide Voucher Master Id to which the number belongs to",
+        "Parameter Type": "Value",
+        "Datatype": "Number",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "5",
+      "Total Mandatory Parameters": "3",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsDuplicateVchNumberBySeries"
+  },
   "IsEmptyObject": {
     "Description": "This functions checks whether current object is empty or not.",
     "Parameters": [],
@@ -3276,7 +5259,7 @@
     "Name": "IsEmptyObject"
   },
   "IsExcise": {
-    "Description": "This function is used to check if the current object is Excise or Not. If the object is excise, this function returns the value \u0027Yes\u0027, Else it returns the value \u0027No\u0027.",
+    "Description": "This function is used to check if the current object is Excise or Not. If the object is excise, this function returns the value 'Yes', Else it returns the value 'No'.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -3288,7 +5271,7 @@
     "Name": "IsExcise"
   },
   "IsExciseDutyClassification": {
-    "Description": "To check the if the Current object is of type \u0027ExciseDutyClassification\u0027. The function $$IsExciseDutyClassification is used to check whether the Current object is of type \u0027ExciseDutyClassification\u0027.This function does not accept any parameter and returns a logical value of ?Yes? if Current object is of type \u0027ExciseDutyClassification\u0027 otherwise it returns a logical value \u0027No\u0027.",
+    "Description": "To check the if the Current object is of type 'ExciseDutyClassification'. The function $$IsExciseDutyClassification is used to check whether the Current object is of type 'ExciseDutyClassification'.This function does not accept any parameter and returns a logical value of ?Yes? if Current object is of type 'ExciseDutyClassification' otherwise it returns a logical value 'No'.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -3298,6 +5281,55 @@
       "Return Type": "Logical"
     },
     "Name": "IsExciseDutyClassification"
+  },
+  "IsExternalDataPresent": {
+    "Description": "This functions checks if an External Data is present for a given bank ledger or company. Period can be specified to check within the date range.",
+    "Parameters": [
+      {
+        "Description": "To specify the purpose type of the external data which needs to be considered.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the object type of the external data which needs to be considered.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the bank ledger name. If not specified then by default company is considered.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the From Date of the period. If From Date is specified then To Date is mandatory.",
+        "Parameter Type": "Value",
+        "Datatype": "Date",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the To Date of the period.",
+        "Parameter Type": "Value",
+        "Datatype": "Date",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "5",
+      "Total Mandatory Parameters": "2",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsExternalDataPresent"
   },
   "IsFBTAType": {
     "Description": "This function is used to check if the current object is FBT Accesse type",
@@ -3324,7 +5356,7 @@
     "Name": "IsFBTCategory"
   },
   "IsGodown": {
-    "Description": "To check if the active object is of type \u0027Godown\u0027.",
+    "Description": "To check if the active object is of type 'Godown'.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -3348,7 +5380,7 @@
     "Name": "IsGroup"
   },
   "IsGSTClassification": {
-    "Description": "To check the if the Current object is of type \u0027GSTClassification\u0027. The function $$IsGSTClassification is used to check whether the Current object is of type \u0027GSTClassification\u0027.This function does not accept any parameter and returns a logical value of ?Yes? if Current object is of type \u0027GSTClassification\u0027 otherwise it returns a logical value \u0027No\u0027.",
+    "Description": "To check the if the Current object is of type 'GSTClassification'. The function $$IsGSTClassification is used to check whether the Current object is of type 'GSTClassification'.This function does not accept any parameter and returns a logical value of ?Yes? if Current object is of type 'GSTClassification' otherwise it returns a logical value 'No'.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -3360,7 +5392,7 @@
     "Name": "IsGSTClassification"
   },
   "IsIncomeTaxClassification": {
-    "Description": "To check the if the Current object is of type \u0027IsITClassification\u0027. The function $$IsITClassification is used to check whether the Current object is of type \u0027IsITClassification\u0027.This function does not accept any parameter and returns a logical value of ?Yes? if Current object is of type \u0027IsITClassification\u0027 otherwise it returns a logical value \u0027No\u0027.",
+    "Description": "To check the if the Current object is of type 'IsITClassification'. The function $$IsITClassification is used to check whether the Current object is of type 'IsITClassification'.This function does not accept any parameter and returns a logical value of ?Yes? if Current object is of type 'IsITClassification' otherwise it returns a logical value 'No'.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -3372,7 +5404,7 @@
     "Name": "IsIncomeTaxClassification"
   },
   "IsIncomeTaxSlab": {
-    "Description": "To check the if the Current object is of type \u0027IsITSlab\u0027. The function $$IsITSlab is used to check whether the Current object is of type \u0027IsITSlab\u0027.This function does not accept any parameter and returns a logical value of ?Yes? if Current object is of type \u0027IsITSlab\u0027 otherwise it returns a logical value \u0027No\u0027.",
+    "Description": "To check the if the Current object is of type 'IsITSlab'. The function $$IsITSlab is used to check whether the Current object is of type 'IsITSlab'.This function does not accept any parameter and returns a logical value of ?Yes? if Current object is of type 'IsITSlab' otherwise it returns a logical value 'No'.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -3414,6 +5446,19 @@
       "Return Type": "Logical"
     },
     "Name": "IsIndentVoucher"
+  },
+  "IsIndexRepairNeeded": {
+    "Description": "This function checks whether the current company requires reindexing or not.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "Business",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsIndexRepairNeeded"
   },
   "IsInventoryVch": {
     "Description": "This function checks whether the currently selected voucher is Inventory voucher or not.",
@@ -3556,7 +5601,7 @@
     "Name": "IsJournal"
   },
   "IsLBTClassification": {
-    "Description": "To check the if the Current object is of type \u0027IsLBTClassification\u0027. The function $$IsLBTClassification is used to check whether the Current object is of type \u0027IsLBTClassification\u0027.This function does not accept any parameter and returns a logical value of ?Yes? if Current object is of type \u0027IsLBTClassification\u0027 otherwise it returns a logical value \u0027No\u0027.",
+    "Description": "To check the if the Current object is of type 'IsLBTClassification'. The function $$IsLBTClassification is used to check whether the Current object is of type 'IsLBTClassification'.This function does not accept any parameter and returns a logical value of ?Yes? if Current object is of type 'IsLBTClassification' otherwise it returns a logical value 'No'.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -3568,7 +5613,7 @@
     "Name": "IsLBTClassification"
   },
   "IsLedger": {
-    "Description": "To check if the current object is of type \u0027Ledger\u0027.",
+    "Description": "To check if the current object is of type 'Ledger'.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -3600,7 +5645,7 @@
     "Name": "IsMemo"
   },
   "IsMerchantProfile": {
-    "Description": "The function $$IsMerchantProfile is used to check whether the current object is of type \u0027Merchant Profile\u0027. This function does not accept any parameters. It returns a logical value of \u0027Yes\u0027 if the current object is of type \u0027Merchant Profile\u0027, otherwise it returns a logical value of \u0027No\u0027.",
+    "Description": "The function $$IsMerchantProfile is used to check whether the current object is of type 'Merchant Profile'. This function does not accept any parameters. It returns a logical value of 'Yes' if the current object is of type 'Merchant Profile', otherwise it returns a logical value of 'No'.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -3630,6 +5675,27 @@
       "Return Type": "Logical"
     },
     "Name": "IsMethodChangedDuringImport"
+  },
+  "IsMstDepStorageModified": {
+    "Description": "This function checks if any dependent storage has been modified or not",
+    "Parameters": [
+      {
+        "Description": "Specifies the purpose type based on which object comparison for dependent storages will happen. Default ALL_PURPOSES is taken if param is not passed.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "0",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsMstDepStorageModified"
   },
   "IsObjectInImportMode": {
     "Description": "This function returns if Object is being imported. To deliverthis system checks the status of Primary Object in the curent hierarchy",
@@ -3666,6 +5732,46 @@
       "Return Type": "Logical"
     },
     "Name": "IsObjectInReaccept"
+  },
+  "IsObjTypeInventoryEntry": {
+    "Description": "This function returns TRUE if the object type is Inventory Entry or if the object is subobjedt of Inventory Entry",
+    "Parameters": [
+      {
+        "Description": "Determines if the parent hierarchy of the object is to be considered.If not specified hierarchy will not be considered.",
+        "Parameter Type": "Value",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "0",
+      "Category": "Business",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsObjTypeInventoryEntry"
+  },
+  "IsObjTypeLedgerEntry": {
+    "Description": "This function returns TRUE if the object type is Ledger Entry or if the object is sub-object of Ledger Entry",
+    "Parameters": [
+      {
+        "Description": "Determines if the parent hierarchy of the object is to be considered.If not specified hierarchy will not be considered.",
+        "Parameter Type": "Value",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "0",
+      "Category": "Business",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsObjTypeLedgerEntry"
   },
   "IsOrder": {
     "Description": "To check if the current reference/object is of type Order.",
@@ -3823,7 +5929,7 @@
     "Name": "IsPhysStock"
   },
   "IsPrimaryCompany": {
-    "Description": "This function is used to differentiate b/w a Simple Company and a Group Company.This function returns \u0027Yes\u0027 for the Group Company and \u0027No\u0027 for the Simple Company.",
+    "Description": "This function is used to differentiate b/w a Simple Company and a Group Company.This function returns 'Yes' for the Group Company and 'No' for the Simple Company.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -3954,6 +6060,40 @@
     },
     "Name": "IsRejOut"
   },
+  "IsReturnwiseExistForStatus": {
+    "Description": "This functions evaluates the given expression on latest of each Return-wise version - where given Return-wise matches to given Return-Name and Section. Returns TRUE if expression results in TRUE. Otherwise returns FALSE.",
+    "Parameters": [
+      {
+        "Description": "Return Name",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Section Name",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Specify Expression to be evaluated on Returnwise versions",
+        "Parameter Type": "Value",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "3",
+      "Total Mandatory Parameters": "3",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsReturnwiseExistForStatus"
+  },
   "IsRevJrnl": {
     "Description": "This function is used to check if the Voucher Type is Reversing Journal or not.",
     "Parameters": [
@@ -4014,8 +6154,34 @@
     },
     "Name": "IsSalesOrder"
   },
+  "IsSearchRestrictedInAnyCmp": {
+    "Description": "This function checks whether the current user was restricted to search in any of the companies in context.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "Business",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsSearchRestrictedInAnyCmp"
+  },
+  "IsSearchTermLimitMaxed": {
+    "Description": "This function checks whether the user entered query has matches more than max term limit.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "Business",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsSearchTermLimitMaxed"
+  },
   "IsSerialNumber": {
-    "Description": "To check the if the Current object is of type \u0027SerialNumber\u0027. The function $$IsSerialNumber is used to check whether the Current object is of type \u0027SerialNumber\u0027.This function does not accept any parameter and returns a logical value of ?Yes? if Current object is of type \u0027SerialNumber\u0027 otherwise it returns a logical value \u0027No\u0027.",
+    "Description": "To check the if the Current object is of type 'SerialNumber'. The function $$IsSerialNumber is used to check whether the Current object is of type 'SerialNumber'.This function does not accept any parameter and returns a logical value of ?Yes? if Current object is of type 'SerialNumber' otherwise it returns a logical value 'No'.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -4027,7 +6193,7 @@
     "Name": "IsSerialNumber"
   },
   "IsState": {
-    "Description": "This function is used to check whether the current object is of type State. It returns \u0027Yes\u0027 if the current object is of type State, or else it returns \u0027No\u0027.",
+    "Description": "This function is used to check whether the current object is of type State. It returns 'Yes' if the current object is of type State, or else it returns 'No'.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -4038,8 +6204,71 @@
     },
     "Name": "IsState"
   },
+  "IsStatOnlyAdjustment": {
+    "Description": "This function checks whether the voucher is of type StatOnlyAdjustment or not.",
+    "Parameters": [
+      {
+        "Description": "This is an expression which evaluates to Voucher type name.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "0",
+      "Category": "Business",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsStatOnlyAdjustment"
+  },
+  "IsStatOnlyInwards": {
+    "Description": "This function checks whether the voucher is of type StatOnlyInwards or not.",
+    "Parameters": [
+      {
+        "Description": "This is an expression which evaluates to Voucher type name.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "0",
+      "Category": "Business",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsStatOnlyInwards"
+  },
+  "IsStatOnlyOutwards": {
+    "Description": "This function checks whether the voucher is of type StatOnlyOutwards or not.",
+    "Parameters": [
+      {
+        "Description": "This is an expression which evaluates to Voucher type name.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "0",
+      "Category": "Business",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsStatOnlyOutwards"
+  },
   "IsStCategory": {
-    "Description": "This function is used to check whether the current object is of type Service Tax. It returns \u0027Yes\u0027 when the current object is of type of Service Tax, or else it returns \u0027No\u0027.",
+    "Description": "This function is used to check whether the current object is of type Service Tax. It returns 'Yes' when the current object is of type of Service Tax, or else it returns 'No'.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -4051,7 +6280,7 @@
     "Name": "IsStCategory"
   },
   "IsStockCategory": {
-    "Description": "This function is used to check whether the current object is of type Stock Category. It returns \u0027Yes\u0027 when the current object is of type of Stock Category, or else it returns \u0027No\u0027.",
+    "Description": "This function is used to check whether the current object is of type Stock Category. It returns 'Yes' when the current object is of type of Stock Category, or else it returns 'No'.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -4063,7 +6292,7 @@
     "Name": "IsStockCategory"
   },
   "IsStockGroup": {
-    "Description": "To check if currently activated object is a stock group or not.  If it is stock group, the function returns a Logical value \u0027Yes\u0027 , else it returns a logical value \u0027No\u0027. This function accepts no parameter and returns a logical value.",
+    "Description": "To check if currently activated object is a stock group or not.  If it is stock group, the function returns a Logical value 'Yes' , else it returns a logical value 'No'. This function accepts no parameter and returns a logical value.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -4075,7 +6304,7 @@
     "Name": "IsStockGroup"
   },
   "IsStockItem": {
-    "Description": "This function is used to check whether the current object is of type Stock Item. It returns \u0027Yes\u0027 when the current object is of type of Stock Item, or else it returns \u0027No\u0027.",
+    "Description": "This function is used to check whether the current object is of type Stock Item. It returns 'Yes' when the current object is of type of Stock Item, or else it returns 'No'.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -4106,8 +6335,28 @@
     },
     "Name": "IsStockJrnl"
   },
+  "IsStorageModified": {
+    "Description": "This function checks if the RF storage passed has been modified or not",
+    "Parameters": [
+      {
+        "Description": "To specify the method name.",
+        "Parameter Type": "Value",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsStorageModified"
+  },
   "IsTariffClassification": {
-    "Description": "To check the if the Current object is of type \u0027TariffClassification\u0027. The function $$IsTariffClassification is used to check whether the Current object is of type \u0027TariffClassification\u0027.This function does not accept any parameter and returns a logical value of ?Yes? if Current object is of type \u0027TariffClassification\u0027 otherwise it returns a logical value \u0027No\u0027.",
+    "Description": "To check the if the Current object is of type 'TariffClassification'. The function $$IsTariffClassification is used to check whether the Current object is of type 'TariffClassification'.This function does not accept any parameter and returns a logical value of ?Yes? if Current object is of type 'TariffClassification' otherwise it returns a logical value 'No'.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -4118,8 +6367,71 @@
     },
     "Name": "IsTariffClassification"
   },
+  "IsTaxDeductible": {
+    "Description": "This function return true if the exemption limit or single bill value limit has been crossed.",
+    "Parameters": [
+      {
+        "Description": "Specify the ledger name.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Specify the category name.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Specifies the exemption limit.",
+        "Parameter Type": "Value",
+        "Datatype": "Amount",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Specify the single bill value limit.",
+        "Parameter Type": "Value",
+        "Datatype": "Amount",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Specify the tax type.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Specify the start date.",
+        "Parameter Type": "Value",
+        "Datatype": "Date",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Specify the end date.",
+        "Parameter Type": "Value",
+        "Datatype": "Date",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "7",
+      "Total Mandatory Parameters": "7",
+      "Category": "Business",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsTaxDeductible"
+  },
   "IsTaxUnit": {
-    "Description": "To check the if the Current object is of type \u0027TaxUnit\u0027. The function $$IsTaxunit is used to check whether the Current object is of type \u0027Taxunit\u0027.This function does not accept any parameter and returns a logical value of ?Yes? if Current object is of type \u0027TaxUnit\u0027 otherwise it returns a logical value \u0027No\u0027.",
+    "Description": "To check the if the Current object is of type 'TaxUnit'. The function $$IsTaxunit is used to check whether the Current object is of type 'Taxunit'.This function does not accept any parameter and returns a logical value of ?Yes? if Current object is of type 'TaxUnit' otherwise it returns a logical value 'No'.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -4143,7 +6455,7 @@
     "Name": "IsTDLObject"
   },
   "IsTDSRate": {
-    "Description": "This function is used to check whether the object is of type TDS Nature of Payment. It returns \u0027Yes\u0027 if the object is of that type, or else it returns \u0027No\u0027.",
+    "Description": "This function is used to check whether the object is of type TDS Nature of Payment. It returns 'Yes' if the object is of that type, or else it returns 'No'.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -4155,7 +6467,7 @@
     "Name": "IsTDSRate"
   },
   "IsTrack": {
-    "Description": "To check whether the current object is of the type Track.If it is valid then it returns logical value \u0027yes\u0027 otherwise it returns logical value \u0027No\u0027.",
+    "Description": "To check whether the current object is of the type Track.If it is valid then it returns logical value 'yes' otherwise it returns logical value 'No'.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -4265,7 +6577,7 @@
     "Name": "IsUnderRun"
   },
   "IsUnit": {
-    "Description": "To check if the current object is of type \u0027Unit of Measure\u0027. The function $$IsUnit is used for checking the type of the current Object.  This function returns a logical value.  This function checks whether the currently activating object is of type is Unit of measure  or not. If it is unit of measure then it returns a \u0027Yes\u0027 value otherwise it is \u0027No\u0027.",
+    "Description": "To check if the current object is of type 'Unit of Measure'. The function $$IsUnit is used for checking the type of the current Object.  This function returns a logical value.  This function checks whether the currently activating object is of type is Unit of measure  or not. If it is unit of measure then it returns a 'Yes' value otherwise it is 'No'.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -4287,7 +6599,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "It accepts the name of the user.",
+        "Description": "It accepts the name of operation that user wants to perform.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -4330,6 +6642,54 @@
     },
     "Name": "IsValidCompanyDir"
   },
+  "IsValidObjStorage": {
+    "Description": "This functions returns if a given storage name is valid as per schema definition of a given object",
+    "Parameters": [
+      {
+        "Description": "Storage Name",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Object type",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Is consider UDF",
+        "Parameter Type": "Value",
+        "Datatype": "Logical",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "3",
+      "Total Mandatory Parameters": "1",
+      "Category": "Business",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsValidObjStorage"
+  },
+  "IsValidSearchQuery": {
+    "Description": "This function checks whether the user entered query has any syntax error or not",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "Business",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsValidSearchQuery"
+  },
   "IsValidTSEndPointPath": {
     "Description": "This function checks whether the given string is a valid TallyPrime Server end point or not.",
     "Parameters": [
@@ -4351,7 +6711,7 @@
     "Name": "IsValidTSEndPointPath"
   },
   "IsVatClassification": {
-    "Description": "To check if the current object is of type VAT /Tax Class. The function $$IsVatClassification is used to check whether the current object is of type VAT/Tax class. It accepts no parameter and returns a logical value \u0027yes\u0027 if the current object is type VAT /Tax class otherwise returns a logical value \u0027No\u0027.",
+    "Description": "To check if the current object is of type VAT /Tax Class. The function $$IsVatClassification is used to check whether the current object is of type VAT/Tax class. It accepts no parameter and returns a logical value 'yes' if the current object is type VAT /Tax class otherwise returns a logical value 'No'.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -4363,7 +6723,7 @@
     "Name": "IsVatClassification"
   },
   "IsVoucher": {
-    "Description": "To check whether the current object is of the type-voucher. The function $$IsVoucher is used for checking the type of the current Object.If the Current object is of type \u0027Voucher\u0027 then it returns a logical value \u0027Yes\u0027 otherwise it returns a logical value \u0027No\u0027.",
+    "Description": "To check whether the current object is of the type-voucher. The function $$IsVoucher is used for checking the type of the current Object.If the Current object is of type 'Voucher' then it returns a logical value 'Yes' otherwise it returns a logical value 'No'.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -4375,7 +6735,7 @@
     "Name": "IsVoucher"
   },
   "IsVoucherType": {
-    "Description": "To check the if the Current object is of type \u0027Voucher Type\u0027. The function $$IsVoucherType is used to check whether the Current object is of type \u0027Voucher Type\u0027.This function does not accept any parameter and returns a logical value of ?Yes? if Current object is of type \u0027Voucher Type\u0027 otherwise it returns a logical value \u0027No\u0027.",
+    "Description": "To check the if the Current object is of type 'Voucher Type'. The function $$IsVoucherType is used to check whether the Current object is of type 'Voucher Type'.This function does not accept any parameter and returns a logical value of ?Yes? if Current object is of type 'Voucher Type' otherwise it returns a logical value 'No'.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -4404,7 +6764,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to index of the Language ID of the name that needs to be returned.",
+        "Description": "This is a logical formula. If Given as 'Yes' if a specified index not found returns the last found index and if specified Language ID not found returns the first Language ID available.",
         "Parameter Type": "Value",
         "Datatype": "Logical",
         "Is Mandatory": "No",
@@ -4421,7 +6781,7 @@
     "Name": "LanguageName"
   },
   "LastCreatedVchAltId": {
-    "Description": "This function returns last created voucher\u0027s alter id. The value is returned for the Voucher created manually in the same instance - where this TDL Function is executed.",
+    "Description": "This function returns last created voucher's alter id. The value is returned for the Voucher created manually in the same instance - where this TDL Function is executed.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -4444,6 +6804,125 @@
     },
     "Name": "LastCreatedVchId"
   },
+  "LastExternalDataDate": {
+    "Description": "This functions returns the date of the last external bank data object for a given bank ledger or company.",
+    "Parameters": [
+      {
+        "Description": "To specify the purpose type of the external data which needs to be considered.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the object type of the external data which needs to be considered.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the bank ledger name. If not specified then by default company is considered.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "3",
+      "Total Mandatory Parameters": "2",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Return Type": "Date",
+      "Is Internal": "Yes"
+    },
+    "Name": "LastExternalDataDate"
+  },
+  "LastUnsignedGSTPeriod": {
+    "Description": "This function returns the last unsigned period for given return",
+    "Parameters": [
+      {
+        "Description": " This parameter specifies return type",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "This parameter specifies the tax unit",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "2",
+      "Total Mandatory Parameters": "1",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Return Type": "Date",
+      "Is Internal": "Yes"
+    },
+    "Name": "LastUnsignedGSTPeriod"
+  },
+  "LastUsedGSTRegistration": {
+    "Description": "Returns the last used GST Registration for a voucher type. If Voucher Number Series (optional) is provided then returns Last Used GST Registration for that Voucher Number Series. If specified Voucher Type / Voucher Series is invalid then returns BAD",
+    "Parameters": [
+      {
+        "Description": "Specify the Voucher Type.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Specify the Voucher Number Series. Voucher Series should belong to the specified Voucher Type in 1st parameter",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "2",
+      "Total Mandatory Parameters": "1",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "LastUsedGSTRegistration"
+  },
+  "LastUsedVchNumSeries": {
+    "Description": "Returns the last used voucher number series of a voucher type for a given GST Registration. GST Registration is optional - when not specified returns Last Used Voucher Number Series for the Voucher Type",
+    "Parameters": [
+      {
+        "Description": "Specify the Voucher Type.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Specify the Tax Unit.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "2",
+      "Total Mandatory Parameters": "1",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "LastUsedVchNumSeries"
+  },
   "LedgerGodownMatTransInQty": {
     "Description": "This function provides the inward quantity for the stock item for the party and for the godown.",
     "Parameters": [
@@ -4455,7 +6934,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to Stock Item Name.",
+        "Description": "This is an expression which evaluates to Is the request is for JobWork In or Out",
         "Parameter Type": "Value",
         "Datatype": "Logical",
         "Is Mandatory": "Yes",
@@ -4469,7 +6948,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to Party Name.",
+        "Description": "This is an expression which evaluates to Godown Name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "No",
@@ -4496,7 +6975,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to Stock Item Name.",
+        "Description": "This is an expression which evaluates to Is the request is for JobWork In or Out",
         "Parameter Type": "Value",
         "Datatype": "Logical",
         "Is Mandatory": "Yes",
@@ -4510,7 +6989,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to Party Name.",
+        "Description": "This is an expression which evaluates to Godown Name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "No",
@@ -4537,7 +7016,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to Stock Item Name.",
+        "Description": "This is an expression which evaluates to Is the request is for JobWork In or Out",
         "Parameter Type": "Value",
         "Datatype": "Logical",
         "Is Mandatory": "Yes",
@@ -4551,7 +7030,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to Party Name.",
+        "Description": "This is an expression which evaluates to Godown Name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "No",
@@ -4578,7 +7057,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to Stock Item Name.",
+        "Description": "This is an expression which evaluates to Is the request is for JobWork In or Out",
         "Parameter Type": "Value",
         "Datatype": "Logical",
         "Is Mandatory": "Yes",
@@ -4592,7 +7071,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to Party Name.",
+        "Description": "This is an expression which evaluates to Godown Name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "No",
@@ -4619,7 +7098,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to Stock Item Name.",
+        "Description": "This is an expression which evaluates to Is the request is for JobWork In or Out",
         "Parameter Type": "Value",
         "Datatype": "Logical",
         "Is Mandatory": "Yes",
@@ -4633,7 +7112,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to Party Name.",
+        "Description": "This is an expression which evaluates to Godown Name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "No",
@@ -4660,7 +7139,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to Stock Item Name.",
+        "Description": "This is an expression which evaluates to Is the request is for JobWork In or Out",
         "Parameter Type": "Value",
         "Datatype": "Logical",
         "Is Mandatory": "Yes",
@@ -4674,7 +7153,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to Party Name.",
+        "Description": "This is an expression which evaluates to Godown Name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "No",
@@ -4701,7 +7180,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to Ledger name.",
+        "Description": "This is an expression which evaluates to Stock item name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -4728,7 +7207,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to Ledger name.",
+        "Description": "This is an expression which evaluates to Stock item name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -4755,7 +7234,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to Ledger name.",
+        "Description": "This is an expression which evaluates to Stock item name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -4782,7 +7261,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to Ledger name.",
+        "Description": "This is an expression which evaluates to Stock item name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -4809,7 +7288,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to Ledger name.",
+        "Description": "This is an expression which evaluates to Stock item name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -4836,7 +7315,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to Ledger name.",
+        "Description": "This is an expression which evaluates to Stock item name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -4863,7 +7342,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to Ledger name.",
+        "Description": "This is an expression which evaluates to Stock item name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -4890,7 +7369,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to Ledger name.",
+        "Description": "This is an expression which evaluates to Stock item name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -4917,7 +7396,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to Ledger name.",
+        "Description": "This is an expression which evaluates to Stock item name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -4944,7 +7423,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to Ledger name.",
+        "Description": "This is an expression which evaluates to Stock item name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -4971,7 +7450,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to Ledger name.",
+        "Description": "This is an expression which evaluates to Stock item name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -4998,7 +7477,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to Ledger name.",
+        "Description": "This is an expression which evaluates to Stock item name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -5025,7 +7504,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to Ledger name.",
+        "Description": "This is an expression which evaluates to Stock item name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -5052,7 +7531,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to Ledger name.",
+        "Description": "This is an expression which evaluates to Stock item name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -5079,7 +7558,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to Ledger name.",
+        "Description": "This is an expression which evaluates to Stock item name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -5105,7 +7584,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Specifies the configuration type, which serves as the corresponding System ID (Sys ID) string for either Report view or ExcelTallyMap.",
+        "Description": "Specifies the object's name. For Report view, it will represent the view name, and for Excel import, it will denote the name of the map.",
         "Parameter Type": "Value",
         "Is Mandatory": "Yes",
         "Variable Argument": "No"
@@ -5126,6 +7605,113 @@
     },
     "Name": "MakeConfigDataKey"
   },
+  "MakeGstStatKey": {
+    "Description": "This function creates the stat key from the given stat key parameters by combining them using separator",
+    "Parameters": [
+      {
+        "Description": "Financial Period",
+        "Parameter Type": "Value",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": " Tax Unit GSTIN",
+        "Parameter Type": "Value",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Additional Part of the key",
+        "Parameter Type": "Value",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Additional Part of the key based on identifier",
+        "Parameter Type": "Value",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Additional Part of the key based on identifier",
+        "Parameter Type": "Value",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Additional Part of the key based on identifier",
+        "Parameter Type": "Value",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Additional Part of the key based on identifier",
+        "Parameter Type": "Value",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "7",
+      "Total Mandatory Parameters": "2",
+      "Category": "Business",
+      "Execution Mode": "Client",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "MakeGstStatKey"
+  },
+  "MakeUAEVATStatKey": {
+    "Description": "This function creates the stat key for UAE VAT from the given stat key parameters by combining them using separator",
+    "Parameters": [
+      {
+        "Description": "Return Type",
+        "Parameter Type": "Value",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Financial Year",
+        "Parameter Type": "Value",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "TRN",
+        "Parameter Type": "Value",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "From Period",
+        "Parameter Type": "Value",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To Period",
+        "Parameter Type": "Value",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Sub Purpose Fetched",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "6",
+      "Total Mandatory Parameters": "5",
+      "Category": "Business",
+      "Execution Mode": "Client",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "MakeUAEVATStatKey"
+  },
   "MasterSerialNumber": {
     "Description": "This will return the new serial number for a serialmaster and for da date",
     "Parameters": [
@@ -5144,7 +7730,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Date for which the serial number is required",
+        "Description": "Voucher key",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "No",
@@ -5198,7 +7784,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "from cheque no. for range",
+        "Description": "to cheque no. for range",
         "Parameter Type": "Value",
         "Datatype": "Number",
         "Is Mandatory": "No",
@@ -5225,7 +7811,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Voucher type name. If this argument is empty, all the voucher types will be considered.",
+        "Description": "Consider class name or not. If this argument is empty, No will be considered.",
         "Parameter Type": "Value",
         "Datatype": "Logical",
         "Is Mandatory": "No",
@@ -5239,7 +7825,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Consider security access or not. If this argument is empty, No will be considered.",
+        "Description": "Company name. If this argument is empty, Current company is considered.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "No",
@@ -5338,6 +7924,123 @@
       "Return Type": "Number"
     },
     "Name": "NumDelNote"
+  },
+  "NumErrorMasters": {
+    "Description": "Returns the count of number of masters with errors for given activity type and if activity is specified as 'Any', it gives count for all activities. Also can filter the count for specific user by giving username as input",
+    "Parameters": [
+      {
+        "Description": "Specify Activity: Sync/ Import/ Migrate/ Repair/ Any",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Specify Rule Master Name",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Specify User Name",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "3",
+      "Total Mandatory Parameters": "1",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Return Type": "Number",
+      "Is Internal": "Yes"
+    },
+    "Name": "NumErrorMasters"
+  },
+  "NumErrorObjects": {
+    "Description": "Returns the count of number of master objects and voucher with errors based on object type given as input for given activity type and if activity is specified as 'Any', it gives count for all activities. Also can filter the count for specific user by giving username as input",
+    "Parameters": [
+      {
+        "Description": "Specify Activity: Sync/ Import/ Migrate/ Repair/ Any",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Specify Object type for which error count is required",
+        "Parameter Type": "Value",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Specify Voucher type for which error count is required",
+        "Parameter Type": "Value",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Specify Rule Master Name",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Specify User Name",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "5",
+      "Total Mandatory Parameters": "2",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Return Type": "Number",
+      "Is Internal": "Yes"
+    },
+    "Name": "NumErrorObjects"
+  },
+  "NumGSTRegUsingVchSeries": {
+    "Description": "Returns the number of GST Registrations which have consumed given Voucher Type and/or given Voucher Number Series - Voucher Number Series is optional. If Voucher Number Series is specified as Empty string then it is equivalent to not specified (and not invalid). If last (3rd) parameter is specified as 'Yes/TRUE' then it will consider the Registration count only if Voucher Count is non-zero",
+    "Parameters": [
+      {
+        "Description": "Specify the Voucher Type.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Specify the Voucher Number Series. Voucher Number Series should belong to Voucher Type specified in 1st parameter. Specify 'EMPTY String' to ignore this parameter.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Specify whether to ignore the count of GST Registrations if the count of vouchers = 0",
+        "Parameter Type": "Value",
+        "Datatype": "Logical",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "3",
+      "Total Mandatory Parameters": "1",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Return Type": "Long",
+      "Is Internal": "Yes"
+    },
+    "Name": "NumGSTRegUsingVchSeries"
   },
   "NumIndent": {
     "Description": "This function returns total number of Indent Vouchers entered in the current company.",
@@ -5466,6 +8169,26 @@
       "Return Type": "Number"
     },
     "Name": "NumPayroll"
+  },
+  "NumPhoneNumbers": {
+    "Description": "Gives the total number of phone numbers present in the current company.",
+    "Parameters": [
+      {
+        "Description": "To specify the Name of the Company.",
+        "Parameter Type": "Value",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "0",
+      "Category": "Business",
+      "Execution Mode": "Client",
+      "Return Type": "Number",
+      "Is Internal": "Yes"
+    },
+    "Name": "NumPhoneNumbers"
   },
   "NumPhysStock": {
     "Description": "This function returns total number of Physical Stock Vouchers entered in the current company.",
@@ -5611,6 +8334,86 @@
     },
     "Name": "NumSalesQuot"
   },
+  "NumStatByKey": {
+    "Description": "This function returns the number of stat objects present in disk (excluding the stat objects of current voucher) with the stat key passed for the given purpose.",
+    "Parameters": [
+      {
+        "Description": "To specify the stat key.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the purpose id.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "If specified ignore the STAT referring to the given voucher id.",
+        "Parameter Type": "Value",
+        "Datatype": "Number",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify System formula with logical status expression",
+        "Parameter Type": "Identifier",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "4",
+      "Total Mandatory Parameters": "2",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Return Type": "Number",
+      "Is Internal": "Yes"
+    },
+    "Name": "NumStatByKey"
+  },
+  "NumStatOnlyAdjustment": {
+    "Description": "This function returns total number of Indent Vouchers entered in the current company.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "Business",
+      "Execution Mode": "Client",
+      "Return Type": "Number",
+      "Is Internal": "Yes"
+    },
+    "Name": "NumStatOnlyAdjustment"
+  },
+  "NumStatOnlyInwards": {
+    "Description": "This function returns total number of Indent Vouchers entered in the current company.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "Business",
+      "Execution Mode": "Client",
+      "Return Type": "Number",
+      "Is Internal": "Yes"
+    },
+    "Name": "NumStatOnlyInwards"
+  },
+  "NumStatOnlyOutwards": {
+    "Description": "This function returns total number of Indent Vouchers entered in the current company.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "Business",
+      "Execution Mode": "Client",
+      "Return Type": "Number",
+      "Is Internal": "Yes"
+    },
+    "Name": "NumStatOnlyOutwards"
+  },
   "NumStockJrnl": {
     "Description": "This function returns total number of Stock Journal Vouchers entered in the current company.",
     "Parameters": [],
@@ -5624,7 +8427,7 @@
     "Name": "NumStockJrnl"
   },
   "OnAccountTotal": {
-    "Description": "This function returns the total amount entered with the reference \u0027On Account\u0027 for a specified ledger.",
+    "Description": "This function returns the total amount entered with the reference 'On Account' for a specified ledger.",
     "Parameters": [
       {
         "Description": "This is an expression which evaluates to Ledger name.",
@@ -5769,7 +8572,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Cost center name",
+        "Description": "Voucher View Name",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "No",
@@ -5796,7 +8599,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Ledger name",
+        "Description": "Cost center name",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -5837,7 +8640,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Cost center name",
+        "Description": "Voucher View Name",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "No",
@@ -5864,7 +8667,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Ledger name",
+        "Description": "Voucher View Name",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "No",
@@ -5891,7 +8694,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Ledger name",
+        "Description": "Voucher View Name",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "No",
@@ -5918,7 +8721,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "It should be a Cost Centre Name",
+        "Description": "It should be a Ledger Name",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -5932,7 +8735,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "From Date of the period specified",
+        "Description": "To Date of the period specified",
         "Parameter Type": "Value",
         "Datatype": "Date",
         "Is Mandatory": "Yes",
@@ -5946,7 +8749,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Ignore attendance",
+        "Description": "Ignore date",
         "Parameter Type": "Value",
         "Datatype": "Logical",
         "Is Mandatory": "No",
@@ -5973,7 +8776,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "It should be a Cost Centre Name",
+        "Description": "It should be a Ledger Name",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -5987,7 +8790,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "From Date of the period specified",
+        "Description": "To Date of the period specified",
         "Parameter Type": "Value",
         "Datatype": "Date",
         "Is Mandatory": "Yes",
@@ -6001,7 +8804,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Ignore attendance",
+        "Description": "Ignore date",
         "Parameter Type": "Value",
         "Datatype": "Logical",
         "Is Mandatory": "No",
@@ -6028,7 +8831,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "It should be a Cost Centre Name",
+        "Description": "It should be a Ledger Name",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -6042,7 +8845,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "From Date of the period specified",
+        "Description": "To Date of the period specified",
         "Parameter Type": "Value",
         "Datatype": "Date",
         "Is Mandatory": "Yes",
@@ -6056,7 +8859,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Ignore attendance",
+        "Description": "Ignore date",
         "Parameter Type": "Value",
         "Datatype": "Logical",
         "Is Mandatory": "No",
@@ -6083,7 +8886,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to Cost Centre Name.",
+        "Description": "This is an expression which evaluates to Ledger Name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -6097,7 +8900,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to From Date.",
+        "Description": "This is an expression which evaluates to To Date.",
         "Parameter Type": "Value",
         "Datatype": "Date",
         "Is Mandatory": "Yes",
@@ -6111,7 +8914,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "A logical formula evaluating to whether Attendance requires to be ignored. This is an optional parameter. By Default it is No.",
+        "Description": "'Ignore date' Which date.",
         "Parameter Type": "Value",
         "Datatype": "Logical",
         "Is Mandatory": "No",
@@ -6165,7 +8968,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to Ledger Name.",
+        "Description": "This is an expression which evaluates to From Date.",
         "Parameter Type": "Value",
         "Datatype": "Date",
         "Is Mandatory": "Yes",
@@ -6179,14 +8982,14 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to To Date",
+        "Description": "A logical formula evaluating to whether Attendance requires to be ignored. This is an optional parameter. By Default it is No.",
         "Parameter Type": "Value",
         "Datatype": "Logical",
         "Is Mandatory": "No",
         "Variable Argument": "No"
       },
       {
-        "Description": "\u0027Ignore date\u0027 Which date.",
+        "Description": "'Ignore date' Which date.",
         "Parameter Type": "Value",
         "Datatype": "Logical",
         "Is Mandatory": "No",
@@ -6203,7 +9006,7 @@
     "Name": "PayType"
   },
   "PNAlias": {
-    "Description": "This function returns Part Number\u0027s Alias name of stock item.",
+    "Description": "This function returns Part Number's Alias name of stock item.",
     "Parameters": [
       {
         "Description": "This specifies the alias Numbers, default as 1 for the first alias and 2 for second alias.",
@@ -6222,6 +9025,69 @@
     },
     "Name": "PNAlias"
   },
+  "PostMigNumErrorObj": {
+    "Description": "This function provides the total number of errored accounts after migration. Return type is number.",
+    "Parameters": [
+      {
+        "Description": "This is an expression which evaluates to Voucher Type Name.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Category": "Business",
+      "Execution Mode": "Client",
+      "Return Type": "Number",
+      "Is Internal": "Yes"
+    },
+    "Name": "PostMigNumErrorObj"
+  },
+  "PostMigNumErrorVch": {
+    "Description": "This function provides the total number of errored voucher after migration. Return type is number.",
+    "Parameters": [
+      {
+        "Description": "This is an expression which evaluates to Voucher Type Name.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Category": "Business",
+      "Execution Mode": "Client",
+      "Return Type": "Number",
+      "Is Internal": "Yes"
+    },
+    "Name": "PostMigNumErrorVch"
+  },
+  "PostMigNumUncategorizedVch": {
+    "Description": "This function provides the total number of uncategorized voucher before migration. Return type is number.",
+    "Parameters": [
+      {
+        "Description": "This is an expression which evaluates to Voucher Type Name.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "0",
+      "Category": "Business",
+      "Execution Mode": "Client",
+      "Return Type": "Number",
+      "Is Internal": "Yes"
+    },
+    "Name": "PostMigNumUncategorizedVch"
+  },
   "ResidualRate": {
     "Description": "The function  is used to extract the Rate of a stock item.This function returns value of type Rate. This is extensively used in Stock Journal.",
     "Parameters": [
@@ -6233,7 +9099,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify Stock item name.",
+        "Description": "To specify the Batch name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -6247,7 +9113,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify the Godown name.",
+        "Description": "To specify the Quantity values.",
         "Parameter Type": "Value",
         "Datatype": "Quantity",
         "Is Mandatory": "Yes",
@@ -6274,7 +9140,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify Stock item name.",
+        "Description": "To specify the Batch name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -6288,7 +9154,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify the Godown name.",
+        "Description": "To specify the Quantity values.",
         "Parameter Type": "Value",
         "Datatype": "Quantity",
         "Is Mandatory": "Yes",
@@ -6305,7 +9171,7 @@
     "Name": "ResidualValue"
   },
   "RestoreListExists": {
-    "Description": "This function is used to check the existence of backup companies in the given path.If they exists the function returns a logical value \u0027Yes\u0027 else it returns a \u0027No\u0027.",
+    "Description": "This function is used to check the existence of backup companies in the given path.If they exists the function returns a logical value 'Yes' else it returns a 'No'.",
     "Parameters": [
       {
         "Description": "To specify the Path of backup file.",
@@ -6348,6 +9214,118 @@
     },
     "Name": "SelectedNonTSCmps"
   },
+  "StatFinYearBeg": {
+    "Description": "This function returns the first day of the stat financial year(with respect to purpose) for the specified date",
+    "Parameters": [
+      {
+        "Description": "This is an expression which evaluates to DateTime.",
+        "Parameter Type": "Value",
+        "Datatype": "DateTime",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "This is an optional parameter to provide the purpose Name. ",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "2",
+      "Total Mandatory Parameters": "1",
+      "Category": "Business",
+      "Execution Mode": "Client",
+      "Return Type": "Date",
+      "Is Internal": "Yes"
+    },
+    "Name": "StatFinYearBeg"
+  },
+  "StatFinYearEnd": {
+    "Description": "This function returns the Last day of the stat financial year(with respect to purpose) for the specified date",
+    "Parameters": [
+      {
+        "Description": "This is an expression which evaluates to DateTime.",
+        "Parameter Type": "Value",
+        "Datatype": "DateTime",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "This is an optional parameter to provide the purpose Name",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "2",
+      "Total Mandatory Parameters": "1",
+      "Category": "Business",
+      "Execution Mode": "Client",
+      "Return Type": "Date",
+      "Is Internal": "Yes"
+    },
+    "Name": "StatFinYearEnd"
+  },
+  "StatQuarterBeg": {
+    "Description": "This function returns the first day of the quarter (with respect to purpose)for the specified date",
+    "Parameters": [
+      {
+        "Description": "This is an expression which evaluates to DateTime.",
+        "Parameter Type": "Value",
+        "Datatype": "DateTime",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "This is an optional parameter to provide the purpose Name.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "2",
+      "Total Mandatory Parameters": "1",
+      "Category": "Business",
+      "Execution Mode": "Client",
+      "Return Type": "Date",
+      "Is Internal": "Yes"
+    },
+    "Name": "StatQuarterBeg"
+  },
+  "StatQuarterEnd": {
+    "Description": "This function returns the Last day of the quarter (with respect to purpose)for the specified date",
+    "Parameters": [
+      {
+        "Description": "This is an expression which evaluates to DateTime.",
+        "Parameter Type": "Value",
+        "Datatype": "DateTime",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "This is an optional parameter to provide the purpose Name",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "2",
+      "Total Mandatory Parameters": "1",
+      "Category": "Business",
+      "Execution Mode": "Client",
+      "Return Type": "Date",
+      "Is Internal": "Yes"
+    },
+    "Name": "StatQuarterEnd"
+  },
   "StockAge": {
     "Description": "This Function is used for retrieving the quantity of the expired stock based on the sorting and the ageing style.  It will return the total quantity of the expired stock items.",
     "Parameters": [
@@ -6366,7 +9344,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "The starting age from which items are shown.",
+        "Description": "The final age upto which items are to be shown.",
         "Parameter Type": "Value",
         "Datatype": "Long",
         "Is Mandatory": "Yes",
@@ -6380,7 +9358,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify the Ageing style.There are 4 types of ageing styles.",
+        "Description": "To specify the type of godowns to use.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "No",
@@ -6407,7 +9385,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to Logical value.",
+        "Description": "The starting age from which items are shown.",
         "Parameter Type": "Value",
         "Datatype": "Long",
         "Is Mandatory": "Yes",
@@ -6421,7 +9399,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "The final age upto which items areto be shown.",
+        "Description": "To specify the Ageing style.There are 4 types of ageing styles.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "No",
@@ -6462,7 +9440,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "The final age upto which items are to be shown.",
+        "Description": "to specify the whether to consider only JobWorkOut Vouchers or JobWorkIn vouchers",
         "Parameter Type": "Value",
         "Datatype": "Logical",
         "Is Mandatory": "Yes",
@@ -6503,7 +9481,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "The final age upto which items are to be shown.",
+        "Description": "to specify the whether to consider only JobWorkOut Vouchers or JobWorkIn vouchers",
         "Parameter Type": "Value",
         "Datatype": "Logical",
         "Is Mandatory": "Yes",
@@ -6546,6 +9524,76 @@
     },
     "Name": "TailUnits"
   },
+  "TotalErrorsUnCatVch": {
+    "Description": "Returns the count of number of Uncategorized voucher errors for given activity type and if activity is specified as 'Any', it gives count for all activities. Also can filter the count for specific user/ rule master name ",
+    "Parameters": [
+      {
+        "Description": "Specify Activity: Sync/ Import/ Migrate/ Repair/ Any",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Specify Rule Master Name",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Specify User Name",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "3",
+      "Total Mandatory Parameters": "1",
+      "Category": "Business",
+      "Execution Mode": "Server",
+      "Return Type": "Number",
+      "Is Internal": "Yes"
+    },
+    "Name": "TotalErrorsUnCatVch"
+  },
+  "TrackDateChange": {
+    "Description": "Function is used to check whether the report period is  different from the track period.",
+    "Parameters": [
+      {
+        "Description": "The name of the track.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Start date of report period.",
+        "Parameter Type": "Value",
+        "Datatype": "Date",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "End date of report period.",
+        "Parameter Type": "Value",
+        "Datatype": "Date",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "3",
+      "Total Mandatory Parameters": "3",
+      "Category": "Business",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "TrackDateChange"
+  },
   "TSPingInfo": {
     "Description": "This function is used to retrieve general information related to TallyPrime Server",
     "Parameters": [
@@ -6571,6 +9619,46 @@
       "Execution Mode": "Client"
     },
     "Name": "TSPingInfo"
+  },
+  "UDFValue": {
+    "Description": "This function get the value of simple UDF.",
+    "Parameters": [
+      {
+        "Description": "Simple UDF no.",
+        "Parameter Type": "Value",
+        "Datatype": "Long",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Datatype of UDF.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "2",
+      "Total Mandatory Parameters": "2",
+      "Category": "Business",
+      "Execution Mode": "Client",
+      "Is Internal": "Yes"
+    },
+    "Name": "UDFValue"
+  },
+  "UpdateDepOnAssblVal": {
+    "Description": "This function updates dependency to regenerate Assessable value calculation.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "Business",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "UpdateDepOnAssblVal"
   },
   "ValidateTINMod97": {
     "Description": "Validates a given TIN number and returns whether it is valid or not.",
@@ -6643,7 +9731,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify Ledger name.",
+        "Description": "To specify the list of payhead alloactions name and amount.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -6657,7 +9745,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify the CostCentre Name.",
+        "Description": "If yes then ignore attendance otherwise not.",
         "Parameter Type": "Value",
         "Datatype": "Date",
         "Is Mandatory": "Yes",
@@ -6671,7 +9759,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "If yes then ignore date otherwise not.",
+        "Description": "If yes then this function is being called from vch emp entry.",
         "Parameter Type": "Value",
         "Datatype": "Logical",
         "Is Mandatory": "No",
@@ -6685,7 +9773,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "If yes then ignore date otherwise not",
+        "Description": "If yes then this function is being called from vch emp entry",
         "Parameter Type": "Value",
         "Datatype": "Logical",
         "Is Mandatory": "No",
@@ -6712,7 +9800,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify Voucher Type Name.",
+        "Description": "To specify the Stock item name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -6739,7 +9827,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify Voucher Type Name.",
+        "Description": "To specify the Stock item name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -6766,7 +9854,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify Voucher Type Name.",
+        "Description": "To specify the Stock item name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -6793,7 +9881,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify Voucher Type Name.",
+        "Description": "To specify the Stock item name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -6820,7 +9908,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify Voucher Type Name.",
+        "Description": "To specify the Stock item name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -6859,7 +9947,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify Voucher Type Name.",
+        "Description": "To specify the Stock item name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -6886,7 +9974,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify Voucher Type Name.",
+        "Description": "To specify the Stock item name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -6913,7 +10001,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify Voucher Type Name.",
+        "Description": "To specify the Stock item name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -6942,7 +10030,7 @@
     "Name": "VchTotalQty"
   },
   "VchTypeAttendance": {
-    "Description": "This function returns the name of the voucher type \u0027Attendance\u0027. Return type is string.",
+    "Description": "This function returns the name of the voucher type 'Attendance'. Return type is string.",
     "Parameters": [
       {
         "Description": "To specify the Voucher type name.",
@@ -7022,7 +10110,7 @@
     "Name": "VchTypeDebitNote"
   },
   "VchTypeDelNote": {
-    "Description": "This function returns the name of the voucher type \u0027Delivery note\u0027.",
+    "Description": "This function returns the name of the voucher type 'Delivery note'.",
     "Parameters": [
       {
         "Description": "To specify the Voucher type name.",
@@ -7102,7 +10190,7 @@
     "Name": "VchTypeJobMaterialReceive"
   },
   "VchTypeJobOrderIn": {
-    "Description": "This function returns the name of the voucher type \u0027Job Order In\u0027.",
+    "Description": "This function returns the name of the voucher type 'Job Order In'.",
     "Parameters": [
       {
         "Description": "To specify the Voucher type name.",
@@ -7122,7 +10210,7 @@
     "Name": "VchTypeJobOrderIn"
   },
   "VchTypeJobOrderOut": {
-    "Description": "This function returns the name of the voucher type \u0027Job Order Out\u0027.",
+    "Description": "This function returns the name of the voucher type 'Job Order Out'.",
     "Parameters": [
       {
         "Description": "To specify the Voucher type name.",
@@ -7182,7 +10270,7 @@
     "Name": "VchTypeMemo"
   },
   "VchTypeMfgJrnl": {
-    "Description": "This function returns the name of the voucher type \u0027Mfg.Jouranl\u0027.",
+    "Description": "This function returns the name of the voucher type 'Mfg.Jouranl'.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -7194,7 +10282,7 @@
     "Name": "VchTypeMfgJrnl"
   },
   "VchTypeOfFamily": {
-    "Description": "This function changes the voucher type as mentioned in it\u0027s first parameter chgvchtype.",
+    "Description": "This function changes the voucher type as mentioned in it's first parameter chgvchtype.",
     "Parameters": [
       {
         "Description": "The change voucher type.",
@@ -7204,7 +10292,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "The change voucher type.",
+        "Description": "To specify the current voucher type.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "No",
@@ -7219,6 +10307,27 @@
       "Return Type": "String"
     },
     "Name": "VchTypeOfFamily"
+  },
+  "VchTypeOpeningBalance": {
+    "Description": "This function returns the name of the voucher type - Opening Balance",
+    "Parameters": [
+      {
+        "Description": "To specify the Voucher type name.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "0",
+      "Category": "Business",
+      "Execution Mode": "Client",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "VchTypeOpeningBalance"
   },
   "VchTypePayment": {
     "Description": "This function returns the name of the voucher type Payment.",
@@ -7261,7 +10370,7 @@
     "Name": "VchTypePayroll"
   },
   "VchTypePhysStock": {
-    "Description": "This function returns the name of the voucher type \u0027Physical Stock Transfer\u0027.",
+    "Description": "This function returns the name of the voucher type 'Physical Stock Transfer'.",
     "Parameters": [
       {
         "Description": "To specify the Voucher type name.",
@@ -7301,7 +10410,7 @@
     "Name": "VchTypePurchase"
   },
   "VchTypePurcOrder": {
-    "Description": "This function returns the name of the voucher type \u0027Purchase Order\u0027.",
+    "Description": "This function returns the name of the voucher type 'Purchase Order'.",
     "Parameters": [
       {
         "Description": "To specify the Voucher type name.",
@@ -7321,7 +10430,7 @@
     "Name": "VchTypePurcOrder"
   },
   "VchTypePurcQuot": {
-    "Description": "This function returns the name of the voucher type \u0027Purchase Quotation\u0027.",
+    "Description": "This function returns the name of the voucher type 'Purchase Quotation'.",
     "Parameters": [
       {
         "Description": "To specify the Voucher type name.",
@@ -7341,7 +10450,7 @@
     "Name": "VchTypePurcQuot"
   },
   "VchTypeRcptNote": {
-    "Description": "This function returns the name of the voucher type \u0027Receipt note\u0027.",
+    "Description": "This function returns the name of the voucher type 'Receipt note'.",
     "Parameters": [
       {
         "Description": "To specify the Voucher type name.",
@@ -7381,7 +10490,7 @@
     "Name": "VchTypeReceipt"
   },
   "VchTypeRejIn": {
-    "Description": "This function returns the name of the voucher type \u0027Rejection In\u0027.",
+    "Description": "This function returns the name of the voucher type 'Rejection In'.",
     "Parameters": [
       {
         "Description": "To specify the Voucher type name.",
@@ -7401,7 +10510,7 @@
     "Name": "VchTypeRejIn"
   },
   "VchTypeRejOut": {
-    "Description": "This function returns the name of the voucher type \u0027Rejection Out\u0027.",
+    "Description": "This function returns the name of the voucher type 'Rejection Out'.",
     "Parameters": [
       {
         "Description": "To specify the Voucher type name.",
@@ -7421,7 +10530,7 @@
     "Name": "VchTypeRejOut"
   },
   "VchTypeRevJrnl": {
-    "Description": "This function returns the name of the voucher type \u0027Reversal Journal\u0027.",
+    "Description": "This function returns the name of the voucher type 'Reversal Journal'.",
     "Parameters": [
       {
         "Description": "To specify the Voucher type name.",
@@ -7461,7 +10570,7 @@
     "Name": "VchTypeSales"
   },
   "VchTypeSalesOrder": {
-    "Description": "This function returns the name of the voucher type \u0027Sales order\u0027.",
+    "Description": "This function returns the name of the voucher type 'Sales order'.",
     "Parameters": [
       {
         "Description": "To specify the Voucher type name.",
@@ -7481,7 +10590,7 @@
     "Name": "VchTypeSalesOrder"
   },
   "VchTypeSalesQuot": {
-    "Description": "This function returns the name of the voucher type \u0027Sales Quote\u0027.",
+    "Description": "This function returns the name of the voucher type 'Sales Quote'.",
     "Parameters": [
       {
         "Description": "To specify the Voucher type name.",
@@ -7500,8 +10609,71 @@
     },
     "Name": "VchTypeSalesQuot"
   },
+  "VchTypeStatOnlyAdjustment": {
+    "Description": "This function returns the name of the voucher type - StatOnlyAdjustment.",
+    "Parameters": [
+      {
+        "Description": "To specify the Voucher type name.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "0",
+      "Category": "Business",
+      "Execution Mode": "Client",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "VchTypeStatOnlyAdjustment"
+  },
+  "VchTypeStatOnlyInwards": {
+    "Description": "This function returns the name of the voucher type - StatOnlyInwards.",
+    "Parameters": [
+      {
+        "Description": "To specify the Voucher type name.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "0",
+      "Category": "Business",
+      "Execution Mode": "Client",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "VchTypeStatOnlyInwards"
+  },
+  "VchTypeStatOnlyOutwards": {
+    "Description": "This function returns the name of the voucher type - StatOnlyOutwards.",
+    "Parameters": [
+      {
+        "Description": "To specify the Voucher type name.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "0",
+      "Category": "Business",
+      "Execution Mode": "Client",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "VchTypeStatOnlyOutwards"
+  },
   "VchTypeStockJrnl": {
-    "Description": "This function returns the name of the voucher type \u0027Stock Journal\u0027.",
+    "Description": "This function returns the name of the voucher type 'Stock Journal'.",
     "Parameters": [
       {
         "Description": "To specify the Voucher type name.",
@@ -7538,7 +10710,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Date for which the voucher number is required",
+        "Description": "Voucher key",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "No",
@@ -7565,7 +10737,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Voucher type master name",
+        "Description": "Voucher Series master name",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -7579,7 +10751,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Numbering Style",
+        "Description": "Date for which the voucher number is required",
         "Parameter Type": "Value",
         "Datatype": "Number",
         "Is Mandatory": "Yes",
@@ -7593,7 +10765,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Voucher key",
+        "Description": "Hole id",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "No",

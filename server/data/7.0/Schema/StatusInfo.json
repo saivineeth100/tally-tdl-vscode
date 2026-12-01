@@ -1,0 +1,39 @@
+{
+  "Properties": {
+    "ExtMessage": {
+      "Name": "ExtMessage",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "ExtStatusCode": {
+      "Name": "ExtStatusCode",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Message": {
+      "Name": "Message",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "StatusCode": {
+      "Name": "StatusCode",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {},
+  "Name": "StatusInfo"
+}

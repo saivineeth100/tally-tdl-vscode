@@ -16,7 +16,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Attribute name",
+        "Description": "NodeName:Pos:Path to NodeName from root.",
         "Parameter Type": "Value",
         "Is Mandatory": "Yes",
         "Variable Argument": "No"
@@ -42,7 +42,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Collection name",
+        "Description": "Node name that has to be counted.",
         "Parameter Type": "Value",
         "Is Mandatory": "Yes",
         "Variable Argument": "No"

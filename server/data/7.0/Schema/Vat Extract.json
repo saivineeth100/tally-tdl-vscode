@@ -24,8 +24,8 @@
         "Datatype": "String"
       }
     },
-    "Vat Amount": {
-      "Name": "Vat Amount",
+    "VAT Amount": {
+      "Name": "VAT Amount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -34,9 +34,8 @@
     }
   },
   "Meta": {
-    "SDF Id": "FALSE",
-    "Is Primary": "No"
+    "SDF Id": "FALSE"
   },
   "ComplexProperties": {},
-  "Name": "Vat Extract"
+  "Name": "VAT Extract"
 }

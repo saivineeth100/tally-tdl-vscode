@@ -14,7 +14,7 @@ describe('Definition Validation (Mocked)', () => {
 
     beforeEach(() => {
         harness = new ServerTestHarness();
-        mockScopeManager = harness.runtime.services.documentStateStore.tdlScopeManager;
+        mockScopeManager = harness.runtime.services.documentStateStore.getScopeManager('file:///test.tdl');
         
         // Add existing definitions directly to the scope manager
         mockScopeManager.globalScope.definitions = new Map([
@@ -90,9 +90,9 @@ describe('Definition Validation (Mocked)', () => {
         typeMap.set('otherreport', [{ kind: ScopeKind.Definition, definition: { name: 'OtherReport', definitionType: 'Report', kind: SymbolKind.Report, uri: 'file:///unlinked.tdl' } }] as any);
 
         const diagnostics = await validateSourceFile(sourceFile, doc, undefined, mockScopeManager, undefined, harness.runtime.services.includeGraphManager);
-        const warning = diagnostics.find(d => d.message.includes('not included in the project'));
-        expect(warning).toBeDefined();
-        expect(warning?.severity).toBe(DiagnosticSeverity.Warning);
+        const error = diagnostics.find(d => d.code === DiagnosticRules.MissingDefinition.code && d.message.includes('OtherReport'));
+        expect(error).toBeDefined();
+        expect(error?.severity).toBe(DiagnosticSeverity.Warning);
     });
 
     it('should emit warning for InUse directive with missing definition', async () => {

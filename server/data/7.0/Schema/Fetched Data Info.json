@@ -2,11 +2,14 @@
   "Properties": {
     "Fetch Date Info": {
       "Name": "Fetch Date Info",
-      "IsComplex": false,
-      "Meta": {}
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Fetched Date Info",
+        "Is Repeated": "Yes"
+      }
     },
-    "Purposetype": {
-      "Name": "Purposetype",
+    "PurposeType": {
+      "Name": "PurposeType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -14,9 +17,9 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
+  "Meta": {},
+  "ComplexProperties": {
+    "Fetch Date Info": "Fetched Date Info"
   },
-  "ComplexProperties": {},
   "Name": "Fetched Data Info"
 }

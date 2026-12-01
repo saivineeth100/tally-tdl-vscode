@@ -1,23 +1,23 @@
 {
   "Properties": {
-    "Field Name": {
-      "Name": "Field Name",
+    "FieldName": {
+      "Name": "FieldName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Field Type": {
-      "Name": "Field Type",
+    "FieldType": {
+      "Name": "FieldType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Field Width": {
-      "Name": "Field Width",
+    "FieldWidth": {
+      "Name": "FieldWidth",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -25,9 +25,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Fieldvalidationdetails"
+  "Name": "FieldValidationDetails"
 }

@@ -1,47 +1,47 @@
 {
   "Properties": {
-    "Contentquadate": {
-      "Name": "Contentquadate",
+    "ContentQuaDate": {
+      "Name": "ContentQuaDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Contentqualong": {
-      "Name": "Contentqualong",
+    "ContentQuaLong": {
+      "Name": "ContentQuaLong",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Contentquanum": {
-      "Name": "Contentquanum",
+    "ContentQuaNum": {
+      "Name": "ContentQuaNum",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Contentquastring": {
-      "Name": "Contentquastring",
+    "ContentQuaString": {
+      "Name": "ContentQuaString",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Contentquasysid": {
-      "Name": "Contentquasysid",
+    "ContentQuaSysId": {
+      "Name": "ContentQuaSysId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Contentquatype": {
-      "Name": "Contentquatype",
+    "ContentQuaType": {
+      "Name": "ContentQuaType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -49,9 +49,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
   "Name": "Content Qualifier"
 }

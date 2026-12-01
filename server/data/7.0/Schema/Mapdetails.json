@@ -1,31 +1,34 @@
 {
   "Properties": {
-    "Applicableledger": {
-      "Name": "Applicableledger",
+    "ApplicableLedger": {
+      "Name": "ApplicableLedger",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Ledger"
       }
     },
-    "Applicablestkitem": {
-      "Name": "Applicablestkitem",
+    "ApplicableStkItem": {
+      "Name": "ApplicableStkItem",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Stock Item"
       }
     },
-    "Applicablevchtype": {
-      "Name": "Applicablevchtype",
+    "ApplicableVchType": {
+      "Name": "ApplicableVchType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Voucher Type"
       }
     },
-    "Comparestring": {
-      "Name": "Comparestring",
+    "CompareString": {
+      "Name": "CompareString",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -40,48 +43,53 @@
         "Datatype": "String (Sysname)"
       }
     },
-    "Mappedgodown": {
-      "Name": "Mappedgodown",
+    "MappedGodown": {
+      "Name": "MappedGodown",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Godown"
       }
     },
-    "Mappedgstregn": {
-      "Name": "Mappedgstregn",
+    "MappedGSTRegn": {
+      "Name": "MappedGSTRegn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "TaxUnit"
       }
     },
-    "Mappedledger": {
-      "Name": "Mappedledger",
+    "MappedLedger": {
+      "Name": "MappedLedger",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Ledger"
       }
     },
-    "Mappedstockitem": {
-      "Name": "Mappedstockitem",
+    "MappedStockItem": {
+      "Name": "MappedStockItem",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Stock Item"
       }
     },
-    "Mappedunit": {
-      "Name": "Mappedunit",
+    "MappedUnit": {
+      "Name": "MappedUnit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Unit"
       }
     },
-    "Usedefaultledgerfromitem": {
-      "Name": "Usedefaultledgerfromitem",
+    "UseDefaultLedgerFromItem": {
+      "Name": "UseDefaultLedgerFromItem",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -89,9 +97,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Mapdetails"
+  "Name": "MapDetails"
 }

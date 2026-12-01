@@ -1,0 +1,57 @@
+{
+  "Properties": {
+    "BusinessName": {
+      "Name": "BusinessName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "CountryISDCode": {
+      "Name": "CountryISDCode",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Name": {
+      "Name": "Name",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "PhoneNumber": {
+      "Name": "PhoneNumber",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Purpose": {
+      "Name": "Purpose",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "Yes",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "Templates": {
+      "Name": "Templates",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "PhoneNumTemplate",
+        "Is Repeated": "Yes"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {
+    "Templates": "PhoneNumTemplate"
+  },
+  "Name": "PhoneNumber"
+}

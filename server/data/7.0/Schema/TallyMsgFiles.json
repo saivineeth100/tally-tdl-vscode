@@ -1,0 +1,25 @@
+{
+  "Properties": {
+    "Message File Name": {
+      "Name": "Message File Name",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Message File Type": {
+      "Name": "Message File Type",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    }
+  },
+  "Meta": {
+    "Is Primary": "Yes"
+  },
+  "ComplexProperties": {},
+  "Name": "TallyMsgFiles"
+}

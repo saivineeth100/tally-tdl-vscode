@@ -17,9 +17,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Cmp Cost Centre Allocations"
+  "Name": "CMP Cost Centre Allocations"
 }

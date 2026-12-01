@@ -1,93 +1,98 @@
 {
   "Properties": {
-    "Sumvch Amount": {
-      "Name": "Sumvch Amount",
+    "SumVch Amount": {
+      "Name": "SumVch Amount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sumvch Bill Credit Period": {
-      "Name": "Sumvch Bill Credit Period",
+    "SumVch Bill Credit Period": {
+      "Name": "SumVch Bill Credit Period",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Due Date"
       }
     },
-    "Sumvch Interest Collection": {
-      "Name": "Sumvch Interest Collection",
+    "SumVch Interest Collection": {
+      "Name": "SumVch Interest Collection",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Sumtrans Interest Collection"
+        "Object Name": "SumTrans Interest Collection",
+        "Is Repeated": "Yes"
       }
     },
-    "Sumvch Name": {
-      "Name": "Sumvch Name",
+    "SumVch Name": {
+      "Name": "SumVch Name",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Link Master Reference)"
+        "Datatype": "String (Link Master Reference)",
+        "Object Name": "Bill"
       }
     },
-    "Sumvch Service Tax Ledger": {
-      "Name": "Sumvch Service Tax Ledger",
+    "SumVch Service Tax Ledger": {
+      "Name": "SumVch Service Tax Ledger",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Ledger"
       }
     },
-    "Sumvch Stbillcategories": {
-      "Name": "Sumvch Stbillcategories",
+    "SumVch STBillCategories": {
+      "Name": "SumVch STBillCategories",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Sumtrans Stbillcategory"
+        "Object Name": "SumTrans StBillCategory",
+        "Is Repeated": "Yes"
       }
     },
-    "Sumvch Sumname": {
-      "Name": "Sumvch Sumname",
+    "SumVch SumName": {
+      "Name": "SumVch SumName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Tds Deductee Is Special Rate": {
-      "Name": "Sumvch Tds Deductee Is Special Rate",
+    "SumVch TDS Deductee Is Special Rate": {
+      "Name": "SumVch TDS Deductee Is Special Rate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Sumvch Tds Deductee Section Number": {
-      "Name": "Sumvch Tds Deductee Section Number",
+    "SumVch TDS Deductee Section Number": {
+      "Name": "SumVch TDS Deductee Section Number",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Tds Deductee Special Rate": {
-      "Name": "Sumvch Tds Deductee Special Rate",
+    "SumVch TDS Deductee Special Rate": {
+      "Name": "SumVch TDS Deductee Special Rate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Sumvch Tds Ledger Nc": {
-      "Name": "Sumvch Tds Ledger Nc",
+    "SumVch TDS Ledger NC": {
+      "Name": "SumVch TDS Ledger NC",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Ledger"
       }
     },
-    "Sumvch Year End": {
-      "Name": "Sumvch Year End",
+    "SumVch Year End": {
+      "Name": "SumVch Year End",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -95,12 +100,10 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Sumvch Interest Collection": "Sumtrans Interest Collection",
-    "Sumvch Stbillcategories": "Sumtrans Stbillcategory"
+    "SumVch Interest Collection": "SumTrans Interest Collection",
+    "SumVch STBillCategories": "SumTrans StBillCategory"
   },
-  "Name": "Sumtrans Bill Allocations"
+  "Name": "SumTrans Bill Allocations"
 }

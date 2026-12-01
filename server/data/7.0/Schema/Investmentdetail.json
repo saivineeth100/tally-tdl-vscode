@@ -1,39 +1,39 @@
 {
   "Properties": {
-    "Capitalcommjv": {
-      "Name": "Capitalcommjv",
+    "CapitalCommJV": {
+      "Name": "CapitalCommJV",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Cin": {
-      "Name": "Cin",
+    "CIN": {
+      "Name": "CIN",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Cinofjvdiffrepdate": {
-      "Name": "Cinofjvdiffrepdate",
+    "CINofJVDiffrepdate": {
+      "Name": "CINofJVDiffrepdate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Contiliabothventue": {
-      "Name": "Contiliabothventue",
+    "ContiLiabOthVentue": {
+      "Name": "ContiLiabOthVentue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Contingentliabjv": {
-      "Name": "Contingentliabjv",
+    "ContingentLiabJV": {
+      "Name": "ContingentLiabJV",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -48,8 +48,8 @@
         "Datatype": "String"
       }
     },
-    "Diffaccpolicyfollitems": {
-      "Name": "Diffaccpolicyfollitems",
+    "DiffAccPolicyfollItems": {
+      "Name": "DiffAccPolicyfollItems",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -64,40 +64,40 @@
         "Datatype": "String"
       }
     },
-    "Percofownersjpinterest": {
-      "Name": "Percofownersjpinterest",
+    "PercofOwnersjpInterest": {
+      "Name": "PercofOwnersjpInterest",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Sharecapitalcomjv": {
-      "Name": "Sharecapitalcomjv",
+    "ShareCapitalComJV": {
+      "Name": "ShareCapitalComJV",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sharecontiliabjv": {
-      "Name": "Sharecontiliabjv",
+    "ShareContiLiabJV": {
+      "Name": "ShareContiLiabJV",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sharecontiliabothven": {
-      "Name": "Sharecontiliabothven",
+    "ShareContiLiabOthVen": {
+      "Name": "ShareContiLiabOthVen",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Uniaccpolicynotfollow": {
-      "Name": "Uniaccpolicynotfollow",
+    "UniAccPolicynotfollow": {
+      "Name": "UniAccPolicynotfollow",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -105,9 +105,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Investmentdetail"
+  "Name": "InvestmentDetail"
 }

@@ -1,17 +1,16 @@
 {
   "Properties": {
-    "Excisebookname": {
-      "Name": "Excisebookname",
+    "ExciseBookName": {
+      "Name": "ExciseBookName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Serial Number"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Serialnumberlist"
+  "Name": "SerialNumberList"
 }

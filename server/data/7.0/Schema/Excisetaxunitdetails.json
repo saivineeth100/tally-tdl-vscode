@@ -1,15 +1,16 @@
 {
   "Properties": {
-    "Taxunitname": {
-      "Name": "Taxunitname",
+    "TaxUnitName": {
+      "Name": "TaxUnitName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "TaxUnit"
       }
     },
-    "Taxunitpendingqty": {
-      "Name": "Taxunitpendingqty",
+    "TaxUnitPendingQty": {
+      "Name": "TaxUnitPendingQty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -17,9 +18,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Excisetaxunitdetails"
+  "Name": "ExciseTaxUnitDetails"
 }

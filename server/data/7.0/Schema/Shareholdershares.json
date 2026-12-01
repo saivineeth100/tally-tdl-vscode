@@ -1,23 +1,23 @@
 {
   "Properties": {
-    "Shareclass": {
-      "Name": "Shareclass",
+    "ShareClass": {
+      "Name": "ShareClass",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Shareholdername": {
-      "Name": "Shareholdername",
+    "ShareHolderName": {
+      "Name": "ShareHolderName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sharenumber": {
-      "Name": "Sharenumber",
+    "ShareNumber": {
+      "Name": "ShareNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -25,9 +25,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Shareholdershares"
+  "Name": "ShareHolderShares"
 }

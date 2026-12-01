@@ -1,0 +1,282 @@
+{
+  "Properties": {
+    "BkTaskBackupOldPassword": {
+      "Name": "BkTaskBackupOldPassword",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "BkTaskBackupPassword": {
+      "Name": "BkTaskBackupPassword",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "BkTaskBID": {
+      "Name": "BkTaskBID",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "BkTaskCmpRecId": {
+      "Name": "BkTaskCmpRecId",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "BkTaskCmpRefId": {
+      "Name": "BkTaskCmpRefId",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "BkTaskCmpSourcePath": {
+      "Name": "BkTaskCmpSourcePath",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "BkTaskCompanyName": {
+      "Name": "BkTaskCompanyName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "BkTaskCompanyNum": {
+      "Name": "BkTaskCompanyNum",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "BkTaskCurrExtRunStatus": {
+      "Name": "BkTaskCurrExtRunStatus",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "BkTaskCurrRunStatus": {
+      "Name": "BkTaskCurrRunStatus",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "BkTaskDestinationPath": {
+      "Name": "BkTaskDestinationPath",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "BkTaskEmailAddresses": {
+      "Name": "BkTaskEmailAddresses",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "EmailAddress",
+        "Is Repeated": "Yes"
+      }
+    },
+    "BkTaskExceptionNum": {
+      "Name": "BkTaskExceptionNum",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "BkTaskFreqDetails": {
+      "Name": "BkTaskFreqDetails",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "FreqDetails",
+        "Is Repeated": "Yes"
+      }
+    },
+    "BkTaskFrequency": {
+      "Name": "BkTaskFrequency",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "BkTaskIdentifier": {
+      "Name": "BkTaskIdentifier",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "BkTaskIsBackupFull": {
+      "Name": "BkTaskIsBackupFull",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "BkTaskIsBIDDeleted": {
+      "Name": "BkTaskIsBIDDeleted",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "BkTaskIsCmpEncrypted": {
+      "Name": "BkTaskIsCmpEncrypted",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "BkTaskIsLoginDone": {
+      "Name": "BkTaskIsLoginDone",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "BkTaskIsOnline": {
+      "Name": "BkTaskIsOnline",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "BkTaskIsOptionalPwd": {
+      "Name": "BkTaskIsOptionalPwd",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "BkTaskIsPauseSch": {
+      "Name": "BkTaskIsPauseSch",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "BkTaskIsResetPwd": {
+      "Name": "BkTaskIsResetPwd",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "BkTaskIsSameSch": {
+      "Name": "BkTaskIsSameSch",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "BkTaskIsTps": {
+      "Name": "BkTaskIsTps",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "BkTaskIsTVCmpLoaded": {
+      "Name": "BkTaskIsTVCmpLoaded",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "BkTaskLastFailureReason": {
+      "Name": "BkTaskLastFailureReason",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "BkTaskLastRunStatus": {
+      "Name": "BkTaskLastRunStatus",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "BkTaskNumVerToKeep": {
+      "Name": "BkTaskNumVerToKeep",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "BkTaskRunNow": {
+      "Name": "BkTaskRunNow",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "BkTaskTpsEndPoint": {
+      "Name": "BkTaskTpsEndPoint",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "BkTaskTpsMachineName": {
+      "Name": "BkTaskTpsMachineName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "BkTaskTPSUserName": {
+      "Name": "BkTaskTPSUserName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {
+    "BkTaskEmailAddresses": "EmailAddress",
+    "BkTaskFreqDetails": "FreqDetails"
+  },
+  "Name": "BackupTaskObj"
+}

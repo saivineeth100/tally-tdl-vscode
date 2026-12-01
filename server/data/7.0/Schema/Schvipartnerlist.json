@@ -1,15 +1,15 @@
 {
   "Properties": {
-    "Partnername": {
-      "Name": "Partnername",
+    "PartnerName": {
+      "Name": "PartnerName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Profitshare": {
-      "Name": "Profitshare",
+    "ProfitShare": {
+      "Name": "ProfitShare",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -17,9 +17,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Schvipartnerlist"
+  "Name": "SchVIPartnerList"
 }

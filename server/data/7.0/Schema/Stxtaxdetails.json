@@ -1,26 +1,26 @@
 {
   "Properties": {
-    "Stxcategoryname": {
-      "Name": "Stxcategoryname",
+    "STXCategoryName": {
+      "Name": "STXCategoryName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "ST Category"
       }
     },
-    "Stxtaxperiod": {
-      "Name": "Stxtaxperiod",
+    "STXTaxPeriod": {
+      "Name": "STXTaxPeriod",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Stxtaxperiod"
+        "Object Name": "STXTaxPeriod",
+        "Is Repeated": "Yes"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Stxtaxperiod": "Stxtaxperiod"
+    "STXTaxPeriod": "STXTaxPeriod"
   },
-  "Name": "Stxtaxdetails"
+  "Name": "STXTaxdetails"
 }

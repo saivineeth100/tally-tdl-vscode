@@ -17,7 +17,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "It specifies the name of the DLL Function.",
+        "Description": "This is the parameters for the DLL Function (colon separated).",
         "Parameter Type": "ExpressionEx",
         "Is Mandatory": "No",
         "Variable Argument": "No"
@@ -31,5 +31,59 @@
       "Return Type": "String"
     },
     "Name": "CallDllFunction"
+  },
+  "ComputeCRC": {
+    "Description": "This fucntion computes and provides CRC for given set of values.",
+    "Parameters": [
+      {
+        "Description": "Expression that provide Seed for CRC",
+        "Parameter Type": "Value",
+        "Datatype": "Number",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Specify the list values separated by colon. Ensure the value-expressions return data of appropriate data type",
+        "Parameter Type": "ExpressionEx",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "2",
+      "Total Mandatory Parameters": "2",
+      "Category": "DLL",
+      "Execution Mode": "Client",
+      "Return Type": "Number",
+      "Is Internal": "Yes"
+    },
+    "Name": "ComputeCRC"
+  },
+  "ComputeCRCwithUCase": {
+    "Description": "This fucntion computes and provides CRC for given set of values. All string are considered in Upper Case and also leading and trailing spaces are removed to provide CRC",
+    "Parameters": [
+      {
+        "Description": "Expression that provide Seed for CRC",
+        "Parameter Type": "Value",
+        "Datatype": "Number",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Specify the list values separated by colon. Ensure the value-expressions return data of appropriate data type",
+        "Parameter Type": "ExpressionEx",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "2",
+      "Total Mandatory Parameters": "2",
+      "Category": "DLL",
+      "Execution Mode": "Client",
+      "Return Type": "Number",
+      "Is Internal": "Yes"
+    },
+    "Name": "ComputeCRCwithUCase"
   }
 }

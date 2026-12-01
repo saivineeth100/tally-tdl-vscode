@@ -1,123 +1,127 @@
 {
   "Properties": {
-    "Allowrecvlist": {
-      "Name": "Allowrecvlist",
+    "AllowRecvList": {
+      "Name": "AllowRecvList",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Syncallowdisallow"
+        "Object Name": "SyncAllowDisallow",
+        "Is Repeated": "Yes"
       }
     },
-    "Allowsendlist": {
-      "Name": "Allowsendlist",
+    "AllowSendList": {
+      "Name": "AllowSendList",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Syncallowdisallow"
+        "Object Name": "SyncAllowDisallow",
+        "Is Repeated": "Yes"
       }
     },
-    "Disallowrecvlist": {
-      "Name": "Disallowrecvlist",
+    "DisallowRecvList": {
+      "Name": "DisallowRecvList",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Syncallowdisallow"
+        "Object Name": "SyncAllowDisallow",
+        "Is Repeated": "Yes"
       }
     },
-    "Disallowsendlist": {
-      "Name": "Disallowsendlist",
+    "DisallowSendList": {
+      "Name": "DisallowSendList",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Syncallowdisallow"
+        "Object Name": "SyncAllowDisallow",
+        "Is Repeated": "Yes"
       }
     },
-    "Originaldepth": {
-      "Name": "Originaldepth",
+    "OriginalDepth": {
+      "Name": "OriginalDepth",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Originalname": {
-      "Name": "Originalname",
+    "OriginalName": {
+      "Name": "OriginalName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Originalsortposition": {
-      "Name": "Originalsortposition",
+    "OriginalSortPosition": {
+      "Name": "OriginalSortPosition",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Recvdata": {
-      "Name": "Recvdata",
+    "RecvData": {
+      "Name": "RecvData",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Remignorevchnumbering": {
-      "Name": "Remignorevchnumbering",
+    "RemIgnoreVchNumbering": {
+      "Name": "RemIgnoreVchNumbering",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Remoteenabledonewaysync": {
-      "Name": "Remoteenabledonewaysync",
+    "RemoteEnabledOneWaySync": {
+      "Name": "RemoteEnabledOneWaySync",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Remoteignoremodvtmasters": {
-      "Name": "Remoteignoremodvtmasters",
+    "RemoteIgnoreModVTMasters": {
+      "Name": "RemoteIgnoreModVTMasters",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Remoteoverridevchbankmanualstatus": {
-      "Name": "Remoteoverridevchbankmanualstatus",
+    "RemoteOverrideVchBankManualStatus": {
+      "Name": "RemoteOverrideVchBankManualStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Remoteupdmoditemopbal": {
-      "Name": "Remoteupdmoditemopbal",
+    "RemoteUpdModItemOpBal": {
+      "Name": "RemoteUpdModItemOpBal",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Remoteupdmodledopbal": {
-      "Name": "Remoteupdmodledopbal",
+    "RemoteUpdModLedOpBal": {
+      "Name": "RemoteUpdModLedOpBal",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Senddata": {
-      "Name": "Senddata",
+    "SendData": {
+      "Name": "SendData",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Serverisremotealter": {
-      "Name": "Serverisremotealter",
+    "ServerIsRemoteAlter": {
+      "Name": "ServerIsRemoteAlter",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -125,14 +129,12 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Allowrecvlist": "Syncallowdisallow",
-    "Allowsendlist": "Syncallowdisallow",
-    "Disallowrecvlist": "Syncallowdisallow",
-    "Disallowsendlist": "Syncallowdisallow"
+    "AllowRecvList": "SyncAllowDisallow",
+    "AllowSendList": "SyncAllowDisallow",
+    "DisallowRecvList": "SyncAllowDisallow",
+    "DisallowSendList": "SyncAllowDisallow"
   },
-  "Name": "Prevsettings"
+  "Name": "PrevSettings"
 }

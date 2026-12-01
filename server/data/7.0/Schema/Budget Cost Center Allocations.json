@@ -53,7 +53,8 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Cost Centre"
       }
     },
     "Outward Value": {
@@ -65,9 +66,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
   "Name": "Budget Cost Center Allocations"
 }

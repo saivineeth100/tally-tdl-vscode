@@ -28,15 +28,14 @@
       "Name": "Payhead Allocations",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Payhead Allocations"
+        "Object Name": "PayHead Allocations",
+        "Is Repeated": "Yes"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Payhead Allocations": "Payhead Allocations"
+    "Payhead Allocations": "PayHead Allocations"
   },
   "Name": "Employee Entry"
 }

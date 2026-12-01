@@ -1,0 +1,124 @@
+{
+  "Properties": {
+    "BackupPassword": {
+      "Name": "BackupPassword",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "BkpIsOnline": {
+      "Name": "BkpIsOnline",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "BkpNumVerToKeep": {
+      "Name": "BkpNumVerToKeep",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "CompanyInfo": {
+      "Name": "CompanyInfo",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "CmpBackupInfo",
+        "Is Repeated": "Yes"
+      }
+    },
+    "CompanyInfoAllItems": {
+      "Name": "CompanyInfoAllItems",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "CmpBackupInfo",
+        "Is Repeated": "Yes"
+      }
+    },
+    "DestinationPath": {
+      "Name": "DestinationPath",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "EmailAddresses": {
+      "Name": "EmailAddresses",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "EmailAddress",
+        "Is Repeated": "Yes"
+      }
+    },
+    "FreqDetails": {
+      "Name": "FreqDetails",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "FreqDetails",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Frequency": {
+      "Name": "Frequency",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "IsAllItemsSelected": {
+      "Name": "IsAllItemsSelected",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "IsBackupFull": {
+      "Name": "IsBackupFull",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "IsBackUpNow": {
+      "Name": "IsBackUpNow",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "IsForeground": {
+      "Name": "IsForeground",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "IsSchedule": {
+      "Name": "IsSchedule",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {
+    "CompanyInfo": "CmpBackupInfo",
+    "CompanyInfoAllItems": "CmpBackupInfo",
+    "EmailAddresses": "EmailAddress",
+    "FreqDetails": "FreqDetails"
+  },
+  "Name": "MultiBackup"
+}

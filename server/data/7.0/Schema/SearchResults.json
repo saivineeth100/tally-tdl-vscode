@@ -1,0 +1,193 @@
+{
+  "Properties": {
+    "AttendanceType": {
+      "Name": "AttendanceType",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "CompanyName": {
+      "Name": "CompanyName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "EmployeeName": {
+      "Name": "EmployeeName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "IsOptional": {
+      "Name": "IsOptional",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "IsPostDated": {
+      "Name": "IsPostDated",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "IsVchCancelled": {
+      "Name": "IsVchCancelled",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "LedgerName": {
+      "Name": "LedgerName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "MasterId": {
+      "Name": "MasterId",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "MasterName": {
+      "Name": "MasterName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "PartyName": {
+      "Name": "PartyName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Rank": {
+      "Name": "Rank",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "SearchInwardItemName": {
+      "Name": "SearchInwardItemName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "SearchIsAttendanceVch": {
+      "Name": "SearchIsAttendanceVch",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "SearchIsInventoryVch": {
+      "Name": "SearchIsInventoryVch",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "SearchIsMaterialInVch": {
+      "Name": "SearchIsMaterialInVch",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "SearchIsPosVoucher": {
+      "Name": "SearchIsPosVoucher",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "SearchIsVoucher": {
+      "Name": "SearchIsVoucher",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "SearchMasterUIName": {
+      "Name": "SearchMasterUIName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "SearchMatchDetails": {
+      "Name": "SearchMatchDetails",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "SearchMatchDetails",
+        "Is Repeated": "Yes"
+      }
+    },
+    "SearchPosPartyName": {
+      "Name": "SearchPosPartyName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "StockItemName": {
+      "Name": "StockItemName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "VchTypeIsPayroll": {
+      "Name": "VchTypeIsPayroll",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "VoucherNumber": {
+      "Name": "VoucherNumber",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {
+    "SearchMatchDetails": "SearchMatchDetails"
+  },
+  "Name": "SearchResults"
+}

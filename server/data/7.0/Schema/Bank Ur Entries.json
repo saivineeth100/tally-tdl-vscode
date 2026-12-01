@@ -1,7 +1,7 @@
 {
   "Properties": {
-    "Brs Trans Drcr": {
-      "Name": "Brs Trans Drcr",
+    "BRS Trans DrCr": {
+      "Name": "BRS Trans DrCr",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -24,8 +24,8 @@
         "Datatype": "Date"
       }
     },
-    "Trans Bia Code": {
-      "Name": "Trans Bia Code",
+    "Trans BIA Code": {
+      "Name": "Trans BIA Code",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -64,8 +64,8 @@
         "Datatype": "String"
       }
     },
-    "Trans Utr No": {
-      "Name": "Trans Utr No",
+    "Trans UTR No": {
+      "Name": "Trans UTR No",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -73,9 +73,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Bank Ur Entries"
+  "Name": "Bank UR Entries"
 }

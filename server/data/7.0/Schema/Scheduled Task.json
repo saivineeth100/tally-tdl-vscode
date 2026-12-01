@@ -1,0 +1,313 @@
+{
+  "Properties": {
+    "CurrentStatus": {
+      "Name": "CurrentStatus",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "IsCurrentSystem": {
+      "Name": "IsCurrentSystem",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "SchTaskFrequency": {
+      "Name": "SchTaskFrequency",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "SchTaskIsAbleToOpenCmp": {
+      "Name": "SchTaskIsAbleToOpenCmp",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "SchTaskTpsEndPoint": {
+      "Name": "SchTaskTpsEndPoint",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "SchTaskTpsMachineName": {
+      "Name": "SchTaskTpsMachineName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "TaskCmpRecId": {
+      "Name": "TaskCmpRecId",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "TaskCmpRefId": {
+      "Name": "TaskCmpRefId",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "TaskCompanyName": {
+      "Name": "TaskCompanyName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "TaskCompanyNum": {
+      "Name": "TaskCompanyNum",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "TaskCreationTime": {
+      "Name": "TaskCreationTime",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "DateTime"
+      }
+    },
+    "TaskDestination": {
+      "Name": "TaskDestination",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "TaskDummyEncrStr": {
+      "Name": "TaskDummyEncrStr",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "TaskExceptionNum": {
+      "Name": "TaskExceptionNum",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "TaskExceptionStr": {
+      "Name": "TaskExceptionStr",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "TaskFreqDetails": {
+      "Name": "TaskFreqDetails",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "FreqDetails",
+        "Is Repeated": "Yes"
+      }
+    },
+    "TaskIdentifier": {
+      "Name": "TaskIdentifier",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "TaskIsActive": {
+      "Name": "TaskIsActive",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "TaskIsBackupFull": {
+      "Name": "TaskIsBackupFull",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "TaskIsCmpEncrypted": {
+      "Name": "TaskIsCmpEncrypted",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "TaskIsItOnAssociatedScheduler": {
+      "Name": "TaskIsItOnAssociatedScheduler",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "TaskIsNextRunPresent": {
+      "Name": "TaskIsNextRunPresent",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "TaskIsOnline": {
+      "Name": "TaskIsOnline",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "TaskIsPaused": {
+      "Name": "TaskIsPaused",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "TaskIsSameSch": {
+      "Name": "TaskIsSameSch",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "TaskIsTps": {
+      "Name": "TaskIsTps",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "TaskIsTVCmpLoaded": {
+      "Name": "TaskIsTVCmpLoaded",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "TaskLastRunDate": {
+      "Name": "TaskLastRunDate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Date"
+      }
+    },
+    "TaskLastRunDatetime": {
+      "Name": "TaskLastRunDatetime",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "DateTime"
+      }
+    },
+    "TaskLastRunDescription": {
+      "Name": "TaskLastRunDescription",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "TaskLastRunFailedReason": {
+      "Name": "TaskLastRunFailedReason",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "TaskLastRunStatus": {
+      "Name": "TaskLastRunStatus",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "TaskNextRunDatetime": {
+      "Name": "TaskNextRunDatetime",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "DateTime"
+      }
+    },
+    "TaskNumVerToKeep": {
+      "Name": "TaskNumVerToKeep",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "TaskSchId": {
+      "Name": "TaskSchId",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "TaskSourcePath": {
+      "Name": "TaskSourcePath",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "TaskTPSUserName": {
+      "Name": "TaskTPSUserName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "TaskType": {
+      "Name": "TaskType",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {
+    "TaskFreqDetails": "FreqDetails"
+  },
+  "Name": "Scheduled Task"
+}

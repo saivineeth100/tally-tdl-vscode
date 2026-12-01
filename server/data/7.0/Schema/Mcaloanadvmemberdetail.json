@@ -1,63 +1,63 @@
 {
   "Properties": {
-    "Loanadvdetailid": {
-      "Name": "Loanadvdetailid",
+    "LoanAdvDetailId": {
+      "Name": "LoanAdvDetailId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Loanadvdetailnote": {
-      "Name": "Loanadvdetailnote",
+    "LoanAdvDetailNote": {
+      "Name": "LoanAdvDetailNote",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Loanadvltdoubtful Value": {
-      "Name": "Loanadvltdoubtful Value",
+    "LoanAdvLTDoubtful Value": {
+      "Name": "LoanAdvLTDoubtful Value",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Loanadvltsecured Value": {
-      "Name": "Loanadvltsecured Value",
+    "LoanAdvLTSecured Value": {
+      "Name": "LoanAdvLTSecured Value",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Loanadvltunsecured Value": {
-      "Name": "Loanadvltunsecured Value",
+    "LoanAdvLTUnSecured Value": {
+      "Name": "LoanAdvLTUnSecured Value",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Loanadvstdoubtful Value": {
-      "Name": "Loanadvstdoubtful Value",
+    "LoanAdvSTDoubtful Value": {
+      "Name": "LoanAdvSTDoubtful Value",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Loanadvstsecured Value": {
-      "Name": "Loanadvstsecured Value",
+    "LoanAdvSTSecured Value": {
+      "Name": "LoanAdvSTSecured Value",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Loanadvstunsecured Value": {
-      "Name": "Loanadvstunsecured Value",
+    "LoanAdvSTUnSecured Value": {
+      "Name": "LoanAdvSTUnSecured Value",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -65,9 +65,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Mcaloanadvmemberdetail"
+  "Name": "MCALoanAdvMemberDetail"
 }

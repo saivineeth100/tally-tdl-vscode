@@ -1,66 +1,67 @@
 {
   "Properties": {
-    "Adjdiffinfirstledger": {
-      "Name": "Adjdiffinfirstledger",
+    "AdjDiffInFirstLedger": {
+      "Name": "AdjDiffInFirstLedger",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Adjdiffinfirstledgeritem": {
-      "Name": "Adjdiffinfirstledgeritem",
+    "AdjDiffInFirstLedgerItem": {
+      "Name": "AdjDiffInFirstLedgerItem",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Bankallocfor": {
-      "Name": "Bankallocfor",
+    "BankAllocFor": {
+      "Name": "BankAllocFor",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Class For Vat": {
-      "Name": "Class For Vat",
+    "Class For VAT": {
+      "Name": "Class For VAT",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Classfordealerexciseshortage": {
-      "Name": "Classfordealerexciseshortage",
+    "ClassForDealerExciseShortage": {
+      "Name": "ClassForDealerExciseShortage",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Classforexcise": {
-      "Name": "Classforexcise",
+    "ClassForExcise": {
+      "Name": "ClassForExcise",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Classname": {
-      "Name": "Classname",
+    "ClassName": {
+      "Name": "ClassName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Defaultaccallocforitem": {
-      "Name": "Defaultaccallocforitem",
+    "DefaultAccAllocForItem": {
+      "Name": "DefaultAccAllocForItem",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Defaultaccallocforitem"
+        "Object Name": "DefaultAccAllocForItem",
+        "Is Repeated": "Yes"
       }
     },
     "Exclude List": {
@@ -68,7 +69,8 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "Yes",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Group"
       }
     },
     "For Job Costing": {
@@ -84,176 +86,184 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "Yes",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Group"
       }
     },
-    "Isdefaultclass": {
-      "Name": "Isdefaultclass",
+    "IsDefaultClass": {
+      "Name": "IsDefaultClass",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Ledgerentrieslist": {
-      "Name": "Ledgerentrieslist",
+    "LedgerEntriesList": {
+      "Name": "LedgerEntriesList",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Voucher Class Ledger List"
+        "Object Name": "Voucher Class Ledger List",
+        "Is Repeated": "Yes"
       }
     },
-    "Ledgerforinventorylist": {
-      "Name": "Ledgerforinventorylist",
+    "LedgerForInventoryList": {
+      "Name": "LedgerForInventoryList",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Voucher Class Ledger List"
+        "Object Name": "Voucher Class Ledger List",
+        "Is Repeated": "Yes"
       }
     },
-    "Pos Card Ledger": {
-      "Name": "Pos Card Ledger",
+    "POS Card Ledger": {
+      "Name": "POS Card Ledger",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Ledger"
       }
     },
-    "Pos Cash Ledger": {
-      "Name": "Pos Cash Ledger",
+    "POS Cash Ledger": {
+      "Name": "POS Cash Ledger",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Ledger"
       }
     },
-    "Pos Cheque Ledger": {
-      "Name": "Pos Cheque Ledger",
+    "POS Cheque Ledger": {
+      "Name": "POS Cheque Ledger",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Ledger"
       }
     },
-    "Pos Gift Ledger": {
-      "Name": "Pos Gift Ledger",
+    "POS Gift Ledger": {
+      "Name": "POS Gift Ledger",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Ledger"
       }
     },
-    "Posenablecardledger": {
-      "Name": "Posenablecardledger",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "Logical"
-      }
-    },
-    "Posenablecashledger": {
-      "Name": "Posenablecashledger",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "Logical"
-      }
-    },
-    "Posenablechequeledger": {
-      "Name": "Posenablechequeledger",
+    "POSEnableCardLedger": {
+      "Name": "POSEnableCardLedger",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Posenablegiftledger": {
-      "Name": "Posenablegiftledger",
+    "POSEnableCashLedger": {
+      "Name": "POSEnableCashLedger",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Posenableonaccountledger": {
-      "Name": "Posenableonaccountledger",
+    "POSEnableChequeLedger": {
+      "Name": "POSEnableChequeLedger",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Posonaccountledger": {
-      "Name": "Posonaccountledger",
+    "POSEnableGiftLedger": {
+      "Name": "POSEnableGiftLedger",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "POSEnableOnAccountLedger": {
+      "Name": "POSEnableOnAccountLedger",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "POSOnAccountLedger": {
+      "Name": "POSOnAccountLedger",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Productcodedetails": {
-      "Name": "Productcodedetails",
+    "ProductCodeDetails": {
+      "Name": "ProductCodeDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Productcodedetails"
+        "Object Name": "ProductCodeDetails",
+        "Is Repeated": "Yes"
       }
     },
-    "Use For Fbt": {
-      "Name": "Use For Fbt",
+    "Use For FBT": {
+      "Name": "Use For FBT",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Usebankallocforcc": {
-      "Name": "Usebankallocforcc",
+    "UseBankAllocforCC": {
+      "Name": "UseBankAllocforCC",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Useforcompound": {
-      "Name": "Useforcompound",
+    "UseForCompound": {
+      "Name": "UseForCompound",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Useforexcisecommercialinvoice": {
-      "Name": "Useforexcisecommercialinvoice",
+    "UseForExciseCommercialInvoice": {
+      "Name": "UseForExciseCommercialInvoice",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Useforgainloss": {
-      "Name": "Useforgainloss",
+    "UseForGainLoss": {
+      "Name": "UseForGainLoss",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Useforgodowntransfer": {
-      "Name": "Useforgodowntransfer",
+    "UseForGodownTransfer": {
+      "Name": "UseForGodownTransfer",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Useforinterest": {
-      "Name": "Useforinterest",
+    "UseForInterest": {
+      "Name": "UseForInterest",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Useforservicetax": {
-      "Name": "Useforservicetax",
+    "UseForServiceTax": {
+      "Name": "UseForServiceTax",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -261,14 +271,12 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Defaultaccallocforitem": "Defaultaccallocforitem",
-    "Ledgerentrieslist": "Voucher Class Ledger List",
-    "Ledgerforinventorylist": "Voucher Class Ledger List",
-    "Productcodedetails": "Productcodedetails"
+    "DefaultAccAllocForItem": "DefaultAccAllocForItem",
+    "LedgerEntriesList": "Voucher Class Ledger List",
+    "LedgerForInventoryList": "Voucher Class Ledger List",
+    "ProductCodeDetails": "ProductCodeDetails"
   },
   "Name": "Voucher Class List"
 }

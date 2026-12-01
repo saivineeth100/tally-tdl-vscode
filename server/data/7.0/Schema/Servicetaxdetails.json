@@ -1,31 +1,31 @@
 {
   "Properties": {
-    "Abatementrate": {
-      "Name": "Abatementrate",
+    "AbatementRate": {
+      "Name": "AbatementRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Abtmtnotifno": {
-      "Name": "Abtmtnotifno",
+    "AbtmtNotifNo": {
+      "Name": "AbtmtNotifNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Abtmtnotifslno": {
-      "Name": "Abtmtnotifslno",
+    "AbtmtNotifSlNo": {
+      "Name": "AbtmtNotifSlNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Applicablefrom": {
-      "Name": "Applicablefrom",
+    "ApplicableFrom": {
+      "Name": "ApplicableFrom",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -40,124 +40,116 @@
         "Datatype": "String"
       }
     },
-    "Categoryname": {
-      "Name": "Categoryname",
+    "CategoryName": {
+      "Name": "CategoryName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Cess Rate": {
-      "Name": "Cess Rate",
+    "CessRate": {
+      "Name": "CessRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Exemptnotifno": {
-      "Name": "Exemptnotifno",
+    "ExemptNotifNo": {
+      "Name": "ExemptNotifNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Exemptnotifslno": {
-      "Name": "Exemptnotifslno",
+    "ExemptNotifSlNo": {
+      "Name": "ExemptNotifSlNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Expense Amount": {
-      "Name": "Expense Amount",
+    "ExpenseAmount": {
+      "Name": "ExpenseAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Isnegativelistservice": {
-      "Name": "Isnegativelistservice",
+    "IsNegativeListService": {
+      "Name": "IsNegativeListService",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isrecipientliab": {
-      "Name": "Isrecipientliab",
+    "IsRecipientLiab": {
+      "Name": "IsRecipientLiab",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isreverseapplicable": {
-      "Name": "Isreverseapplicable",
+    "IsReverseApplicable": {
+      "Name": "IsReverseApplicable",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Krishikalyancess": {
-      "Name": "Krishikalyancess",
+    "KrishiKalyanCess": {
+      "Name": "KrishiKalyanCess",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Natureofservice": {
-      "Name": "Natureofservice",
+    "NatureofService": {
+      "Name": "NatureofService",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Reversechargenotifno": {
-      "Name": "Reversechargenotifno",
+    "ReverseChargeNotifNo": {
+      "Name": "ReverseChargeNotifNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Reversechargenotifslno": {
-      "Name": "Reversechargenotifslno",
+    "ReverseChargeNotifSlNo": {
+      "Name": "ReverseChargeNotifSlNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Reversechargerate": {
-      "Name": "Reversechargerate",
+    "ReverseChargeRate": {
+      "Name": "ReverseChargeRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Secondarycessrate": {
-      "Name": "Secondarycessrate",
+    "SecondaryCessRate": {
+      "Name": "SecondaryCessRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
-      }
-    },
-    "Service Category": {
-      "Name": "Service Category",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
       }
     },
     "Service Tax Rate": {
@@ -168,40 +160,49 @@
         "Datatype": "Number"
       }
     },
-    "Serviceamount": {
-      "Name": "Serviceamount",
+    "ServiceAmount": {
+      "Name": "ServiceAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Servicepartyname": {
-      "Name": "Servicepartyname",
+    "ServiceCategory": {
+      "Name": "ServiceCategory",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Master Reference)",
+        "Object Name": "ST Category"
+      }
+    },
+    "ServicePartyName": {
+      "Name": "ServicePartyName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Stsubclauseno": {
-      "Name": "Stsubclauseno",
+    "STSubClauseNo": {
+      "Name": "STSubClauseNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Swachbharatcess": {
-      "Name": "Swachbharatcess",
+    "SwachBharatCess": {
+      "Name": "SwachBharatCess",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Useforisd": {
-      "Name": "Useforisd",
+    "UseForISD": {
+      "Name": "UseForISD",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -209,9 +210,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Servicetaxdetails"
+  "Name": "ServiceTaxDetails"
 }

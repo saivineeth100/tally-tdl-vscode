@@ -8,8 +8,8 @@
         "Datatype": "Amount"
       }
     },
-    "Dutyhead": {
-      "Name": "Dutyhead",
+    "Duty Head": {
+      "Name": "Duty Head",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -25,9 +25,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Cenvatcreditdetails"
+  "Name": "CenvatCreditDetails"
 }

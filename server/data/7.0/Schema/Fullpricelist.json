@@ -16,19 +16,18 @@
         "Datatype": "String"
       }
     },
-    "Pricelevellist": {
-      "Name": "Pricelevellist",
+    "Price Level List": {
+      "Name": "Price Level List",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Pricelevellist"
+        "Object Name": "PriceLevelList",
+        "Is Repeated": "Yes"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Pricelevellist": "Pricelevellist"
+    "Price Level List": "PriceLevelList"
   },
-  "Name": "Fullpricelist"
+  "Name": "FullPriceList"
 }

@@ -1,0 +1,430 @@
+{
+  "Properties": {
+    "Account No": {
+      "Name": "Account No",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "AlteredBy": {
+      "Name": "AlteredBy",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "AlteredObjects": {
+      "Name": "AlteredObjects",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "Yes",
+        "Datatype": "Aggregate"
+      }
+    },
+    "AlteredOn": {
+      "Name": "AlteredOn",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Date"
+      }
+    },
+    "AlterID": {
+      "Name": "AlterID",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "Audited On": {
+      "Name": "Audited On",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Date"
+      }
+    },
+    "Bank ID": {
+      "Name": "Bank ID",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "BankIFSCode": {
+      "Name": "BankIFSCode",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "BankingConfigBankID": {
+      "Name": "BankingConfigBankID",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "BankLedgerName": {
+      "Name": "BankLedgerName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "ContriObjType": {
+      "Name": "ContriObjType",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "EnteredBy": {
+      "Name": "EnteredBy",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "ExceptionContributorsCount": {
+      "Name": "ExceptionContributorsCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "Exchange Action": {
+      "Name": "Exchange Action",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "Exchange Activity Id": {
+      "Name": "Exchange Activity Id",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "Exchange Definition ID": {
+      "Name": "Exchange Definition ID",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "Exchange Definition Name": {
+      "Name": "Exchange Definition Name",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Exchange Filename": {
+      "Name": "Exchange Filename",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Exchange Status": {
+      "Name": "Exchange Status",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "Exchange Sub Action": {
+      "Name": "Exchange Sub Action",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "ExchangeContriObjs": {
+      "Name": "ExchangeContriObjs",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "ExchangeContriObj",
+        "Is Repeated": "Yes"
+      }
+    },
+    "ExchangeCreatedTimeStamp": {
+      "Name": "ExchangeCreatedTimeStamp",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "DateTime"
+      }
+    },
+    "ExchangeErrorDetails": {
+      "Name": "ExchangeErrorDetails",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "ExchErrInfo",
+        "Is Repeated": "Yes"
+      }
+    },
+    "ExchangeImportSourceObj": {
+      "Name": "ExchangeImportSourceObj",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "ExchangeImportSourceObj",
+        "Is Repeated": "Yes"
+      }
+    },
+    "ExchangePurpose": {
+      "Name": "ExchangePurpose",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "ExchangeTimeStamp": {
+      "Name": "ExchangeTimeStamp",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "DateTime"
+      }
+    },
+    "FailedContributorsCount": {
+      "Name": "FailedContributorsCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "FromDate": {
+      "Name": "FromDate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Date"
+      }
+    },
+    "GSTIN": {
+      "Name": "GSTIN",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "IgnoredContributorsCount": {
+      "Name": "IgnoredContributorsCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "Is Cancelled": {
+      "Name": "Is Cancelled",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "Is Consumed": {
+      "Name": "Is Consumed",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "MaskedMobileNo": {
+      "Name": "MaskedMobileNo",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "MasterId": {
+      "Name": "MasterId",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "MobileNo": {
+      "Name": "MobileNo",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "OperationReferenceID": {
+      "Name": "OperationReferenceID",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "PasswordChangeReason": {
+      "Name": "PasswordChangeReason",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "PasswordPolicy": {
+      "Name": "PasswordPolicy",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "PaymentDetails": {
+      "Name": "PaymentDetails",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "Yes",
+        "Datatype": "Aggregate"
+      }
+    },
+    "Period": {
+      "Name": "Period",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Date"
+      }
+    },
+    "ProcessedContributorsCount": {
+      "Name": "ProcessedContributorsCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "ReceivedObjects": {
+      "Name": "ReceivedObjects",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "Yes",
+        "Datatype": "Aggregate"
+      }
+    },
+    "ReturnType": {
+      "Name": "ReturnType",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "SandboxFlag": {
+      "Name": "SandboxFlag",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "TaxUnitName": {
+      "Name": "TaxUnitName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "TelemetryExchangeSubType": {
+      "Name": "TelemetryExchangeSubType",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "TelemetryIdentifier": {
+      "Name": "TelemetryIdentifier",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "TelemetryPurpose": {
+      "Name": "TelemetryPurpose",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "TnCAccepted": {
+      "Name": "TnCAccepted",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "ToDate": {
+      "Name": "ToDate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Date"
+      }
+    },
+    "User Id": {
+      "Name": "User Id",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "UserName": {
+      "Name": "UserName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    }
+  },
+  "Meta": {
+    "SDF Id": "EX",
+    "Is Primary": "Yes"
+  },
+  "ComplexProperties": {
+    "ExchangeContriObjs": "ExchangeContriObj",
+    "ExchangeErrorDetails": "ExchErrInfo",
+    "ExchangeImportSourceObj": "ExchangeImportSourceObj"
+  },
+  "Name": "Exchange Activity"
+}

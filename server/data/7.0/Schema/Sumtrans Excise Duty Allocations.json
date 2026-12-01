@@ -1,55 +1,56 @@
 {
   "Properties": {
-    "Sumvch Oldtraderdutytypes": {
-      "Name": "Sumvch Oldtraderdutytypes",
+    "SumVch OldTraderDutyTypes": {
+      "Name": "SumVch OldTraderDutyTypes",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Rateofduty": {
-      "Name": "Sumvch Rateofduty",
+    "SumVch RateofDuty": {
+      "Name": "SumVch RateofDuty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Sumvch Rateperunit": {
-      "Name": "Sumvch Rateperunit",
+    "SumVch RatePerUnit": {
+      "Name": "SumVch RatePerUnit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Sumvch Traderdutyamount": {
-      "Name": "Sumvch Traderdutyamount",
+    "SumVch TraderDutyAmount": {
+      "Name": "SumVch TraderDutyAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sumvch Traderdutytypes": {
-      "Name": "Sumvch Traderdutytypes",
+    "SumVch TraderDutyTypes": {
+      "Name": "SumVch TraderDutyTypes",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "ExciseDutyClassification"
       }
     },
-    "Sumvch Tradermfgrdutyamount": {
-      "Name": "Sumvch Tradermfgrdutyamount",
+    "SumVch TraderMfgrDutyAmount": {
+      "Name": "SumVch TraderMfgrDutyAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sumvch Traderrateofduty": {
-      "Name": "Sumvch Traderrateofduty",
+    "SumVch TraderRateOfDuty": {
+      "Name": "SumVch TraderRateOfDuty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -57,9 +58,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Sumtrans Excise Duty Allocations"
+  "Name": "SumTrans Excise Duty Allocations"
 }

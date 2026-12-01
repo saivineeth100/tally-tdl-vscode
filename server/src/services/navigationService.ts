@@ -92,7 +92,7 @@ export class NavigationService {
 
                 // Add modifier contributions if it's a definition
                 const key = scopeManager.normalizeScopeId(`${ref.expectedType}:${ref.name}`);
-                const mods = scopeManager.modifierContributions.get(key);
+                const mods = scopeManager.getModifierContributions(key);
                 if (mods && mods.length > 0) {
                     const modSymbols = mods.map(m => (m.scope as any).definition).filter(d => !!d);
                     resolvedArray = filterDefinitionLocations(

@@ -1,66 +1,68 @@
 {
   "Properties": {
-    "Aggregatedshares": {
-      "Name": "Aggregatedshares",
+    "AggregatedShares": {
+      "Name": "AggregatedShares",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Aggregatedshares"
+        "Object Name": "AggregatedShares",
+        "Is Repeated": "Yes"
       }
     },
-    "Duebydirectors": {
-      "Name": "Duebydirectors",
+    "DueByDirectors": {
+      "Name": "DueByDirectors",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Duebyofficers": {
-      "Name": "Duebyofficers",
+    "DueByOfficers": {
+      "Name": "DueByOfficers",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sharebyothercompany": {
-      "Name": "Sharebyothercompany",
+    "ShareByOtherCompany": {
+      "Name": "ShareByOtherCompany",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Sharebyothercompany"
+        "Object Name": "ShareByOtherCompany",
+        "Is Repeated": "Yes"
       }
     },
-    "Sharecapitalnote": {
-      "Name": "Sharecapitalnote",
+    "ShareCapitalNote": {
+      "Name": "ShareCapitalNote",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Shareholderfunds": {
-      "Name": "Shareholderfunds",
+    "ShareHolderFunds": {
+      "Name": "ShareHolderFunds",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Shareholdersfunds"
+        "Object Name": "ShareHoldersFunds",
+        "Is Repeated": "Yes"
       }
     },
-    "Shareholdershares": {
-      "Name": "Shareholdershares",
+    "ShareHolderShares": {
+      "Name": "ShareHolderShares",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Shareholdershares"
+        "Object Name": "ShareHolderShares",
+        "Is Repeated": "Yes"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Aggregatedshares": "Aggregatedshares",
-    "Sharebyothercompany": "Sharebyothercompany",
-    "Shareholderfunds": "Shareholdersfunds",
-    "Shareholdershares": "Shareholdershares"
+    "AggregatedShares": "AggregatedShares",
+    "ShareByOtherCompany": "ShareByOtherCompany",
+    "ShareHolderFunds": "ShareHoldersFunds",
+    "ShareHolderShares": "ShareHolderShares"
   },
-  "Name": "Schvisharecapitaldetail"
+  "Name": "SchVIShareCapitalDetail"
 }

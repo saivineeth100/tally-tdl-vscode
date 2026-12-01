@@ -1,7 +1,7 @@
 {
   "Properties": {
-    "Harvchsubclass": {
-      "Name": "Harvchsubclass",
+    "HARVCHSubClass": {
+      "Name": "HARVCHSubClass",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -9,9 +9,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Haryanavat"
+  "Name": "HaryanaVAT"
 }

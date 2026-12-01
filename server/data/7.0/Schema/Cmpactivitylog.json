@@ -1,97 +1,95 @@
 {
   "Properties": {
-    "Activity Type": {
-      "Name": "Activity Type",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "String (Sysname)"
-      }
-    },
-    "Activitybasemajorversion": {
-      "Name": "Activitybasemajorversion",
+    "ActivityBaseMajorVersion": {
+      "Name": "ActivityBaseMajorVersion",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Activitydatalogicalversion": {
-      "Name": "Activitydatalogicalversion",
+    "ActivityDataLogicalVersion": {
+      "Name": "ActivityDataLogicalVersion",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Activitydataminorlogicalversion": {
-      "Name": "Activitydataminorlogicalversion",
+    "ActivityDataMinorLogicalVersion": {
+      "Name": "ActivityDataMinorLogicalVersion",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Activitydataversion": {
-      "Name": "Activitydataversion",
+    "ActivityDataVersion": {
+      "Name": "ActivityDataVersion",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Activitydate": {
-      "Name": "Activitydate",
+    "ActivityDate": {
+      "Name": "ActivityDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Activityelflagstatus": {
-      "Name": "Activityelflagstatus",
+    "ActivityELFlagStatus": {
+      "Name": "ActivityELFlagStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Activitymajorversion": {
-      "Name": "Activitymajorversion",
+    "ActivityMajorVersion": {
+      "Name": "ActivityMajorVersion",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Activityminorversion": {
-      "Name": "Activityminorversion",
+    "ActivityMinorVersion": {
+      "Name": "ActivityMinorVersion",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Activityprodversiondetails": {
-      "Name": "Activityprodversiondetails",
+    "ActivityProdVersionDetails": {
+      "Name": "ActivityProdVersionDetails",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Activitytime": {
-      "Name": "Activitytime",
+    "ActivityTime": {
+      "Name": "ActivityTime",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Time"
       }
+    },
+    "ActivityType": {
+      "Name": "ActivityType",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Cmpactivitylog"
+  "Name": "CMPActivityLog"
 }

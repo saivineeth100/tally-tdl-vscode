@@ -8,8 +8,8 @@
         "Datatype": "Number"
       }
     },
-    "Domesticnote": {
-      "Name": "Domesticnote",
+    "DomesticNote": {
+      "Name": "DomesticNote",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -24,32 +24,32 @@
         "Datatype": "Number"
       }
     },
-    "Foreignnote": {
-      "Name": "Foreignnote",
+    "ForeignNote": {
+      "Name": "ForeignNote",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Id": {
-      "Name": "Id",
+    "ID": {
+      "Name": "ID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Multiemp Value": {
-      "Name": "Multiemp Value",
+    "MultiEMP Value": {
+      "Name": "MultiEMP Value",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Multiempnote": {
-      "Name": "Multiempnote",
+    "MultiEMPNote": {
+      "Name": "MultiEMPNote",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -73,9 +73,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Mcaempbenefits"
+  "Name": "MCAEmpBenefits"
 }

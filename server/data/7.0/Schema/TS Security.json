@@ -1,0 +1,44 @@
+{
+  "Properties": {
+    "Is Security On": {
+      "Name": "Is Security On",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "TS Name": {
+      "Name": "TS Name",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "TS User Levels": {
+      "Name": "TS User Levels",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "TS Security Level",
+        "Is Repeated": "Yes"
+      }
+    },
+    "TS Users": {
+      "Name": "TS Users",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "TS Security User",
+        "Is Repeated": "Yes"
+      }
+    }
+  },
+  "Meta": {
+    "Is Primary": "Yes"
+  },
+  "ComplexProperties": {
+    "TS User Levels": "TS Security Level",
+    "TS Users": "TS Security User"
+  },
+  "Name": "TS Security"
+}

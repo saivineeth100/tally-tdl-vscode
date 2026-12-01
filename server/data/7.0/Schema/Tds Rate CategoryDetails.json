@@ -1,0 +1,129 @@
+{
+  "Properties": {
+    "Applicable From": {
+      "Name": "Applicable From",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Date"
+      }
+    },
+    "ExemptionLimit": {
+      "Name": "ExemptionLimit",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "IsAboveExemptionLimit": {
+      "Name": "IsAboveExemptionLimit",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "IsNormalRateApplicable": {
+      "Name": "IsNormalRateApplicable",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "IsSoftwareRoyalty": {
+      "Name": "IsSoftwareRoyalty",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "IsTransporterCategory": {
+      "Name": "IsTransporterCategory",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "IsZeroRated": {
+      "Name": "IsZeroRated",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "NoPanOtherRate": {
+      "Name": "NoPanOtherRate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "NoPanRateofTax": {
+      "Name": "NoPanRateofTax",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "OtherRate": {
+      "Name": "OtherRate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "RateofTax": {
+      "Name": "RateofTax",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "SingleBillValue": {
+      "Name": "SingleBillValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "TdsRateChallanCode": {
+      "Name": "TdsRateChallanCode",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "TdsRateSection": {
+      "Name": "TdsRateSection",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "TDSRemittanceCode": {
+      "Name": "TDSRemittanceCode",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    }
+  },
+  "Meta": {
+    "Aliases": "CategoryDetails"
+  },
+  "ComplexProperties": {},
+  "Name": "Tds Rate CategoryDetails"
+}

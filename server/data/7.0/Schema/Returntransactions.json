@@ -1,39 +1,39 @@
 {
   "Properties": {
-    "Alteredby": {
-      "Name": "Alteredby",
+    "AlteredBy": {
+      "Name": "AlteredBy",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Alteredon": {
-      "Name": "Alteredon",
+    "AlteredOn": {
+      "Name": "AlteredOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Alterid": {
-      "Name": "Alterid",
+    "AlterID": {
+      "Name": "AlterID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Arn": {
-      "Name": "Arn",
+    "ARN": {
+      "Name": "ARN",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Arn Date": {
-      "Name": "Arn Date",
+    "ARN Date": {
+      "Name": "ARN Date",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -56,11 +56,12 @@
         "Datatype": "Logical"
       }
     },
-    "Contributingvoucher": {
-      "Name": "Contributingvoucher",
+    "Contributing Voucher": {
+      "Name": "Contributing Voucher",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Contri Trans"
+        "Object Name": "Contri Trans",
+        "Is Repeated": "Yes"
       }
     },
     "Download Status": {
@@ -71,8 +72,8 @@
         "Datatype": "String (Sysname)"
       }
     },
-    "Enteredby": {
-      "Name": "Enteredby",
+    "EnteredBy": {
+      "Name": "EnteredBy",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -87,8 +88,8 @@
         "Datatype": "Logical"
       }
     },
-    "Filing Refid": {
-      "Name": "Filing Refid",
+    "Filing RefID": {
+      "Name": "Filing RefID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -103,88 +104,96 @@
         "Datatype": "String (Sysname)"
       }
     },
-    "Fromdate": {
-      "Name": "Fromdate",
+    "FromDate": {
+      "Name": "FromDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Guid": {
-      "Name": "Guid",
+    "Gst": {
+      "Name": "Gst",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Purpose",
+        "Is Repeated": "Yes"
+      }
+    },
+    "GUID": {
+      "Name": "GUID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Isdirty": {
-      "Name": "Isdirty",
+    "IsDirty": {
+      "Name": "IsDirty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isfetchedonly": {
-      "Name": "Isfetchedonly",
+    "IsFetchedOnly": {
+      "Name": "IsFetchedOnly",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isinvalid": {
-      "Name": "Isinvalid",
+    "IsInvalid": {
+      "Name": "IsInvalid",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isreconciled": {
-      "Name": "Isreconciled",
+    "IsReconciled": {
+      "Name": "IsReconciled",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Issigned": {
-      "Name": "Issigned",
+    "IsSigned": {
+      "Name": "IsSigned",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Issubmitted": {
-      "Name": "Issubmitted",
+    "IsSubmitted": {
+      "Name": "IsSubmitted",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Issystemret": {
-      "Name": "Issystemret",
+    "IsSystemRet": {
+      "Name": "IsSystemRet",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Masterid": {
-      "Name": "Masterid",
+    "MasterId": {
+      "Name": "MasterId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Noreturnondisk": {
-      "Name": "Noreturnondisk",
+    "NoReturnOnDisk": {
+      "Name": "NoReturnOnDisk",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -199,95 +208,96 @@
         "Datatype": "Date"
       }
     },
-    "Pftdlversioninfo": {
-      "Name": "Pftdlversioninfo",
+    "PFTDLVersionInfo": {
+      "Name": "PFTDLVersionInfo",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Platformversioninfo"
+        "Object Name": "PlatformVersionInfo",
+        "Is Repeated": "Yes"
       }
     },
-    "Reconstate": {
-      "Name": "Reconstate",
+    "ReconState": {
+      "Name": "ReconState",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Remotealterid": {
-      "Name": "Remotealterid",
+    "RemoteAlterID": {
+      "Name": "RemoteAlterID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Remotealtguid": {
-      "Name": "Remotealtguid",
+    "RemoteAltGUID": {
+      "Name": "RemoteAltGUID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Remoteguid": {
-      "Name": "Remoteguid",
+    "RemoteGUID": {
+      "Name": "RemoteGUID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Remotesumkey": {
-      "Name": "Remotesumkey",
+    "RemoteSUMKey": {
+      "Name": "RemoteSUMKey",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Requestorrule": {
-      "Name": "Requestorrule",
+    "RequestorRule": {
+      "Name": "RequestorRule",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Returnfrequency": {
-      "Name": "Returnfrequency",
+    "ReturnFrequency": {
+      "Name": "ReturnFrequency",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Returnstatus": {
-      "Name": "Returnstatus",
+    "ReturnStatus": {
+      "Name": "ReturnStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Returntranskey": {
-      "Name": "Returntranskey",
+    "ReturnTransKey": {
+      "Name": "ReturnTransKey",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Returntranspurpose": {
-      "Name": "Returntranspurpose",
+    "ReturnTransPurpose": {
+      "Name": "ReturnTransPurpose",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Returntype": {
-      "Name": "Returntype",
+    "ReturnType": {
+      "Name": "ReturnType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -310,56 +320,57 @@
         "Datatype": "String"
       }
     },
-    "Stateofreturn": {
-      "Name": "Stateofreturn",
+    "StateOfReturn": {
+      "Name": "StateOfReturn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Sumisfromsync": {
-      "Name": "Sumisfromsync",
+    "SumIsFromSync": {
+      "Name": "SumIsFromSync",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Taxunit": {
-      "Name": "Taxunit",
+    "TaxUnit": {
+      "Name": "TaxUnit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "TaxUnit"
       }
     },
-    "Todate": {
-      "Name": "Todate",
+    "ToDate": {
+      "Name": "ToDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Tppayload": {
-      "Name": "Tppayload",
+    "TPPayload": {
+      "Name": "TPPayload",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Updatetype": {
-      "Name": "Updatetype",
+    "UpdateType": {
+      "Name": "UpdateType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "User Subaction": {
-      "Name": "User Subaction",
+    "User SubAction": {
+      "Name": "User SubAction",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -372,8 +383,9 @@
     "Is Primary": "Yes"
   },
   "ComplexProperties": {
-    "Contributingvoucher": "Contri Trans",
-    "Pftdlversioninfo": "Platformversioninfo"
+    "Contributing Voucher": "Contri Trans",
+    "Gst": "Purpose",
+    "PFTDLVersionInfo": "PlatformVersionInfo"
   },
-  "Name": "Returntransactions"
+  "Name": "ReturnTransactions"
 }

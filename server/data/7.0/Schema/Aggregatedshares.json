@@ -1,39 +1,39 @@
 {
   "Properties": {
-    "Bonusshares": {
-      "Name": "Bonusshares",
+    "BonusShares": {
+      "Name": "BonusShares",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Buybackshares": {
-      "Name": "Buybackshares",
+    "BuyBackShares": {
+      "Name": "BuyBackShares",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Paidshares": {
-      "Name": "Paidshares",
+    "PaidShares": {
+      "Name": "PaidShares",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Shareclass": {
-      "Name": "Shareclass",
+    "ShareClass": {
+      "Name": "ShareClass",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Sharetype": {
-      "Name": "Sharetype",
+    "ShareType": {
+      "Name": "ShareType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -41,9 +41,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Aggregatedshares"
+  "Name": "AggregatedShares"
 }

@@ -1,46 +1,47 @@
 {
   "Properties": {
-    "Excise Duty Head Details": {
-      "Name": "Excise Duty Head Details",
+    "ExciseDutyHeadDetails": {
+      "Name": "ExciseDutyHeadDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Excise Duty Head Details"
+        "Object Name": "Excise Duty Head Details",
+        "Is Repeated": "Yes"
       }
     },
-    "Paymentamount": {
-      "Name": "Paymentamount",
+    "PaymentAmount": {
+      "Name": "PaymentAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Paymentsubtype": {
-      "Name": "Paymentsubtype",
+    "PaymentSubType": {
+      "Name": "PaymentSubType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Paymenttype": {
-      "Name": "Paymenttype",
+    "PaymentType": {
+      "Name": "PaymentType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Sourcedocdate": {
-      "Name": "Sourcedocdate",
+    "SourceDocDate": {
+      "Name": "SourceDocDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Sourcedocno": {
-      "Name": "Sourcedocno",
+    "SourceDocNo": {
+      "Name": "SourceDocNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -48,11 +49,9 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Excise Duty Head Details": "Excise Duty Head Details"
+    "ExciseDutyHeadDetails": "Excise Duty Head Details"
   },
-  "Name": "Excisepaymentallocations"
+  "Name": "ExcisePaymentAllocations"
 }

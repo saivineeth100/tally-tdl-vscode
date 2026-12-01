@@ -1,0 +1,33 @@
+{
+  "Properties": {
+    "Error String": {
+      "Name": "Error String",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Exchanged Objects": {
+      "Name": "Exchanged Objects",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Exchanged Object",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Status": {
+      "Name": "Status",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {
+    "Exchanged Objects": "Exchanged Object"
+  },
+  "Name": "Exchange Status"
+}

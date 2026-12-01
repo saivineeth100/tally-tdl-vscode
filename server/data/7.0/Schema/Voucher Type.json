@@ -40,80 +40,80 @@
         "Datatype": "Number"
       }
     },
-    "Allowconsumption": {
-      "Name": "Allowconsumption",
+    "AllowConsumption": {
+      "Name": "AllowConsumption",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Allowmultipletaxunitsperseries": {
-      "Name": "Allowmultipletaxunitsperseries",
+    "AllowMultipleTaxUnitsPerSeries": {
+      "Name": "AllowMultipleTaxUnitsPerSeries",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Altercount": {
-      "Name": "Altercount",
+    "AlterCount": {
+      "Name": "AlterCount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Alteredby": {
-      "Name": "Alteredby",
+    "AlteredBy": {
+      "Name": "AlteredBy",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Alterid": {
-      "Name": "Alterid",
+    "AlterID": {
+      "Name": "AlterID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Altertotalvercount": {
-      "Name": "Altertotalvercount",
+    "AlterTotalVerCount": {
+      "Name": "AlterTotalVerCount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Altervercount": {
-      "Name": "Altervercount",
+    "AlterVerCount": {
+      "Name": "AlterVerCount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Asmfgjrnl": {
-      "Name": "Asmfgjrnl",
+    "AsMfgJrnl": {
+      "Name": "AsMfgJrnl",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Asoriginal": {
-      "Name": "Asoriginal",
+    "AsOriginal": {
+      "Name": "AsOriginal",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Basetype": {
-      "Name": "Basetype",
+    "BaseType": {
+      "Name": "BaseType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -160,28 +160,30 @@
         "Datatype": "Amount"
       }
     },
-    "Cnotecontra": {
-      "Name": "Cnotecontra",
+    "CNoteContra": {
+      "Name": "CNoteContra",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Ledger"
       }
     },
-    "Commonnarration": {
-      "Name": "Commonnarration",
+    "CommonNarration": {
+      "Name": "CommonNarration",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Contracontra": {
-      "Name": "Contracontra",
+    "ContraContra": {
+      "Name": "ContraContra",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Ledger"
       }
     },
     "Credit Totals": {
@@ -192,12 +194,13 @@
         "Datatype": "Amount"
       }
     },
-    "Creditcstctr": {
-      "Name": "Creditcstctr",
+    "CreditCstCtr": {
+      "Name": "CreditCstCtr",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Cost Centre"
       }
     },
     "Debit Totals": {
@@ -208,64 +211,68 @@
         "Datatype": "Amount"
       }
     },
-    "Debitcstctr": {
-      "Name": "Debitcstctr",
+    "DebitCstCtr": {
+      "Name": "DebitCstCtr",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Cost Centre"
       }
     },
-    "Default Gst Registration": {
-      "Name": "Default Gst Registration",
+    "Default GST Registration": {
+      "Name": "Default GST Registration",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "TaxUnit"
       }
     },
-    "Defaultexciseregistration": {
-      "Name": "Defaultexciseregistration",
+    "DefaultExciseRegistration": {
+      "Name": "DefaultExciseRegistration",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "TaxUnit"
       }
     },
-    "Defaultstregistration": {
-      "Name": "Defaultstregistration",
+    "DefaultSTRegistration": {
+      "Name": "DefaultSTRegistration",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "TaxUnit"
       }
     },
-    "Defaulttemplatename": {
-      "Name": "Defaulttemplatename",
+    "DefaultTemplateName": {
+      "Name": "DefaultTemplateName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Delcount": {
-      "Name": "Delcount",
+    "DelCount": {
+      "Name": "DelCount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Deltotalvercount": {
-      "Name": "Deltotalvercount",
+    "DelTotalVerCount": {
+      "Name": "DelTotalVerCount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Delvercount": {
-      "Name": "Delvercount",
+    "DelVerCount": {
+      "Name": "DelVerCount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -280,28 +287,29 @@
         "Datatype": "Number"
       }
     },
-    "Diffactqty": {
-      "Name": "Diffactqty",
+    "DiffActQty": {
+      "Name": "DiffActQty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Discappl": {
-      "Name": "Discappl",
+    "DiscAppl": {
+      "Name": "DiscAppl",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Dnotecontra": {
-      "Name": "Dnotecontra",
+    "DNoteContra": {
+      "Name": "DNoteContra",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Ledger"
       }
     },
     "Effective Date": {
@@ -312,23 +320,24 @@
         "Datatype": "Logical"
       }
     },
-    "Enteredby": {
-      "Name": "Enteredby",
+    "EnteredBy": {
+      "Name": "EnteredBy",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Errinfo": {
-      "Name": "Errinfo",
+    "ErrInfo": {
+      "Name": "ErrInfo",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Error Info"
+        "Object Name": "Error Info",
+        "Is Repeated": "Yes"
       }
     },
-    "Errkey": {
-      "Name": "Errkey",
+    "ErrKey": {
+      "Name": "ErrKey",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -339,23 +348,26 @@
       "Name": "Excise Tariff Details",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Excise Tariff Details"
+        "Object Name": "Excise Tariff Details",
+        "Is Repeated": "Yes"
       }
     },
-    "Excisebookname": {
-      "Name": "Excisebookname",
+    "ExciseBookName": {
+      "Name": "ExciseBookName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Serial Number"
       }
     },
-    "Exciseunitname": {
-      "Name": "Exciseunitname",
+    "ExciseUnitName": {
+      "Name": "ExciseUnitName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Godown"
       }
     },
     "Excludeewaybillforupload": {
@@ -374,8 +386,8 @@
         "Datatype": "Date"
       }
     },
-    "Formalreceipt": {
-      "Name": "Formalreceipt",
+    "FormalReceipt": {
+      "Name": "FormalReceipt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -390,24 +402,24 @@
         "Datatype": "Logical"
       }
     },
-    "Getpymtlinkaftersave": {
-      "Name": "Getpymtlinkaftersave",
+    "GetPymtLinkAfterSave": {
+      "Name": "GetPymtLinkAfterSave",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Guid": {
-      "Name": "Guid",
+    "GUID": {
+      "Name": "GUID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Hasvouchers": {
-      "Name": "Hasvouchers",
+    "HasVouchers": {
+      "Name": "HasVouchers",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -454,99 +466,103 @@
         "Datatype": "Logical"
       }
     },
-    "Isactive": {
-      "Name": "Isactive",
+    "IsActive": {
+      "Name": "IsActive",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isdefaultallocenabled": {
-      "Name": "Isdefaultallocenabled",
+    "IsDefaultAllocEnabled": {
+      "Name": "IsDefaultAllocEnabled",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isdeleted": {
-      "Name": "Isdeleted",
+    "IsDeleted": {
+      "Name": "IsDeleted",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isewayapplicable": {
-      "Name": "Isewayapplicable",
+    "IsEwayApplicable": {
+      "Name": "IsEwayApplicable",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isforjobworkin": {
-      "Name": "Isforjobworkin",
+    "IsForJobWorkIn": {
+      "Name": "IsForJobWorkIn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Ismstfromsync": {
-      "Name": "Ismstfromsync",
+    "IsMstFromSync": {
+      "Name": "IsMstFromSync",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isupdatingtargetid": {
-      "Name": "Isupdatingtargetid",
+    "IsUpdatingTargetId": {
+      "Name": "IsUpdatingTargetId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isuseforexcise": {
-      "Name": "Isuseforexcise",
+    "IsUseforExcise": {
+      "Name": "IsUseforExcise",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Journalcontra": {
-      "Name": "Journalcontra",
+    "JournalContra": {
+      "Name": "JournalContra",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Ledger"
       }
     },
     "Language Name": {
       "Name": "Language Name",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Language Name"
+        "Object Name": "LanguageName",
+        "Is Repeated": "Yes"
       }
     },
-    "Last Gst Tax Unit by Series": {
-      "Name": "Last Gst Tax Unit by Series",
+    "Last GST Tax Unit By Series": {
+      "Name": "Last GST Tax Unit By Series",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "Yes",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "TaxUnit"
       }
     },
-    "Last Series by Gst Tax Unit": {
-      "Name": "Last Series by Gst Tax Unit",
+    "Last Series By GST Tax Unit": {
+      "Name": "Last Series By GST Tax Unit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "Yes",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Voucher Number Series"
       }
     },
     "Last Voucher Date": {
@@ -557,64 +573,66 @@
         "Datatype": "Date"
       }
     },
-    "Last Whatsapp Template": {
-      "Name": "Last Whatsapp Template",
+    "Last WhatsApp Template": {
+      "Name": "Last WhatsApp Template",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Lastgsttaxunit": {
-      "Name": "Lastgsttaxunit",
+    "LastGSTTaxUnit": {
+      "Name": "LastGSTTaxUnit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "TaxUnit"
       }
     },
-    "Lastnumber": {
-      "Name": "Lastnumber",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "String"
-      }
-    },
-    "Lastvchnumseries": {
-      "Name": "Lastvchnumseries",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
-      }
-    },
-    "Lbtdeclaration": {
-      "Name": "Lbtdeclaration",
+    "LastNumber": {
+      "Name": "LastNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Masterid": {
-      "Name": "Masterid",
+    "LastVchNumSeries": {
+      "Name": "LastVchNumSeries",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Voucher Number Series"
+      }
+    },
+    "LBTDeclaration": {
+      "Name": "LBTDeclaration",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "MasterId": {
+      "Name": "MasterId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Masterreserveid": {
-      "Name": "Masterreserveid",
+    "MasterReserveId": {
+      "Name": "MasterReserveId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Multinarration": {
-      "Name": "Multinarration",
+    "MultiNarration": {
+      "Name": "MultiNarration",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -637,32 +655,32 @@
         "Datatype": "String"
       }
     },
-    "Natureoftransaction": {
-      "Name": "Natureoftransaction",
+    "NatureofTransaction": {
+      "Name": "NatureofTransaction",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Nonaltercount": {
-      "Name": "Nonaltercount",
+    "NonAlterCount": {
+      "Name": "NonAlterCount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Nonaltertotalvercount": {
-      "Name": "Nonaltertotalvercount",
+    "NonAlterTotalVerCount": {
+      "Name": "NonAlterTotalVerCount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Nonaltervercount": {
-      "Name": "Nonaltervercount",
+    "NonAlterVerCount": {
+      "Name": "NonAlterVerCount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -677,8 +695,8 @@
         "Datatype": "String (Sysname)"
       }
     },
-    "Objectupdateaction": {
-      "Name": "Objectupdateaction",
+    "ObjectUpdateAction": {
+      "Name": "ObjectUpdateAction",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -701,24 +719,24 @@
         "Datatype": "Number"
       }
     },
-    "Originaldepth": {
-      "Name": "Originaldepth",
+    "OriginalDepth": {
+      "Name": "OriginalDepth",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Originalname": {
-      "Name": "Originalname",
+    "OriginalName": {
+      "Name": "OriginalName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Originalsortposition": {
-      "Name": "Originalsortposition",
+    "OriginalSortPosition": {
+      "Name": "OriginalSortPosition",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -741,32 +759,33 @@
         "Datatype": "String"
       }
     },
-    "Paymentcontra": {
-      "Name": "Paymentcontra",
+    "PaymentContra": {
+      "Name": "PaymentContra",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Ledger"
       }
     },
-    "Pos Message Line1": {
-      "Name": "Pos Message Line1",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "String"
-      }
-    },
-    "Pos Message Line2": {
-      "Name": "Pos Message Line2",
+    "POS Message Line1": {
+      "Name": "POS Message Line1",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Posreturntype": {
-      "Name": "Posreturntype",
+    "POS Message Line2": {
+      "Name": "POS Message Line2",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "POSReturnType": {
+      "Name": "POSReturnType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -785,7 +804,8 @@
       "Name": "Prefix List",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Prefix Suffix List"
+        "Object Name": "Prefix Suffix List",
+        "Is Repeated": "Yes"
       }
     },
     "Prev Narration": {
@@ -804,95 +824,101 @@
         "Datatype": "Logical"
       }
     },
-    "Previousgodown": {
-      "Name": "Previousgodown",
+    "PreviousGodown": {
+      "Name": "PreviousGodown",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Godown"
       }
     },
-    "Previouspurchase": {
-      "Name": "Previouspurchase",
+    "PreviousPurchase": {
+      "Name": "PreviousPurchase",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Stock Item"
       }
     },
-    "Previoussales": {
-      "Name": "Previoussales",
+    "PreviousSales": {
+      "Name": "PreviousSales",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Stock Item"
       }
     },
-    "Printaftersave": {
-      "Name": "Printaftersave",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "Logical"
-      }
-    },
-    "Printbookno": {
-      "Name": "Printbookno",
+    "PrintAfterSave": {
+      "Name": "PrintAfterSave",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Productcodedetails": {
-      "Name": "Productcodedetails",
+    "PrintBookNo": {
+      "Name": "PrintBookNo",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "ProductCodeDetails": {
+      "Name": "ProductCodeDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Productcodedetails"
+        "Object Name": "ProductCodeDetails",
+        "Is Repeated": "Yes"
       }
     },
-    "Purchasecontra": {
-      "Name": "Purchasecontra",
+    "PurchaseContra": {
+      "Name": "PurchaseContra",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Ledger"
       }
     },
-    "Receiptcontra": {
-      "Name": "Receiptcontra",
+    "ReceiptContra": {
+      "Name": "ReceiptContra",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Ledger"
       }
     },
-    "Remotealterid": {
-      "Name": "Remotealterid",
+    "RemoteAlterID": {
+      "Name": "RemoteAlterID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Remotealtguid": {
-      "Name": "Remotealtguid",
+    "RemoteAltGUID": {
+      "Name": "RemoteAltGUID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Remoteguid": {
-      "Name": "Remoteguid",
+    "RemoteGUID": {
+      "Name": "RemoteGUID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Requestorrule": {
-      "Name": "Requestorrule",
+    "RequestorRule": {
+      "Name": "RequestorRule",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -911,83 +937,85 @@
       "Name": "Restart From List",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Restart From List"
+        "Object Name": "Restart From List",
+        "Is Repeated": "Yes"
       }
     },
-    "Salescontra": {
-      "Name": "Salescontra",
+    "SalesContra": {
+      "Name": "SalesContra",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Ledger"
       }
     },
-    "Samplingamtonefactor": {
-      "Name": "Samplingamtonefactor",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "Amount"
-      }
-    },
-    "Samplingamttwofactor": {
-      "Name": "Samplingamttwofactor",
+    "SamplingAmtOneFactor": {
+      "Name": "SamplingAmtOneFactor",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Samplingdateonefactor": {
-      "Name": "Samplingdateonefactor",
+    "SamplingAmtTwoFactor": {
+      "Name": "SamplingAmtTwoFactor",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "SamplingDateOneFactor": {
+      "Name": "SamplingDateOneFactor",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Samplingdatetwofactor": {
-      "Name": "Samplingdatetwofactor",
+    "SamplingDateTwoFactor": {
+      "Name": "SamplingDateTwoFactor",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Samplingmethod": {
-      "Name": "Samplingmethod",
+    "SamplingMethod": {
+      "Name": "SamplingMethod",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Samplingnumonefactor": {
-      "Name": "Samplingnumonefactor",
+    "SamplingNumOneFactor": {
+      "Name": "SamplingNumOneFactor",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Samplingnumtwofactor": {
-      "Name": "Samplingnumtwofactor",
+    "SamplingNumTwoFactor": {
+      "Name": "SamplingNumTwoFactor",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Samplingstronefactor": {
-      "Name": "Samplingstronefactor",
+    "SamplingStrOneFactor": {
+      "Name": "SamplingStrOneFactor",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Showdeletedvchnum": {
-      "Name": "Showdeletedvchnum",
+    "ShowDeletedVchNum": {
+      "Name": "ShowDeletedVchNum",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -1006,23 +1034,25 @@
       "Name": "Suffix List",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Prefix Suffix List"
+        "Object Name": "Prefix Suffix List",
+        "Is Repeated": "Yes"
       }
     },
-    "Targetremoteid": {
-      "Name": "Targetremoteid",
+    "TargetRemoteId": {
+      "Name": "TargetRemoteId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "Yes",
         "Datatype": "String"
       }
     },
-    "Taxunitname": {
-      "Name": "Taxunitname",
+    "TaxUnitName": {
+      "Name": "TaxUnitName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "TaxUnit"
       }
     },
     "Total Vouchers": {
@@ -1033,16 +1063,16 @@
         "Datatype": "Number"
       }
     },
-    "Trackaddlcost": {
-      "Name": "Trackaddlcost",
+    "TrackAddlCost": {
+      "Name": "TrackAddlCost",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Typeofupdateactivity": {
-      "Name": "Typeofupdateactivity",
+    "TypeOfUpdateActivity": {
+      "Name": "TypeOfUpdateActivity",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -1057,72 +1087,72 @@
         "Datatype": "Number"
       }
     },
-    "Updateddatetime": {
-      "Name": "Updateddatetime",
+    "UpdatedDateTime": {
+      "Name": "UpdatedDateTime",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "DateTime"
       }
     },
-    "Use For Pos Invoice": {
-      "Name": "Use For Pos Invoice",
+    "Use For POS Invoice": {
+      "Name": "Use For POS Invoice",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Useforexcise": {
-      "Name": "Useforexcise",
+    "UseForExcise": {
+      "Name": "UseForExcise",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Useforexcisegoods": {
-      "Name": "Useforexcisegoods",
+    "UseForExciseGoods": {
+      "Name": "UseForExciseGoods",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Useforexcisesupplementary": {
-      "Name": "Useforexcisesupplementary",
+    "UseForExciseSupplementary": {
+      "Name": "UseForExciseSupplementary",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Useforexcisetraderinvoice": {
-      "Name": "Useforexcisetraderinvoice",
+    "UseForExciseTraderInvoice": {
+      "Name": "UseForExciseTraderInvoice",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Useforjobwork": {
-      "Name": "Useforjobwork",
+    "UseForJobWork": {
+      "Name": "UseForJobWork",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Usezeroentries": {
-      "Name": "Usezeroentries",
+    "UseZeroEntries": {
+      "Name": "UseZeroEntries",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Vatinvoiceformat": {
-      "Name": "Vatinvoiceformat",
+    "VATInvoiceFormat": {
+      "Name": "VATInvoiceFormat",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -1169,84 +1199,88 @@
         "Datatype": "String"
       }
     },
-    "Vchdeviceno": {
-      "Name": "Vchdeviceno",
+    "VCHDeviceNo": {
+      "Name": "VCHDeviceNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Vchdevicetype": {
-      "Name": "Vchdevicetype",
+    "VCHDeviceType": {
+      "Name": "VCHDeviceType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Vchnum Seriesid": {
-      "Name": "Vchnum Seriesid",
+    "VchNum SeriesId": {
+      "Name": "VchNum SeriesId",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Voucher Numbering Series ID"
+        "Object Name": "Voucher Numbering Series ID",
+        "Is Repeated": "Yes"
       }
     },
-    "Vchprintbankname": {
-      "Name": "Vchprintbankname",
+    "VchPrintBankName": {
+      "Name": "VchPrintBankName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Vchprintjurisdiction": {
-      "Name": "Vchprintjurisdiction",
+    "VCHPrintJurisdiction": {
+      "Name": "VCHPrintJurisdiction",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Vchtypeauditdetails": {
-      "Name": "Vchtypeauditdetails",
+    "VchTypeAuditDetails": {
+      "Name": "VchTypeAuditDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Vchtypeauditdetails"
-      }
-    },
-    "Voucher Class List": {
-      "Name": "Voucher Class List",
-      "IsComplex": true,
-      "Meta": {
-        "Object Name": "Voucher Class List"
+        "Object Name": "VchTypeAuditDetails",
+        "Is Repeated": "Yes"
       }
     },
     "Voucher Number Series": {
       "Name": "Voucher Number Series",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Vchtype Voucher Number Series"
+        "Object Name": "VchType Voucher Number Series",
+        "Is Repeated": "Yes"
       }
     },
-    "Vouchertypename": {
-      "Name": "Vouchertypename",
+    "VoucherClassList": {
+      "Name": "VoucherClassList",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Voucher Class List",
+        "Is Repeated": "Yes"
+      }
+    },
+    "VoucherTypeName": {
+      "Name": "VoucherTypeName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Whatsappaftersave": {
-      "Name": "Whatsappaftersave",
+    "WhatsappAfterSave": {
+      "Name": "WhatsappAfterSave",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Width Of Number": {
-      "Name": "Width Of Number",
+    "Width of Number": {
+      "Name": "Width of Number",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -1260,17 +1294,17 @@
     "Is Primary": "Yes"
   },
   "ComplexProperties": {
-    "Errinfo": "Error Info",
+    "ErrInfo": "Error Info",
     "Excise Tariff Details": "Excise Tariff Details",
-    "Language Name": "Language Name",
+    "Language Name": "LanguageName",
     "Prefix List": "Prefix Suffix List",
-    "Productcodedetails": "Productcodedetails",
+    "ProductCodeDetails": "ProductCodeDetails",
     "Restart From List": "Restart From List",
     "Suffix List": "Prefix Suffix List",
-    "Vchnum Seriesid": "Voucher Numbering Series ID",
-    "Vchtypeauditdetails": "Vchtypeauditdetails",
-    "Voucher Class List": "Voucher Class List",
-    "Voucher Number Series": "Vchtype Voucher Number Series"
+    "VchNum SeriesId": "Voucher Numbering Series ID",
+    "VchTypeAuditDetails": "VchTypeAuditDetails",
+    "Voucher Number Series": "VchType Voucher Number Series",
+    "VoucherClassList": "Voucher Class List"
   },
   "Name": "Voucher Type"
 }

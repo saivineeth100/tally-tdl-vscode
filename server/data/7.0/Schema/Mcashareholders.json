@@ -1,14 +1,15 @@
 {
   "Properties": {
-    "Mcashdetails": {
-      "Name": "Mcashdetails",
+    "MCASHDetails": {
+      "Name": "MCASHDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Mcashdetails"
+        "Object Name": "MCASHDetails",
+        "Is Repeated": "Yes"
       }
     },
-    "Shname": {
-      "Name": "Shname",
+    "SHName": {
+      "Name": "SHName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -16,11 +17,9 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Mcashdetails": "Mcashdetails"
+    "MCASHDetails": "MCASHDetails"
   },
-  "Name": "Mcashareholders"
+  "Name": "MCAShareHolders"
 }

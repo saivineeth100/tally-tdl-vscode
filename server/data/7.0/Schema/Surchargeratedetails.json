@@ -1,47 +1,47 @@
 {
   "Properties": {
-    "Applicablefrom": {
-      "Name": "Applicablefrom",
+    "ApplicableFrom": {
+      "Name": "ApplicableFrom",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Applicabletill": {
-      "Name": "Applicabletill",
+    "ApplicableTill": {
+      "Name": "ApplicableTill",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Exemptionlimit": {
-      "Name": "Exemptionlimit",
+    "ExemptionLimit": {
+      "Name": "ExemptionLimit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Rate Of Ec Tax": {
-      "Name": "Rate Of Ec Tax",
+    "Rate of EC Tax": {
+      "Name": "Rate of EC Tax",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Rate Of Shec Tax": {
-      "Name": "Rate Of Shec Tax",
+    "Rate of SHEC Tax": {
+      "Name": "Rate of SHEC Tax",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Rateoftax": {
-      "Name": "Rateoftax",
+    "RateOfTax": {
+      "Name": "RateOfTax",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -52,15 +52,14 @@
       "Name": "Surcharge Exemption Details",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Surcharge Exemption Details"
+        "Object Name": "Surcharge Exemption Details",
+        "Is Repeated": "Yes"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
     "Surcharge Exemption Details": "Surcharge Exemption Details"
   },
-  "Name": "Surchargeratedetails"
+  "Name": "SurchargeRateDetails"
 }

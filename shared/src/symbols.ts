@@ -32,6 +32,7 @@ export enum SymbolKind {
     Table = 'Table',
     Theme = 'Theme',
     Formula = 'Formula',
+    UDF = 'UDF',
     Unknown = 'Unknown'
 }
 
@@ -97,6 +98,16 @@ export interface SchemaSymbol extends SymbolInfo {
     properties: Map<string, TDLSchemaProperty>;
     isPrimary: boolean;
     complexProperties: Map<string, string>;
+    baseSchemaName?: string;
+    sourceProjectId?: string;
+}
+
+export interface UdfSymbol extends SymbolInfo {
+    kind: SymbolKind.UDF;
+    dataType: string;
+    udfId?: number;
+    isAggregate?: boolean;
+    isRepeated?: boolean;
 }
 
 export interface VariableSymbol extends SymbolInfo {

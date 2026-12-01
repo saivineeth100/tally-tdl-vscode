@@ -8,8 +8,8 @@
         "Datatype": "Amount"
       }
     },
-    "Isledger": {
-      "Name": "Isledger",
+    "IsLedger": {
+      "Name": "IsLedger",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -24,8 +24,8 @@
         "Datatype": "String"
       }
     },
-    "Xbrlelement": {
-      "Name": "Xbrlelement",
+    "XBRLElement": {
+      "Name": "XBRLElement",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -33,9 +33,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Xbrluiaccdata"
+  "Name": "XBRLUIAccData"
 }

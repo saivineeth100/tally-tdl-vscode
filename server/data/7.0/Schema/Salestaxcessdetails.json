@@ -1,15 +1,15 @@
 {
   "Properties": {
-    "Fromdate": {
-      "Name": "Fromdate",
+    "FromDate": {
+      "Name": "FromDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Rateofcess": {
-      "Name": "Rateofcess",
+    "RateOfCess": {
+      "Name": "RateOfCess",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -17,9 +17,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Salestaxcessdetails"
+  "Name": "SalesTaxCessDetails"
 }

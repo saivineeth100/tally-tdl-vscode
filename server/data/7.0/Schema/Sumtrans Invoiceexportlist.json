@@ -1,31 +1,31 @@
 {
   "Properties": {
-    "Sumvch Grossweight": {
-      "Name": "Sumvch Grossweight",
+    "SumVch GrossWeight": {
+      "Name": "SumVch GrossWeight",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Marks": {
-      "Name": "Sumvch Marks",
+    "SumVch Marks": {
+      "Name": "SumVch Marks",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Netweight": {
-      "Name": "Sumvch Netweight",
+    "SumVch NetWeight": {
+      "Name": "SumVch NetWeight",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Packages": {
-      "Name": "Sumvch Packages",
+    "SumVch Packages": {
+      "Name": "SumVch Packages",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -33,9 +33,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Sumtrans Invoiceexportlist"
+  "Name": "SumTrans InvoiceExportList"
 }

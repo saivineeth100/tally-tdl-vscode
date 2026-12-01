@@ -1,34 +1,33 @@
 {
   "Properties": {
-    "Effective Date": {
-      "Name": "Effective Date",
+    "EffectiveDate": {
+      "Name": "EffectiveDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Returnname": {
-      "Name": "Returnname",
+    "ReturnName": {
+      "Name": "ReturnName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Statusupdatesectioninfo": {
-      "Name": "Statusupdatesectioninfo",
+    "StatusUpdateSectionInfo": {
+      "Name": "StatusUpdateSectionInfo",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Statusupdatesectioninfo"
+        "Object Name": "StatusUpdateSectionInfo",
+        "Is Repeated": "Yes"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Statusupdatesectioninfo": "Statusupdatesectioninfo"
+    "StatusUpdateSectionInfo": "StatusUpdateSectionInfo"
   },
-  "Name": "Statusupdatereturninfo"
+  "Name": "StatusUpdateReturnInfo"
 }

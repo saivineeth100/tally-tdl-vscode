@@ -1,276 +1,282 @@
 {
   "Properties": {
-    "Sumvch Abatementfortax": {
-      "Name": "Sumvch Abatementfortax",
+    "SumVch AbatementForTax": {
+      "Name": "SumVch AbatementForTax",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Sumvch Accountauditentries": {
-      "Name": "Sumvch Accountauditentries",
+    "SumVch AccountAuditEntries": {
+      "Name": "SumVch AccountAuditEntries",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Sumtrans Accountaudit Entries"
+        "Object Name": "SumTrans AccountAudit Entries",
+        "Is Repeated": "Yes"
       }
     },
-    "Sumvch Assessablevalue": {
-      "Name": "Sumvch Assessablevalue",
+    "SumVch AssessableValue": {
+      "Name": "SumVch AssessableValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sumvch Cashpartyname": {
-      "Name": "Sumvch Cashpartyname",
+    "SumVch CashPartyName": {
+      "Name": "SumVch CashPartyName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Deducteetype": {
-      "Name": "Sumvch Deducteetype",
+    "SumVch DeducteeType": {
+      "Name": "SumVch DeducteeType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Sumvch Exempted": {
-      "Name": "Sumvch Exempted",
+    "SumVch Exempted": {
+      "Name": "SumVch Exempted",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Sumvch Expenses": {
-      "Name": "Sumvch Expenses",
+    "SumVch Expenses": {
+      "Name": "SumVch Expenses",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Ledger"
       }
     },
-    "Sumvch Expensesamount": {
-      "Name": "Sumvch Expensesamount",
+    "SumVch ExpensesAmount": {
+      "Name": "SumVch ExpensesAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sumvch Hasinputcredit": {
-      "Name": "Sumvch Hasinputcredit",
+    "SumVch HasInputCredit": {
+      "Name": "SumVch HasInputCredit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Sumvch Is Optional": {
-      "Name": "Sumvch Is Optional",
+    "SumVch Is Optional": {
+      "Name": "SumVch Is Optional",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Sumvch Is Special Rate": {
-      "Name": "Sumvch Is Special Rate",
+    "SumVch Is Special Rate": {
+      "Name": "SumVch Is Special Rate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Sumvch Isbasedonrealization": {
-      "Name": "Sumvch Isbasedonrealization",
+    "SumVch IsBasedOnRealization": {
+      "Name": "SumVch IsBasedOnRealization",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Sumvch Isdeductnow": {
-      "Name": "Sumvch Isdeductnow",
+    "SumVch IsDeductNow": {
+      "Name": "SumVch IsDeductNow",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Sumvch Ispannotavailable": {
-      "Name": "Sumvch Ispannotavailable",
+    "SumVch IsPANNotAvailable": {
+      "Name": "SumVch IsPANNotAvailable",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Sumvch Ispanvalid": {
-      "Name": "Sumvch Ispanvalid",
+    "SumVch IsPANValid": {
+      "Name": "SumVch IsPANValid",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Sumvch Ispureagent": {
-      "Name": "Sumvch Ispureagent",
+    "SumVch IsPureAgent": {
+      "Name": "SumVch IsPureAgent",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Sumvch Issupplemetry": {
-      "Name": "Sumvch Issupplemetry",
+    "SumVch IsSupplemetry": {
+      "Name": "SumVch IsSupplemetry",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Sumvch Istdsdeducted": {
-      "Name": "Sumvch Istdsdeducted",
+    "SumVch IsTDSDeducted": {
+      "Name": "SumVch IsTDSDeducted",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Sumvch Natureofservice": {
-      "Name": "Sumvch Natureofservice",
+    "SumVch NatureOfService": {
+      "Name": "SumVch NatureOfService",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Sumvch Notificationno": {
-      "Name": "Sumvch Notificationno",
+    "SumVch NotificationNo": {
+      "Name": "SumVch NotificationNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Oldauditentries": {
-      "Name": "Sumvch Oldauditentries",
+    "SumVch OldAuditEntries": {
+      "Name": "SumVch OldAuditEntries",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Sumtrans Audit Entries"
+        "Object Name": "SumTrans Audit Entries",
+        "Is Repeated": "Yes"
       }
     },
-    "Sumvch Oldauditentryids": {
-      "Name": "Sumvch Oldauditentryids",
+    "SumVch OldAuditEntryIds": {
+      "Name": "SumVch OldAuditEntryIds",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "Yes",
         "Datatype": "Number (Integer)"
       }
     },
-    "Sumvch Pannumber": {
-      "Name": "Sumvch Pannumber",
+    "SumVch PANNumber": {
+      "Name": "SumVch PANNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Partyledger": {
-      "Name": "Sumvch Partyledger",
+    "SumVch Party Ledger": {
+      "Name": "SumVch Party Ledger",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Ledger"
       }
     },
-    "Sumvch Realized Assessable Value": {
-      "Name": "Sumvch Realized Assessable Value",
+    "SumVch Realized Assessable Value": {
+      "Name": "SumVch Realized Assessable Value",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sumvch Reversechargerate": {
-      "Name": "Sumvch Reversechargerate",
+    "SumVch ReverseChargeRate": {
+      "Name": "SumVch ReverseChargeRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Sumvch Servicetaxliabilitytype": {
-      "Name": "Sumvch Servicetaxliabilitytype",
+    "SumVch ServiceTaxLiabilityType": {
+      "Name": "SumVch ServiceTaxLiabilityType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Sumvch Sub Category Allocation": {
-      "Name": "Sumvch Sub Category Allocation",
+    "SumVch Sub Category Allocation": {
+      "Name": "SumVch Sub Category Allocation",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Sumtrans Sub Category Allocations"
+        "Object Name": "SumTrans Sub Category Allocations",
+        "Is Repeated": "Yes"
       }
     },
-    "Sumvch Sumtaxname": {
-      "Name": "Sumvch Sumtaxname",
+    "SumVch SumTaxName": {
+      "Name": "SumVch SumTaxName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Tax Name": {
-      "Name": "Sumvch Tax Name",
+    "SumVch Tax Name": {
+      "Name": "SumVch Tax Name",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Link Master Reference)"
+        "Datatype": "String (Link Master Reference)",
+        "Object Name": "TaxObjects"
       }
     },
-    "Sumvch Taxtype": {
-      "Name": "Sumvch Taxtype",
+    "SumVch Tax Type": {
+      "Name": "SumVch Tax Type",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Sumvch Tdschallandate": {
-      "Name": "Sumvch Tdschallandate",
+    "SumVch TDSChallanDate": {
+      "Name": "SumVch TDSChallanDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Sumvch Tdschallannumber": {
-      "Name": "Sumvch Tdschallannumber",
+    "SumVch TDSChallanNumber": {
+      "Name": "SumVch TDSChallanNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Transactionid": {
-      "Name": "Sumvch Transactionid",
+    "SumVch TransactionID": {
+      "Name": "SumVch TransactionID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Zero Rated": {
-      "Name": "Sumvch Zero Rated",
+    "SumVch Zero Rated": {
+      "Name": "SumVch Zero Rated",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -278,13 +284,11 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Sumvch Accountauditentries": "Sumtrans Accountaudit Entries",
-    "Sumvch Oldauditentries": "Sumtrans Audit Entries",
-    "Sumvch Sub Category Allocation": "Sumtrans Sub Category Allocations"
+    "SumVch AccountAuditEntries": "SumTrans AccountAudit Entries",
+    "SumVch OldAuditEntries": "SumTrans Audit Entries",
+    "SumVch Sub Category Allocation": "SumTrans Sub Category Allocations"
   },
-  "Name": "Sumtrans Tax Object Allocations"
+  "Name": "SumTrans Tax Object Allocations"
 }

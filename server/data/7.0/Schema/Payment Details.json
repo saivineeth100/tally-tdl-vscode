@@ -32,8 +32,8 @@
         "Datatype": "String"
       }
     },
-    "Bankid": {
-      "Name": "Bankid",
+    "BankID": {
+      "Name": "BankID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -44,19 +44,20 @@
       "Name": "Beneficiary Code Details",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Beneficiary Code Details"
+        "Object Name": "Beneficiary Code Details",
+        "Is Repeated": "Yes"
       }
     },
-    "Beneficiarybankchanges": {
-      "Name": "Beneficiarybankchanges",
+    "BeneficiaryBankChanges": {
+      "Name": "BeneficiaryBankChanges",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Branchname": {
-      "Name": "Branchname",
+    "Branch Name": {
+      "Name": "Branch Name",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -79,8 +80,8 @@
         "Datatype": "String"
       }
     },
-    "Default Transaction Type": {
-      "Name": "Default Transaction Type",
+    "DefaultTransaction Type": {
+      "Name": "DefaultTransaction Type",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -103,32 +104,32 @@
         "Datatype": "String"
       }
     },
-    "Ifs Code": {
-      "Name": "Ifs Code",
+    "IFS Code": {
+      "Name": "IFS Code",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Imbcode": {
-      "Name": "Imbcode",
+    "IMB Code": {
+      "Name": "IMB Code",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Local Bankchanges": {
-      "Name": "Local Bankchanges",
+    "Local BankChanges": {
+      "Name": "Local BankChanges",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Micrcode": {
-      "Name": "Micrcode",
+    "MICR Code": {
+      "Name": "MICR Code",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -159,16 +160,16 @@
         "Datatype": "String"
       }
     },
-    "Set As Default": {
-      "Name": "Set As Default",
+    "Set as Default": {
+      "Name": "Set as Default",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Swiftcode": {
-      "Name": "Swiftcode",
+    "SwiftCode": {
+      "Name": "SwiftCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -183,24 +184,24 @@
         "Datatype": "String"
       }
     },
-    "Transactionid": {
-      "Name": "Transactionid",
+    "TransactionId": {
+      "Name": "TransactionId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Transfer Mode": {
-      "Name": "Transfer Mode",
+    "TransferMode": {
+      "Name": "TransferMode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Virtualpaymentaddress": {
-      "Name": "Virtualpaymentaddress",
+    "VirtualPaymentAddress": {
+      "Name": "VirtualPaymentAddress",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -208,9 +209,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
     "Beneficiary Code Details": "Beneficiary Code Details"
   },

@@ -1,15 +1,16 @@
 {
   "Properties": {
-    "Sv Column Name": {
-      "Name": "Sv Column Name",
+    "SV Column Name": {
+      "Name": "SV Column Name",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Group"
       }
     },
-    "Sv Column Type": {
-      "Name": "Sv Column Type",
+    "SV Column Type": {
+      "Name": "SV Column Type",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -17,9 +18,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
   "Name": "Company Columns"
 }

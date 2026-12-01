@@ -1,119 +1,119 @@
 {
   "Properties": {
-    "Sumvch Annexurestatus": {
-      "Name": "Sumvch Annexurestatus",
+    "SumVch AnnexureStatus": {
+      "Name": "SumVch AnnexureStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "Yes",
         "Datatype": "String (Sysname)"
       }
     },
-    "Sumvch Auditaddlinfo": {
-      "Name": "Sumvch Auditaddlinfo",
+    "SumVch AuditAddlInfo": {
+      "Name": "SumVch AuditAddlInfo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Auditamount": {
-      "Name": "Sumvch Auditamount",
+    "SumVch AuditAmount": {
+      "Name": "SumVch AuditAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sumvch Auditcategory": {
-      "Name": "Sumvch Auditcategory",
+    "SumVch AuditCategory": {
+      "Name": "SumVch AuditCategory",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Auditclarification": {
-      "Name": "Sumvch Auditclarification",
+    "SumVch AuditClarification": {
+      "Name": "SumVch AuditClarification",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Auditclarificationfrom": {
-      "Name": "Sumvch Auditclarificationfrom",
+    "SumVch AuditClarificationFrom": {
+      "Name": "SumVch AuditClarificationFrom",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Auditdate": {
-      "Name": "Sumvch Auditdate",
+    "SumVch AuditDate": {
+      "Name": "SumVch AuditDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Sumvch Auditedby": {
-      "Name": "Sumvch Auditedby",
+    "SumVch AuditedBy": {
+      "Name": "SumVch AuditedBy",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Auditname": {
-      "Name": "Sumvch Auditname",
+    "SumVch AuditName": {
+      "Name": "SumVch AuditName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Sumvch Auditnote": {
-      "Name": "Sumvch Auditnote",
+    "SumVch AuditNote": {
+      "Name": "SumVch AuditNote",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Auditperiodfrom": {
-      "Name": "Sumvch Auditperiodfrom",
+    "SumVch AuditPeriodFrom": {
+      "Name": "SumVch AuditPeriodFrom",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Sumvch Auditpriority": {
-      "Name": "Sumvch Auditpriority",
+    "SumVch AuditPriority": {
+      "Name": "SumVch AuditPriority",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Sumvch Auditstatus": {
-      "Name": "Sumvch Auditstatus",
+    "SumVch AuditStatus": {
+      "Name": "SumVch AuditStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Sumvch Audittime": {
-      "Name": "Sumvch Audittime",
+    "SumVch AuditTime": {
+      "Name": "SumVch AuditTime",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Audittype": {
-      "Name": "Sumvch Audittype",
+    "SumVch AuditType": {
+      "Name": "SumVch AuditType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -121,9 +121,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Sumtrans Audit Entries"
+  "Name": "SumTrans Audit Entries"
 }

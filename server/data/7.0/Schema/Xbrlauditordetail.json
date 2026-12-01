@@ -8,56 +8,56 @@
         "Datatype": "String"
       }
     },
-    "Auditfirmname": {
-      "Name": "Auditfirmname",
+    "AuditFirmName": {
+      "Name": "AuditFirmName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Auditorname": {
-      "Name": "Auditorname",
+    "AuditorName": {
+      "Name": "AuditorName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Auditreportsigndate": {
-      "Name": "Auditreportsigndate",
+    "AuditReportSignDate": {
+      "Name": "AuditReportSignDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Bssigndate": {
-      "Name": "Bssigndate",
+    "BSSignDate": {
+      "Name": "BSSignDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Membershipnumber": {
-      "Name": "Membershipnumber",
+    "MembershipNumber": {
+      "Name": "MembershipNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Pan": {
-      "Name": "Pan",
+    "PAN": {
+      "Name": "PAN",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Srnnumber": {
-      "Name": "Srnnumber",
+    "SRNNumber": {
+      "Name": "SRNNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -65,9 +65,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Xbrlauditordetail"
+  "Name": "XBRLAuditorDetail"
 }

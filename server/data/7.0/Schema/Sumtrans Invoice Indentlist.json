@@ -1,15 +1,15 @@
 {
   "Properties": {
-    "Sumvch Indent No": {
-      "Name": "Sumvch Indent No",
+    "SumVch Indent No": {
+      "Name": "SumVch Indent No",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Indentduedate": {
-      "Name": "Sumvch Indentduedate",
+    "SumVch IndentDueDate": {
+      "Name": "SumVch IndentDueDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -17,9 +17,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Sumtrans Invoice Indentlist"
+  "Name": "SumTrans Invoice IndentList"
 }

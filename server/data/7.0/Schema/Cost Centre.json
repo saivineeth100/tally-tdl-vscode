@@ -1,7 +1,7 @@
 {
   "Properties": {
-    "Aadharnumber": {
-      "Name": "Aadharnumber",
+    "AadharNumber": {
+      "Name": "AadharNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -48,24 +48,24 @@
         "Datatype": "Logical"
       }
     },
-    "Alteredby": {
-      "Name": "Alteredby",
+    "AlteredBy": {
+      "Name": "AlteredBy",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Alterid": {
-      "Name": "Alterid",
+    "AlterID": {
+      "Name": "AlterID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Asoriginal": {
-      "Name": "Asoriginal",
+    "AsOriginal": {
+      "Name": "AsOriginal",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -96,8 +96,8 @@
         "Datatype": "String"
       }
     },
-    "Bankdetailsbankid": {
-      "Name": "Bankdetailsbankid",
+    "BankDetailsBankID": {
+      "Name": "BankDetailsBankID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -125,7 +125,8 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Cost Category"
       }
     },
     "Category Hierarchy": {
@@ -176,8 +177,8 @@
         "Datatype": "String"
       }
     },
-    "Countryisdcode": {
-      "Name": "Countryisdcode",
+    "CountryISDCode": {
+      "Name": "CountryISDCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -312,16 +313,16 @@
         "Datatype": "Quantity"
       }
     },
-    "Email Id": {
-      "Name": "Email Id",
+    "Email ID": {
+      "Name": "Email ID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Empdisplayname": {
-      "Name": "Empdisplayname",
+    "EmpDisplayName": {
+      "Name": "EmpDisplayName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -332,42 +333,44 @@
       "Name": "Employee Period",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Employee Period"
+        "Object Name": "Employee Period",
+        "Is Repeated": "Yes"
       }
     },
-    "Enteredby": {
-      "Name": "Enteredby",
+    "EnteredBy": {
+      "Name": "EnteredBy",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Errinfo": {
-      "Name": "Errinfo",
+    "ErrInfo": {
+      "Name": "ErrInfo",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Error Info"
+        "Object Name": "Error Info",
+        "Is Repeated": "Yes"
       }
     },
-    "Errkey": {
-      "Name": "Errkey",
+    "ErrKey": {
+      "Name": "ErrKey",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Esi Number": {
-      "Name": "Esi Number",
+    "ESI Number": {
+      "Name": "ESI Number",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Esidispensaryname": {
-      "Name": "Esidispensaryname",
+    "ESIDispensaryName": {
+      "Name": "ESIDispensaryName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -398,8 +401,8 @@
         "Datatype": "Logical"
       }
     },
-    "Fpfaccountnumber": {
-      "Name": "Fpfaccountnumber",
+    "FPFAccountNumber": {
+      "Name": "FPFAccountNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -422,8 +425,8 @@
         "Datatype": "String"
       }
     },
-    "Guid": {
-      "Name": "Guid",
+    "GUID": {
+      "Name": "GUID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -438,28 +441,20 @@
         "Datatype": "String"
       }
     },
-    "Identityexpirydate": {
-      "Name": "Identityexpirydate",
+    "IdentityExpiryDate": {
+      "Name": "IdentityExpiryDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Ifs Code": {
-      "Name": "Ifs Code",
+    "IFSCode": {
+      "Name": "IFSCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
-      }
-    },
-    "Is Deemed Positive": {
-      "Name": "Is Deemed Positive",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "Logical"
       }
     },
     "Is Employee Group": {
@@ -478,70 +473,84 @@
         "Datatype": "Logical"
       }
     },
-    "Isdeleted": {
-      "Name": "Isdeleted",
+    "IsDeemedPositive": {
+      "Name": "IsDeemedPositive",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Ismstfromsync": {
-      "Name": "Ismstfromsync",
+    "IsDeleted": {
+      "Name": "IsDeleted",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isupdatingtargetid": {
-      "Name": "Isupdatingtargetid",
+    "IsMstFromSync": {
+      "Name": "IsMstFromSync",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Itdeclarationdetails": {
-      "Name": "Itdeclarationdetails",
-      "IsComplex": true,
+    "IsUpdatingTargetId": {
+      "Name": "IsUpdatingTargetId",
+      "IsComplex": false,
       "Meta": {
-        "Object Name": "Itdeclarationdetails"
+        "Is Repeated": "No",
+        "Datatype": "Logical"
       }
     },
-    "Itdeductiondetails": {
-      "Name": "Itdeductiondetails",
+    "ITDeclarationDetails": {
+      "Name": "ITDeclarationDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Itdeductiondetails"
+        "Object Name": "ITDeclarationDetails",
+        "Is Repeated": "Yes"
       }
     },
-    "Itopeningbaldetails": {
-      "Name": "Itopeningbaldetails",
+    "ITDeductionDetails": {
+      "Name": "ITDeductionDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Itopeningbaldetails"
+        "Object Name": "ITDeductionDetails",
+        "Is Repeated": "Yes"
       }
     },
-    "Itoverridedetails": {
-      "Name": "Itoverridedetails",
+    "ITOpeningBalDetails": {
+      "Name": "ITOpeningBalDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Itoverridedetails"
+        "Object Name": "ITOpeningBalDetails",
+        "Is Repeated": "Yes"
       }
     },
-    "Itprevemplyrdetails": {
-      "Name": "Itprevemplyrdetails",
+    "ITOverrideDetails": {
+      "Name": "ITOverrideDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Itprevemplyrdetails"
+        "Object Name": "ITOverrideDetails",
+        "Is Repeated": "Yes"
+      }
+    },
+    "ITPrevEmplyrDetails": {
+      "Name": "ITPrevEmplyrDetails",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "ITPrevEmplyrDetails",
+        "Is Repeated": "Yes"
       }
     },
     "Language Name": {
       "Name": "Language Name",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Language Name"
+        "Object Name": "LanguageName",
+        "Is Repeated": "Yes"
       }
     },
     "Location": {
@@ -552,24 +561,24 @@
         "Datatype": "String"
       }
     },
-    "Masterid": {
-      "Name": "Masterid",
+    "MasterId": {
+      "Name": "MasterId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Micrcode": {
-      "Name": "Micrcode",
+    "MICRCode": {
+      "Name": "MICRCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Mobilenumber": {
-      "Name": "Mobilenumber",
+    "MobileNumber": {
+      "Name": "MobileNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -592,8 +601,8 @@
         "Datatype": "String"
       }
     },
-    "Objectupdateaction": {
-      "Name": "Objectupdateaction",
+    "ObjectUpdateAction": {
+      "Name": "ObjectUpdateAction",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -608,32 +617,32 @@
         "Datatype": "Amount"
       }
     },
-    "Originaldepth": {
-      "Name": "Originaldepth",
+    "OriginalDepth": {
+      "Name": "OriginalDepth",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Originalname": {
-      "Name": "Originalname",
+    "OriginalName": {
+      "Name": "OriginalName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Originalsortposition": {
-      "Name": "Originalsortposition",
+    "OriginalSortPosition": {
+      "Name": "OriginalSortPosition",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Pan Number": {
-      "Name": "Pan Number",
+    "PAN Number": {
+      "Name": "PAN Number",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -645,7 +654,8 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Cost Centre"
       }
     },
     "Parent Hierarchy": {
@@ -672,39 +682,40 @@
         "Datatype": "Date"
       }
     },
-    "Payment Details": {
-      "Name": "Payment Details",
+    "PaymentDetails": {
+      "Name": "PaymentDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Payment Details"
+        "Object Name": "Payment Details",
+        "Is Repeated": "Yes"
       }
     },
-    "Pf Account Number": {
-      "Name": "Pf Account Number",
+    "PF Account Number": {
+      "Name": "PF Account Number",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Pfjoiningdate": {
-      "Name": "Pfjoiningdate",
+    "PFJoiningDate": {
+      "Name": "PFJoiningDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Pfrelievingdate": {
-      "Name": "Pfrelievingdate",
+    "PFRelievingDate": {
+      "Name": "PFRelievingDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Praccountnumber": {
-      "Name": "Praccountnumber",
+    "PRAccountNumber": {
+      "Name": "PRAccountNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -743,40 +754,40 @@
         "Datatype": "Quantity"
       }
     },
-    "Reasonsforleaving": {
-      "Name": "Reasonsforleaving",
+    "ReasonsForLeaving": {
+      "Name": "ReasonsForLeaving",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Remotealterid": {
-      "Name": "Remotealterid",
+    "RemoteAlterID": {
+      "Name": "RemoteAlterID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Remotealtguid": {
-      "Name": "Remotealtguid",
+    "RemoteAltGUID": {
+      "Name": "RemoteAltGUID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Remoteguid": {
-      "Name": "Remoteguid",
+    "RemoteGUID": {
+      "Name": "RemoteGUID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Requestorrule": {
-      "Name": "Requestorrule",
+    "RequestorRule": {
+      "Name": "RequestorRule",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -799,16 +810,16 @@
         "Datatype": "Number (Integer)"
       }
     },
-    "Spousename": {
-      "Name": "Spousename",
+    "SpouseName": {
+      "Name": "SpouseName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Targetremoteid": {
-      "Name": "Targetremoteid",
+    "TargetRemoteId": {
+      "Name": "TargetRemoteId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "Yes",
@@ -819,35 +830,36 @@
       "Name": "Tax Regime Details",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Tax Regime Details"
+        "Object Name": "Tax Regime Details",
+        "Is Repeated": "Yes"
       }
     },
-    "Typeofupdateactivity": {
-      "Name": "Typeofupdateactivity",
+    "TypeOfUpdateActivity": {
+      "Name": "TypeOfUpdateActivity",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Uannumber": {
-      "Name": "Uannumber",
+    "UANNumber": {
+      "Name": "UANNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Updateddatetime": {
-      "Name": "Updateddatetime",
+    "UpdatedDateTime": {
+      "Name": "UpdatedDateTime",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "DateTime"
       }
     },
-    "Virtualpaymentaddress": {
-      "Name": "Virtualpaymentaddress",
+    "VirtualPaymentAddress": {
+      "Name": "VirtualPaymentAddress",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -880,20 +892,20 @@
     }
   },
   "Meta": {
-    "Aliases": "Cost Centres,Cost Center,Cost Centers",
+    "Aliases": "Cost Centres, Cost Center, Cost Centers",
     "SDF Id": "CC",
     "Is Primary": "Yes"
   },
   "ComplexProperties": {
     "Employee Period": "Employee Period",
-    "Errinfo": "Error Info",
-    "Itdeclarationdetails": "Itdeclarationdetails",
-    "Itdeductiondetails": "Itdeductiondetails",
-    "Itopeningbaldetails": "Itopeningbaldetails",
-    "Itoverridedetails": "Itoverridedetails",
-    "Itprevemplyrdetails": "Itprevemplyrdetails",
-    "Language Name": "Language Name",
-    "Payment Details": "Payment Details",
+    "ErrInfo": "Error Info",
+    "ITDeclarationDetails": "ITDeclarationDetails",
+    "ITDeductionDetails": "ITDeductionDetails",
+    "ITOpeningBalDetails": "ITOpeningBalDetails",
+    "ITOverrideDetails": "ITOverrideDetails",
+    "ITPrevEmplyrDetails": "ITPrevEmplyrDetails",
+    "Language Name": "LanguageName",
+    "PaymentDetails": "Payment Details",
     "Tax Regime Details": "Tax Regime Details"
   },
   "Name": "Cost Centre"

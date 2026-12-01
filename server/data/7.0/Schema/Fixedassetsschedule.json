@@ -32,24 +32,24 @@
         "Datatype": "Amount"
       }
     },
-    "Elementname": {
-      "Name": "Elementname",
+    "ElementName": {
+      "Name": "ElementName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Impairmentloss": {
-      "Name": "Impairmentloss",
+    "ImpairmentLoss": {
+      "Name": "ImpairmentLoss",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Othersadj": {
-      "Name": "Othersadj",
+    "OthersAdj": {
+      "Name": "OthersAdj",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -73,9 +73,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Fixedassetsschedule"
+  "Name": "FixedAssetsSchedule"
 }

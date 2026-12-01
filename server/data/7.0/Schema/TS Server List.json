@@ -1,0 +1,49 @@
+{
+  "Properties": {
+    "TS Admin Port": {
+      "Name": "TS Admin Port",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "TS Data Port": {
+      "Name": "TS Data Port",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "TS End Points": {
+      "Name": "TS End Points",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "Yes",
+        "Datatype": "String"
+      }
+    },
+    "TS IP Address": {
+      "Name": "TS IP Address",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "TS Name": {
+      "Name": "TS Name",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    }
+  },
+  "Meta": {
+    "Is Primary": "Yes"
+  },
+  "ComplexProperties": {},
+  "Name": "TS Server List"
+}

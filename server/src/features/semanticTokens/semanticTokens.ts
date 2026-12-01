@@ -796,7 +796,7 @@ function traverseNode(node: any, tokens: SemanticToken[], scopeManager?: ScopeMa
             let paramContexts: string[] | undefined;
             if (scopeManager && funcNode.functionName) {
                 const funcName = normalizeTypeName((funcNode.functionName?.text || '').replace(/^\$\$/, ''));
-                const funcMeta = scopeManager.globalScope.functions.get(funcName);
+                const funcMeta = scopeManager.resolveFunction(funcName, scopeManager.projectScope);
                 if (funcMeta && funcMeta.parameters) {
                     paramContexts = funcMeta.parameters.map((p: any) => mapMetaTypeToToken(p.RefersTo, p.DataType, scopeManager) || SemanticTokenTypes.variable);
                 }

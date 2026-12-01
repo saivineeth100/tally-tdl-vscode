@@ -1,0 +1,23 @@
+{
+  "Properties": {
+    "Indent No": {
+      "Name": "Indent No",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "IndentDueDate": {
+      "Name": "IndentDueDate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Date"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {},
+  "Name": "Invoice IndentList"
+}

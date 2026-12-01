@@ -1,60 +1,85 @@
-import { ScopeManager } from '../semantics/scopeManager';
-import { normalizeUri } from '../utils/uri';
 import { Diagnostic } from 'vscode-languageserver/node';
-import { SourceFile } from '../core/ast/ast';
-
 import { TextDocument } from 'vscode-languageserver-textdocument';
+import { SourceFile } from '../core/ast/ast';
+import { GlobalScopeStore, ScopeManager } from '../semantics/scopeManager';
+import { normalizeUri } from '../utils/uri';
+import { ProjectContext, ProjectRegistry } from './projectRegistry';
 
 export interface DocState {
     sourceFile: SourceFile;
     diagnostics: Diagnostic[];
     document?: TextDocument;
+    mtimeMs?: number;
 }
 
 /**
- * Stores the parsed AST, diagnostics, and semantic scope of all documents.
+ * Single shared document, AST, GlobalScopeStore, and multi-project registry store.
  */
 export class DocumentStateStore {
-    /** 
-     * Stores the parsed state (AST, diagnostics) for documents that are currently OPEN in the editor.
-     * These documents are kept up-to-date with every keystroke.
+    /**
+     * Parsed state (AST, diagnostics) for documents currently OPEN in the editor.
      */
     private docs = new Map<string, DocState>();
 
-    /** 
-     * Stores the parsed state for documents that are CLOSED in the editor but still exist on disk.
-     * These are loaded during workspace scanning so their symbols are available for features like 
-     * "Go to Definition" and "Find All References" across the whole project.
+    /**
+     * Parsed state for CLOSED documents on disk (shared AST cache across multiple projects).
      */
     private indexedDocs = new Map<string, DocState>();
 
-    public readonly tdlScopeManager = new ScopeManager();
-    public readonly xmlScopeManager = new ScopeManager();
+    /** Tier 1: Immutable Global Scope shared across all projects in the server. */
+    public readonly globalStore = new GlobalScopeStore();
+
+    /** Tier 2: Project-isolated ScopeManagers & non-included folder indices. */
+    public readonly projectRegistry = new ProjectRegistry(this.globalStore);
 
     public isMetadataLoaded = false;
 
     /**
-     * Helper to get the correct ScopeManager based on language ID or file extension.
+     * Returns the project-isolated ScopeManager active for `uri` (or explicit `projectId`).
      */
-    public getScopeManager(uri: string, languageId?: string): ScopeManager {
-        if (languageId === 'xml') {
-            return this.xmlScopeManager;
+    public getScopeManager(uri: string, languageId?: string, projectId?: string): ScopeManager {
+        if (projectId) {
+            const explicit = this.projectRegistry.getProject(projectId);
+            if (explicit) return explicit.scopeManager;
         }
-        if (languageId === 'tdl') {
-            return this.tdlScopeManager;
+
+        const effectiveLang = this.resolveLanguageId(uri, languageId);
+        return this.projectRegistry.getActiveProject(uri, effectiveLang).scopeManager;
+    }
+
+    /**
+     * Returns all owning ProjectContexts for `uri`.
+     * Useful for validating shared files (e.g. `common.tdl` included in Proj X and Proj Y).
+     */
+    public getAllProjectsForUri(uri: string, languageId?: string): ProjectContext[] {
+        const effectiveLang = this.resolveLanguageId(uri, languageId);
+        const owners = this.projectRegistry.getOwningProjects(uri, effectiveLang);
+        if (owners.length > 0) return owners;
+        return [this.projectRegistry.getActiveProject(uri, effectiveLang)];
+    }
+
+    public getAllProjectContexts(): ProjectContext[] {
+        return this.projectRegistry.getAllProjects();
+    }
+
+    public getAllScopeManagers(): ScopeManager[] {
+        const result: ScopeManager[] = [];
+        for (const p of this.projectRegistry.getAllProjects()) {
+            result.push(p.scopeManager);
         }
+        for (const nonInc of this.projectRegistry.getAllNonIncludedManagers()) {
+            result.push(nonInc);
+        }
+        return result;
+    }
+
+    private resolveLanguageId(uri: string, languageId?: string): string | undefined {
+        if (languageId) return languageId;
         const openState = this.getOpen(uri);
-        if (openState && openState.document) {
-            const docLang = openState.document.languageId;
-            if (docLang === 'xml') {
-                return this.xmlScopeManager;
-            }
-            if (docLang === 'tdl') {
-                return this.tdlScopeManager;
-            }
+        if (openState?.document) {
+            return openState.document.languageId;
         }
-        const lowerUri = uri.toLowerCase();
-        return lowerUri.endsWith('.xml') || lowerUri.endsWith('.tdlxml') ? this.xmlScopeManager : this.tdlScopeManager;
+        return undefined;
     }
 
     /**
@@ -74,8 +99,9 @@ export class DocumentStateStore {
     }
 
     public setOpen(uri: string, state: DocState): void {
-        this.docs.set(normalizeUri(uri), state);
-        this.indexedDocs.delete(normalizeUri(uri));
+        const norm = normalizeUri(uri);
+        this.docs.set(norm, state);
+        this.indexedDocs.delete(norm);
     }
 
     public setIndexed(uri: string, state: DocState): void {

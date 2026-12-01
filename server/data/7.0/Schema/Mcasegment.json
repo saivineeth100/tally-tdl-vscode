@@ -1,18 +1,19 @@
 {
   "Properties": {
-    "Id": {
-      "Name": "Id",
+    "ID": {
+      "Name": "ID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Mcasegmentdetails": {
-      "Name": "Mcasegmentdetails",
+    "MCASegmentDetails": {
+      "Name": "MCASegmentDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Mcasegmentdetails"
+        "Object Name": "MCASegmentDetails",
+        "Is Repeated": "Yes"
       }
     },
     "Name": {
@@ -32,11 +33,9 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Mcasegmentdetails": "Mcasegmentdetails"
+    "MCASegmentDetails": "MCASegmentDetails"
   },
-  "Name": "Mcasegment"
+  "Name": "MCASegment"
 }

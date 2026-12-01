@@ -1,31 +1,31 @@
 {
   "Properties": {
-    "Enterprisetype": {
-      "Name": "Enterprisetype",
+    "EnterpriseType": {
+      "Name": "EnterpriseType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Fromdate": {
-      "Name": "Fromdate",
+    "FromDate": {
+      "Name": "FromDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Msmeactivitytype": {
-      "Name": "Msmeactivitytype",
+    "MSMEActivityType": {
+      "Name": "MSMEActivityType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Udyamregnumber": {
-      "Name": "Udyamregnumber",
+    "UDYAMRegnumber": {
+      "Name": "UDYAMRegnumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -33,9 +33,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Msme Registration Details"
+  "Name": "MSME Registration Details"
 }

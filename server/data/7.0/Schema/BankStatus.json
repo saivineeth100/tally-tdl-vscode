@@ -1,0 +1,65 @@
+{
+  "Properties": {
+    "BankReference": {
+      "Name": "BankReference",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "ReservationStatus": {
+      "Name": "ReservationStatus",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "SetId": {
+      "Name": "SetId",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "State": {
+      "Name": "State",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "StatusInfo": {
+      "Name": "StatusInfo",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "StatusInfo",
+        "Is Repeated": "Yes"
+      }
+    },
+    "TransactionDigest": {
+      "Name": "TransactionDigest",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "TransactionId": {
+      "Name": "TransactionId",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {
+    "StatusInfo": "StatusInfo"
+  },
+  "Name": "BankStatus"
+}

@@ -1,79 +1,79 @@
 {
   "Properties": {
-    "Applicablefrom": {
-      "Name": "Applicablefrom",
+    "Applicable From": {
+      "Name": "Applicable From",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Ignorediffcomparebasis": {
-      "Name": "Ignorediffcomparebasis",
+    "IgnoreDiffCompareBasis": {
+      "Name": "IgnoreDiffCompareBasis",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Ignorediffinbookandportal": {
-      "Name": "Ignorediffinbookandportal",
+    "IgnoreDiffInBookandPortal": {
+      "Name": "IgnoreDiffInBookandPortal",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Ignorediffininwardinvoice": {
-      "Name": "Ignorediffininwardinvoice",
+    "IgnoreDiffInInwardInvoice": {
+      "Name": "IgnoreDiffInInwardInvoice",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Ignorediffintaxableamt": {
-      "Name": "Ignorediffintaxableamt",
+    "IgnoreDiffInTaxableAmt": {
+      "Name": "IgnoreDiffInTaxableAmt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Ignorediffupto": {
-      "Name": "Ignorediffupto",
+    "IgnoreDiffUpto": {
+      "Name": "IgnoreDiffUpto",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Ignorespecialcharindocno": {
-      "Name": "Ignorespecialcharindocno",
+    "IgnoreSpecialCharInDocNo": {
+      "Name": "IgnoreSpecialCharInDocNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Ignoresuppinvno": {
-      "Name": "Ignoresuppinvno",
+    "IgnoreSuppInvNo": {
+      "Name": "IgnoreSuppInvNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Ignorevaluefield": {
-      "Name": "Ignorevaluefield",
+    "IgnoreValueField": {
+      "Name": "IgnoreValueField",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Ignorezerodocnoprefix": {
-      "Name": "Ignorezerodocnoprefix",
+    "IgnoreZeroDocNoPrefix": {
+      "Name": "IgnoreZeroDocNoPrefix",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -81,9 +81,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Gst Recon Config Details"
+  "Name": "GST Recon Config Details"
 }

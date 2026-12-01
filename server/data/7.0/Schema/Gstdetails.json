@@ -1,150 +1,152 @@
 {
   "Properties": {
-    "Applicablefrom": {
-      "Name": "Applicablefrom",
+    "ApplicableFrom": {
+      "Name": "ApplicableFrom",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Calculation Type": {
-      "Name": "Calculation Type",
+    "CalculationType": {
+      "Name": "CalculationType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Gstcalcslabonmrp": {
-      "Name": "Gstcalcslabonmrp",
+    "GSTCalcSlabOnMRP": {
+      "Name": "GSTCalcSlabOnMRP",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gstineligibleitc": {
-      "Name": "Gstineligibleitc",
+    "GSTIneligibleITC": {
+      "Name": "GSTIneligibleITC",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gstnatureoftransaction": {
-      "Name": "Gstnatureoftransaction",
+    "GSTNatureOfTransaction": {
+      "Name": "GSTNatureOfTransaction",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Gstnotificationdate": {
-      "Name": "Gstnotificationdate",
+    "GSTNotificationDate": {
+      "Name": "GSTNotificationDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Gstnotificationnumber": {
-      "Name": "Gstnotificationnumber",
+    "GSTNotificationNumber": {
+      "Name": "GSTNotificationNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Hsn": {
-      "Name": "Hsn",
+    "HSN": {
+      "Name": "HSN",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Hsncode": {
-      "Name": "Hsncode",
+    "HSNCode": {
+      "Name": "HSNCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Hsnmastername": {
-      "Name": "Hsnmastername",
+    "HSNMasterName": {
+      "Name": "HSNMasterName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "GSTClassification"
       }
     },
-    "Includeexpforslabcalc": {
-      "Name": "Includeexpforslabcalc",
+    "IncludeExpForSlabCalc": {
+      "Name": "IncludeExpForSlabCalc",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isnongstgoods": {
-      "Name": "Isnongstgoods",
+    "IsNonGSTGoods": {
+      "Name": "IsNonGSTGoods",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isreversechargeapplicable": {
-      "Name": "Isreversechargeapplicable",
+    "IsReverseChargeApplicable": {
+      "Name": "IsReverseChargeApplicable",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Natureofgoods": {
-      "Name": "Natureofgoods",
+    "NatureOfGoods": {
+      "Name": "NatureOfGoods",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Reportinguom": {
-      "Name": "Reportinguom",
+    "ReportingUOM": {
+      "Name": "ReportingUOM",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Reversechargerate": {
-      "Name": "Reversechargerate",
+    "ReverseChargeRate": {
+      "Name": "ReverseChargeRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Src Of Gst Details": {
-      "Name": "Src Of Gst Details",
+    "Src of GST Details": {
+      "Name": "Src of GST Details",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Statewisedetails": {
-      "Name": "Statewisedetails",
+    "StateWiseDetails": {
+      "Name": "StateWiseDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Gststatewisedetails"
+        "Object Name": "GSTStatewiseDetails",
+        "Is Repeated": "Yes"
       }
     },
-    "Supplytype": {
-      "Name": "Supplytype",
+    "SupplyType": {
+      "Name": "SupplyType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -160,11 +162,9 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Statewisedetails": "Gststatewisedetails"
+    "StateWiseDetails": "GSTStatewiseDetails"
   },
-  "Name": "Gstdetails"
+  "Name": "GSTDetails"
 }

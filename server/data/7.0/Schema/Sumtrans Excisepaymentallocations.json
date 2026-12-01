@@ -1,46 +1,47 @@
 {
   "Properties": {
-    "Sumvch Excisedutyheaddetails": {
-      "Name": "Sumvch Excisedutyheaddetails",
+    "SumVch ExciseDutyHeadDetails": {
+      "Name": "SumVch ExciseDutyHeadDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Sumtrans Excise Duty Head Details"
+        "Object Name": "SumTrans Excise Duty Head Details",
+        "Is Repeated": "Yes"
       }
     },
-    "Sumvch Paymentamount": {
-      "Name": "Sumvch Paymentamount",
+    "SumVch PaymentAmount": {
+      "Name": "SumVch PaymentAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sumvch Paymentsubtype": {
-      "Name": "Sumvch Paymentsubtype",
+    "SumVch PaymentSubType": {
+      "Name": "SumVch PaymentSubType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Sumvch Paymenttype": {
-      "Name": "Sumvch Paymenttype",
+    "SumVch PaymentType": {
+      "Name": "SumVch PaymentType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Sumvch Sourcedocdate": {
-      "Name": "Sumvch Sourcedocdate",
+    "SumVch SourceDocDate": {
+      "Name": "SumVch SourceDocDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Sumvch Sourcedocno": {
-      "Name": "Sumvch Sourcedocno",
+    "SumVch SourceDocNo": {
+      "Name": "SumVch SourceDocNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -48,11 +49,9 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Sumvch Excisedutyheaddetails": "Sumtrans Excise Duty Head Details"
+    "SumVch ExciseDutyHeadDetails": "SumTrans Excise Duty Head Details"
   },
-  "Name": "Sumtrans Excisepaymentallocations"
+  "Name": "SumTrans ExcisePaymentAllocations"
 }

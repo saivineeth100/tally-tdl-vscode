@@ -39,15 +39,50 @@ export async function getWorkspaceSymbols(
 
     const result: SymbolInformation[] = [];
     const MAX_RESULTS = 100;
-    
-    const matchedSymbols: any[] = [];
-    matchedSymbols.push(...stateStore.tdlScopeManager.searchWorkspaceSymbols(query, typeFilter, MAX_RESULTS));
-    if (matchedSymbols.length < MAX_RESULTS && !token?.isCancellationRequested) {
-        matchedSymbols.push(...stateStore.xmlScopeManager.searchWorkspaceSymbols(query, typeFilter, MAX_RESULTS - matchedSymbols.length));
-    }
-    const finalMatchedSymbols = matchedSymbols.slice(0, MAX_RESULTS);
 
-    for (const sym of finalMatchedSymbols) {
+    const matchedEntries: { sym: any; containerLabel?: string }[] = [];
+    const seen = new Set<string>();
+
+    const collectFromManager = (mgr: import('../semantics/scopeManager').ScopeManager, label?: string, includeBase: boolean = true) => {
+        if (matchedEntries.length >= MAX_RESULTS || token?.isCancellationRequested) return;
+        const hits = mgr.searchWorkspaceSymbols(
+            query,
+            typeFilter,
+            MAX_RESULTS,
+            undefined,
+            includeBase ? 'all' : 'project'
+        );
+        for (const sym of hits) {
+            const key = `${sym.uri || ''}::${sym.name}::${sym.start}::${sym.definitionType || sym.kind}`;
+            if (seen.has(key)) continue;
+            seen.add(key);
+            const isBase = sym.uri?.startsWith('basetdl://') || sym.uri === 'global:metadata';
+            matchedEntries.push({
+                sym,
+                containerLabel: !isBase && label ? `${sym.definitionType || sym.kind} • ${label}` : sym.definitionType
+            });
+            if (matchedEntries.length >= MAX_RESULTS) return;
+        }
+    };
+
+    const allProjects = stateStore.projectRegistry.getAllProjects();
+    let isFirst = true;
+    for (const proj of allProjects) {
+        collectFromManager(proj.scopeManager, proj.name, isFirst);
+        isFirst = false;
+    }
+    for (const nonInc of stateStore.projectRegistry.getAllNonIncludedManagers()) {
+        collectFromManager(nonInc, 'Not Included', isFirst);
+        isFirst = false;
+    }
+    // If no project has been opened/scanned yet, search a read-only GlobalScope view
+    if (isFirst) {
+        collectFromManager(new (await import('../semantics/scopeManager')).ScopeManager(stateStore.globalStore, 'global'), undefined, true);
+    }
+
+    const finalMatchedEntries = matchedEntries.slice(0, MAX_RESULTS);
+
+    for (const { sym, containerLabel } of finalMatchedEntries) {
         if (token?.isCancellationRequested) return [];
         let range = {
             start: { line: 0, character: 0 },
@@ -66,12 +101,8 @@ export async function getWorkspaceSymbols(
             }
         }
 
-        // Extract the exact prefix the user typed (e.g. "#report:", "report:") to prepend to the name
-        // This is the ONLY reliable way to bypass VS Code's strict client-side fuzzy filter which drops
-        // results that don't contain the typed query.
         let finalName = sym.name;
         if (typeFilter) {
-            // Find the portion of the query that represents the type filter
             const prefixLength = queryInput.length - query.length;
             const typedPrefix = queryInput.substring(0, prefixLength).trim();
             finalName = `${typedPrefix} ${sym.name}`;
@@ -80,7 +111,7 @@ export async function getWorkspaceSymbols(
         result.push({
             name: finalName,
             kind: symbolKindToLSPSymbolKind(sym.kind),
-            containerName: sym.definitionType,
+            containerName: containerLabel || sym.definitionType,
             location: {
                 uri: sym.uri,
                 range: range

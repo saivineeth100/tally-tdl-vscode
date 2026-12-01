@@ -1,23 +1,23 @@
 {
   "Properties": {
-    "Cin": {
-      "Name": "Cin",
+    "CIN": {
+      "Name": "CIN",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Cmpname": {
-      "Name": "Cmpname",
+    "CMPName": {
+      "Name": "CMPName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Considerationpaid": {
-      "Name": "Considerationpaid",
+    "ConsiderationPaid": {
+      "Name": "ConsiderationPaid",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -32,80 +32,80 @@
         "Datatype": "String"
       }
     },
-    "Effdate": {
-      "Name": "Effdate",
+    "EffDate": {
+      "Name": "EffDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Methodofacc": {
-      "Name": "Methodofacc",
+    "MethodofAcc": {
+      "Name": "MethodofAcc",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Natureofbussiness": {
-      "Name": "Natureofbussiness",
+    "NatureofBussiness": {
+      "Name": "NatureofBussiness",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Noofshares": {
-      "Name": "Noofshares",
+    "NoofShares": {
+      "Name": "NoofShares",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Perccmpequityshares": {
-      "Name": "Perccmpequityshares",
+    "PercCMPEquityShares": {
+      "Name": "PercCMPEquityShares",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Reservesacctreat": {
-      "Name": "Reservesacctreat",
+    "ReservesAccTreat": {
+      "Name": "ReservesAccTreat",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Reservesacctreatdeviation": {
-      "Name": "Reservesacctreatdeviation",
+    "ReservesAccTreatDeviation": {
+      "Name": "ReservesAccTreatDeviation",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Reservesacctreatreason": {
-      "Name": "Reservesacctreatreason",
+    "ReservesAccTreatReason": {
+      "Name": "ReservesAccTreatReason",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sharesdescription": {
-      "Name": "Sharesdescription",
+    "SharesDescription": {
+      "Name": "SharesDescription",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Statuteschema": {
-      "Name": "Statuteschema",
+    "StatuteSchema": {
+      "Name": "StatuteSchema",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -113,9 +113,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Amalgamationdetail"
+  "Name": "AmalgamationDetail"
 }

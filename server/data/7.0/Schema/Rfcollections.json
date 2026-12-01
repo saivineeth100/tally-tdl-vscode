@@ -1,0 +1,522 @@
+{
+  "Properties": {
+    "BankTransactions": {
+      "Name": "BankTransactions",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "PayLink",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Collection Filter": {
+      "Name": "Collection Filter",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "Yes",
+        "Datatype": "Aggregate"
+      }
+    },
+    "Deleted Master": {
+      "Name": "Deleted Master",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "Yes",
+        "Datatype": "Aggregate"
+      }
+    },
+    "Deleted Voucher Numbers": {
+      "Name": "Deleted Voucher Numbers",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "DeletedVoucherNumber",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Diff Data Object": {
+      "Name": "Diff Data Object",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Diff Data Object",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Draft Vouchers": {
+      "Name": "Draft Vouchers",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Voucher",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Edit Logs": {
+      "Name": "Edit Logs",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "Yes",
+        "Datatype": "Aggregate"
+      }
+    },
+    "ELMstSummary": {
+      "Name": "ELMstSummary",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "Yes",
+        "Datatype": "Aggregate"
+      }
+    },
+    "ELPeriodicitySummary": {
+      "Name": "ELPeriodicitySummary",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "ELPeriodicitySummary",
+        "Is Repeated": "Yes"
+      }
+    },
+    "ELVchSummary": {
+      "Name": "ELVchSummary",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Voucher",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Error AdjustmentClassification": {
+      "Name": "Error AdjustmentClassification",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Adjustment Classification",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Error AttendanceType": {
+      "Name": "Error AttendanceType",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Attendance Type",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Error Budget": {
+      "Name": "Error Budget",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Error Budget",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Error CostCategory": {
+      "Name": "Error CostCategory",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Cost Category",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Error CostCentre": {
+      "Name": "Error CostCentre",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Cost Centre",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Error Currency": {
+      "Name": "Error Currency",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Currency",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Error DeducteeType": {
+      "Name": "Error DeducteeType",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Deductee Type",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Error Dependent Masters": {
+      "Name": "Error Dependent Masters",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "Yes",
+        "Datatype": "Aggregate"
+      }
+    },
+    "Error Dependent Vouchers": {
+      "Name": "Error Dependent Vouchers",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Voucher",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Error ExciseDutyClassification": {
+      "Name": "Error ExciseDutyClassification",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "ExciseDutyClassification",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Error Godown": {
+      "Name": "Error Godown",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Godown",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Error Group": {
+      "Name": "Error Group",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Group",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Error GSTClassification": {
+      "Name": "Error GSTClassification",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "GSTClassification",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Error IncomeTaxClassification": {
+      "Name": "Error IncomeTaxClassification",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "IncomeTaxClassification",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Error IncomeTaxSlab": {
+      "Name": "Error IncomeTaxSlab",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "IncomeTaxSlab",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Error Ledger": {
+      "Name": "Error Ledger",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Ledger",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Error Masters": {
+      "Name": "Error Masters",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "Yes",
+        "Datatype": "Aggregate"
+      }
+    },
+    "Error Merchant Profile": {
+      "Name": "Error Merchant Profile",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Merchant Profile",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Error SerialNumber": {
+      "Name": "Error SerialNumber",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Serial Number",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Error STCategory": {
+      "Name": "Error STCategory",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "ST Category",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Error StockCategory": {
+      "Name": "Error StockCategory",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Stock Category",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Error StockGroup": {
+      "Name": "Error StockGroup",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Error StockGroup",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Error StockItem": {
+      "Name": "Error StockItem",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Stock Item",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Error TariffClassification": {
+      "Name": "Error TariffClassification",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Tariff Classification",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Error TaxClassification": {
+      "Name": "Error TaxClassification",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Tax Classification",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Error TaxUnit": {
+      "Name": "Error TaxUnit",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "TaxUnit",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Error TDS Rate": {
+      "Name": "Error TDS Rate",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "TDS Rate",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Error Unit": {
+      "Name": "Error Unit",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Unit",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Error Vouchers": {
+      "Name": "Error Vouchers",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Voucher",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Error VoucherType": {
+      "Name": "Error VoucherType",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Voucher Type",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Fetched Only Vouchers": {
+      "Name": "Fetched Only Vouchers",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Voucher",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Filter": {
+      "Name": "Filter",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "Yes",
+        "Datatype": "Aggregate"
+      }
+    },
+    "GST Inference Sources": {
+      "Name": "GST Inference Sources",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "GST Inference Source",
+        "Is Repeated": "Yes"
+      }
+    },
+    "GST Master Inference": {
+      "Name": "GST Master Inference",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "GST Inference Source",
+        "Is Repeated": "Yes"
+      }
+    },
+    "IMSVouchers": {
+      "Name": "IMSVouchers",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Voucher",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Item Movement": {
+      "Name": "Item Movement",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Item Movement",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Masters": {
+      "Name": "Masters",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "Yes",
+        "Datatype": "Aggregate"
+      }
+    },
+    "NatLangKeys": {
+      "Name": "NatLangKeys",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "NatLangKeys",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Paylinks": {
+      "Name": "Paylinks",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "PayLink",
+        "Is Repeated": "Yes"
+      }
+    },
+    "ReturnObjects": {
+      "Name": "ReturnObjects",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "ReturnObjects",
+        "Is Repeated": "Yes"
+      }
+    },
+    "ReturnTransactions": {
+      "Name": "ReturnTransactions",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "ReturnTransactions",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Stat Only Vouchers": {
+      "Name": "Stat Only Vouchers",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Voucher",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Stats": {
+      "Name": "Stats",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Stat",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Summary Transactions": {
+      "Name": "Summary Transactions",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "SummaryTransactions",
+        "Is Repeated": "Yes"
+      }
+    },
+    "TallyContentMain": {
+      "Name": "TallyContentMain",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Content",
+        "Is Repeated": "Yes"
+      }
+    },
+    "TaxObjects": {
+      "Name": "TaxObjects",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "TaxObjects",
+        "Is Repeated": "Yes"
+      }
+    },
+    "ValidatedEmailIDs": {
+      "Name": "ValidatedEmailIDs",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "ValidatedEmailIDs",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Vouchers": {
+      "Name": "Vouchers",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Voucher",
+        "Is Repeated": "Yes"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {
+    "BankTransactions": "PayLink",
+    "Deleted Voucher Numbers": "DeletedVoucherNumber",
+    "Diff Data Object": "Diff Data Object",
+    "Draft Vouchers": "Voucher",
+    "ELPeriodicitySummary": "ELPeriodicitySummary",
+    "ELVchSummary": "Voucher",
+    "Error AdjustmentClassification": "Adjustment Classification",
+    "Error AttendanceType": "Attendance Type",
+    "Error Budget": "Error Budget",
+    "Error CostCategory": "Cost Category",
+    "Error CostCentre": "Cost Centre",
+    "Error Currency": "Currency",
+    "Error DeducteeType": "Deductee Type",
+    "Error Dependent Vouchers": "Voucher",
+    "Error ExciseDutyClassification": "ExciseDutyClassification",
+    "Error Godown": "Godown",
+    "Error Group": "Group",
+    "Error GSTClassification": "GSTClassification",
+    "Error IncomeTaxClassification": "IncomeTaxClassification",
+    "Error IncomeTaxSlab": "IncomeTaxSlab",
+    "Error Ledger": "Ledger",
+    "Error Merchant Profile": "Merchant Profile",
+    "Error SerialNumber": "Serial Number",
+    "Error STCategory": "ST Category",
+    "Error StockCategory": "Stock Category",
+    "Error StockGroup": "Error StockGroup",
+    "Error StockItem": "Stock Item",
+    "Error TariffClassification": "Tariff Classification",
+    "Error TaxClassification": "Tax Classification",
+    "Error TaxUnit": "TaxUnit",
+    "Error TDS Rate": "TDS Rate",
+    "Error Unit": "Unit",
+    "Error Vouchers": "Voucher",
+    "Error VoucherType": "Voucher Type",
+    "Fetched Only Vouchers": "Voucher",
+    "GST Inference Sources": "GST Inference Source",
+    "GST Master Inference": "GST Inference Source",
+    "IMSVouchers": "Voucher",
+    "Item Movement": "Item Movement",
+    "NatLangKeys": "NatLangKeys",
+    "Paylinks": "PayLink",
+    "ReturnObjects": "ReturnObjects",
+    "ReturnTransactions": "ReturnTransactions",
+    "Stat Only Vouchers": "Voucher",
+    "Stats": "Stat",
+    "Summary Transactions": "SummaryTransactions",
+    "TallyContentMain": "Content",
+    "TaxObjects": "TaxObjects",
+    "ValidatedEmailIDs": "ValidatedEmailIDs",
+    "Vouchers": "Voucher"
+  },
+  "Name": "Rfcollections"
+}

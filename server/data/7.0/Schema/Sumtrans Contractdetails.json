@@ -1,47 +1,47 @@
 {
   "Properties": {
-    "Sumvch Amount": {
-      "Name": "Sumvch Amount",
+    "SumVch Amount": {
+      "Name": "SumVch Amount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sumvch Basecurrencyrate": {
-      "Name": "Sumvch Basecurrencyrate",
+    "SumVch BaseCurrencyRate": {
+      "Name": "SumVch BaseCurrencyRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Rate of Exchange"
       }
     },
-    "Sumvch Contractnumber": {
-      "Name": "Sumvch Contractnumber",
+    "SumVch ContractNumber": {
+      "Name": "SumVch ContractNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Dealername": {
-      "Name": "Sumvch Dealername",
+    "SumVch DealerName": {
+      "Name": "SumVch DealerName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Exchangerate": {
-      "Name": "Sumvch Exchangerate",
+    "SumVch ExchangeRate": {
+      "Name": "SumVch ExchangeRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sumvch Maturitydate": {
-      "Name": "Sumvch Maturitydate",
+    "SumVch MaturityDate": {
+      "Name": "SumVch MaturityDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -49,9 +49,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Sumtrans Contractdetails"
+  "Name": "SumTrans ContractDetails"
 }

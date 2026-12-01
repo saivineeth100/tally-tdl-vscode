@@ -1,79 +1,79 @@
 {
   "Properties": {
-    "Sumvch Interest Appl From": {
-      "Name": "Sumvch Interest Appl From",
+    "SumVch Interest Appl From": {
+      "Name": "SumVch Interest Appl From",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Sumvch Interest Appl On": {
-      "Name": "Sumvch Interest Appl On",
+    "SumVch Interest Appl On": {
+      "Name": "SumVch Interest Appl On",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Sumvch Interest Balance Type": {
-      "Name": "Sumvch Interest Balance Type",
+    "SumVch Interest Balance Type": {
+      "Name": "SumVch Interest Balance Type",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Sumvch Interest From Date": {
-      "Name": "Sumvch Interest From Date",
+    "SumVch Interest From Date": {
+      "Name": "SumVch Interest From Date",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Sumvch Interest From Type": {
-      "Name": "Sumvch Interest From Type",
+    "SumVch Interest From Type": {
+      "Name": "SumVch Interest From Type",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Sumvch Interest Rate": {
-      "Name": "Sumvch Interest Rate",
+    "SumVch Interest Rate": {
+      "Name": "SumVch Interest Rate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Sumvch Interest Style": {
-      "Name": "Sumvch Interest Style",
+    "SumVch Interest Style": {
+      "Name": "SumVch Interest Style",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Sumvch Interest To Date": {
-      "Name": "Sumvch Interest To Date",
+    "SumVch Interest To Date": {
+      "Name": "SumVch Interest To Date",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Sumvch Roundlimit": {
-      "Name": "Sumvch Roundlimit",
+    "SumVch RoundLimit": {
+      "Name": "SumVch RoundLimit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Sumvch Roundtype": {
-      "Name": "Sumvch Roundtype",
+    "SumVch RoundType": {
+      "Name": "SumVch RoundType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -81,9 +81,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Sumtrans Interest Collection"
+  "Name": "SumTrans Interest Collection"
 }

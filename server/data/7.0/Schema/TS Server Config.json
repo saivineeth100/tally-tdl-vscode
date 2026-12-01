@@ -1,0 +1,148 @@
+{
+  "Properties": {
+    "Admin Port": {
+      "Name": "Admin Port",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "Backup EndPoint": {
+      "Name": "Backup EndPoint",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "Yes",
+        "Datatype": "String"
+      }
+    },
+    "Backup Path": {
+      "Name": "Backup Path",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Backup Time": {
+      "Name": "Backup Time",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "Data Port": {
+      "Name": "Data Port",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "IP Address": {
+      "Name": "IP Address",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Is Scheduled Backup On": {
+      "Name": "Is Scheduled Backup On",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "Is Security On": {
+      "Name": "Is Security On",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "Is Suspended": {
+      "Name": "Is Suspended",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "Licence Server": {
+      "Name": "Licence Server",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Name": {
+      "Name": "Name",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Service Name": {
+      "Name": "Service Name",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Service Path": {
+      "Name": "Service Path",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Start Time": {
+      "Name": "Start Time",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Tally Gold Licence Server": {
+      "Name": "Tally Gold Licence Server",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "Yes",
+        "Datatype": "String"
+      }
+    },
+    "TS Data Locations": {
+      "Name": "TS Data Locations",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "TS Data Locations",
+        "Is Repeated": "Yes"
+      }
+    },
+    "TS User Group": {
+      "Name": "TS User Group",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "TS WIN User Group",
+        "Is Repeated": "Yes"
+      }
+    }
+  },
+  "Meta": {
+    "Is Primary": "Yes"
+  },
+  "ComplexProperties": {
+    "TS Data Locations": "TS Data Locations",
+    "TS User Group": "TS WIN User Group"
+  },
+  "Name": "TS Server Config"
+}

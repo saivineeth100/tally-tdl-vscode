@@ -1,0 +1,103 @@
+{
+  "Properties": {
+    "AggrKeyBool": {
+      "Name": "AggrKeyBool",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "AggrKeyDataType": {
+      "Name": "AggrKeyDataType",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "AggrKeyDate": {
+      "Name": "AggrKeyDate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Date"
+      }
+    },
+    "AggrKeyDateTime": {
+      "Name": "AggrKeyDateTime",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "DateTime"
+      }
+    },
+    "AggrKeyLong": {
+      "Name": "AggrKeyLong",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "AggrKeyMstName": {
+      "Name": "AggrKeyMstName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "AggrKeyMstType": {
+      "Name": "AggrKeyMstType",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "AggrKeyMstTypeName": {
+      "Name": "AggrKeyMstTypeName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "AggrKeyName": {
+      "Name": "AggrKeyName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "AggrKeyNumber": {
+      "Name": "AggrKeyNumber",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "AggrKeyString": {
+      "Name": "AggrKeyString",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "AggrKeySysName": {
+      "Name": "AggrKeySysName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {},
+  "Name": "Aggregate Key Info"
+}

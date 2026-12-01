@@ -1,6 +1,6 @@
 {
   "AltTable": {
-    "Description": "This function returns method value from the first field table or second field table. If the First Field\u0027s Table object has the value then it returns the method value else it returns the method value from the second field\u0027s Table object.",
+    "Description": "This function returns method value from the first field table or second field table. If the First Field's Table object has the value then it returns the method value else it returns the method value from the second field's Table object.",
     "Parameters": [
       {
         "Description": "To specify the First Field name.",
@@ -17,7 +17,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify the Second Field name.",
+        "Description": "To specify the Method name.",
         "Parameter Type": "Value",
         "Is Mandatory": "Yes",
         "Variable Argument": "No"
@@ -66,7 +66,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This expression returns Logical value which decides whether the  if topmost report to be skipped if its in report context. If the value is specified as YES, then the title of the parent report is returned. If no report is active then the parameter is ignored. If the attribute Title is not specified in report definiton, then by default it returns the name of report definition.",
+        "Description": "This expression returns Logical value which decides whether the description name of the report to be given instead of Title. If the value is specified as YES, then the Description name is used else Title of the report is used.",
         "Parameter Type": "Value",
         "Datatype": "Logical",
         "Is Mandatory": "No",
@@ -83,7 +83,7 @@
     "Name": "ContextKeyword"
   },
   "CurrentTable": {
-    "Description": "This function returns name of table currently shown in table. It is for usage when we use \u0027Change Table\u0027 action.",
+    "Description": "This function returns name of table currently shown in table. It is for usage when we use 'Change Table' action.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -185,7 +185,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify the expression to be evaluated",
+        "Description": "To specify the separator to be used between result of two fields",
         "Parameter Type": "Value",
         "Is Mandatory": "No",
         "Variable Argument": "No"
@@ -231,7 +231,7 @@
     "Name": "GetOnTheFlyString"
   },
   "IsActionObject": {
-    "Description": "This function returns whether object behaves as an action object in table. This depends upon \u0027Behave As\u0027 written at object level.",
+    "Description": "This function returns whether object behaves as an action object in table. This depends upon 'Behave As' written at object level.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -243,7 +243,7 @@
     "Name": "IsActionObject"
   },
   "IsConfigObject": {
-    "Description": "This function returns whether object behaves as config object in table. This depends upon \u0027Behave As\u0027 written at object level.",
+    "Description": "This function returns whether object behaves as config object in table. This depends upon 'Behave As' written at object level.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -255,7 +255,7 @@
     "Name": "IsConfigObject"
   },
   "IsExternalActionObject": {
-    "Description": "This function returns whether object behaves as External Config objectin table. This depends upon \u0027Behave As\u0027 written at object level.",
+    "Description": "This function returns whether object behaves as External Config objectin table. This depends upon 'Behave As' written at object level.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -287,7 +287,7 @@
     "Name": "IsFileTypeSupported"
   },
   "IsLabelObject": {
-    "Description": "This function returns whether object behaves as label object in table. This depends upon \u0027Behave As\u0027 written at object level.",
+    "Description": "This function returns whether object behaves as label object in table. This depends upon 'Behave As' written at object level.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -330,7 +330,7 @@
     "Name": "IsStartupValue"
   },
   "KeyExplode": {
-    "Description": "This function checks if the keys Alt \u002B F1 Or Shift \u002B Enter are pressed or not and returns the logical values \u0027yes\u0027 Or \u0027No\u0027 accordingly",
+    "Description": "This function checks if the keys Alt + F1 Or Shift + Enter are pressed or not and returns the logical values 'yes' Or 'No' accordingly",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -369,7 +369,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify the separator to be used between result of two fields",
+        "Description": "To specify the ordering of values form the hierarchy. By default ststem will generate key from Top-Bottom. By passing TRUE to this parameter the key will be generated in reverse order",
         "Parameter Type": "Value",
         "Is Mandatory": "No",
         "Variable Argument": "No"

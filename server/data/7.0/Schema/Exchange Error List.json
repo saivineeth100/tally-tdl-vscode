@@ -1,15 +1,15 @@
 {
   "Properties": {
-    "Excherrorcode": {
-      "Name": "Excherrorcode",
+    "ExchErrorCode": {
+      "Name": "ExchErrorCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Excherrormsg": {
-      "Name": "Excherrormsg",
+    "ExchErrorMsg": {
+      "Name": "ExchErrorMsg",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -17,9 +17,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
   "Name": "Exchange Error List"
 }

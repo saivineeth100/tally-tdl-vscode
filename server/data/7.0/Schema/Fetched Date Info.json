@@ -1,0 +1,25 @@
+{
+  "Properties": {
+    "FromDate": {
+      "Name": "FromDate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Date"
+      }
+    },
+    "ToDate": {
+      "Name": "ToDate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Date"
+      }
+    }
+  },
+  "Meta": {
+    "Aliases": "Fetched Data Info"
+  },
+  "ComplexProperties": {},
+  "Name": "Fetched Date Info"
+}

@@ -4,81 +4,84 @@
       "Name": "Linked Fetched Content",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Derived Content"
+        "Object Name": "Derived content",
+        "Is Repeated": "Yes"
       }
     },
     "Linked User Content": {
       "Name": "Linked User Content",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Derived Content"
+        "Object Name": "Derived content",
+        "Is Repeated": "Yes"
       }
     },
-    "Reconlinkedaddlqual": {
-      "Name": "Reconlinkedaddlqual",
+    "ReconLinkedAddlQual": {
+      "Name": "ReconLinkedAddlQual",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Content Qualifier"
+        "Object Name": "Content Qualifier",
+        "Is Repeated": "Yes"
       }
     },
-    "Reconlinkedfpdate": {
-      "Name": "Reconlinkedfpdate",
+    "ReconLinkedFPDate": {
+      "Name": "ReconLinkedFPDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Reconlinkedperiod": {
-      "Name": "Reconlinkedperiod",
+    "ReconLinkedPeriod": {
+      "Name": "ReconLinkedPeriod",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Reconlinkedretid": {
-      "Name": "Reconlinkedretid",
+    "ReconLinkedRetId": {
+      "Name": "ReconLinkedRetId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Reconlinkedsecid": {
-      "Name": "Reconlinkedsecid",
+    "ReconLinkedSecId": {
+      "Name": "ReconLinkedSecId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Reconlinkedstatid": {
-      "Name": "Reconlinkedstatid",
+    "ReconLinkedStatId": {
+      "Name": "ReconLinkedStatId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Reconlinkrelaxationlevel": {
-      "Name": "Reconlinkrelaxationlevel",
+    "ReconLinkRelaxationLevel": {
+      "Name": "ReconLinkRelaxationLevel",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Reconlinktype": {
-      "Name": "Reconlinktype",
+    "ReconLinkType": {
+      "Name": "ReconLinkType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Unlinkedbyuser": {
-      "Name": "Unlinkedbyuser",
+    "UnlinkedByUser": {
+      "Name": "UnlinkedByUser",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -86,13 +89,11 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Linked Fetched Content": "Derived Content",
-    "Linked User Content": "Derived Content",
-    "Reconlinkedaddlqual": "Content Qualifier"
+    "Linked Fetched Content": "Derived content",
+    "Linked User Content": "Derived content",
+    "ReconLinkedAddlQual": "Content Qualifier"
   },
-  "Name": "Reconlinkdet"
+  "Name": "ReconLinkDet"
 }

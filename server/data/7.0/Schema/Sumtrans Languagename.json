@@ -1,7 +1,7 @@
 {
   "Properties": {
-    "Sumvch Name": {
-      "Name": "Sumvch Name",
+    "SumVch Name": {
+      "Name": "SumVch Name",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "Yes",
@@ -9,9 +9,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Sumtrans Languagename"
+  "Name": "SumTrans LanguageName"
 }

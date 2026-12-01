@@ -1,15 +1,15 @@
 {
   "Properties": {
-    "Exemptnotificationnum": {
-      "Name": "Exemptnotificationnum",
+    "ExemptNotificationNum": {
+      "Name": "ExemptNotificationNum",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Exemptnotificationslnum": {
-      "Name": "Exemptnotificationslnum",
+    "ExemptNotificationSlNum": {
+      "Name": "ExemptNotificationSlNum",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -17,9 +17,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Exemptionnotification"
+  "Name": "ExemptionNotification"
 }

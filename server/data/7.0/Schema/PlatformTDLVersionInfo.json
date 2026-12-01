@@ -1,0 +1,15 @@
+{
+  "Properties": {
+    "PurposeId": {
+      "Name": "PurposeId",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {},
+  "Name": "PlatformTDLVersionInfo"
+}

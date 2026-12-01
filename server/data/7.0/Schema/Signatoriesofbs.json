@@ -1,30 +1,31 @@
 {
   "Properties": {
-    "Directordetail": {
-      "Name": "Directordetail",
+    "DirectorDetail": {
+      "Name": "DirectorDetail",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Directordetail"
+        "Object Name": "DirectorDetail",
+        "Is Repeated": "Yes"
       }
     },
-    "Pan": {
-      "Name": "Pan",
+    "PAN": {
+      "Name": "PAN",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Secretaryname": {
-      "Name": "Secretaryname",
+    "SecretaryName": {
+      "Name": "SecretaryName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Signdate": {
-      "Name": "Signdate",
+    "SignDate": {
+      "Name": "SignDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -32,11 +33,9 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Directordetail": "Directordetail"
+    "DirectorDetail": "DirectorDetail"
   },
-  "Name": "Signatoriesofbs"
+  "Name": "SignatoriesofBS"
 }

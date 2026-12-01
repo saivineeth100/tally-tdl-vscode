@@ -1,54 +1,57 @@
 {
   "Properties": {
-    "Classrate": {
-      "Name": "Classrate",
+    "ClassRate": {
+      "Name": "ClassRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Dutyheaddetails": {
-      "Name": "Dutyheaddetails",
+    "DutyHeadDetails": {
+      "Name": "DutyHeadDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Dutyheaddetails"
+        "Object Name": "DutyHeadDetails",
+        "Is Repeated": "Yes"
       }
     },
-    "Exciseclassificationname": {
-      "Name": "Exciseclassificationname",
+    "ExciseClassificationName": {
+      "Name": "ExciseClassificationName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Tariff Classification"
       }
     },
-    "Gstclassificationname": {
-      "Name": "Gstclassificationname",
+    "GSTClassificationName": {
+      "Name": "GSTClassificationName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "GSTClassification"
       }
     },
-    "Gstclassificationnature": {
-      "Name": "Gstclassificationnature",
+    "GSTClassificationNature": {
+      "Name": "GSTClassificationNature",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Iszrbasicservice": {
-      "Name": "Iszrbasicservice",
+    "IsZRBasicService": {
+      "Name": "IsZRBasicService",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Ledgerfromitem": {
-      "Name": "Ledgerfromitem",
+    "LedgerFromItem": {
+      "Name": "LedgerFromItem",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -68,51 +71,54 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Ledger"
       }
     },
-    "Removezeroentries": {
-      "Name": "Removezeroentries",
+    "RemoveZeroEntries": {
+      "Name": "RemoveZeroEntries",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Roundlimit": {
-      "Name": "Roundlimit",
+    "RoundLimit": {
+      "Name": "RoundLimit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Roundtype": {
-      "Name": "Roundtype",
+    "RoundType": {
+      "Name": "RoundType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Servicetaxclassificationname": {
-      "Name": "Servicetaxclassificationname",
+    "ServiceTaxClassificationName": {
+      "Name": "ServiceTaxClassificationName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "ST Category"
       }
     },
-    "Statclassificationname": {
-      "Name": "Statclassificationname",
+    "StatClassificationName": {
+      "Name": "StatClassificationName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Tax Classification"
       }
     },
-    "Statnaturename": {
-      "Name": "Statnaturename",
+    "StatNatureName": {
+      "Name": "StatNatureName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -124,35 +130,39 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Tax Classification"
       }
     },
-    "Tcsclassificationname": {
-      "Name": "Tcsclassificationname",
+    "TCSClassificationName": {
+      "Name": "TCSClassificationName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "TDS Rate"
       }
     },
-    "Tdsclassificationname": {
-      "Name": "Tdsclassificationname",
+    "TDSClassificationName": {
+      "Name": "TDSClassificationName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "TDS Rate"
       }
     },
-    "Vatclassificationname": {
-      "Name": "Vatclassificationname",
+    "VATClassificationName": {
+      "Name": "VATClassificationName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Tax Classification"
       }
     },
-    "Vatclassificationnature": {
-      "Name": "Vatclassificationnature",
+    "VATClassificationNature": {
+      "Name": "VATClassificationNature",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -160,11 +170,9 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Dutyheaddetails": "Dutyheaddetails"
+    "DutyHeadDetails": "DutyHeadDetails"
   },
   "Name": "Voucher Class Ledger List"
 }

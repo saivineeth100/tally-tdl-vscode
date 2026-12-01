@@ -1,0 +1,15 @@
+{
+  "Properties": {
+    "RuleName": {
+      "Name": "RuleName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {},
+  "Name": "PotentialMatchGroup"
+}

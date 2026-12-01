@@ -1,71 +1,71 @@
 {
   "Properties": {
-    "Gstadvanceamount": {
-      "Name": "Gstadvanceamount",
+    "GSTAdvanceAmount": {
+      "Name": "GSTAdvanceAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Gstadvancedate": {
-      "Name": "Gstadvancedate",
+    "GSTAdvanceDate": {
+      "Name": "GSTAdvanceDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Gstadvanceplaceofsupply": {
-      "Name": "Gstadvanceplaceofsupply",
+    "GSTAdvancePlaceofSupply": {
+      "Name": "GSTAdvancePlaceofSupply",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Gstadvancerate": {
-      "Name": "Gstadvancerate",
+    "GSTAdvanceRate": {
+      "Name": "GSTAdvanceRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Gstcessamount": {
-      "Name": "Gstcessamount",
+    "GSTCessAmount": {
+      "Name": "GSTCessAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Gstcgstamount": {
-      "Name": "Gstcgstamount",
+    "GSTCGSTAmount": {
+      "Name": "GSTCGSTAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Gstigstamount": {
-      "Name": "Gstigstamount",
+    "GSTIGSTAmount": {
+      "Name": "GSTIGSTAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Gstsutgstamount": {
-      "Name": "Gstsutgstamount",
+    "GSTSUTGSTAmount": {
+      "Name": "GSTSUTGSTAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Gsttaxableamount": {
-      "Name": "Gsttaxableamount",
+    "GSTTaxableAmount": {
+      "Name": "GSTTaxableAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -73,9 +73,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Gstadvancedetails"
+  "Name": "GSTAdvanceDetails"
 }

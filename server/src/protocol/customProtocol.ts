@@ -12,9 +12,12 @@ export namespace CustomRequests {
     export const GetAttributesForDefType = "tdl/getAttributesForDefType";
     export const GetSchemaProperties = "tdl/getSchemaProperties";
     export const ParseEnvelopeXml = "tdl/parseEnvelopeXml";
+    export const GetProjectsForUri = "tdl/getProjectsForUri";
+    export const SetActiveProjectForUri = "tdl/setActiveProjectForUri";
 }
 
 export namespace CustomNotifications {
     export const BuildCustomLibraryCache = "tdl/buildCustomLibraryCache";
     export const ActiveUrisChanged = "tdl/activeUrisChanged";
+    export const ActiveProjectChanged = "tdl/activeProjectChanged";
 }

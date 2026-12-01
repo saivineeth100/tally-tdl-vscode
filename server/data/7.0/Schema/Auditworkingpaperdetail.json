@@ -1,22 +1,23 @@
 {
   "Properties": {
-    "Auditworkingpaperentries": {
-      "Name": "Auditworkingpaperentries",
+    "AuditWorkingPaperEntries": {
+      "Name": "AuditWorkingPaperEntries",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Auditworkingpaperentries"
+        "Object Name": "AuditWorkingPaperEntries",
+        "Is Repeated": "Yes"
       }
     },
-    "Entityid": {
-      "Name": "Entityid",
+    "EntityID": {
+      "Name": "EntityID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Entitytype": {
-      "Name": "Entitytype",
+    "EntityType": {
+      "Name": "EntityType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -24,11 +25,9 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Auditworkingpaperentries": "Auditworkingpaperentries"
+    "AuditWorkingPaperEntries": "AuditWorkingPaperEntries"
   },
-  "Name": "Auditworkingpaperdetail"
+  "Name": "AuditWorkingPaperDetail"
 }

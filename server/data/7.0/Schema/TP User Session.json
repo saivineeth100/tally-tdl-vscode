@@ -1,0 +1,33 @@
+{
+  "Properties": {
+    "IsAdmin": {
+      "Name": "IsAdmin",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "Name": {
+      "Name": "Name",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "TPLoginInfo": {
+      "Name": "TPLoginInfo",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "TP Login Info",
+        "Is Repeated": "Yes"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {
+    "TPLoginInfo": "TP Login Info"
+  },
+  "Name": "TP User Session"
+}

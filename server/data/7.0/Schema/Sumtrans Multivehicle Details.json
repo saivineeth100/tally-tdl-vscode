@@ -1,66 +1,65 @@
 {
   "Properties": {
-    "Sumvch Consignee Place": {
-      "Name": "Sumvch Consignee Place",
+    "SumVch Consigneeplace": {
+      "Name": "SumVch Consigneeplace",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Consignor Place": {
-      "Name": "Sumvch Consignor Place",
+    "SumVch Consignorplace": {
+      "Name": "SumVch Consignorplace",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Remarks": {
-      "Name": "Sumvch Remarks",
+    "SumVch Remarks": {
+      "Name": "SumVch Remarks",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Totalqty": {
-      "Name": "Sumvch Totalqty",
+    "SumVch TotalQty": {
+      "Name": "SumVch TotalQty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Sumvch Transportmode": {
-      "Name": "Sumvch Transportmode",
+    "SumVch Transportmode": {
+      "Name": "SumVch Transportmode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Uqc": {
-      "Name": "Sumvch Uqc",
+    "SumVch UQC": {
+      "Name": "SumVch UQC",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Vehicledetails": {
-      "Name": "Sumvch Vehicledetails",
+    "SumVch VehicleDetails": {
+      "Name": "SumVch VehicleDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Sumtrans Vehicle Details"
+        "Object Name": "SumTrans Vehicle Details",
+        "Is Repeated": "Yes"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Sumvch Vehicledetails": "Sumtrans Vehicle Details"
+    "SumVch VehicleDetails": "SumTrans Vehicle Details"
   },
-  "Name": "Sumtrans Multivehicle Details"
+  "Name": "SumTrans Multivehicle Details"
 }

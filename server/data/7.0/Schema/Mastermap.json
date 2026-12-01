@@ -1,38 +1,39 @@
 {
   "Properties": {
-    "Mapcategory": {
-      "Name": "Mapcategory",
+    "MapCategory": {
+      "Name": "MapCategory",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Mapdetails": {
-      "Name": "Mapdetails",
+    "MapDetails": {
+      "Name": "MapDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Mapdetails"
+        "Object Name": "MapDetails",
+        "Is Repeated": "Yes"
       }
     },
-    "Mapkey": {
-      "Name": "Mapkey",
+    "MapKey": {
+      "Name": "MapKey",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Mapname": {
-      "Name": "Mapname",
+    "MapName": {
+      "Name": "MapName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Mappurpose": {
-      "Name": "Mappurpose",
+    "MapPurpose": {
+      "Name": "MapPurpose",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -45,7 +46,7 @@
     "Is Primary": "Yes"
   },
   "ComplexProperties": {
-    "Mapdetails": "Mapdetails"
+    "MapDetails": "MapDetails"
   },
-  "Name": "Mastermap"
+  "Name": "MasterMap"
 }

@@ -1,0 +1,23 @@
+{
+  "Properties": {
+    "PCodeVchClassName": {
+      "Name": "PCodeVchClassName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "VchClassProductCode": {
+      "Name": "VchClassProductCode",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {},
+  "Name": "ProductCodeVchClassDetails"
+}

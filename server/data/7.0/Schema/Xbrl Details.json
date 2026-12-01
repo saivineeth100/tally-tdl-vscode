@@ -1,31 +1,31 @@
 {
   "Properties": {
-    "Addl Amount": {
-      "Name": "Addl Amount",
+    "AddlAmount": {
+      "Name": "AddlAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Addldate": {
-      "Name": "Addldate",
+    "AddlDate": {
+      "Name": "AddlDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Addlnote": {
-      "Name": "Addlnote",
+    "AddlNote": {
+      "Name": "AddlNote",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Addlnumber": {
-      "Name": "Addlnumber",
+    "AddlNumber": {
+      "Name": "AddlNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -64,8 +64,8 @@
         "Datatype": "String"
       }
     },
-    "Notehtml": {
-      "Name": "Notehtml",
+    "NoteHtml": {
+      "Name": "NoteHtml",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -81,9 +81,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Xbrl Details"
+  "Name": "XBRL Details"
 }

@@ -1,71 +1,71 @@
 {
   "Properties": {
-    "Auditperiodfrom": {
-      "Name": "Auditperiodfrom",
+    "AuditPeriodFrom": {
+      "Name": "AuditPeriodFrom",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Samplingamtonefactor": {
-      "Name": "Samplingamtonefactor",
+    "SamplingAmtOneFactor": {
+      "Name": "SamplingAmtOneFactor",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Samplingamttwofactor": {
-      "Name": "Samplingamttwofactor",
+    "SamplingAmtTwoFactor": {
+      "Name": "SamplingAmtTwoFactor",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Samplingdateonefactor": {
-      "Name": "Samplingdateonefactor",
+    "SamplingDateOneFactor": {
+      "Name": "SamplingDateOneFactor",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Samplingdatetwofactor": {
-      "Name": "Samplingdatetwofactor",
+    "SamplingDateTwoFactor": {
+      "Name": "SamplingDateTwoFactor",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Samplingmethod": {
-      "Name": "Samplingmethod",
+    "SamplingMethod": {
+      "Name": "SamplingMethod",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Samplingnumonefactor": {
-      "Name": "Samplingnumonefactor",
+    "SamplingNumOneFactor": {
+      "Name": "SamplingNumOneFactor",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Samplingnumtwofactor": {
-      "Name": "Samplingnumtwofactor",
+    "SamplingNumTwoFactor": {
+      "Name": "SamplingNumTwoFactor",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Samplingstronefactor": {
-      "Name": "Samplingstronefactor",
+    "SamplingStrOneFactor": {
+      "Name": "SamplingStrOneFactor",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -73,9 +73,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Vchtypeauditdetails"
+  "Name": "VchTypeAuditDetails"
 }

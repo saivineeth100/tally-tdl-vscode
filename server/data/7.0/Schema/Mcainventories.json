@@ -1,39 +1,39 @@
 {
   "Properties": {
-    "Cercertification Number": {
-      "Name": "Cercertification Number",
+    "CERCertification Number": {
+      "Name": "CERCertification Number",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Cerinventory Number": {
-      "Name": "Cerinventory Number",
+    "CERInventory Number": {
+      "Name": "CERInventory Number",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Goodsintransit Value": {
-      "Name": "Goodsintransit Value",
+    "GoodsInTransit Value": {
+      "Name": "GoodsInTransit Value",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Id": {
-      "Name": "Id",
+    "ID": {
+      "Name": "ID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Inventoryvalue": {
-      "Name": "Inventoryvalue",
+    "InventoryValue": {
+      "Name": "InventoryValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -57,9 +57,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Mcainventories"
+  "Name": "MCAInventories"
 }

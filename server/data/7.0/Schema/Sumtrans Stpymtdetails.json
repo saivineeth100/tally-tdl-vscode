@@ -1,15 +1,15 @@
 {
   "Properties": {
-    "Sumvch Amount": {
-      "Name": "Sumvch Amount",
+    "SumVch Amount": {
+      "Name": "SumVch Amount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sumvch Taxhead": {
-      "Name": "Sumvch Taxhead",
+    "SumVch TaxHead": {
+      "Name": "SumVch TaxHead",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -17,9 +17,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Sumtrans Stpymtdetails"
+  "Name": "SumTrans STPymtDetails"
 }

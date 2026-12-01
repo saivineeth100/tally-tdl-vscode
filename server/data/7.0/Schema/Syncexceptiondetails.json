@@ -1,23 +1,23 @@
 {
   "Properties": {
-    "Syncexpobjerrmsg": {
-      "Name": "Syncexpobjerrmsg",
+    "SyncExpObjErrMsg": {
+      "Name": "SyncExpObjErrMsg",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Syncexpobjname": {
-      "Name": "Syncexpobjname",
+    "SyncExpObjName": {
+      "Name": "SyncExpObjName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Syncexpobjtype": {
-      "Name": "Syncexpobjtype",
+    "SyncExpObjType": {
+      "Name": "SyncExpObjType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -25,9 +25,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Syncexceptiondetails"
+  "Name": "SyncExceptionDetails"
 }

@@ -1,55 +1,55 @@
 {
   "Properties": {
-    "Contributorid": {
-      "Name": "Contributorid",
+    "ContributorId": {
+      "Name": "ContributorId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Contributorisdeleted": {
-      "Name": "Contributorisdeleted",
+    "ContributorIsDeleted": {
+      "Name": "ContributorIsDeleted",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Contributorisdirty": {
-      "Name": "Contributorisdirty",
+    "ContributorIsDirty": {
+      "Name": "ContributorIsDirty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Contributorvchvernum": {
-      "Name": "Contributorvchvernum",
+    "ContributorVchVerNum": {
+      "Name": "ContributorVchVerNum",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Contributorversion": {
-      "Name": "Contributorversion",
+    "ContributorVersion": {
+      "Name": "ContributorVersion",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Contrivchcontentqua": {
-      "Name": "Contrivchcontentqua",
+    "ContriVchContentQua": {
+      "Name": "ContriVchContentQua",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Contrivchid": {
-      "Name": "Contrivchid",
+    "ContriVchId": {
+      "Name": "ContriVchId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -57,9 +57,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Summarycontributor"
+  "Name": "SummaryContributor"
 }

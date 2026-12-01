@@ -1,11 +1,13 @@
 import * as fs from 'fs';
-import * as v8 from 'v8';
 import * as path from 'path';
+import * as v8 from 'v8';
+import { deserializeCacheBuffer, hydrateBaseTdlCache } from '../semantics/cacheCodec';
 
 const binPath = path.join(__dirname, '../../data/7.0_basetdl.bin');
 console.log(`Loading ${binPath}...`);
 const buffer = fs.readFileSync(binPath);
-const manager = v8.deserialize(buffer);
+const decoded = deserializeCacheBuffer(buffer) as any;
+const manager = decoded?.v === 2 ? hydrateBaseTdlCache(decoded) : decoded;
 
 console.log(`Total File Size: ${(buffer.length / 1024 / 1024).toFixed(2)} MB`);
 console.log("\n--- Top Level Properties ---");

@@ -1,34 +1,34 @@
 {
   "Properties": {
-    "Componentname": {
-      "Name": "Componentname",
+    "ComponentName": {
+      "Name": "ComponentName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "IncomeTaxClassification"
       }
     },
-    "Componentyear": {
-      "Name": "Componentyear",
+    "ComponentYear": {
+      "Name": "ComponentYear",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Itdeclarationperiod": {
-      "Name": "Itdeclarationperiod",
+    "ITDeclarationPeriod": {
+      "Name": "ITDeclarationPeriod",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Itdeclarationperiod"
+        "Object Name": "ITDeclarationPeriod",
+        "Is Repeated": "Yes"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Itdeclarationperiod": "Itdeclarationperiod"
+    "ITDeclarationPeriod": "ITDeclarationPeriod"
   },
-  "Name": "Itdeclarationdetails"
+  "Name": "ITDeclarationDetails"
 }

@@ -1,15 +1,15 @@
 {
   "Properties": {
-    "Abc Condition Description": {
-      "Name": "Abc Condition Description",
+    "ABC Condition Description": {
+      "Name": "ABC Condition Description",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Abc Condition Id": {
-      "Name": "Abc Condition Id",
+    "ABC Condition ID": {
+      "Name": "ABC Condition ID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -17,9 +17,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Auto Brs Config Conditions"
+  "Name": "Auto BRS Config Conditions"
 }

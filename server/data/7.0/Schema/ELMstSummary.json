@@ -1,0 +1,96 @@
+{
+  "Properties": {
+    "AlterCount": {
+      "Name": "AlterCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "AlterTotalVerCount": {
+      "Name": "AlterTotalVerCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "AlterVerCount": {
+      "Name": "AlterVerCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "DelCount": {
+      "Name": "DelCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "DelTotalVerCount": {
+      "Name": "DelTotalVerCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "DelVerCount": {
+      "Name": "DelVerCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "ELMstTypeSubObj": {
+      "Name": "ELMstTypeSubObj",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "ELSummary"
+      }
+    },
+    "MstType": {
+      "Name": "MstType",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "NonAlterCount": {
+      "Name": "NonAlterCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "NonAlterTotalVerCount": {
+      "Name": "NonAlterTotalVerCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "NonAlterVerCount": {
+      "Name": "NonAlterVerCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {
+    "ELMstTypeSubObj": "ELSummary"
+  },
+  "Name": "ELMstSummary"
+}

@@ -1,0 +1,25 @@
+{
+  "Properties": {
+    "FBT Assessee Category": {
+      "Name": "FBT Assessee Category",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "FBT Category Period": {
+      "Name": "FBT Category Period",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "FBT Category Period",
+        "Is Repeated": "Yes"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {
+    "FBT Category Period": "FBT Category Period"
+  },
+  "Name": "FBT Category Assessee Type"
+}

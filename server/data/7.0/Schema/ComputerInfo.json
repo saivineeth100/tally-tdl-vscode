@@ -1,0 +1,116 @@
+{
+  "Properties": {
+    "AntivirusInfo": {
+      "Name": "AntivirusInfo",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Antivirus Item",
+        "Is Repeated": "Yes"
+      }
+    },
+    "ComputerName": {
+      "Name": "ComputerName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "DisplayResolution": {
+      "Name": "DisplayResolution",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "FirewallInfo": {
+      "Name": "FirewallInfo",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Firewall Item",
+        "Is Repeated": "Yes"
+      }
+    },
+    "HardDiskInfo": {
+      "Name": "HardDiskInfo",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Hard Disk Item",
+        "Is Repeated": "Yes"
+      }
+    },
+    "LoginUser": {
+      "Name": "LoginUser",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "NetAdapterInfo": {
+      "Name": "NetAdapterInfo",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Net Adapter Item",
+        "Is Repeated": "Yes"
+      }
+    },
+    "ProcessorName": {
+      "Name": "ProcessorName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "SystemMemory": {
+      "Name": "SystemMemory",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "WindowsBuild": {
+      "Name": "WindowsBuild",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "WindowsEdition": {
+      "Name": "WindowsEdition",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "WindowsName": {
+      "Name": "WindowsName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "WindowsVersion": {
+      "Name": "WindowsVersion",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {
+    "AntivirusInfo": "Antivirus Item",
+    "FirewallInfo": "Firewall Item",
+    "HardDiskInfo": "Hard Disk Item",
+    "NetAdapterInfo": "Net Adapter Item"
+  },
+  "Name": "ComputerInfo"
+}

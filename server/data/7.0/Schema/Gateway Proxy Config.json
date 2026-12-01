@@ -1,0 +1,71 @@
+{
+  "Properties": {
+    "IsAbsoluteUrlEnabled": {
+      "Name": "IsAbsoluteUrlEnabled",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "IsAuthEnabled": {
+      "Name": "IsAuthEnabled",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "IsProxyEnabled": {
+      "Name": "IsProxyEnabled",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "ProxyPassword": {
+      "Name": "ProxyPassword",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "ProxyTimeout": {
+      "Name": "ProxyTimeout",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "ProxyUrl": {
+      "Name": "ProxyUrl",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "ProxyUserName": {
+      "Name": "ProxyUserName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "ResponseStatus": {
+      "Name": "ResponseStatus",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {},
+  "Name": "Gateway Proxy Config"
+}

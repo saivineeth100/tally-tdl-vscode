@@ -11,6 +11,32 @@
     },
     "Name": "Autoform Report"
   },
+  "Dashboard Scroll Down": {
+    "Description": "This action helps to scroll down the dashboard",
+    "Parameters": [],
+    "Meta": {
+      "Aliases": "Dashboard Scroll Down",
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "User Interface",
+      "Mode": "Both",
+      "Is Internal": "Yes"
+    },
+    "Name": "Dashboard Scroll Down"
+  },
+  "Dashboard Scroll Up": {
+    "Description": "This action helps to scroll up the dashboard",
+    "Parameters": [],
+    "Meta": {
+      "Aliases": "Dashboard Scroll Up",
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "User Interface",
+      "Mode": "Both",
+      "Is Internal": "Yes"
+    },
+    "Name": "Dashboard Scroll Up"
+  },
   "End Report": {
     "Description": "",
     "Parameters": [],
@@ -37,7 +63,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an optional parameter which accepts Name of Report.",
+        "Description": "This is an expression when eveluated to TRUE it supresses the configuration window.",
         "Parameter Type": "Value",
         "Is Constant": "No",
         "Datatype": "Logical",
@@ -74,7 +100,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression that resolves to a URL",
+        "Description": "Encoding to be used. i.e. ASCII OR UNICODE",
         "Parameter Type": "Keyword",
         "Is Constant": "No",
         "Datatype": "String",
@@ -93,7 +119,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is the name of the TDL Report which will be used for generating XML/JSON Request to be sent.",
+        "Description": "This is displayed in case of failure.",
         "Parameter Type": "Identifier",
         "Is Constant": "No",
         "Datatype": "String",
@@ -126,14 +152,14 @@
       {
         "Description": "This is an optional parameter which accepts Name of Report.",
         "Parameter Type": "Identifier",
-        "Is Constant": "Yes",
+        "Is Constant": "No",
         "Datatype": "String",
         "Is Mandatory": "No",
         "Refers To": "Report ",
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an optional parameter which accepts Name of Report.",
+        "Description": "This is an expression when eveluated to TRUE it supresses the configuration window.",
         "Parameter Type": "Value",
         "Is Constant": "No",
         "Datatype": "Logical",
@@ -204,14 +230,14 @@
       {
         "Description": "This is an optional parameter which accepts Name of Report",
         "Parameter Type": "Identifier",
-        "Is Constant": "Yes",
+        "Is Constant": "No",
         "Datatype": "String",
         "Is Mandatory": "No",
         "Refers To": "Report ",
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an optional parameter which accepts Name of Report",
+        "Description": "This is an expression which evaluates to a logical value to indicate whether to show configuration screen and UI or not.",
         "Parameter Type": "Value",
         "Is Constant": "No",
         "Datatype": "Logical",
@@ -228,6 +254,20 @@
     },
     "Name": "Print Report"
   },
+  "Reject Filter": {
+    "Description": "This action rejects the filter if one is applied to the report. If no filter is applied, the action has no effect.",
+    "Parameters": [],
+    "Meta": {
+      "Aliases": "Reject Filter",
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "User Interface",
+      "Mode": "Both",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "Reject Filter"
+  },
   "Replace Report": {
     "Description": "",
     "Parameters": [],
@@ -240,20 +280,64 @@
     },
     "Name": "Replace Report"
   },
+  "Save Print Template View": {
+    "Description": "This action is used to save print template configurations as per current state at the time of invocation. It invokes an intermediate report to take user specifications for the save and performs save action based on the inputs.",
+    "Parameters": [
+      {
+        "Description": "If true then it skips the intermediate report that accepts user inputs for save action.",
+        "Parameter Type": "Value",
+        "Is Constant": "No",
+        "Datatype": "Logical",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Aliases": "Save Print Template View",
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "0",
+      "Category": "User Interface",
+      "Mode": "Both",
+      "Is Internal": "Yes"
+    },
+    "Name": "Save Print Template View"
+  },
+  "Save Report View": {
+    "Description": "Saves report configurations as per current state at the time of invocation. It invokes an intermediate report to take user specifications for the save and performs save action based on the inputs.",
+    "Parameters": [
+      {
+        "Description": "If true then it skips the intermediate report that accepts user inputs for save action.",
+        "Parameter Type": "Value",
+        "Is Constant": "No",
+        "Datatype": "Logical",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Aliases": "Save Report View",
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "0",
+      "Category": "User Interface",
+      "Mode": "Both",
+      "Is Internal": "Yes"
+    },
+    "Name": "Save Report View"
+  },
   "Upload Report": {
     "Description": "This Action initiates the upload for the current Report.",
     "Parameters": [
       {
         "Description": "This is an optional parameter which accepts Name of Report.",
         "Parameter Type": "Identifier",
-        "Is Constant": "Yes",
+        "Is Constant": "No",
         "Datatype": "String",
         "Is Mandatory": "No",
         "Refers To": "Report ",
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an optional parameter which accepts Name of Report.",
+        "Description": "Specify TRUE to supress configuration window, FALSE otherwise",
         "Parameter Type": "Value",
         "Is Constant": "No",
         "Datatype": "Logical",
@@ -276,14 +360,14 @@
       {
         "Description": "Any expression which evaluates to the Name of Report. This is an optional parameter.",
         "Parameter Type": "Identifier",
-        "Is Constant": "Yes",
+        "Is Constant": "No",
         "Datatype": "String",
         "Is Mandatory": "No",
         "Refers To": "Report ",
         "Variable Argument": "No"
       },
       {
-        "Description": "Any expression which evaluates to the Name of Report. This is an optional parameter.",
+        "Description": "Any logical expression. When it evaluates to TRUE, it suppresses the configuration window. This is an optional parameter.",
         "Parameter Type": "Value",
         "Is Constant": "No",
         "Datatype": "Logical",

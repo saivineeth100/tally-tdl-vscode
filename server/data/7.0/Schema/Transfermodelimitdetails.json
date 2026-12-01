@@ -1,23 +1,23 @@
 {
   "Properties": {
-    "Maxtransferlimit": {
-      "Name": "Maxtransferlimit",
+    "MaxTransferLimit": {
+      "Name": "MaxTransferLimit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Mintransferlimit": {
-      "Name": "Mintransferlimit",
+    "MinTransferLimit": {
+      "Name": "MinTransferLimit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Transfer Mode": {
-      "Name": "Transfer Mode",
+    "TransferMode": {
+      "Name": "TransferMode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -25,9 +25,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Transfermodelimitdetails"
+  "Name": "TransferModeLimitDetails"
 }

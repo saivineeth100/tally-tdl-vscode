@@ -1,7 +1,7 @@
 {
   "Properties": {
-    "Accountid": {
-      "Name": "Accountid",
+    "AccountId": {
+      "Name": "AccountId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -10,50 +10,54 @@
     },
     "Adjustment Details": {
       "Name": "Adjustment Details",
-      "IsComplex": false,
-      "Meta": {}
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "SumTrans Payment Details",
+        "Is Repeated": "Yes"
+      }
     },
-    "Alteredby": {
-      "Name": "Alteredby",
+    "AlteredBy": {
+      "Name": "AlteredBy",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Alteredmasters": {
-      "Name": "Alteredmasters",
+    "AlteredMasters": {
+      "Name": "AlteredMasters",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Alteredmasterslist"
+        "Object Name": "AlteredMastersList",
+        "Is Repeated": "Yes"
       }
     },
-    "Alteredon": {
-      "Name": "Alteredon",
+    "AlteredOn": {
+      "Name": "AlteredOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Alterid": {
-      "Name": "Alterid",
+    "AlterID": {
+      "Name": "AlterID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Annexerrorcount": {
-      "Name": "Annexerrorcount",
+    "AnnexErrorCount": {
+      "Name": "AnnexErrorCount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Annexvchcount": {
-      "Name": "Annexvchcount",
+    "AnnexVchCount": {
+      "Name": "AnnexVchCount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -76,234 +80,249 @@
         "Datatype": "Logical"
       }
     },
-    "Cancelled Vouchers": {
-      "Name": "Cancelled Vouchers",
+    "CancelledVouchers": {
+      "Name": "CancelledVouchers",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Modifiedvch"
+        "Object Name": "ModifiedVch",
+        "Is Repeated": "Yes"
       }
     },
-    "Categorydetails": {
-      "Name": "Categorydetails",
+    "CategoryDetails": {
+      "Name": "CategoryDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Categorydetails"
+        "Object Name": "CategoryDetails",
+        "Is Repeated": "Yes"
       }
     },
-    "Cenvatcreditavaileddetails": {
-      "Name": "Cenvatcreditavaileddetails",
+    "CenvatCreditAvailedDetails": {
+      "Name": "CenvatCreditAvailedDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Cenvatcreditdetails"
+        "Object Name": "CenvatCreditDetails",
+        "Is Repeated": "Yes"
       }
     },
-    "Cenvatcreditutilizeddetails": {
-      "Name": "Cenvatcreditutilizeddetails",
+    "CenvatCreditUtilizedDetails": {
+      "Name": "CenvatCreditUtilizedDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Cenvatcreditdetails"
+        "Object Name": "CenvatCreditDetails",
+        "Is Repeated": "Yes"
       }
     },
-    "Challandetails": {
-      "Name": "Challandetails",
+    "ChallanDetails": {
+      "Name": "ChallanDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Challandetails"
+        "Object Name": "ChallanDetails",
+        "Is Repeated": "Yes"
       }
     },
-    "Dateoffiling": {
-      "Name": "Dateoffiling",
+    "DateofFiling": {
+      "Name": "DateofFiling",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Deleted Vouchers": {
-      "Name": "Deleted Vouchers",
+    "DeletedVouchers": {
+      "Name": "DeletedVouchers",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Modifiedvch"
+        "Object Name": "ModifiedVch",
+        "Is Repeated": "Yes"
       }
     },
-    "Enteredby": {
-      "Name": "Enteredby",
+    "EnteredBy": {
+      "Name": "EnteredBy",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Formtype": {
-      "Name": "Formtype",
+    "FormType": {
+      "Name": "FormType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Fromdate": {
-      "Name": "Fromdate",
+    "FromDate": {
+      "Name": "FromDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Godown Name": {
-      "Name": "Godown Name",
+    "GodownName": {
+      "Name": "GodownName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Godown"
       }
     },
-    "Guid": {
-      "Name": "Guid",
+    "GUID": {
+      "Name": "GUID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Interunitprimarytransferchallans": {
-      "Name": "Interunitprimarytransferchallans",
+    "InterunitPrimaryTransferChallans": {
+      "Name": "InterunitPrimaryTransferChallans",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Interunitprimarytransferchallans"
+        "Object Name": "InterunitPrimaryTransferChallans",
+        "Is Repeated": "Yes"
       }
     },
-    "Interunitsecondarytransferchallans": {
-      "Name": "Interunitsecondarytransferchallans",
+    "InterunitSecondaryTransferChallans": {
+      "Name": "InterunitSecondaryTransferChallans",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Interunitprimarytransferchallans"
+        "Object Name": "InterunitPrimaryTransferChallans",
+        "Is Repeated": "Yes"
       }
     },
-    "Interunittransferin": {
-      "Name": "Interunittransferin",
+    "InterUnitTransferIn": {
+      "Name": "InterUnitTransferIn",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Interunittransfer"
+        "Object Name": "InterUnitTransfer",
+        "Is Repeated": "Yes"
       }
     },
-    "Interunittransferout": {
-      "Name": "Interunittransferout",
+    "InterUnitTransferOut": {
+      "Name": "InterUnitTransferOut",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Interunittransfer"
+        "Object Name": "InterUnitTransfer",
+        "Is Repeated": "Yes"
       }
     },
-    "Inventorydetails": {
-      "Name": "Inventorydetails",
+    "InventoryDetails": {
+      "Name": "InventoryDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Inventorydetails"
+        "Object Name": "InventoryDetails",
+        "Is Repeated": "Yes"
       }
     },
-    "Iscompoundsummary": {
-      "Name": "Iscompoundsummary",
+    "IsCompoundSummary": {
+      "Name": "IsCompoundSummary",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isfetchedonly": {
-      "Name": "Isfetchedonly",
+    "IsFetchedOnly": {
+      "Name": "IsFetchedOnly",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isprofitmargin": {
-      "Name": "Isprofitmargin",
+    "IsProfitMargin": {
+      "Name": "IsProfitMargin",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isrefundclaimed": {
-      "Name": "Isrefundclaimed",
+    "IsRefundClaimed": {
+      "Name": "IsRefundClaimed",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isrevisedsumtrans": {
-      "Name": "Isrevisedsumtrans",
+    "IsRevisedSumTrans": {
+      "Name": "IsRevisedSumTrans",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Issuedinvoices": {
-      "Name": "Issuedinvoices",
+    "IssuedInvoices": {
+      "Name": "IssuedInvoices",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Issuedinvoices"
+        "Object Name": "IssuedInvoices",
+        "Is Repeated": "Yes"
       }
     },
-    "Issummarydirty": {
-      "Name": "Issummarydirty",
+    "IsSummaryDirty": {
+      "Name": "IsSummaryDirty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Issummaryfrozen": {
-      "Name": "Issummaryfrozen",
+    "IsSummaryFrozen": {
+      "Name": "IsSummaryFrozen",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Itcclosingbalance": {
-      "Name": "Itcclosingbalance",
+    "ITCClosingBalance": {
+      "Name": "ITCClosingBalance",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Masterid": {
-      "Name": "Masterid",
+    "MasterId": {
+      "Name": "MasterId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Modified Vouchers": {
-      "Name": "Modified Vouchers",
+    "ModifiedVouchers": {
+      "Name": "ModifiedVouchers",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Modifiedvch"
+        "Object Name": "ModifiedVch",
+        "Is Repeated": "Yes"
       }
     },
-    "Newvoucherslist": {
-      "Name": "Newvoucherslist",
+    "NewVouchersList": {
+      "Name": "NewVouchersList",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Newvoucherlist"
+        "Object Name": "NewVoucherList",
+        "Is Repeated": "Yes"
       }
     },
-    "Nextsumtransid": {
-      "Name": "Nextsumtransid",
+    "NextSumTransId": {
+      "Name": "NextSumTransId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Openingtaxcredit": {
-      "Name": "Openingtaxcredit",
+    "OpeningTaxCredit": {
+      "Name": "OpeningTaxCredit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -312,11 +331,14 @@
     },
     "Payment Details": {
       "Name": "Payment Details",
-      "IsComplex": false,
-      "Meta": {}
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "SumTrans Payment Details",
+        "Is Repeated": "Yes"
+      }
     },
-    "Paymenttype": {
-      "Name": "Paymenttype",
+    "PaymentType": {
+      "Name": "PaymentType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -331,11 +353,12 @@
         "Datatype": "String"
       }
     },
-    "Pftdlversioninfo": {
-      "Name": "Pftdlversioninfo",
+    "PFTDLVersionInfo": {
+      "Name": "PFTDLVersionInfo",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Platformversioninfo"
+        "Object Name": "PlatformVersionInfo",
+        "Is Repeated": "Yes"
       }
     },
     "Place": {
@@ -346,48 +369,48 @@
         "Datatype": "String"
       }
     },
-    "Prevsumtransid": {
-      "Name": "Prevsumtransid",
+    "PrevSumTransId": {
+      "Name": "PrevSumTransId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Remotealterid": {
-      "Name": "Remotealterid",
+    "RemoteAlterID": {
+      "Name": "RemoteAlterID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Remotealtguid": {
-      "Name": "Remotealtguid",
+    "RemoteAltGUID": {
+      "Name": "RemoteAltGUID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Remoteguid": {
-      "Name": "Remoteguid",
+    "RemoteGUID": {
+      "Name": "RemoteGUID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Remotesumkey": {
-      "Name": "Remotesumkey",
+    "RemoteSUMKey": {
+      "Name": "RemoteSUMKey",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Requestorrule": {
-      "Name": "Requestorrule",
+    "RequestorRule": {
+      "Name": "RequestorRule",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -398,19 +421,20 @@
       "Name": "Service Tax Payment Details",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Service Tax Payment Details"
+        "Object Name": "Service Tax Payment Details",
+        "Is Repeated": "Yes"
       }
     },
-    "State Name": {
-      "Name": "State Name",
+    "StateName": {
+      "Name": "StateName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Sumisfromsync": {
-      "Name": "Sumisfromsync",
+    "SumIsFromSync": {
+      "Name": "SumIsFromSync",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -425,158 +449,161 @@
         "Datatype": "String (Sysname)"
       }
     },
-    "Summaryallocs": {
-      "Name": "Summaryallocs",
+    "SummaryAllocs": {
+      "Name": "SummaryAllocs",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Summaryallocs"
+        "Object Name": "SummaryAllocs",
+        "Is Repeated": "Yes"
       }
     },
-    "Summarydate": {
-      "Name": "Summarydate",
+    "SummaryDate": {
+      "Name": "SummaryDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Summarytranskey": {
-      "Name": "Summarytranskey",
+    "SummaryTransKey": {
+      "Name": "SummaryTransKey",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Tax Type": {
-      "Name": "Tax Type",
+    "TaxRegNumber": {
+      "Name": "TaxRegNumber",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "TaxType": {
+      "Name": "TaxType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Taxregnumber": {
-      "Name": "Taxregnumber",
+    "TaxUnit": {
+      "Name": "TaxUnit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "TaxUnit"
       }
     },
-    "Taxunit": {
-      "Name": "Taxunit",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
-      }
-    },
-    "Todate": {
-      "Name": "Todate",
+    "ToDate": {
+      "Name": "ToDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Typeofsummary": {
-      "Name": "Typeofsummary",
+    "TypeOfSummary": {
+      "Name": "TypeOfSummary",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Uaevat": {
-      "Name": "Uaevat",
+    "UAEVAT": {
+      "Name": "UAEVAT",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Purpose"
+        "Object Name": "Purpose",
+        "Is Repeated": "Yes"
       }
     },
-    "Uncertainvch": {
-      "Name": "Uncertainvch",
+    "UncertainVch": {
+      "Name": "UncertainVch",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Vat Reference Number": {
-      "Name": "Vat Reference Number",
+    "VAT Reference Number": {
+      "Name": "VAT Reference Number",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Vat Submission Date": {
-      "Name": "Vat Submission Date",
+    "VAT Submission Date": {
+      "Name": "VAT Submission Date",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Vat Upload Status": {
-      "Name": "Vat Upload Status",
+    "VAT Upload Status": {
+      "Name": "VAT Upload Status",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Vatmanualreconstatus": {
-      "Name": "Vatmanualreconstatus",
+    "VATManualReconStatus": {
+      "Name": "VATManualReconStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Vchexclcount": {
-      "Name": "Vchexclcount",
+    "VchExclCount": {
+      "Name": "VchExclCount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Vchinclcount": {
-      "Name": "Vchinclcount",
+    "VchInclCount": {
+      "Name": "VchInclCount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Vchpymtexclcount": {
-      "Name": "Vchpymtexclcount",
+    "VchPymtExclCount": {
+      "Name": "VchPymtExclCount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Vchpymtinclcount": {
-      "Name": "Vchpymtinclcount",
+    "VchPymtInclCount": {
+      "Name": "VchPymtInclCount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Vchreversecount": {
-      "Name": "Vchreversecount",
+    "VchReverseCount": {
+      "Name": "VchReverseCount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Vchtotalcount": {
-      "Name": "Vchtotalcount",
+    "VchTotalCount": {
+      "Name": "VchTotalCount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -589,25 +616,27 @@
     "Is Primary": "Yes"
   },
   "ComplexProperties": {
-    "Alteredmasters": "Alteredmasterslist",
-    "Cancelled Vouchers": "Modifiedvch",
-    "Categorydetails": "Categorydetails",
-    "Cenvatcreditavaileddetails": "Cenvatcreditdetails",
-    "Cenvatcreditutilizeddetails": "Cenvatcreditdetails",
-    "Challandetails": "Challandetails",
-    "Deleted Vouchers": "Modifiedvch",
-    "Interunitprimarytransferchallans": "Interunitprimarytransferchallans",
-    "Interunitsecondarytransferchallans": "Interunitprimarytransferchallans",
-    "Interunittransferin": "Interunittransfer",
-    "Interunittransferout": "Interunittransfer",
-    "Inventorydetails": "Inventorydetails",
-    "Issuedinvoices": "Issuedinvoices",
-    "Modified Vouchers": "Modifiedvch",
-    "Newvoucherslist": "Newvoucherlist",
-    "Pftdlversioninfo": "Platformversioninfo",
+    "Adjustment Details": "SumTrans Payment Details",
+    "AlteredMasters": "AlteredMastersList",
+    "CancelledVouchers": "ModifiedVch",
+    "CategoryDetails": "CategoryDetails",
+    "CenvatCreditAvailedDetails": "CenvatCreditDetails",
+    "CenvatCreditUtilizedDetails": "CenvatCreditDetails",
+    "ChallanDetails": "ChallanDetails",
+    "DeletedVouchers": "ModifiedVch",
+    "InterunitPrimaryTransferChallans": "InterunitPrimaryTransferChallans",
+    "InterunitSecondaryTransferChallans": "InterunitPrimaryTransferChallans",
+    "InterUnitTransferIn": "InterUnitTransfer",
+    "InterUnitTransferOut": "InterUnitTransfer",
+    "InventoryDetails": "InventoryDetails",
+    "IssuedInvoices": "IssuedInvoices",
+    "ModifiedVouchers": "ModifiedVch",
+    "NewVouchersList": "NewVoucherList",
+    "Payment Details": "SumTrans Payment Details",
+    "PFTDLVersionInfo": "PlatformVersionInfo",
     "Service Tax Payment Details": "Service Tax Payment Details",
-    "Summaryallocs": "Summaryallocs",
-    "Uaevat": "Purpose"
+    "SummaryAllocs": "SummaryAllocs",
+    "UAEVAT": "Purpose"
   },
-  "Name": "Summarytransactions"
+  "Name": "SummaryTransactions"
 }

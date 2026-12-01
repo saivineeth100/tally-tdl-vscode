@@ -1,0 +1,23 @@
+{
+  "Properties": {
+    "Addon Qty": {
+      "Name": "Addon Qty",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Addon Shop Guid": {
+      "Name": "Addon Shop Guid",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {},
+  "Name": "AddonShop Sub Obj"
+}

@@ -1,15 +1,15 @@
 {
   "Properties": {
-    "Clbalance": {
-      "Name": "Clbalance",
+    "ClBalance": {
+      "Name": "ClBalance",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Opbalance": {
-      "Name": "Opbalance",
+    "OpBalance": {
+      "Name": "OpBalance",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -41,9 +41,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
   "Name": "Revaluation Details"
 }

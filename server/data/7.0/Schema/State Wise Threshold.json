@@ -1,7 +1,7 @@
 {
   "Properties": {
-    "State Name": {
-      "Name": "State Name",
+    "StateName": {
+      "Name": "StateName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -17,9 +17,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
   "Name": "State Wise Threshold"
 }

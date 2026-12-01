@@ -1,15 +1,15 @@
 {
   "Properties": {
-    "Applicablefrom": {
-      "Name": "Applicablefrom",
+    "ApplicableFrom": {
+      "Name": "ApplicableFrom",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Gstautosetoffadvrcptpymt": {
-      "Name": "Gstautosetoffadvrcptpymt",
+    "GSTAutoSetOffAdvRcptPymt": {
+      "Name": "GSTAutoSetOffAdvRcptPymt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -17,9 +17,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Gst Advance Detail"
+  "Name": "GST Advance Detail"
 }

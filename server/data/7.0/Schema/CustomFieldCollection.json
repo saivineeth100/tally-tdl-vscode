@@ -1,0 +1,17 @@
+{
+  "Properties": {
+    "Custom Field": {
+      "Name": "Custom Field",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "CustomField",
+        "Is Repeated": "Yes"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {
+    "Custom Field": "CustomField"
+  },
+  "Name": "CustomFieldCollection"
+}

@@ -5,19 +5,20 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Voucher Type"
       }
     },
-    "Vchtypelastsentaltid": {
-      "Name": "Vchtypelastsentaltid",
+    "VchTypeLastSentAltID": {
+      "Name": "VchTypeLastSentAltID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Vchtypelastsenttid": {
-      "Name": "Vchtypelastsenttid",
+    "VchTypeLastSentTID": {
+      "Name": "VchTypeLastSentTID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -25,9 +26,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Allvchtypelastsentid"
+  "Name": "AllVchTypeLastSentID"
 }

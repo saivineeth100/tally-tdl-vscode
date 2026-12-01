@@ -632,6 +632,8 @@ export function validateAttributeParameters(
                 continue;
             } else if (refersToLower === 'variable' || refersToLower === 'system variable') {
                 resolvedDef = scopeManager.resolveVariable(cleanValue, currentScope, projectNodes);
+            } else if (refersToLower === 'udf' || refersToLower === 'system udf' || refersToLower === 'storage') {
+                resolvedDef = scopeManager.resolveUdf(cleanValue) || scopeManager.resolveVariable(cleanValue, currentScope, projectNodes);
             } else {
                 const defs = scopeManager.resolveDefinition(cleanValue, refersToType, currentScope, projectNodes);
                 if (defs && defs.length > 0) {
@@ -677,7 +679,7 @@ export function validateSchemaObject(
     scopeManager: ScopeManager,
     diagnostics: Diagnostic[]
 ) {
-    const schema = scopeManager.globalScope.schemas.get(normalizeTypeName(schemaName));
+    const schema = scopeManager.resolveSchema(schemaName);
     if (!schema) return;
 
     // Validate simple attributes

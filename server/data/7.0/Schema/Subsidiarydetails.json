@@ -1,71 +1,71 @@
 {
   "Properties": {
-    "Aggramtacccy": {
-      "Name": "Aggramtacccy",
+    "AggrAmtAccCY": {
+      "Name": "AggrAmtAccCY",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Aggramtaccpy": {
-      "Name": "Aggramtaccpy",
+    "AggrAmtAccPY": {
+      "Name": "AggrAmtAccPY",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Aggramtnotacccy": {
-      "Name": "Aggramtnotacccy",
+    "AggrAmtNotAccCY": {
+      "Name": "AggrAmtNotAccCY",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Aggramtnotaccpy": {
-      "Name": "Aggramtnotaccpy",
+    "AggrAmtNotAccPY": {
+      "Name": "AggrAmtNotAccPY",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Aggramtofplpy": {
-      "Name": "Aggramtofplpy",
+    "AggrAmtofPLPY": {
+      "Name": "AggrAmtofPLPY",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Assetsliabdetails": {
-      "Name": "Assetsliabdetails",
+    "AssetsLiabDetails": {
+      "Name": "AssetsLiabDetails",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Becsubdate": {
-      "Name": "Becsubdate",
+    "BecSubDate": {
+      "Name": "BecSubDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Ceasingdate": {
-      "Name": "Ceasingdate",
+    "CeasingDate": {
+      "Name": "CeasingDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Cin": {
-      "Name": "Cin",
+    "CIN": {
+      "Name": "CIN",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -80,48 +80,48 @@
         "Datatype": "String"
       }
     },
-    "Detaggramtdealtparcmp": {
-      "Name": "Detaggramtdealtparcmp",
+    "DetAggrAmtDealtParCMP": {
+      "Name": "DetAggrAmtDealtParCMP",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Detaggramtnotparcmp": {
-      "Name": "Detaggramtnotparcmp",
+    "DetAggrAmtNotParCMP": {
+      "Name": "DetAggrAmtNotParCMP",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Enddate": {
-      "Name": "Enddate",
+    "EndDate": {
+      "Name": "EndDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Exchangerate": {
-      "Name": "Exchangerate",
+    "ExchangeRate": {
+      "Name": "ExchangeRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Facevalueofshares": {
-      "Name": "Facevalueofshares",
+    "FaceValueofShares": {
+      "Name": "FaceValueofShares",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Finyrcoifinyrholdingcmp": {
-      "Name": "Finyrcoifinyrholdingcmp",
+    "FinYrCoiFinYrHoldingCMP": {
+      "Name": "FinYrCoiFinYrHoldingCMP",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -144,16 +144,16 @@
         "Datatype": "Amount"
       }
     },
-    "Isfiledbs": {
-      "Name": "Isfiledbs",
+    "IsFiledBS": {
+      "Name": "IsFiledBS",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Jointlycontroassets": {
-      "Name": "Jointlycontroassets",
+    "JointlyControAssets": {
+      "Name": "JointlyControAssets",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -168,80 +168,80 @@
         "Datatype": "String"
       }
     },
-    "Natureofrelation": {
-      "Name": "Natureofrelation",
+    "NatureofRelation": {
+      "Name": "NatureofRelation",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Noofsharesheld": {
-      "Name": "Noofsharesheld",
+    "NoofSharesHeld": {
+      "Name": "NoofSharesHeld",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Paidupvalueshares": {
-      "Name": "Paidupvalueshares",
+    "PaidupValueShares": {
+      "Name": "PaidupValueShares",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Percentageshares": {
-      "Name": "Percentageshares",
+    "PercentageShares": {
+      "Name": "PercentageShares",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Profitaftertax": {
-      "Name": "Profitaftertax",
+    "ProfitAfterTax": {
+      "Name": "ProfitAfterTax",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Profitbeforetax": {
-      "Name": "Profitbeforetax",
+    "ProfitBeforeTax": {
+      "Name": "ProfitBeforeTax",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Proposeddividend": {
-      "Name": "Proposeddividend",
+    "ProposedDividend": {
+      "Name": "ProposedDividend",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Provisionfortax": {
-      "Name": "Provisionfortax",
+    "ProvisionforTax": {
+      "Name": "ProvisionforTax",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Reasonfornofiling": {
-      "Name": "Reasonfornofiling",
+    "ReasonforNoFiling": {
+      "Name": "ReasonforNoFiling",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Reservesandsurplus": {
-      "Name": "Reservesandsurplus",
+    "ReservesandSurplus": {
+      "Name": "ReservesandSurplus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -256,91 +256,91 @@
         "Datatype": "String"
       }
     },
-    "Sharecapital": {
-      "Name": "Sharecapital",
+    "ShareCapital": {
+      "Name": "ShareCapital",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Srn": {
-      "Name": "Srn",
+    "SRN": {
+      "Name": "SRN",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Startdate": {
-      "Name": "Startdate",
+    "StartDate": {
+      "Name": "StartDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Subsidiarycurrency": {
-      "Name": "Subsidiarycurrency",
+    "SubsidiaryCurrency": {
+      "Name": "SubsidiaryCurrency",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Totalassets": {
-      "Name": "Totalassets",
+    "TotalAssets": {
+      "Name": "TotalAssets",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Totalincome": {
-      "Name": "Totalincome",
+    "TotalIncome": {
+      "Name": "TotalIncome",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Totalliabilities": {
-      "Name": "Totalliabilities",
+    "TotalLiabilities": {
+      "Name": "TotalLiabilities",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Votingproportion": {
-      "Name": "Votingproportion",
+    "VotingProportion": {
+      "Name": "VotingProportion",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Xbrlguarenteebycmpdet": {
-      "Name": "Xbrlguarenteebycmpdet",
+    "XBRLGuarenteeByCMPDet": {
+      "Name": "XBRLGuarenteeByCMPDet",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Firmdetails"
+        "Object Name": "FirmDetails",
+        "Is Repeated": "Yes"
       }
     },
-    "Xbrlguarenteebysubdet": {
-      "Name": "Xbrlguarenteebysubdet",
+    "XBRLGuarenteeBySubDet": {
+      "Name": "XBRLGuarenteeBySubDet",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Firmdetails"
+        "Object Name": "FirmDetails",
+        "Is Repeated": "Yes"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Xbrlguarenteebycmpdet": "Firmdetails",
-    "Xbrlguarenteebysubdet": "Firmdetails"
+    "XBRLGuarenteeByCMPDet": "FirmDetails",
+    "XBRLGuarenteeBySubDet": "FirmDetails"
   },
-  "Name": "Subsidiarydetails"
+  "Name": "SubsidiaryDetails"
 }

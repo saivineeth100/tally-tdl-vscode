@@ -1,15 +1,15 @@
 {
   "Properties": {
-    "Referencename": {
-      "Name": "Referencename",
+    "ReferenceName": {
+      "Name": "ReferenceName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Referencevalue": {
-      "Name": "Referencevalue",
+    "ReferenceValue": {
+      "Name": "ReferenceValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -17,9 +17,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Bank Otherrefs"
+  "Name": "Bank OtherRefs"
 }

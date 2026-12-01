@@ -11,6 +11,10 @@ import { provideXmlSchemaAttributeCompletions, provideSchemaTypeCompletions, pro
 import { provideAttributeCompletions, provideAttributeValueCompletions } from '../features/completion/providers/attributeProvider';
 import { provideModifierValueCompletions } from '../features/completion/providers/modifierProvider';
 import { provideFilePathCompletions } from '../features/completion/providers/pathProvider';
+import { createIncludeTextEdit } from '../utils/includeEditUtils';
+import { SourceFile } from '../core/ast/ast';
+import { TextDocument } from 'vscode-languageserver-textdocument';
+import { normalizeTypeName } from '../utils/normalizeUtils';
 
 export class CompletionService {
     constructor(
@@ -29,9 +33,7 @@ export class CompletionService {
             return { items, isIncomplete: false };
         }
 
-        const { document, sourceFile } = docContext;
-        
-        const scopeManager = this.stateStore.getScopeManager(params.textDocument.uri, document.languageId);
+        const { document, sourceFile, scopeManager, projectNodes } = docContext;
         if (!scopeManager) {
             return { items, isIncomplete: false };
         }
@@ -41,7 +43,7 @@ export class CompletionService {
 
         const currentDef = sourceFile ? findDefinitionAtCursor(sourceFile, offset) : undefined;
         const isXml = document.languageId === 'xml';
-        const projectScope = this.graphManager.getProjectNodes(params.textDocument.uri);
+        const projectScope = projectNodes;
         
         let context: CompletionContext;
         if (isXml) {
@@ -122,17 +124,29 @@ export class CompletionService {
                     if (lowerType === 'include' || lowerType === 'import') {
                         items.push(...(await provideFilePathCompletions(params.textDocument.uri, context.partial, this.getWorkspaceFolders())));
                     } else if (context.hasModifier || context.isInUse || isXml || lowerType === 'system') {
-                        items.push(...getSuggestionsForDefinitionType(context.defType, context.partial, scopeManager, true));
+                        items.push(...getSuggestionsForDefinitionType(context.defType, context.partial, scopeManager, true, projectScope));
+                        if (!isXml && lowerType !== 'system') {
+                            this.appendAutoIncludeCompletions(
+                                items,
+                                document,
+                                sourceFile,
+                                params.textDocument.uri,
+                                context.defType,
+                                context.partial
+                            );
+                        }
                     }
                 }
                 break;
 
             case 'function':
                 items.push(...provideFunctionCompletions(scopeManager, context.partial));
+                this.appendAutoIncludeCompletions(items, document, sourceFile, params.textDocument.uri, 'Function', context.partial);
                 break;
 
             case 'variable':
                 items.push(...provideVariableCompletions(this.stateStore, params.textDocument.uri, offset, context.partial, true));
+                this.appendAutoIncludeCompletions(items, document, sourceFile, params.textDocument.uri, 'Variable', context.partial);
                 break;
 
             case 'field_reference':
@@ -146,6 +160,7 @@ export class CompletionService {
 
             case 'global_formula':
                 items.push(...provideFormulaCompletions(this.stateStore, params.textDocument.uri, offset, context.partial, false));
+                this.appendAutoIncludeCompletions(items, document, sourceFile, params.textDocument.uri, 'Formula', context.partial);
                 break;
 
             case 'method_schema':
@@ -153,14 +168,6 @@ export class CompletionService {
                 break;
 
             case 'method_property':
-                // For properties, we need to extract the schema name.
-                // It might be a full string like `Ledger, "Cash"` inside the complex reference,
-                // or just `Ledger` if simple dotted format. 
-                // We'll rely on the schema name being passed via defType or try to guess.
-                // However, without a full AST-based completion we can't reliably know the type.
-                // As a fallback, if we don't have the type, we could provide all properties,
-                // but TDL scope manager doesn't index all properties flat.
-                // Just let it fall back or provide a generic snippet.
                 break;
 
             case 'attribute':
@@ -180,13 +187,38 @@ export class CompletionService {
                 }
                 if (!xmlHandled && currentDef) {
                     const currentScope = scopeManager.getScopeAt(params.textDocument.uri, offset);
-                    items.push(...provideAttributeValueCompletions(scopeManager, currentDef.type.text, context, undefined, currentScope, currentDef));
+                    items.push(...provideAttributeValueCompletions(scopeManager, currentDef.type.text, context, projectScope, currentScope, currentDef));
+
+                    if (context.attributeName && context.paramIndex !== undefined) {
+                        const attrMap = scopeManager.globalScope.attributes.get(normalizeTypeName(currentDef.type.text));
+                        const attrSymbol = attrMap?.get(normalizeTypeName(context.attributeName));
+                        const paramDef = attrSymbol?.parameters?.[context.paramIndex] || attrSymbol?.parameters?.[0];
+                        if (paramDef?.RefersTo && !paramDef.KeywordSet) {
+                            const refLower = paramDef.RefersTo.trim().toLowerCase();
+                            const expectedRef =
+                                refLower === 'system formulae' ? 'Formula' :
+                                refLower === 'system variable' ? 'Variable' :
+                                paramDef.RefersTo.trim();
+                            this.appendAutoIncludeCompletions(
+                                items,
+                                document,
+                                sourceFile,
+                                params.textDocument.uri,
+                                expectedRef,
+                                context.partial
+                            );
+                        }
+                        if (context.partial.startsWith('$$') || context.partial === '$') {
+                            const funcPartial = context.partial.startsWith('$$') ? context.partial.substring(2) : '';
+                            this.appendAutoIncludeCompletions(items, document, sourceFile, params.textDocument.uri, 'Function', funcPartial);
+                        }
+                    }
                 }
                 break;
 
             case 'function_action':
                 const addedActions = new Set<string>();
-                for (const [key, act] of scopeManager.globalScope.actions) {
+                for (const [, act] of scopeManager.globalScope.actions) {
                     if (addedActions.has(act.name)) continue;
                     addedActions.add(act.name);
 
@@ -282,16 +314,16 @@ export class CompletionService {
                                     }
                                 }
 
-                                if (scopeManager.projectScope) {
-                                    for (const [varName, varInfo] of scopeManager.projectScope.variables.entries()) {
-                                        if (context.partial === '' || varName.toLowerCase().includes(context.partial.toLowerCase())) {
-                                            addVar(varInfo.name || varName, `Global/System Variable`);
-                                        }
+                                for (const varInfo of scopeManager.getAllGlobalVariables()) {
+                                    if (varInfo.name && (context.partial === '' || varInfo.name.toLowerCase().includes(context.partial.toLowerCase()))) {
+                                        addVar(varInfo.name, `Global/System Variable`);
                                     }
                                 }
+                                this.appendAutoIncludeCompletions(items, document, sourceFile, params.textDocument.uri, 'Variable', context.partial);
                             } else {
                                 if (context.defType !== 'Function') {
                                     items.push(...getSuggestionsForDefinitionType(refersToType, context.partial, scopeManager, true, projectScope));
+                                    this.appendAutoIncludeCompletions(items, document, sourceFile, params.textDocument.uri, refersToType, context.partial);
                                 }
                             }
                         } else if (param.DataType?.toLowerCase() === 'string') {
@@ -306,6 +338,7 @@ export class CompletionService {
                         if (context.partial.startsWith('$$') || context.partial === '$') {
                             const funcPartial = context.partial.startsWith('$$') ? context.partial.substring(2) : '';
                             items.push(...getFunctionSuggestions(scopeManager, funcPartial, param.DataType));
+                            this.appendAutoIncludeCompletions(items, document, sourceFile, params.textDocument.uri, 'Function', funcPartial);
                         }
                     }
                 }
@@ -318,19 +351,59 @@ export class CompletionService {
                 break;
         }
 
+        // Preserve document URI inside completion item payload so `resolve` selects the active ProjectScope
+        for (const item of items) {
+            if (item.data && typeof item.data === 'object' && !item.data.uri) {
+                item.data.uri = params.textDocument.uri;
+            }
+        }
+
         return { items, isIncomplete: false };
+    }
+
+    private appendAutoIncludeCompletions(
+        items: CompletionItem[],
+        document: TextDocument,
+        sourceFile: SourceFile,
+        uri: string,
+        expectedType: string,
+        partial: string
+    ): void {
+        const seen = new Set(items.map(i => i.label.replace(/^\$\$/, '').toLowerCase()));
+        const candidates = this.stateStore.projectRegistry.getNonIncludedCompletionCandidates(uri, expectedType, 100);
+        const lowerPartial = (partial || '').toLowerCase();
+
+        for (const cand of candidates) {
+            const lowerName = cand.name.toLowerCase();
+            if (seen.has(lowerName)) continue;
+            if (lowerPartial && !lowerName.includes(lowerPartial)) continue;
+
+            seen.add(lowerName);
+            const edit = createIncludeTextEdit(document, sourceFile, cand.relativePath);
+            const isFunc = expectedType.toLowerCase() === 'function';
+
+            items.push({
+                label: isFunc ? `$$${cand.name}` : cand.name,
+                kind: CompletionItemKind.Reference,
+                detail: `Auto-include ${cand.relativePath} (${cand.definitionType || expectedType})`,
+                insertText: isFunc ? `$$${cand.name}` : cand.name,
+                additionalTextEdits: edit ? [edit] : undefined,
+                sortText: '9_' + lowerName
+            });
+        }
     }
 
     public async resolve(item: CompletionItem): Promise<CompletionItem> {
         if (!this.stateStore.isMetadataLoaded) return item;
-        const tdlScope = this.stateStore.tdlScopeManager;
-        const xmlScope = this.stateStore.xmlScopeManager; 
-        
         if (!item.data) return item;
-        const scopeMgr = this.stateStore.tdlScopeManager;
+
+        const scopeMgr = item.data.uri
+            ? this.stateStore.getScopeManager(item.data.uri)
+            : (this.stateStore.getAllProjectContexts()[0]?.scopeManager);
+        if (!scopeMgr) return item;
 
         if (item.data.type === 'function') {
-            const func = scopeMgr.globalScope.functions.get(item.data.name.toLowerCase());
+            const func = scopeMgr.resolveFunction(item.data.name, scopeMgr.projectScope);
             if (func) {
                 item.documentation = {
                     kind: MarkupKind.Markdown,

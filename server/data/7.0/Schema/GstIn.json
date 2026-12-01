@@ -1,0 +1,53 @@
+{
+  "Properties": {
+    "Aux Name": {
+      "Name": "Aux Name",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "Yes",
+        "Datatype": "String"
+      }
+    },
+    "Language Name": {
+      "Name": "Language Name",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "LanguageName",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Name": {
+      "Name": "Name",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "Yes",
+        "Datatype": "String"
+      }
+    },
+    "ReconPrefixSuffixDetails": {
+      "Name": "ReconPrefixSuffixDetails",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "ReconPrefixSuffixDetails",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Sort Position": {
+      "Name": "Sort Position",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    }
+  },
+  "Meta": {
+    "SDF Id": "GS",
+    "Is Primary": "Yes"
+  },
+  "ComplexProperties": {
+    "Language Name": "LanguageName",
+    "ReconPrefixSuffixDetails": "ReconPrefixSuffixDetails"
+  },
+  "Name": "GstIn"
+}

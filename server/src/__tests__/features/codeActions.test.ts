@@ -20,7 +20,7 @@ describe('Code Actions', () => {
     function setup(tdl: string) {
         const uri = 'file:///test.tdl';
         
-        const scopeManager = harness.runtime.services.documentStateStore.tdlScopeManager;
+        const scopeManager = harness.runtime.services.documentStateStore.getScopeManager(uri);
         
         // Setup mock metadata
         const reportAttrs = new Map<string, any>();

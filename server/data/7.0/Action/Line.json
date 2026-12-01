@@ -1,4 +1,28 @@
 {
+  "Display Line Object": {
+    "Description": "This action is used to display reports extended from line-associated objects.",
+    "Parameters": [
+      {
+        "Description": "This is name of the report.",
+        "Parameter Type": "Identifier",
+        "Is Constant": "No",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Refers To": "Report ",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Aliases": "Display Line Object",
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Category": "User Interface",
+      "Mode": "Display",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "Display Line Object"
+  },
   "Explode": {
     "Description": "This action is used to explode a line further to display all the explode details specified in the Line Attribute Explode.",
     "Parameters": [],

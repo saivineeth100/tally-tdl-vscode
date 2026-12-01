@@ -1,0 +1,57 @@
+{
+  "Properties": {
+    "Field Info Type": {
+      "Name": "Field Info Type",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "HasDifference": {
+      "Name": "HasDifference",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "IsEmpty": {
+      "Name": "IsEmpty",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "ObjectName": {
+      "Name": "ObjectName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "ObjectValue": {
+      "Name": "ObjectValue",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Diff Data Object",
+        "Is Repeated": "Yes"
+      }
+    },
+    "PreviousIsEmpty": {
+      "Name": "PreviousIsEmpty",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {
+    "ObjectValue": "Diff Data Object"
+  },
+  "Name": "Repeated Data Object"
+}

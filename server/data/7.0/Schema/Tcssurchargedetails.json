@@ -1,14 +1,15 @@
 {
   "Properties": {
-    "Collecteedetails": {
-      "Name": "Collecteedetails",
+    "CollecteeDetails": {
+      "Name": "CollecteeDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Collecteedetails"
+        "Object Name": "CollecteeDetails",
+        "Is Repeated": "Yes"
       }
     },
-    "Residential Status": {
-      "Name": "Residential Status",
+    "ResidentialStatus": {
+      "Name": "ResidentialStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -16,11 +17,9 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Collecteedetails": "Collecteedetails"
+    "CollecteeDetails": "CollecteeDetails"
   },
-  "Name": "Tcssurchargedetails"
+  "Name": "TCSSurchargeDetails"
 }

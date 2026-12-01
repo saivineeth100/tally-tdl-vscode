@@ -1,25 +1,24 @@
 {
   "Properties": {
-    "Categorydate": {
-      "Name": "Categorydate",
+    "CategoryDate": {
+      "Name": "CategoryDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Categoryname": {
-      "Name": "Categoryname",
+    "CategoryName": {
+      "Name": "CategoryName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "TDS Rate"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Tdscategorydetails"
+  "Name": "TDSCategoryDetails"
 }

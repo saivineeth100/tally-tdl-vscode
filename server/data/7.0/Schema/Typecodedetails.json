@@ -16,8 +16,8 @@
         "Datatype": "String"
       }
     },
-    "Typename": {
-      "Name": "Typename",
+    "TypeName": {
+      "Name": "TypeName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -25,9 +25,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Typecodedetails"
+  "Name": "TypeCodeDetails"
 }

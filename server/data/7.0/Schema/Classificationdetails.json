@@ -1,31 +1,31 @@
 {
   "Properties": {
-    "Adjdescription": {
-      "Name": "Adjdescription",
+    "AdjDescription": {
+      "Name": "AdjDescription",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Assessablevalue": {
-      "Name": "Assessablevalue",
+    "Assessable Value": {
+      "Name": "Assessable Value",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Businessnature": {
-      "Name": "Businessnature",
+    "BusinessNature": {
+      "Name": "BusinessNature",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Classname": {
-      "Name": "Classname",
+    "ClassName": {
+      "Name": "ClassName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -40,263 +40,266 @@
         "Datatype": "String"
       }
     },
-    "Formissuetype": {
-      "Name": "Formissuetype",
+    "FormIssueType": {
+      "Name": "FormIssueType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Formrecvtype": {
-      "Name": "Formrecvtype",
+    "FormRecvType": {
+      "Name": "FormRecvType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Ispurcexempted": {
-      "Name": "Ispurcexempted",
+    "IsPurcExempted": {
+      "Name": "IsPurcExempted",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Issales": {
-      "Name": "Issales",
+    "IsSales": {
+      "Name": "IsSales",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Istaxable": {
-      "Name": "Istaxable",
+    "IsTaxable": {
+      "Name": "IsTaxable",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Istaxonqty": {
-      "Name": "Istaxonqty",
+    "IsTaxOnQty": {
+      "Name": "IsTaxOnQty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isvat": {
-      "Name": "Isvat",
+    "IsVAT": {
+      "Name": "IsVAT",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isvatrestaxinvoice": {
-      "Name": "Isvatrestaxinvoice",
+    "IsVATResTaxInvoice": {
+      "Name": "IsVATResTaxInvoice",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isvatvchreturn": {
-      "Name": "Isvatvchreturn",
+    "IsVATVchReturn": {
+      "Name": "IsVATVchReturn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Itemrate": {
-      "Name": "Itemrate",
+    "ItemRate": {
+      "Name": "ItemRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Othertaxdetails": {
-      "Name": "Othertaxdetails",
+    "OtherTaxDetails": {
+      "Name": "OtherTaxDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Othertaxdetails"
+        "Object Name": "OtherTaxDetails",
+        "Is Repeated": "Yes"
       }
     },
-    "Rateofaddltax": {
-      "Name": "Rateofaddltax",
+    "RateofAddlTax": {
+      "Name": "RateofAddlTax",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Rateoftax": {
-      "Name": "Rateoftax",
+    "RateOfTax": {
+      "Name": "RateOfTax",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Stock Item Name": {
-      "Name": "Stock Item Name",
+    "StockItemName": {
+      "Name": "StockItemName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Stock Item"
       }
     },
-    "Subtype": {
-      "Name": "Subtype",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "String"
-      }
-    },
-    "Taxamount": {
-      "Name": "Taxamount",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "Amount"
-      }
-    },
-    "Taxexemptiontype": {
-      "Name": "Taxexemptiontype",
+    "SubType": {
+      "Name": "SubType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Taxpaidamount": {
-      "Name": "Taxpaidamount",
+    "TaxAmount": {
+      "Name": "TaxAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Tdspartyledger": {
-      "Name": "Tdspartyledger",
+    "TaxExemptionType": {
+      "Name": "TaxExemptionType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String"
       }
     },
-    "Tdsstatus": {
-      "Name": "Tdsstatus",
+    "TaxPaidAmount": {
+      "Name": "TaxPaidAmount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "TDSPartyLedger": {
+      "Name": "TDSPartyLedger",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Ledger"
+      }
+    },
+    "TDSStatus": {
+      "Name": "TDSStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Vatbusinessnature": {
-      "Name": "Vatbusinessnature",
+    "VATBusinessNature": {
+      "Name": "VATBusinessNature",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Vatchangeinnature": {
-      "Name": "Vatchangeinnature",
+    "VATChangeInNature": {
+      "Name": "VATChangeInNature",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Vatcommoditycode": {
-      "Name": "Vatcommoditycode",
+    "VATCommodityCode": {
+      "Name": "VATCommodityCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Vatcommodityschedule": {
-      "Name": "Vatcommodityschedule",
+    "VATCommoditySchedule": {
+      "Name": "VATCommoditySchedule",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Vatformdealertype": {
-      "Name": "Vatformdealertype",
+    "VATFormDealerType": {
+      "Name": "VATFormDealerType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Vatformprincipalaccount": {
-      "Name": "Vatformprincipalaccount",
+    "VATFormPrincipalAccount": {
+      "Name": "VATFormPrincipalAccount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Vatformtinnumber": {
-      "Name": "Vatformtinnumber",
+    "VATFormTinNumber": {
+      "Name": "VATFormTinNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Vatformvidate": {
-      "Name": "Vatformvidate",
+    "VATFormVIDate": {
+      "Name": "VATFormVIDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Vatformvinumber": {
-      "Name": "Vatformvinumber",
+    "VATFormVINumber": {
+      "Name": "VATFormVINumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Vatitemnatureofgoods": {
-      "Name": "Vatitemnatureofgoods",
+    "VATItemNatureOfGoods": {
+      "Name": "VATItemNatureOfGoods",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Vatitemuom": {
-      "Name": "Vatitemuom",
+    "VATItemUOM": {
+      "Name": "VATItemUOM",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Vattransreturnperiod": {
-      "Name": "Vattransreturnperiod",
+    "VATTransReturnPeriod": {
+      "Name": "VATTransReturnPeriod",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Vattypeofgoods": {
-      "Name": "Vattypeofgoods",
+    "VATTypeOfGoods": {
+      "Name": "VATTypeOfGoods",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -304,11 +307,9 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Othertaxdetails": "Othertaxdetails"
+    "OtherTaxDetails": "OtherTaxDetails"
   },
-  "Name": "Classificationdetails"
+  "Name": "ClassificationDetails"
 }

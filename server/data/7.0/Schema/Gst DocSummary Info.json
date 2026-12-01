@@ -1,0 +1,95 @@
+{
+  "Properties": {
+    "DocSumCancelledVouchers": {
+      "Name": "DocSumCancelledVouchers",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "DocSumFirstVchNum": {
+      "Name": "DocSumFirstVchNum",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "DocSumFromDate": {
+      "Name": "DocSumFromDate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Date"
+      }
+    },
+    "DocSumLastVchNum": {
+      "Name": "DocSumLastVchNum",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "DocSumNatureOfDocument": {
+      "Name": "DocSumNatureOfDocument",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "DocSumPeriodicity": {
+      "Name": "DocSumPeriodicity",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "DocSumTaxUnit": {
+      "Name": "DocSumTaxUnit",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "DocSumToDate": {
+      "Name": "DocSumToDate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Date"
+      }
+    },
+    "DocSumTotalVouchers": {
+      "Name": "DocSumTotalVouchers",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "DocSumVchNumSeries": {
+      "Name": "DocSumVchNumSeries",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "DocSumVchType": {
+      "Name": "DocSumVchType",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {},
+  "Name": "Gst DocSummary Info"
+}

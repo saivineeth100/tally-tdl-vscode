@@ -8,8 +8,8 @@
         "Datatype": "Number (Integer)"
       }
     },
-    "Deleted Vouchers": {
-      "Name": "Deleted Vouchers",
+    "DeletedVouchers": {
+      "Name": "DeletedVouchers",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -48,8 +48,8 @@
         "Datatype": "Number (Integer)"
       }
     },
-    "Vchtype Name": {
-      "Name": "Vchtype Name",
+    "VchTypeName": {
+      "Name": "VchTypeName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -57,9 +57,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Gst Doc Entry Details"
+  "Name": "GST DOC Entry Details"
 }

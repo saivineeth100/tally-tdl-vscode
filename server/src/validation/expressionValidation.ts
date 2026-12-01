@@ -69,7 +69,8 @@ export function validateFunctionCall(
     const funcName = funcNode.functionName?.text;
     if (!funcName) return;
 
-    const func = scopeManager.globalScope.functions.get(normalizeTypeName(funcName));
+    const currentScope = scopeManager.getScopeAt(doc.uri, funcNode.start) || scopeManager.projectScope;
+    const func = scopeManager.resolveFunction(funcName, currentScope, projectScope);
     if (!func) return;
 
     // 1. Validate return type if expected type is provided
@@ -215,7 +216,7 @@ export function validateMethodReference(
     }
 
     if (currentSchemaName) {
-        let currentSchema = scopeManager.globalScope.schemas?.get(normalizeTypeName(currentSchemaName));
+        let currentSchema = scopeManager.resolveSchema(currentSchemaName);
         
         if (!currentSchema) {
             diagnostics.push(createDiagnostic(
@@ -281,7 +282,7 @@ export function validateMethodReference(
                 }
                 
                 if (nestedSchemaName) {
-                    currentSchema = scopeManager.globalScope.schemas?.get(normalizeTypeName(nestedSchemaName));
+                    currentSchema = scopeManager.resolveSchema(nestedSchemaName);
                     if (!currentSchema) {
                         break;
                     }

@@ -1,25 +1,24 @@
 {
   "Properties": {
-    "Sumvch Stbillcatamount": {
-      "Name": "Sumvch Stbillcatamount",
+    "SumVch STBillCatAmount": {
+      "Name": "SumVch STBillCatAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sumvch Stbillcatname": {
-      "Name": "Sumvch Stbillcatname",
+    "SumVch STBillCatName": {
+      "Name": "SumVch STBillCatName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "ST Category"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Sumtrans Stbillcategory"
+  "Name": "SumTrans StBillCategory"
 }

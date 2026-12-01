@@ -17,7 +17,11 @@ describe('onDefinition Multiple (Duplicates and Modifiers)', () => {
     });
 
     it('should return multiple definition locations when resolving duplicates and modifiers', () => {
-        const scopeMgr = harness.runtime.services.documentStateStore.tdlScopeManager;
+        harness.runtime.services.documentStateStore.projectRegistry.registerTpjProject(
+            'file:///test.tpj',
+            ['file:///active1.tdl', 'file:///active2.tdl']
+        );
+        const scopeMgr = harness.runtime.services.documentStateStore.getScopeManager('file:///active1.tdl');
 
         // Add 2 duplicate base definitions for Report 'MyReport'
         scopeMgr.scopeIndex.set('report', new Map([
@@ -148,16 +152,16 @@ describe('onDefinition Multiple (Duplicates and Modifiers)', () => {
         expect(targetUri).toBe('file:///active1.tdl');
     });
 
-    it('should resolve definitions from other files for loose/inactive files when tpj projects are present', async () => {
+    it('does NOT silently resolve definitions across unrelated files when tpj projects are present', async () => {
         const uriA = 'file:///active_proj.tdl';
         const uriB = 'file:///loose.tdl';
         
-        // Add active_proj.tdl to tpj files to force loose.tdl to be inactive
+        // Add active_proj.tdl to tpj files to force loose.tdl to be isolated
         harness.runtime.services.includeGraphManager.tpjFiles.add(uriA);
         
         // Active file defining the base Line
         harness.simulateOpen(uriA, 'tdl', '[Line: CollAmtTotalLine]\n    Fields: Long Prompt, CollAmtTotal');
-        // Inactive loose file inheriting from it
+        // Inactive loose file inheriting from it without [Include:]
         harness.simulateOpen(uriB, 'tdl', '[Line: NumItemsLine]\n    Use: CollAmtTotalLine');
         harness.runtime.documentLifecycle.processPendingDocuments();
         
@@ -169,8 +173,7 @@ describe('onDefinition Multiple (Duplicates and Modifiers)', () => {
         
         const locs = await harness.runtime.navigation.definition(params) as any[];
         
-        expect(locs).toBeDefined();
-        expect(locs.length).toBe(1);
-        expect((locs as any[])[0].targetUri || (locs as any[])[0].uri).toBe('file:///active_proj.tdl');
+        // Strict isolation: unincluded file cannot silently see definitions from another project/file
+        expect(locs ? locs.length : 0).toBe(0);
     });
 });

@@ -1,0 +1,31 @@
+{
+  "Properties": {
+    "ContriObjName": {
+      "Name": "ContriObjName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "ContriObjRecId": {
+      "Name": "ContriObjRecId",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "ContriObjType": {
+      "Name": "ContriObjType",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {},
+  "Name": "LinkRecordContriDetails"
+}

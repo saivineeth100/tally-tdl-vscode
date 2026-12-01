@@ -75,6 +75,7 @@ export function createServerRuntime(dependencies: ServerRuntimeDependencies): Se
 
         dispose: () => {
             documentLifecycle.dispose();
+            workspaceScanner.dispose();
         }
     };
 }

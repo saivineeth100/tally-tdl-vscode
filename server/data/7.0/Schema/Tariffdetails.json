@@ -1,55 +1,55 @@
 {
   "Properties": {
-    "Advoleramrate": {
-      "Name": "Advoleramrate",
+    "AdvoleramRate": {
+      "Name": "AdvoleramRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Assessable Amount": {
-      "Name": "Assessable Amount",
+    "AssessableAmount": {
+      "Name": "AssessableAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Assessmentnumber": {
-      "Name": "Assessmentnumber",
+    "AssessmentNumber": {
+      "Name": "AssessmentNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Dutyhead": {
-      "Name": "Dutyhead",
+    "DutyHead": {
+      "Name": "DutyHead",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Notification Number": {
-      "Name": "Notification Number",
+    "NotificationNumber": {
+      "Name": "NotificationNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Notificationserialno": {
-      "Name": "Notificationserialno",
+    "NotificationSerialNo": {
+      "Name": "NotificationSerialNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Specificrate": {
-      "Name": "Specificrate",
+    "SpecificRate": {
+      "Name": "SpecificRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -57,9 +57,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Tariffdetails"
+  "Name": "TariffDetails"
 }

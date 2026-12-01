@@ -1,0 +1,26 @@
+{
+  "Properties": {
+    "State Name": {
+      "Name": "State Name",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Master Reference)",
+        "Object Name": "State"
+      }
+    },
+    "Tax Classif State Period": {
+      "Name": "Tax Classif State Period",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Tax Classif State Period",
+        "Is Repeated": "Yes"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {
+    "Tax Classif State Period": "Tax Classif State Period"
+  },
+  "Name": "Tax Classification State"
+}

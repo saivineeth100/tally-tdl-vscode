@@ -1,23 +1,23 @@
 {
   "Properties": {
-    "Tradermethodofcalc": {
-      "Name": "Tradermethodofcalc",
+    "TraderMethodOfCalc": {
+      "Name": "TraderMethodOfCalc",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Traderrateofexcise": {
-      "Name": "Traderrateofexcise",
+    "TraderRateofExcise": {
+      "Name": "TraderRateofExcise",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Tradertypeofduties": {
-      "Name": "Tradertypeofduties",
+    "TraderTypeofDuties": {
+      "Name": "TraderTypeofDuties",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -25,9 +25,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
   "Name": "Trader Excise Duties"
 }

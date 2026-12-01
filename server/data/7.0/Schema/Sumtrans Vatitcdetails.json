@@ -1,39 +1,39 @@
 {
   "Properties": {
-    "Sumvch Taxamount": {
-      "Name": "Sumvch Taxamount",
+    "SumVch TaxAmount": {
+      "Name": "SumVch TaxAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sumvch Taxnature": {
-      "Name": "Sumvch Taxnature",
+    "SumVch TaxNature": {
+      "Name": "SumVch TaxNature",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Taxpaidoncommoninput": {
-      "Name": "Sumvch Taxpaidoncommoninput",
+    "SumVch TaxPaidOnCommonInput": {
+      "Name": "SumVch TaxPaidOnCommonInput",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sumvch Taxpaidonspecificinput": {
-      "Name": "Sumvch Taxpaidonspecificinput",
+    "SumVch TaxPaidOnSpecificInput": {
+      "Name": "SumVch TaxPaidOnSpecificInput",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sumvch Taxrate": {
-      "Name": "Sumvch Taxrate",
+    "SumVch TaxRate": {
+      "Name": "SumVch TaxRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -41,9 +41,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Sumtrans Vatitcdetails"
+  "Name": "SumTrans VATITCDetails"
 }

@@ -1,127 +1,127 @@
 {
   "Properties": {
-    "Sumvch Address": {
-      "Name": "Sumvch Address",
+    "SumVch Address": {
+      "Name": "SumVch Address",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "Yes",
         "Datatype": "String"
       }
     },
-    "Sumvch Distance": {
-      "Name": "Sumvch Distance",
+    "SumVch Distance": {
+      "Name": "SumVch Distance",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Sumvch Document Date": {
-      "Name": "Sumvch Document Date",
+    "SumVch Document Date": {
+      "Name": "SumVch Document Date",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Sumvch Document Number": {
-      "Name": "Sumvch Document Number",
+    "SumVch Document Number": {
+      "Name": "SumVch Document Number",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Ignore Extn Validation": {
-      "Name": "Sumvch Ignore Extn Validation",
+    "SumVch Ignore Extn Validation": {
+      "Name": "SumVch Ignore Extn Validation",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Sumvch Isextended": {
-      "Name": "Sumvch Isextended",
+    "SumVch IsExtended": {
+      "Name": "SumVch IsExtended",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Sumvch Ispending": {
-      "Name": "Sumvch Ispending",
+    "SumVch IsPending": {
+      "Name": "SumVch IsPending",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Sumvch Pin Code": {
-      "Name": "Sumvch Pin Code",
+    "SumVch PIN Code": {
+      "Name": "SumVch PIN Code",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Place": {
-      "Name": "Sumvch Place",
+    "SumVch Place": {
+      "Name": "SumVch Place",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Reason": {
-      "Name": "Sumvch Reason",
+    "SumVch Reason": {
+      "Name": "SumVch Reason",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Remarks": {
-      "Name": "Sumvch Remarks",
+    "SumVch Remarks": {
+      "Name": "SumVch Remarks",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch State": {
-      "Name": "Sumvch State",
+    "SumVch State": {
+      "Name": "SumVch State",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Transit Type": {
-      "Name": "Sumvch Transit Type",
+    "SumVch Transit Type": {
+      "Name": "SumVch Transit Type",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Transportmode": {
-      "Name": "Sumvch Transportmode",
+    "SumVch TransportMode": {
+      "Name": "SumVch TransportMode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Vehicle Number": {
-      "Name": "Sumvch Vehicle Number",
+    "SumVch Vehicle Number": {
+      "Name": "SumVch Vehicle Number",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Vehicletype": {
-      "Name": "Sumvch Vehicletype",
+    "SumVch VehicleType": {
+      "Name": "SumVch VehicleType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -129,9 +129,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Sumtrans Eway Extension Details"
+  "Name": "SumTrans eWay Extension Details"
 }

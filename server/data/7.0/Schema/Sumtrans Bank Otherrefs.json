@@ -1,15 +1,15 @@
 {
   "Properties": {
-    "Sumvch Referencename": {
-      "Name": "Sumvch Referencename",
+    "SumVch ReferenceName": {
+      "Name": "SumVch ReferenceName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Referencevalue": {
-      "Name": "Sumvch Referencevalue",
+    "SumVch ReferenceValue": {
+      "Name": "SumVch ReferenceValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -17,9 +17,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Sumtrans Bank Otherrefs"
+  "Name": "SumTrans Bank OtherRefs"
 }

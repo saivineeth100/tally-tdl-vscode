@@ -8,16 +8,16 @@
         "Datatype": "String"
       }
     },
-    "Remotecmpname": {
-      "Name": "Remotecmpname",
+    "RemoteCmpName": {
+      "Name": "RemoteCmpName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Remotecmpstate": {
-      "Name": "Remotecmpstate",
+    "RemoteCmpState": {
+      "Name": "RemoteCmpState",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -25,9 +25,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Remotecmpinfo"
+  "Name": "RemoteCmpInfo"
 }

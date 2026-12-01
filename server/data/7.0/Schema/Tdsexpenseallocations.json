@@ -1,31 +1,32 @@
 {
   "Properties": {
-    "Istdsdeducted": {
-      "Name": "Istdsdeducted",
+    "IsTDSDeducted": {
+      "Name": "IsTDSDeducted",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Natureofpayment": {
-      "Name": "Natureofpayment",
+    "NatureOfPayment": {
+      "Name": "NatureOfPayment",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "TDS Rate"
       }
     },
-    "Overridebasedonrealization": {
-      "Name": "Overridebasedonrealization",
+    "OverrideBasedOnRealization": {
+      "Name": "OverrideBasedOnRealization",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Tdsassessablevalue": {
-      "Name": "Tdsassessablevalue",
+    "TDSAssessableValue": {
+      "Name": "TDSAssessableValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -33,9 +34,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Tdsexpenseallocations"
+  "Name": "TDSExpenseAllocations"
 }

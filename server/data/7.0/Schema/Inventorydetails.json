@@ -8,126 +8,129 @@
         "Datatype": "Amount"
       }
     },
-    "Assessable Amount": {
-      "Name": "Assessable Amount",
+    "AssessableAmount": {
+      "Name": "AssessableAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Cetshno": {
-      "Name": "Cetshno",
+    "CetshNo": {
+      "Name": "CetshNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Clearancetype": {
-      "Name": "Clearancetype",
+    "ClearanceType": {
+      "Name": "ClearanceType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Clearedqty": {
-      "Name": "Clearedqty",
+    "ClearedQty": {
+      "Name": "ClearedQty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Closingqty": {
-      "Name": "Closingqty",
+    "ClosingQty": {
+      "Name": "ClosingQty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Consumptionqty": {
-      "Name": "Consumptionqty",
+    "ConsumptionQty": {
+      "Name": "ConsumptionQty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Finishedgoodsdetails": {
-      "Name": "Finishedgoodsdetails",
+    "FinishedGoodsDetails": {
+      "Name": "FinishedGoodsDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Finishedgoodsdetails"
+        "Object Name": "FinishedGoodsDetails",
+        "Is Repeated": "Yes"
       }
     },
-    "Finishedgoodsname": {
-      "Name": "Finishedgoodsname",
+    "FinishedGoodsName": {
+      "Name": "FinishedGoodsName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Stock Item"
       }
     },
-    "Finishedgoodstariffcode": {
-      "Name": "Finishedgoodstariffcode",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "String"
-      }
-    },
-    "Finishedgoodsuom": {
-      "Name": "Finishedgoodsuom",
+    "FinishedGoodsTariffCode": {
+      "Name": "FinishedGoodsTariffCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Inwardqty": {
-      "Name": "Inwardqty",
+    "FinishedGoodsUOM": {
+      "Name": "FinishedGoodsUOM",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "InwardQty": {
+      "Name": "InwardQty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Manufacturedqty": {
-      "Name": "Manufacturedqty",
+    "ManufacturedQty": {
+      "Name": "ManufacturedQty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Nontariffdetails": {
-      "Name": "Nontariffdetails",
+    "NonTariffDetails": {
+      "Name": "NonTariffDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Nontariffdetails"
+        "Object Name": "NonTariffDetails",
+        "Is Repeated": "Yes"
       }
     },
-    "Openingqty": {
-      "Name": "Openingqty",
+    "OpeningQty": {
+      "Name": "OpeningQty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Outwardqty": {
-      "Name": "Outwardqty",
+    "OutwardQty": {
+      "Name": "OutwardQty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Reportinguom": {
-      "Name": "Reportinguom",
+    "ReportingUOM": {
+      "Name": "ReportingUOM",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -139,18 +142,20 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Stock Item"
       }
     },
-    "Tariffdetails": {
-      "Name": "Tariffdetails",
+    "TariffDetails": {
+      "Name": "TariffDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Tariffdetails"
+        "Object Name": "TariffDetails",
+        "Is Repeated": "Yes"
       }
     },
-    "Tariffname": {
-      "Name": "Tariffname",
+    "TariffName": {
+      "Name": "TariffName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -158,13 +163,11 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Finishedgoodsdetails": "Finishedgoodsdetails",
-    "Nontariffdetails": "Nontariffdetails",
-    "Tariffdetails": "Tariffdetails"
+    "FinishedGoodsDetails": "FinishedGoodsDetails",
+    "NonTariffDetails": "NonTariffDetails",
+    "TariffDetails": "TariffDetails"
   },
-  "Name": "Inventorydetails"
+  "Name": "InventoryDetails"
 }

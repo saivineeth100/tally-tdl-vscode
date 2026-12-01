@@ -1,12 +1,31 @@
-import { SourceFile, SyntaxKind, IdentifierNode, StatementNode, BlockStatementNode, ForNode, WalkNode, IfNode, WhileNode, LiteralNode, ListNode } from '../../core/ast/ast';
-import { SymbolInfo, SymbolKind, VariableSymbol, DefinitionSymbol, FormulaSymbol } from 'tally-tdl-shared';
-import { Scope, ScopeKind} from './types';
+import {
+    SourceFile,
+    SyntaxKind,
+    IdentifierNode,
+    StatementNode,
+    BlockStatementNode,
+    ForNode,
+    IfNode,
+    LiteralNode,
+    InUseDirectiveNode
+} from '../../core/ast/ast';
+import {
+    SymbolKind,
+    VariableSymbol,
+    DefinitionSymbol,
+    FormulaSymbol,
+    FunctionSymbol,
+    UdfSymbol,
+    SchemaSymbol,
+    TDLParameter,
+    TDLSchemaProperty
+} from 'tally-tdl-shared';
+import { Scope, ScopeKind, ObjectExtensionContribution, definitionTypeToSymbolKind } from './types';
 import { normalizeTypeName } from '../../utils/normalizeUtils';
 import { resolveModifierChain } from '../../utils/modifierUtils';
 import { STRUCTURAL_DEFINITION_TYPES } from '../../validation/validationUtils';
 import { normalizeUri } from '../../utils/uri';
-// We need to interface with ScopeManager without a circular dependency if possible,
-// or just use any/duck typing. Let's define the interface needed from ScopeManager:
+
 export interface IScopeManager {
     globalScope: import('./types').GlobalScope;
     projectScope: import('./types').ProjectScope;
@@ -16,72 +35,108 @@ export interface IScopeManager {
     useInheritance: Map<string, Set<string>>;
     inUseInheritance: Map<string, Set<string>>;
     includedFiles: Set<string>;
-    
+    nameIndex: Map<string, DefinitionSymbol[]>;
+
     createFileScope(id: string, parent: import('./types').ProjectScope, range: import('./types').OffsetRange, uri: string): import('./types').FileScope;
     createDefinitionScope(id: string, parent: Scope, range: import('./types').OffsetRange, uri: string): import('./types').DefinitionScope;
     createFunctionScope(id: string, parent: Scope, range: import('./types').OffsetRange, uri: string): import('./types').FunctionScope;
     createBlockScope(id: string, parent: Scope, range: import('./types').OffsetRange, uri: string): import('./types').BlockScope;
-    removeFileScope(uri: string): void;
+    removeFileScope(uri: string, onlyIfTracked?: boolean): void;
     findDefinitionScope(id: string): Scope | undefined;
     registerModifierContribution?(contribution: import('./types').ModifierContribution): void;
-    recordGraphContribution?: (uri: string, type: 'parentDef' | 'childDef' | 'useInherit' | 'inUseInherit' | 'include' | 'modifier', key1: string, key2?: string) => void;
+    registerReinitializedDefinition?(defId: string, uri: string): void;
+    registerStructuralRemoval?(uri: string, parentDefId: string, childDefId: string): void;
+    registerProjectVariable?(symbol: VariableSymbol, uri: string): void;
+    registerProjectFormula?(symbol: FormulaSymbol, uri: string): void;
+    registerProjectFunction?(symbol: FunctionSymbol, uri: string): void;
+    registerProjectUdf?(symbol: UdfSymbol, uri: string): void;
+    registerProjectSystemItem?(subType: string, symbol: import('tally-tdl-shared').SymbolInfo, uri: string): void;
+    registerProjectSchema?(schema: SchemaSymbol, uri: string): void;
+    registerObjectExtension?(ext: ObjectExtensionContribution, uri: string): void;
+    recordGraphContribution?: (
+        uri: string,
+        type: 'parentDef' | 'childDef' | 'useInherit' | 'inUseInherit' | 'include' | 'modifier',
+        key1: string,
+        key2?: string
+    ) => void;
     indexScope(scope: Scope): void;
     getCanonicalTypeName(normalizedType: string): string;
     getCanonicalAttributeName(normalizedAttributeName: string): string | undefined;
     normalizeScopeId(id: string): string;
-    nameIndex: Map<string, import('tally-tdl-shared').DefinitionSymbol[]>;
 }
 
-export function buildFileScope(manager: IScopeManager, uri: string, sourceFile: SourceFile, doc?: import('vscode-languageserver-textdocument').TextDocument, parentScope?: Scope): Scope {
+function getExprText(node: any, sourceText: string): string {
+    if (!node) return '';
+    if (node.kind === SyntaxKind.Identifier) return (node as IdentifierNode).text || '';
+    if (node.kind === SyntaxKind.Literal) {
+        const lit = node as LiteralNode;
+        return lit.value !== undefined ? String(lit.value) : (lit.token?.Text || '');
+    }
+    if (typeof node.start === 'number' && typeof node.end === 'number' && sourceText) {
+        return sourceText.substring(node.start, node.end).trim();
+    }
+    return '';
+}
+
+export function buildFileScope(
+    manager: IScopeManager,
+    uri: string,
+    sourceFile: SourceFile,
+    doc?: import('vscode-languageserver-textdocument').TextDocument,
+    parentScope?: Scope
+): Scope {
     uri = normalizeUri(uri);
-    // Ensure any existing file scope and global symbols are removed first
-    manager.removeFileScope(uri);
+    manager.removeFileScope(uri, true);
 
     const actualParent = parentScope || manager.projectScope;
-    // Create File Scope
-    const fileScope = manager.createFileScope(`file:${uri}`, actualParent as import('./types').ProjectScope, { start: 0, end: Number.MAX_SAFE_INTEGER }, uri);
+    const fileScope = manager.createFileScope(
+        `file:${uri}`,
+        actualParent as import('./types').ProjectScope,
+        { start: 0, end: Number.MAX_SAFE_INTEGER },
+        uri
+    );
     manager.fileMap.set(uri, fileScope);
 
-    // Populate Scope with Definitions from SourceFile
     for (const def of sourceFile.definitions) {
-        // Extract includes
         if (def.type?.text?.toLowerCase() === 'include' && def.name?.text) {
             const includedFile = def.name.text.replace(/^["']|["']$/g, '');
             manager.includedFiles.add(includedFile);
-            if (manager.recordGraphContribution) {
-                manager.recordGraphContribution(uri, 'include', includedFile);
-            }
+            manager.recordGraphContribution?.(uri, 'include', includedFile);
         }
+
         const rawDefTypeLower = normalizeTypeName(def.type?.text || '');
         const defTypeLower = manager.getCanonicalTypeName(rawDefTypeLower);
-        // Create a scope for each definition (Report, Field, etc.)
-        // The definition name identifies the scope
         const defName = def.name ? def.name.text : 'anonymous';
         const defId = `${def.type?.text || 'Def'}:${defName}`;
+        const isFunction = defTypeLower === 'function';
+        const isObject = defTypeLower === 'object';
+        const modifierChar = (def.modifier?.Text ?? (def.modifier as any)?.text) as ('#' | '!' | '*' | undefined);
 
-        // Handle Definition Modifiers (#, !, *)
         let defScope: Scope;
-        const isFunction = def.type?.text?.toLowerCase() === 'function';
-        if (def.modifier && def.modifier.Text !== '!') {
-            // Find original definition scope in current file or project
-            const existing = fileScope.childScopes.find(c => c.id.toLowerCase() === defId.toLowerCase()) || 
-                             manager.findDefinitionScope(defId);
-            
+        if (modifierChar === '*') {
+            // [*] Reinitialize: replaces base definition within this project only
+            manager.registerReinitializedDefinition?.(defId, uri);
+            defScope = isFunction
+                ? manager.createFunctionScope(defId, fileScope, { start: def.start, end: def.end }, uri)
+                : manager.createDefinitionScope(defId, fileScope, { start: def.start, end: def.end }, uri);
+        } else if (modifierChar && modifierChar !== '!') {
+            // [#] Modifier: extend existing definition from current file, current project, or Global Scope
+            const existing =
+                fileScope.childScopes.find(c => c.id.toLowerCase() === defId.toLowerCase()) ||
+                manager.findDefinitionScope(defId);
+
             if (existing) {
                 defScope = isFunction
                     ? manager.createFunctionScope(`modifier:${defId}:${def.start}`, fileScope, { start: def.start, end: def.end }, uri)
                     : manager.createDefinitionScope(`modifier:${defId}:${def.start}`, fileScope, { start: def.start, end: def.end }, uri);
-                // Record modifier contribution against base definition
-                if (manager.registerModifierContribution) {
-                    manager.registerModifierContribution({
-                        targetDefinitionId: defId,
-                        modifierKind: def.modifier.Text as '#' | '!' | '*',
-                        uri: uri,
-                        range: { start: def.start, end: def.end },
-                        scope: defScope,
-                        order: def.start
-                    });
-                }
+                manager.registerModifierContribution?.({
+                    targetDefinitionId: defId,
+                    modifierKind: modifierChar,
+                    uri,
+                    range: { start: def.start, end: def.end },
+                    scope: defScope,
+                    order: def.start
+                });
             } else {
                 defScope = isFunction
                     ? manager.createFunctionScope(defId, fileScope, { start: def.start, end: def.end }, uri)
@@ -93,35 +148,75 @@ export function buildFileScope(manager: IScopeManager, uri: string, sourceFile: 
                 : manager.createDefinitionScope(defId, fileScope, { start: def.start, end: def.end }, uri);
         }
 
-        const defSymbol = {
+        const defSymbol: DefinitionSymbol = {
             name: def.name?.text || '',
-            kind: (def.type?.text || ''),
-            uri: uri,
+            kind: definitionTypeToSymbolKind(def.type?.text || '', manager),
+            uri,
             start: def.start,
             end: def.end,
             definitionType: def.type?.text || '',
-            isModifier: !!def.modifier && def.modifier.Text !== '!',
-            isOptional: !!def.modifier && def.modifier.Text === '!',
+            isModifier: !!modifierChar && modifierChar !== '!',
+            isOptional: modifierChar === '!',
             range: doc ? { start: doc.positionAt(def.start), end: doc.positionAt(def.end) } : undefined,
             selectionRange: doc && def.name ? { start: doc.positionAt(def.name.start), end: doc.positionAt(def.name.end) } : undefined
-        } as DefinitionSymbol;
+        };
 
         if (defScope.kind === ScopeKind.Definition || defScope.kind === ScopeKind.Function) {
             defScope.definition = defSymbol;
             if (defSymbol.name) {
-                const name = normalizeTypeName(defSymbol.name);
-                let arr = manager.nameIndex.get(name);
+                const nameKey = normalizeTypeName(defSymbol.name);
+                let arr = manager.nameIndex.get(nameKey);
                 if (!arr) {
                     arr = [];
-                    manager.nameIndex.set(name, arr);
+                    manager.nameIndex.set(nameKey, arr);
                 }
                 arr.push(defSymbol);
             }
         }
 
-        // Add definition parameters/variables if any (e.g. from functions)
+        // Process definition-level directives (<InUse: ...>) once per definition
+        for (const dir of def.directives || []) {
+            if (dir.kind === SyntaxKind.InUseDirective) {
+                const inUseDir = dir as InUseDirectiveNode;
+                for (const target of inUseDir.targets) {
+                    const inheritType = target.typeName || def.type?.text || 'Def';
+                    const inheritName = target.defName;
+                    if (inheritName) {
+                        const parentDefId = manager.normalizeScopeId(`${inheritType}:${inheritName}`);
+                        let uses = manager.inUseInheritance.get(manager.normalizeScopeId(defId));
+                        if (!uses) {
+                            uses = new Set<string>();
+                            manager.inUseInheritance.set(manager.normalizeScopeId(defId), uses);
+                        }
+                        uses.add(parentDefId);
+                        manager.recordGraphContribution?.(uri, 'inUseInherit', manager.normalizeScopeId(defId), parentDefId);
+                    }
+                }
+            }
+        }
+
+        // Prepare collectors for [Function: ...] and [Object: ...] / [#Object: ...]
+        const fnParams: TDLParameter[] = [];
+        let fnReturnType: string | undefined;
+        const objectExt: ObjectExtensionContribution | undefined =
+            isObject && def.name?.text
+                ? {
+                      targetObjectName: normalizeTypeName(def.name.text),
+                      originalObjectName: def.name.text,
+                      uri,
+                      isModifier: !!modifierChar && modifierChar !== '!',
+                      modifierKind: modifierChar,
+                      storages: new Map(),
+                      collections: new Map(),
+                      methods: new Map(),
+                      variables: new Map(),
+                      uses: new Set(),
+                      deletedMembers: new Set()
+                  }
+                : undefined;
+
         const deferredModifierAttributes: any[] = [];
-        
+
         // PASS 1: Regular attributes
         for (const attr of def.attributes || []) {
             const attrNameLower = attr.name.text.toLowerCase().replace(/\s+/g, '');
@@ -129,6 +224,7 @@ export function buildFileScope(manager: IScopeManager, uri: string, sourceFile: 
                 deferredModifierAttributes.push(attr);
                 continue;
             }
+
             const targetType = manager.getCanonicalAttributeName(attrNameLower);
             if (targetType) {
                 if (attr.value.length > 0 && attr.value[0].kind === SyntaxKind.Identifier) {
@@ -136,16 +232,14 @@ export function buildFileScope(manager: IScopeManager, uri: string, sourceFile: 
                         if (val.kind === SyntaxKind.Identifier) {
                             const childName = (val as IdentifierNode).text;
                             const childId = manager.normalizeScopeId(`${targetType}:${childName}`);
-                            
+
                             let parents = manager.parentDefinitions.get(childId);
                             if (!parents) {
                                 parents = new Set<string>();
                                 manager.parentDefinitions.set(childId, parents);
                             }
                             parents.add(manager.normalizeScopeId(defId));
-                            if (manager.recordGraphContribution) {
-                                manager.recordGraphContribution(uri, 'parentDef', childId, manager.normalizeScopeId(defId));
-                            }
+                            manager.recordGraphContribution?.(uri, 'parentDef', childId, manager.normalizeScopeId(defId));
 
                             let children = manager.childDefinitions.get(manager.normalizeScopeId(defId));
                             if (!children) {
@@ -153,6 +247,7 @@ export function buildFileScope(manager: IScopeManager, uri: string, sourceFile: 
                                 manager.childDefinitions.set(manager.normalizeScopeId(defId), children);
                             }
                             children.add(childId);
+
                             if (defScope.kind === ScopeKind.Definition) {
                                 let localStructChildren = defScope.structuralChildren.get(targetType);
                                 if (!localStructChildren) {
@@ -161,23 +256,20 @@ export function buildFileScope(manager: IScopeManager, uri: string, sourceFile: 
                                 }
                                 localStructChildren.add(childName);
                             }
-                            if (manager.recordGraphContribution) {
-                                manager.recordGraphContribution(uri, 'childDef', manager.normalizeScopeId(defId), childId);
-                            }
+                            manager.recordGraphContribution?.(uri, 'childDef', manager.normalizeScopeId(defId), childId);
                         }
                     }
                 }
             }
 
-            // Track 'Use' inheritance (e.g. Report uses Report)
+            // Track 'Use' inheritance
             if (attrNameLower === 'use') {
                 if (attr.value.length > 0 && attr.value[0].kind === SyntaxKind.Identifier) {
                     for (const val of attr.value) {
                         if (val.kind === SyntaxKind.Identifier) {
                             const useName = (val as IdentifierNode).text;
-                            // The type of the used definition is the same as the current definition
                             const parentDefId = manager.normalizeScopeId(`${def.type?.text || 'Def'}:${useName}`);
-                            
+
                             let uses = manager.useInheritance.get(manager.normalizeScopeId(defId));
                             if (!uses) {
                                 uses = new Set<string>();
@@ -187,44 +279,49 @@ export function buildFileScope(manager: IScopeManager, uri: string, sourceFile: 
                             if (defScope.kind === ScopeKind.Definition) {
                                 defScope.uses.add(parentDefId);
                             }
-                            if (manager.recordGraphContribution) {
-                                manager.recordGraphContribution(uri, 'useInherit', manager.normalizeScopeId(defId), parentDefId);
+                            if (objectExt) {
+                                objectExt.uses.add(normalizeTypeName(useName));
                             }
+                            manager.recordGraphContribution?.(uri, 'useInherit', manager.normalizeScopeId(defId), parentDefId);
                         }
                     }
                 }
             }
 
-            // Process Directives (e.g., <InUse: Collection: RMColl, Report: MixinR>)
-            for (const dir of def.directives || []) {
-                if (dir.kind === SyntaxKind.InUseDirective) {
-                    const inUseDir = dir as any; // Cast as any or properly import InUseDirectiveNode if not done
-                    for (const target of inUseDir.targets) {
-                        let inheritType = target.typeName;
-                        let inheritName = target.defName;
-
-                        if (!inheritType) {
-                            inheritType = def.type?.text || 'Def';
+            if (attrNameLower === 'collection' && isObject && objectExt && attr.value.length >= 2) {
+                const collName = getExprText(attr.value[0], sourceFile.text).replace(/^["']|["']$/g, '');
+                const targetObj = getExprText(attr.value[1], sourceFile.text).replace(/^["']|["']$/g, '');
+                if (collName && targetObj) {
+                    objectExt.collections.set(normalizeTypeName(collName), {
+                        targetObject: targetObj,
+                        prop: {
+                            Name: collName,
+                            IsComplex: true,
+                            IsRepeated: true,
+                            ObjectName: targetObj,
+                            IsExtension: true,
+                            Uri: uri,
+                            Start: attr.start,
+                            End: attr.end
                         }
-
-                        if (inheritName) {
-                            const parentDefId = manager.normalizeScopeId(`${inheritType}:${inheritName}`);
-                            let uses = manager.inUseInheritance.get(manager.normalizeScopeId(defId));
-                            if (!uses) {
-                                uses = new Set<string>();
-                                manager.inUseInheritance.set(manager.normalizeScopeId(defId), uses);
-                            }
-                            uses.add(parentDefId);
-                            
-                            if (manager.recordGraphContribution) {
-                                manager.recordGraphContribution(uri, 'inUseInherit', manager.normalizeScopeId(defId), parentDefId);
-                            }
-                        }
-                    }
+                    });
                 }
-            }
-
-            if (attrNameLower === 'collection') {
+            } else if (attrNameLower === 'storage' && isObject && objectExt && attr.value.length >= 1) {
+                const storageName = getExprText(attr.value[0], sourceFile.text).replace(/^["']|["']$/g, '');
+                const dataType = attr.value.length >= 2 ? getExprText(attr.value[1], sourceFile.text).replace(/^["']|["']$/g, '') : 'String';
+                if (storageName) {
+                    objectExt.storages.set(normalizeTypeName(storageName), {
+                        Name: storageName,
+                        IsComplex: normalizeTypeName(dataType) === 'aggregate',
+                        IsRepeated: false,
+                        DataType: dataType || 'String',
+                        IsExtension: true,
+                        Uri: uri,
+                        Start: attr.start,
+                        End: attr.end
+                    });
+                }
+            } else if (attrNameLower === 'collection') {
                 if (attr.value.length > 0 && attr.value[0].kind === SyntaxKind.Identifier) {
                     if (defScope.kind === ScopeKind.Definition || defScope.kind === ScopeKind.Function) {
                         defScope.collectionScope = (attr.value[0] as IdentifierNode).text;
@@ -237,17 +334,15 @@ export function buildFileScope(manager: IScopeManager, uri: string, sourceFile: 
                     }
                 }
             } else if (attrNameLower === 'fetch') {
-                if (attr.value.length > 0) {
-                    if (defScope.kind === ScopeKind.Definition) {
-                        if (!defScope.fetchedFields) defScope.fetchedFields = new Set<string>();
-                        for (const v of attr.value) {
-                            if (v.kind === SyntaxKind.Identifier) {
-                                defScope.fetchedFields.add((v as IdentifierNode).text.toLowerCase());
-                            } else if (v.kind === SyntaxKind.Literal) {
-                                const literalNode = v as LiteralNode;
-                                const textVal = literalNode.value !== undefined ? String(literalNode.value) : literalNode.token.Text;
-                                defScope.fetchedFields.add(textVal.toLowerCase());
-                            }
+                if (attr.value.length > 0 && defScope.kind === ScopeKind.Definition) {
+                    if (!defScope.fetchedFields) defScope.fetchedFields = new Set<string>();
+                    for (const v of attr.value) {
+                        if (v.kind === SyntaxKind.Identifier) {
+                            defScope.fetchedFields.add((v as IdentifierNode).text.toLowerCase());
+                        } else if (v.kind === SyntaxKind.Literal) {
+                            const literalNode = v as LiteralNode;
+                            const textVal = literalNode.value !== undefined ? String(literalNode.value) : literalNode.token.Text;
+                            defScope.fetchedFields.add(textVal.toLowerCase());
                         }
                     }
                 }
@@ -260,17 +355,16 @@ export function buildFileScope(manager: IScopeManager, uri: string, sourceFile: 
                 }
             } else if (
                 ['variable', 'variables', 'listvariable', 'listvariables', 'listvar', 'staticvariable'].includes(attrNameLower) ||
-                (manager.globalScope.attributes.get(normalizeTypeName(def.type?.text || ''))?.get(attrNameLower)?.type?.toLowerCase() === 'variable list') ||
-                (def.type?.text?.toLowerCase() === 'system' && 
-                 ['variable', 'variables'].includes(normalizeTypeName(def.name?.text || '')) && 
-                 ['variable', 'variables', 'listvariable', 'listvariables', 'listvar', 'staticvariable'].includes(attrNameLower))
+                manager.globalScope.attributes.get(normalizeTypeName(def.type?.text || ''))?.get(attrNameLower)?.type?.toLowerCase() === 'variable list' ||
+                (def.type?.text?.toLowerCase() === 'system' &&
+                    ['variable', 'variables'].includes(normalizeTypeName(def.name?.text || '')) &&
+                    ['variable', 'variables', 'listvariable', 'listvariables', 'listvar', 'staticvariable'].includes(attrNameLower))
             ) {
                 if (attr.value.length > 0) {
                     const varNodes: IdentifierNode[] = [];
                     let dataTypeNode: IdentifierNode | undefined;
+                    let currentPart = 0;
 
-                    let currentPart = 0; // 0 = varNames, 1 = dataType, 2 = defaultValue
-                    
                     for (let i = 0; i < attr.value.length; i++) {
                         const valNode = attr.value[i];
                         if (i > 0) {
@@ -280,15 +374,11 @@ export function buildFileScope(manager: IScopeManager, uri: string, sourceFile: 
                                 currentPart++;
                             }
                         }
-                        
-                        if (currentPart === 0) {
-                            if (valNode.kind === SyntaxKind.Identifier) {
-                                varNodes.push(valNode as IdentifierNode);
-                            }
-                        } else if (currentPart === 1) {
-                            if (valNode.kind === SyntaxKind.Identifier) {
-                                dataTypeNode = valNode as IdentifierNode;
-                            }
+
+                        if (currentPart === 0 && valNode.kind === SyntaxKind.Identifier) {
+                            varNodes.push(valNode as IdentifierNode);
+                        } else if (currentPart === 1 && valNode.kind === SyntaxKind.Identifier) {
+                            dataTypeNode = valNode as IdentifierNode;
                         }
                     }
 
@@ -298,66 +388,152 @@ export function buildFileScope(manager: IScopeManager, uri: string, sourceFile: 
                         const symbol: VariableSymbol = {
                             name: varName,
                             kind: SymbolKind.Variable,
-                            uri: uri,
+                            uri,
                             start: nameNode.start,
                             end: nameNode.end,
                             definitionType: 'Variable',
                             dataType: typeName
                         };
                         const key = normalizeTypeName(varName);
-                        const defTypeLower = def.type?.text?.toLowerCase();
-                        if (defTypeLower === 'system') {
-                            manager.projectScope.variables.set(key, symbol);
+                        if (def.type?.text?.toLowerCase() === 'system') {
+                            if (manager.registerProjectVariable) {
+                                manager.registerProjectVariable(symbol, uri);
+                            } else {
+                                manager.projectScope.variables.set(key, symbol);
+                            }
                         } else {
                             defScope.variables.set(key, symbol);
+                            if (objectExt) {
+                                objectExt.variables.set(key, symbol);
+                            }
                         }
                     }
                 }
             } else if (def.type?.text?.toLowerCase() === 'system') {
                 const systemDefName = normalizeTypeName(def.name?.text || '');
                 if (systemDefName === 'variable' || systemDefName === 'variables') {
-                    // [System: Variable] MyGlobalVar : "" -> MyGlobalVar is the variable!
                     const varName = attr.name.text;
                     const symbol: VariableSymbol = {
                         name: varName,
                         kind: SymbolKind.Variable,
-                        uri: uri,
+                        uri,
                         start: attr.name.start,
                         end: attr.name.end,
                         definitionType: 'Variable'
                     };
-                    manager.projectScope.variables.set(normalizeTypeName(varName), symbol);
+                    if (manager.registerProjectVariable) {
+                        manager.registerProjectVariable(symbol, uri);
+                    } else {
+                        manager.projectScope.variables.set(normalizeTypeName(varName), symbol);
+                    }
                 } else if (systemDefName === 'formula' || systemDefName === 'formulae' || systemDefName === 'formulas') {
-                    // [System: Formula] MyURL : "" -> MyURL is the formula!
                     const formulaName = attr.name.text;
+                    const exprVal = attr.value.length > 0 ? getExprText(attr.value[0], sourceFile.text) : undefined;
                     const symbol: FormulaSymbol = {
                         name: formulaName,
                         kind: SymbolKind.Formula,
-                        uri: uri,
+                        uri,
                         start: attr.name.start,
                         end: attr.name.end,
-                        definitionType: 'Formula'
+                        definitionType: 'Formula',
+                        expression: exprVal
                     };
-                    manager.projectScope.formulas.set(normalizeTypeName(formulaName), symbol);
+                    if (manager.registerProjectFormula) {
+                        manager.registerProjectFormula(symbol, uri);
+                    } else {
+                        manager.projectScope.formulas.set(normalizeTypeName(formulaName), symbol);
+                    }
+                } else if (systemDefName === 'udf') {
+                    const udfName = attr.name.text;
+                    const dataType =
+                        attr.value.length > 0 ? getExprText(attr.value[0], sourceFile.text).replace(/^["']|["']$/g, '') || 'String' : 'String';
+                    let udfId: number | undefined;
+                    if (attr.value.length > 1) {
+                        const rawId = getExprText(attr.value[1], sourceFile.text).replace(/^["']|["']$/g, '');
+                        const parsed = parseInt(rawId, 10);
+                        if (!Number.isNaN(parsed)) udfId = parsed;
+                    }
+                    const udfSymbol: UdfSymbol = {
+                        name: udfName,
+                        kind: SymbolKind.UDF,
+                        uri,
+                        start: attr.name.start,
+                        end: attr.name.end,
+                        definitionType: 'UDF',
+                        dataType,
+                        udfId,
+                        isAggregate: normalizeTypeName(dataType) === 'aggregate'
+                    };
+                    if (manager.registerProjectUdf) {
+                        manager.registerProjectUdf(udfSymbol, uri);
+                    } else if (manager.projectScope.udfs) {
+                        manager.projectScope.udfs.set(normalizeTypeName(udfName), udfSymbol);
+                    }
+                } else {
+                    const itemName = attr.name.text;
+                    const itemSym: import('tally-tdl-shared').SymbolInfo = {
+                        name: itemName,
+                        kind: definitionTypeToSymbolKind(systemDefName, manager),
+                        uri,
+                        start: attr.name.start,
+                        end: attr.name.end,
+                        definitionType: def.name?.text || 'System'
+                    };
+                    manager.registerProjectSystemItem?.(systemDefName, itemSym, uri);
                 }
-            } else if (def.type?.text?.toLowerCase() === 'function' && attrNameLower === 'parameter') {
-                // Parse function parameters
-                for (const paramNode of attr.value) {
-                    if (paramNode.kind === SyntaxKind.Identifier) {
-                        const varName = (paramNode as IdentifierNode).text;
-                        const symbol: VariableSymbol = {
-                            name: varName,
-                            kind: SymbolKind.Variable,
-                            uri: uri,
-                            start: paramNode.start,
-                            end: paramNode.end,
-                            definitionType: 'Variable'
-                        };
-                        defScope.variables.set(varName.toLowerCase(), symbol);
+            } else if (isFunction && (attrNameLower === 'parameter' || attrNameLower === 'parameters')) {
+                // Parameter: varName : DataType : DefaultValue
+                let partIdx = 0;
+                let paramNameNode: IdentifierNode | undefined;
+                let paramDataType = 'String';
+                let hasDefault = false;
+
+                for (let i = 0; i < attr.value.length; i++) {
+                    const v = attr.value[i];
+                    if (i > 0 && sourceFile.text) {
+                        const prev = attr.value[i - 1];
+                        if (sourceFile.text.substring(prev.end, v.start).includes(':')) {
+                            partIdx++;
+                        }
+                    }
+                    if (partIdx === 0 && v.kind === SyntaxKind.Identifier) {
+                        paramNameNode = v as IdentifierNode;
+                    } else if (partIdx === 1) {
+                        const dt = getExprText(v, sourceFile.text).replace(/^["']|["']$/g, '');
+                        if (dt) paramDataType = dt;
+                    } else if (partIdx >= 2) {
+                        hasDefault = true;
                     }
                 }
+
+                if (paramNameNode) {
+                    const varName = paramNameNode.text;
+                    const symbol: VariableSymbol = {
+                        name: varName,
+                        kind: SymbolKind.Variable,
+                        uri,
+                        start: paramNameNode.start,
+                        end: paramNameNode.end,
+                        definitionType: 'Variable',
+                        dataType: paramDataType
+                    };
+                    defScope.variables.set(varName.toLowerCase(), symbol);
+                    fnParams.push({
+                        ParameterType: varName,
+                        DataType: paramDataType,
+                        IsConstant: false,
+                        IsMandatory: !hasDefault,
+                        IsList: false,
+                        IsVariableArgument: false,
+                        DimensionExpression: false
+                    });
+                }
+            } else if (isFunction && (attrNameLower === 'return' || attrNameLower === 'returns')) {
+                if (attr.value.length > 0) {
+                    const retText = getExprText(attr.value[0], sourceFile.text).replace(/^["']|["']$/g, '');
+                    if (retText) fnReturnType = retText;
+                }
             } else if (attrNameLower === 'fetchobject') {
-                // Fetch Object: <Object Type> : <Expression> : <List of methods>
                 if (attr.value.length > 2) {
                     for (let i = 2; i < attr.value.length; i++) {
                         const methodNode = attr.value[i];
@@ -365,8 +541,8 @@ export function buildFileScope(manager: IScopeManager, uri: string, sourceFile: 
                             const methodName = (methodNode as IdentifierNode).text;
                             const symbol: VariableSymbol = {
                                 name: '$' + methodName,
-                                kind: SymbolKind.Field, // Treat methods as field references
-                                uri: uri,
+                                kind: SymbolKind.Field,
+                                uri,
                                 start: methodNode.start,
                                 end: methodNode.end,
                                 definitionType: 'Method'
@@ -378,8 +554,8 @@ export function buildFileScope(manager: IScopeManager, uri: string, sourceFile: 
                                     const methodName = (subNode as IdentifierNode).text;
                                     const symbol: VariableSymbol = {
                                         name: '$' + methodName,
-                                        kind: SymbolKind.Field, // Treat methods as field references
-                                        uri: uri,
+                                        kind: SymbolKind.Field,
+                                        uri,
                                         start: subNode.start,
                                         end: subNode.end,
                                         definitionType: 'Method'
@@ -393,51 +569,120 @@ export function buildFileScope(manager: IScopeManager, uri: string, sourceFile: 
             } else if (attrNameLower === 'localformula' || attrNameLower === 'localformulae') {
                 if (attr.value.length > 0 && attr.value[0].kind === SyntaxKind.Identifier) {
                     const formulaName = (attr.value[0] as IdentifierNode).text;
+                    const exprVal = attr.value.length > 1 ? getExprText(attr.value[1], sourceFile.text) : undefined;
                     const symbol: FormulaSymbol = {
                         name: formulaName,
                         kind: SymbolKind.Formula,
-                        uri: uri,
+                        uri,
                         start: attr.value[0].start,
                         end: attr.value[0].end,
-                        definitionType: 'Formula'
+                        definitionType: 'Formula',
+                        expression: exprVal
                     };
                     if (defScope.kind === ScopeKind.Definition) {
                         defScope.formulas.set(formulaName.toLowerCase(), symbol);
                     }
+                    if (objectExt) {
+                        objectExt.methods.set(normalizeTypeName(formulaName), symbol);
+                    }
                 }
             } else if (def.type?.text) {
-                // Implicit local formula if it's not a known attribute
+                // Implicit local formula if attribute is unknown on this definition type
                 const defTypeMetadata = manager.globalScope.attributes.get(def.type.text.toLowerCase());
-                // Only treat as implicit formula if we know the definition type and the attribute is unknown
-                if (defTypeMetadata && !defTypeMetadata.has(attrNameLower)) {
+                if ((defTypeMetadata && !defTypeMetadata.has(attrNameLower)) || (isObject && (!defTypeMetadata || !defTypeMetadata.has(attrNameLower)))) {
                     const formulaName = attr.name.text;
+                    const exprVal = attr.value.length > 0 ? getExprText(attr.value[0], sourceFile.text) : undefined;
                     const symbol: FormulaSymbol = {
                         name: formulaName,
                         kind: SymbolKind.Formula,
-                        uri: uri,
+                        uri,
                         start: attr.name.start,
                         end: attr.name.end,
-                        definitionType: 'Formula'
+                        definitionType: 'Formula',
+                        expression: exprVal
                     };
                     if (defScope.kind === ScopeKind.Definition) {
                         defScope.formulas.set(formulaName.toLowerCase(), symbol);
+                    }
+                    if (objectExt) {
+                        objectExt.methods.set(normalizeTypeName(formulaName), symbol);
                     }
                 }
             }
         }
 
-        // PASS 2: Modifier attributes
+        // PASS 2: Modifier attributes (Add, Replace, Delete, Local)
         for (const attr of deferredModifierAttributes) {
             const attrNameLower = attr.name.text.toLowerCase().replace(/\s+/g, '');
             const resolved = resolveModifierChain(attrNameLower, attr.value, def.type?.text || 'Def', def.name?.text || 'anonymous', manager);
-            
+
             if (!resolved.targetAttribute) continue;
-            
+
             const targetTypeLower = manager.getCanonicalAttributeName(resolved.targetAttribute.text?.toLowerCase() || '');
+            const targetAttrNorm = normalizeTypeName(resolved.targetAttribute.text || '');
+            const targetParentId = manager.normalizeScopeId(`${resolved.effectiveDefType}:${resolved.effectiveDefName}`);
+            const targetParentScope =
+                targetParentId === manager.normalizeScopeId(defId)
+                    ? defScope
+                    : manager.findDefinitionScope(targetParentId);
+
+            // Handle Object modifier attributes (Add/Replace/Delete on Storage, Collection, Local Formula)
+            if (isObject && objectExt) {
+                if (targetAttrNorm === 'storage' && resolved.modifierKind !== 'delete' && resolved.values.length >= 1) {
+                    const storageName = getExprText(resolved.values[0], sourceFile.text).replace(/^["']|["']$/g, '');
+                    const dataType = resolved.values.length >= 2 ? getExprText(resolved.values[1], sourceFile.text).replace(/^["']|["']$/g, '') : 'String';
+                    if (storageName) {
+                        objectExt.storages.set(normalizeTypeName(storageName), {
+                            Name: storageName,
+                            IsComplex: normalizeTypeName(dataType) === 'aggregate',
+                            IsRepeated: false,
+                            DataType: dataType || 'String',
+                            IsExtension: true,
+                            Uri: uri,
+                            Start: attr.start,
+                            End: attr.end
+                        });
+                    }
+                } else if (targetAttrNorm === 'collection' && resolved.modifierKind !== 'delete' && resolved.values.length >= 2) {
+                    const collName = getExprText(resolved.values[0], sourceFile.text).replace(/^["']|["']$/g, '');
+                    const targetObj = getExprText(resolved.values[1], sourceFile.text).replace(/^["']|["']$/g, '');
+                    if (collName && targetObj) {
+                        objectExt.collections.set(normalizeTypeName(collName), {
+                            targetObject: targetObj,
+                            prop: {
+                                Name: collName,
+                                IsComplex: true,
+                                IsRepeated: true,
+                                ObjectName: targetObj,
+                                IsExtension: true,
+                                Uri: uri,
+                                Start: attr.start,
+                                End: attr.end
+                            }
+                        });
+                    }
+                } else if ((targetAttrNorm === 'localformula' || targetAttrNorm === 'localformulae') && resolved.modifierKind !== 'delete' && resolved.values.length >= 1) {
+                    const formulaName = getExprText(resolved.values[0], sourceFile.text).replace(/^["']|["']$/g, '');
+                    if (formulaName) {
+                        objectExt.methods.set(normalizeTypeName(formulaName), {
+                            name: formulaName,
+                            kind: SymbolKind.Formula,
+                            uri,
+                            start: resolved.values[0].start ?? attr.start,
+                            end: resolved.values[0].end ?? attr.end,
+                            definitionType: 'Formula'
+                        });
+                    }
+                } else if (resolved.modifierKind === 'delete' && resolved.values.length >= 1) {
+                    const delName = getExprText(resolved.values[0], sourceFile.text).replace(/^["']|["']$/g, '');
+                    if (delName) objectExt.deletedMembers.add(normalizeTypeName(delName));
+                }
+            }
+
             if (!targetTypeLower) continue;
 
             const modifierKind = resolved.modifierKind;
-            
+
             if (STRUCTURAL_DEFINITION_TYPES.includes(targetTypeLower)) {
                 switch (modifierKind) {
                     case 'add':
@@ -446,25 +691,23 @@ export function buildFileScope(manager: IScopeManager, uri: string, sourceFile: 
                             if (val.kind === SyntaxKind.Identifier) {
                                 const childName = (val as IdentifierNode).text;
                                 const childId = manager.normalizeScopeId(`${targetTypeLower}:${childName}`);
-                                
+
                                 let parents = manager.parentDefinitions.get(childId);
                                 if (!parents) {
                                     parents = new Set<string>();
                                     manager.parentDefinitions.set(childId, parents);
                                 }
-                                parents.add(manager.normalizeScopeId(defId));
-                                if (manager.recordGraphContribution) {
-                                    manager.recordGraphContribution(uri, 'parentDef', childId, manager.normalizeScopeId(defId));
-                                }
+                                parents.add(targetParentId);
+                                manager.recordGraphContribution?.(uri, 'parentDef', childId, targetParentId);
 
-                                let children = manager.childDefinitions.get(manager.normalizeScopeId(defId));
+                                let children = manager.childDefinitions.get(targetParentId);
                                 if (!children) {
                                     children = new Set<string>();
-                                    manager.childDefinitions.set(manager.normalizeScopeId(defId), children);
+                                    manager.childDefinitions.set(targetParentId, children);
                                 }
                                 children.add(childId);
-                                
-                                if (defScope.kind === ScopeKind.Definition) {
+
+                                if (defScope.kind === ScopeKind.Definition && targetParentId === manager.normalizeScopeId(defId)) {
                                     let localStructChildren = defScope.structuralChildren.get(targetTypeLower);
                                     if (!localStructChildren) {
                                         localStructChildren = new Set<string>();
@@ -472,9 +715,7 @@ export function buildFileScope(manager: IScopeManager, uri: string, sourceFile: 
                                     }
                                     localStructChildren.add(childName);
                                 }
-                                if (manager.recordGraphContribution) {
-                                    manager.recordGraphContribution(uri, 'childDef', manager.normalizeScopeId(defId), childId);
-                                }
+                                manager.recordGraphContribution?.(uri, 'childDef', targetParentId, childId);
                             }
                         }
                         break;
@@ -483,45 +724,51 @@ export function buildFileScope(manager: IScopeManager, uri: string, sourceFile: 
                         if (resolved.values.length >= 2 && resolved.values[1].kind === SyntaxKind.Identifier) {
                             const newChildName = (resolved.values[1] as IdentifierNode).text;
                             const childId = manager.normalizeScopeId(`${targetTypeLower}:${newChildName}`);
-                            
+
                             let parents = manager.parentDefinitions.get(childId);
                             if (!parents) {
                                 parents = new Set<string>();
                                 manager.parentDefinitions.set(childId, parents);
                             }
-                            parents.add(manager.normalizeScopeId(defId));
-                            
-                            let children = manager.childDefinitions.get(manager.normalizeScopeId(defId));
+                            parents.add(targetParentId);
+                            manager.recordGraphContribution?.(uri, 'parentDef', childId, targetParentId);
+
+                            let children = manager.childDefinitions.get(targetParentId);
                             if (!children) {
                                 children = new Set<string>();
-                                manager.childDefinitions.set(manager.normalizeScopeId(defId), children);
+                                manager.childDefinitions.set(targetParentId, children);
                             }
                             children.add(childId);
+                            manager.recordGraphContribution?.(uri, 'childDef', targetParentId, childId);
 
-                            if (defScope.kind === ScopeKind.Definition) {
+                            if (resolved.values[0].kind === SyntaxKind.Identifier) {
+                                const oldChildName = (resolved.values[0] as IdentifierNode).text;
+                                const oldChildId = manager.normalizeScopeId(`${targetTypeLower}:${oldChildName}`);
+                                manager.registerStructuralRemoval?.(uri, targetParentId, oldChildId);
+                                if (defScope.kind === ScopeKind.Definition && targetParentId === manager.normalizeScopeId(defId)) {
+                                    defScope.structuralChildren.get(targetTypeLower)?.delete(oldChildName);
+                                }
+                            }
+
+                            if (defScope.kind === ScopeKind.Definition && targetParentId === manager.normalizeScopeId(defId)) {
                                 let localStructChildren = defScope.structuralChildren.get(targetTypeLower);
                                 if (!localStructChildren) {
                                     localStructChildren = new Set<string>();
                                     defScope.structuralChildren.set(targetTypeLower, localStructChildren);
                                 }
                                 localStructChildren.add(newChildName);
-                                
-                                if (resolved.values[0].kind === SyntaxKind.Identifier) {
-                                    const oldChildName = (resolved.values[0] as IdentifierNode).text;
-                                    localStructChildren.delete(oldChildName);
-                                }
                             }
                         }
                         break;
                     }
                     case 'delete': {
                         if (resolved.values.length >= 1 && resolved.values[0].kind === SyntaxKind.Identifier) {
-                            if (defScope.kind === ScopeKind.Definition) {
-                                const oldChildName = (resolved.values[0] as IdentifierNode).text;
-                                const localStructChildren = defScope.structuralChildren.get(targetTypeLower);
-                                if (localStructChildren) {
-                                    localStructChildren.delete(oldChildName);
-                                }
+                            const oldChildName = (resolved.values[0] as IdentifierNode).text;
+                            const oldChildId = manager.normalizeScopeId(`${targetTypeLower}:${oldChildName}`);
+                            manager.registerStructuralRemoval?.(uri, targetParentId, oldChildId);
+
+                            if (targetParentScope && targetParentScope.kind === ScopeKind.Definition && targetParentScope.uri === uri) {
+                                targetParentScope.structuralChildren.get(targetTypeLower)?.delete(oldChildName);
                             }
                         }
                         break;
@@ -562,15 +809,17 @@ export function buildFileScope(manager: IScopeManager, uri: string, sourceFile: 
                             if (resolved.values.length >= 2) {
                                 const oldVal = resolved.values[0];
                                 const newVal = resolved.values[1];
-                                
+
                                 let oldText = '';
                                 if (oldVal.kind === SyntaxKind.Identifier) oldText = (oldVal as IdentifierNode).text.toLowerCase();
-                                else if (oldVal.kind === SyntaxKind.Literal) oldText = String((oldVal as any).value !== undefined ? (oldVal as any).value : (oldVal as any).token.Text).toLowerCase();
-                                
+                                else if (oldVal.kind === SyntaxKind.Literal)
+                                    oldText = String((oldVal as any).value !== undefined ? (oldVal as any).value : (oldVal as any).token.Text).toLowerCase();
+
                                 let newText = '';
                                 if (newVal.kind === SyntaxKind.Identifier) newText = (newVal as IdentifierNode).text.toLowerCase();
-                                else if (newVal.kind === SyntaxKind.Literal) newText = String((newVal as any).value !== undefined ? (newVal as any).value : (newVal as any).token.Text).toLowerCase();
-                                
+                                else if (newVal.kind === SyntaxKind.Literal)
+                                    newText = String((newVal as any).value !== undefined ? (newVal as any).value : (newVal as any).token.Text).toLowerCase();
+
                                 if (defScope.fetchedFields && oldText) {
                                     defScope.fetchedFields.delete(oldText);
                                 }
@@ -585,12 +834,72 @@ export function buildFileScope(manager: IScopeManager, uri: string, sourceFile: 
                 }
             }
         }
-        
+
+        // Register user-defined [Function: ...] symbol
+        if (isFunction && def.name?.text && (!modifierChar || modifierChar === '*')) {
+            const funcSymbol: FunctionSymbol = {
+                name: def.name.text,
+                kind: SymbolKind.Function,
+                uri,
+                start: def.start,
+                end: def.end,
+                definitionType: 'Function',
+                parameters: fnParams,
+                returnType: fnReturnType,
+                range: defSymbol.range,
+                selectionRange: defSymbol.selectionRange
+            };
+            if (manager.registerProjectFunction) {
+                manager.registerProjectFunction(funcSymbol, uri);
+            } else if (manager.projectScope.functions) {
+                manager.projectScope.functions.set(normalizeTypeName(def.name.text), funcSymbol);
+            }
+        }
+
+        // Register [Object: ...] / [#Object: ...] extension & project schema
+        if (objectExt) {
+            manager.registerObjectExtension?.(objectExt, uri);
+
+            if (!modifierChar || modifierChar === '*') {
+                const props = new Map<string, TDLSchemaProperty>(objectExt.storages);
+                const complexProps = new Map<string, string>();
+                for (const [k, c] of objectExt.collections.entries()) {
+                    props.set(c.prop.Name || k, c.prop);
+                    complexProps.set(c.prop.Name || k, c.targetObject);
+                }
+                for (const [k, m] of objectExt.methods.entries()) {
+                    props.set(m.name || k, {
+                        Name: m.name || k,
+                        IsComplex: false,
+                        IsRepeated: false,
+                        DataType: 'String',
+                        IsExtension: true,
+                        Uri: uri,
+                        Start: m.start,
+                        End: m.end
+                    });
+                }
+                const customSchema: SchemaSymbol = {
+                    name: objectExt.originalObjectName,
+                    kind: SymbolKind.Object,
+                    uri,
+                    start: def.start,
+                    end: def.end,
+                    definitionType: 'Schema',
+                    properties: props,
+                    complexProperties: complexProps,
+                    isPrimary: true
+                };
+                manager.registerProjectSchema?.(customSchema, uri);
+            }
+        }
+
         // Build block scopes for statements inside the definition
         if (def.statements && def.statements.length > 0) {
             buildBlockScopes(manager, def.statements, defScope, uri);
         }
     }
+
     manager.indexScope(fileScope);
     return fileScope;
 }
@@ -598,19 +907,13 @@ export function buildFileScope(manager: IScopeManager, uri: string, sourceFile: 
 export function buildBlockScopes(manager: IScopeManager, statements: StatementNode[], parentScope: Scope, uri: string) {
     for (const stmt of statements) {
         let currentScope = parentScope;
-
-        // Check if statement is a block statement
         const actionText = stmt.action?.text?.toLowerCase();
-        
+
         if ((stmt as any).statements !== undefined) {
-            // It's a block node (IfNode, WhileNode, ForNode, WalkNode)
             const blockNode = stmt as BlockStatementNode;
-            
-            // Create a new Block Scope
             const blockScope = manager.createBlockScope(`block:${blockNode.start}`, parentScope, { start: blockNode.start, end: blockNode.end }, uri);
             currentScope = blockScope;
 
-            // Add iterator variable for For loops
             if (actionText === 'fortoken' || actionText === 'forcollection' || actionText === 'forrange' || actionText === 'for') {
                 const forNode = blockNode as ForNode;
                 if (forNode.iteratorVariable) {
@@ -618,7 +921,7 @@ export function buildBlockScopes(manager: IScopeManager, statements: StatementNo
                     const symbol: VariableSymbol = {
                         name: varName,
                         kind: SymbolKind.Variable,
-                        uri: uri,
+                        uri,
                         start: forNode.iteratorVariable.start,
                         end: forNode.iteratorVariable.end,
                         definitionType: 'Variable'
@@ -627,12 +930,10 @@ export function buildBlockScopes(manager: IScopeManager, statements: StatementNo
                 }
             }
 
-            // Recursively build scopes for inner statements
             if (blockNode.statements.length > 0) {
                 buildBlockScopes(manager, blockNode.statements, currentScope, uri);
             }
 
-            // Handle IfNode's elseStatements
             if (actionText === 'if') {
                 const ifNode = blockNode as IfNode;
                 if (ifNode.elseStatements && ifNode.elseStatements.length > 0) {
@@ -642,5 +943,3 @@ export function buildBlockScopes(manager: IScopeManager, statements: StatementNo
         }
     }
 }
-
-import { definitionTypeToSymbolKind } from '../../semantics/scopeManager/types';

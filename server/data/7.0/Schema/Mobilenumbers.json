@@ -1,15 +1,15 @@
 {
   "Properties": {
-    "Countrycode": {
-      "Name": "Countrycode",
+    "CountryCode": {
+      "Name": "CountryCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Mobilenumber": {
-      "Name": "Mobilenumber",
+    "MobileNumber": {
+      "Name": "MobileNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -17,9 +17,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Mobilenumbers"
+  "Name": "MobileNumbers"
 }

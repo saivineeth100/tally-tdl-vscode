@@ -1,0 +1,89 @@
+{
+  "Properties": {
+    "EndDataRow": {
+      "Name": "EndDataRow",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "EndHeaderColumn": {
+      "Name": "EndHeaderColumn",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "FileName": {
+      "Name": "FileName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "HeaderRowNum": {
+      "Name": "HeaderRowNum",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "MapType": {
+      "Name": "MapType",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "PreviewDetails": {
+      "Name": "PreviewDetails",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "PreviewDetails",
+        "Is Repeated": "Yes"
+      }
+    },
+    "SheetName": {
+      "Name": "SheetName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "SkippedRows": {
+      "Name": "SkippedRows",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "Yes",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "StartDataRow": {
+      "Name": "StartDataRow",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "StartHeaderColumn": {
+      "Name": "StartHeaderColumn",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {
+    "PreviewDetails": "PreviewDetails"
+  },
+  "Name": "ImportPreview"
+}

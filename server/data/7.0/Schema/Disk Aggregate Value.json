@@ -1,0 +1,44 @@
+{
+  "Properties": {
+    "AggrNumValueInfo": {
+      "Name": "AggrNumValueInfo",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Number Aggregate Value",
+        "Is Repeated": "Yes"
+      }
+    },
+    "AggrStrValueInfo": {
+      "Name": "AggrStrValueInfo",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "String Aggregate Value",
+        "Is Repeated": "Yes"
+      }
+    },
+    "AggrValueInfo": {
+      "Name": "AggrValueInfo",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Disk Aggregate Value",
+        "Is Repeated": "Yes"
+      }
+    },
+    "ValueByBasis": {
+      "Name": "ValueByBasis",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Aggregate Value Details",
+        "Is Repeated": "Yes"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {
+    "AggrNumValueInfo": "Number Aggregate Value",
+    "AggrStrValueInfo": "String Aggregate Value",
+    "AggrValueInfo": "Disk Aggregate Value",
+    "ValueByBasis": "Aggregate Value Details"
+  },
+  "Name": "Disk Aggregate Value"
+}

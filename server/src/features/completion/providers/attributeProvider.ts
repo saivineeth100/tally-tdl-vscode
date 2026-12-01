@@ -5,9 +5,7 @@ import { normalizeTypeName, normalizeXMLTypeName } from '../../../utils/normaliz
 import { getFunctionSuggestions } from './functionProvider';
 import { getSuggestionsForDefinitionType } from './definitionProvider';
 import { CompletionContext } from '../contextAnalyzer';
-import { DefinitionScope, Scope } from '../../../semantics/scopeManager/types';
-import { IScopeResolverState } from '../../../semantics/scopeManager/scopeResolver';
-import { resolveSchema } from '../../../semantics/scopeManager/scopeResolver';
+import { Scope } from '../../../semantics/scopeManager/types';
 import { SymbolKind } from 'tally-tdl-shared';
 import { getExpectedTypeForMenuItem } from '../../../utils/attributeUtils';
 import { getDataTypeSpec, TDL_DATATYPES } from '../../../utils/dataTypeUtils';
@@ -100,21 +98,7 @@ export function provideAttributeValueCompletions(
         }
 
         if (objectScopeName) {
-            const mockState: IScopeResolverState = {
-                useInheritance: scopeManager.useInheritance,
-                inUseInheritance: scopeManager.inUseInheritance,
-                parentDefinitions: scopeManager.parentDefinitions,
-                childDefinitions: scopeManager.childDefinitions,
-                globalScope: scopeManager.globalScope,
-                projectScope: scopeManager.projectScope,
-                findDefinitionScope: (id) => scopeManager.findDefinitionScope(id),
-                findGlobalSymbolsByName: (name, projectNodes) => scopeManager.findGlobalSymbolsByName(name, projectNodes),
-                getCanonicalTypeName: (n) => scopeManager.getCanonicalTypeName(n),
-                normalizeScopeId: (id) => scopeManager.normalizeScopeId(id),
-                getProjectDefinition: (d, n) => scopeManager.getProjectDefinition(d, n),
-                getWorkspaceDefinition: (d, n) => scopeManager.getWorkspaceDefinition(d, n)
-            };
-            const schema = resolveSchema(mockState, objectScopeName, currentScope || scopeManager.globalScope as any, scope);
+            const schema = scopeManager.resolveSchema(objectScopeName, currentScope || scopeManager.projectScope, scope);
 
             if (schema) {
                 const typedPath = (context.partial || '').split('.');
@@ -137,7 +121,7 @@ export function provideAttributeValueCompletions(
                     if (isDotTyped) {
                         // User typed something like "LedgerEntries." or "Address."
                         if (prop.Name.toLowerCase() === rootFilter && prop.IsComplex && prop.ObjectName) {
-                            const subSchema = resolveSchema(mockState, prop.ObjectName, currentScope || scopeManager.globalScope as any, scope);
+                            const subSchema = scopeManager.resolveSchema(prop.ObjectName, currentScope || scopeManager.projectScope, scope);
                             if (subSchema) {
                                 items.push({
                                     label: `${prop.Name}.*`,
@@ -166,7 +150,9 @@ export function provideAttributeValueCompletions(
                             items.push({
                                 label: prop.Name,
                                 kind: CompletionItemKind.Field,
-                                detail: prop.IsComplex ? `Complex Property (${prop.ObjectName || 'Object'})` : 'Schema Property',
+                                detail: prop.IsExtension
+                                    ? `Extended / UDF Property (${prop.DataType || 'String'})`
+                                    : (prop.IsComplex ? `Complex Property (${prop.ObjectName || 'Object'})` : 'Schema Property'),
                                 insertText: prop.Name,
                                 sortText: '1_' + prop.Name.toLowerCase()
                             });
@@ -185,7 +171,7 @@ export function provideAttributeValueCompletions(
                                 });
                             }
 
-                            const subSchema = resolveSchema(mockState, prop.ObjectName, currentScope || scopeManager.globalScope as any, scope);
+                            const subSchema = scopeManager.resolveSchema(prop.ObjectName, currentScope || scopeManager.projectScope, scope);
                             if (subSchema) {
                                 for (const subProp of subSchema.properties.values()) {
                                     const fullSubPath = `${prop.Name}.${subProp.Name}`;
@@ -205,23 +191,25 @@ export function provideAttributeValueCompletions(
                 }
             }
 
-            // Also add #Object extensions
+            // Also add #Object / Object extensions not already in effective schema
+            const existingNames = new Set(items.map(i => i.label.toLowerCase()));
             const globalSymbols = scopeManager.findGlobalSymbolsByName(objectScopeName, scope);
             const objDefs = globalSymbols.filter(s => s.definitionType?.toLowerCase() === 'object' || s.kind === SymbolKind.Object);
             for (const objDef of objDefs) {
                 const objScope = scopeManager.findDefinitionScope(`object:${objDef.name}`.toLowerCase());
-                if (objScope) {
-                    if (objScope.formulas) {
-                        for (const [formulaName, sym] of objScope.formulas.entries()) {
-                            if (context.partial === '' || formulaName.toLowerCase().includes(context.partial.toLowerCase())) {
-                                items.push({
-                                    label: sym.name || formulaName,
-                                    kind: CompletionItemKind.Field,
-                                    detail: 'Object Extension Property',
-                                    insertText: sym.name || formulaName,
-                                    sortText: '3_' + formulaName.toLowerCase()
-                                });
-                            }
+                if (objScope?.formulas) {
+                    for (const [formulaName, sym] of objScope.formulas.entries()) {
+                        const label = sym.name || formulaName;
+                        if (existingNames.has(label.toLowerCase())) continue;
+                        if (context.partial === '' || formulaName.toLowerCase().includes(context.partial.toLowerCase())) {
+                            existingNames.add(label.toLowerCase());
+                            items.push({
+                                label,
+                                kind: CompletionItemKind.Field,
+                                detail: 'Object Extension Property',
+                                insertText: label,
+                                sortText: '3_' + formulaName.toLowerCase()
+                            });
                         }
                     }
                 }
@@ -231,15 +219,16 @@ export function provideAttributeValueCompletions(
 
     if (normalizedDefType === 'collection' && normalizedAttr === 'type') {
         const addedSchemas = new Set<string>();
-        // Suggest Schema names exclusively for Collection Type
-        for (const [schemaName, schema] of scopeManager.globalScope.schemas.entries()) {
-            if (context.partial === '' || schemaName.toLowerCase().includes(context.partial.toLowerCase())) {
+        // Suggest Schema names (Global + project Object/extended schemas) exclusively for Collection Type
+        for (const schema of scopeManager.getAllSchemas()) {
+            const schemaName = schema.name;
+            if (!addedSchemas.has(schemaName.toLowerCase()) && (context.partial === '' || schemaName.toLowerCase().includes(context.partial.toLowerCase()))) {
                 addedSchemas.add(schemaName.toLowerCase());
                 items.push({
-                    label: schema.name || schemaName,
+                    label: schemaName,
                     kind: CompletionItemKind.Class,
-                    detail: 'Schema',
-                    insertText: schema.name || schemaName,
+                    detail: schema.baseSchemaName ? `Extended Schema (${schema.baseSchemaName})` : 'Schema',
+                    insertText: schemaName,
                     sortText: '0_' + schemaName.toLowerCase()
                 });
             }
@@ -267,26 +256,25 @@ export function provideAttributeValueCompletions(
         };
 
         addObjects(scopeManager.globalScope.definitions);
-        if (scopeManager.projectScope) {
-            const projectObjects = scopeManager.scopeIndex.get('object');
-            if (projectObjects) {
-                for (const [objName, objScopes] of projectObjects.entries()) {
-                    for (const objScope of objScopes) {
-                        if (objScope.kind === 'Definition') {
-                            const ds = objScope as import('../../../semantics/scopeManager').DefinitionScope;
-                            if (ds.definition) {
-                                if (!addedObjects.has(objName.toLowerCase())) {
-                                    if (context.partial === '' || objName.toLowerCase().includes(context.partial.toLowerCase())) {
-                                        addedObjects.add(objName.toLowerCase());
-                                        items.push({
-                                            label: ds.definition.name || objName,
-                                            kind: CompletionItemKind.Class,
-                                            detail: 'Object Definition',
-                                            insertText: ds.definition.name || objName,
-                                            sortText: '0_' + objName.toLowerCase()
-                                        });
-                                    }
-                                }
+        for (const layer of scopeManager.getAllExternalLayers()) {
+            addObjects(layer.definitions);
+        }
+        const projectObjects = scopeManager.scopeIndex.get('object');
+        if (projectObjects) {
+            for (const [objName, objScopes] of projectObjects.entries()) {
+                for (const objScope of objScopes) {
+                    if (objScope.kind === 'Definition') {
+                        const ds = objScope as import('../../../semantics/scopeManager').DefinitionScope;
+                        if (ds.definition && !addedObjects.has(objName.toLowerCase())) {
+                            if (context.partial === '' || objName.toLowerCase().includes(context.partial.toLowerCase())) {
+                                addedObjects.add(objName.toLowerCase());
+                                items.push({
+                                    label: ds.definition.name || objName,
+                                    kind: CompletionItemKind.Class,
+                                    detail: 'Object Definition',
+                                    insertText: ds.definition.name || objName,
+                                    sortText: '0_' + objName.toLowerCase()
+                                });
                             }
                         }
                     }
@@ -462,23 +450,24 @@ export function provideAttributeValueCompletions(
         // 3. If parameter refers to a definition, suggest matching definitions
         else if (param.RefersTo) {
             const refersToType = param.RefersTo.trim();
-            if (refersToType.toLowerCase() === 'system formulae') {
-                const addGlobalFormulas = (formulas: Map<string, import('tally-tdl-shared').FormulaSymbol>) => {
-                    for (const [formulaName, formula] of formulas.entries()) {
-                        if (context.partial === '' || formulaName.toLowerCase().includes(context.partial.toLowerCase())) {
-                            items.push({
-                                label: formula.name || formulaName,
-                                kind: CompletionItemKind.Value,
-                                detail: 'Global Formula',
-                                insertText: formula.name || formulaName,
-                                sortText: '0_' + formulaName.toLowerCase()
-                            });
-                        }
+            const refersToLower = refersToType.toLowerCase();
+            if (refersToLower === 'system formulae') {
+                const seen = new Set<string>();
+                for (const formula of scopeManager.getAllFormulas()) {
+                    const formulaName = formula.name;
+                    if (!formulaName || seen.has(formulaName.toLowerCase())) continue;
+                    if (context.partial === '' || formulaName.toLowerCase().includes(context.partial.toLowerCase())) {
+                        seen.add(formulaName.toLowerCase());
+                        items.push({
+                            label: formulaName,
+                            kind: CompletionItemKind.Value,
+                            detail: 'Global Formula',
+                            insertText: formulaName,
+                            sortText: '0_' + formulaName.toLowerCase()
+                        });
                     }
-                };
-                if (scopeManager.projectScope) addGlobalFormulas(scopeManager.projectScope.formulas);
-                if (scopeManager.globalScope) addGlobalFormulas(scopeManager.globalScope.formulas);
-            } else if (refersToType.toLowerCase() === 'variable') {
+                }
+            } else if (refersToLower === 'variable') {
                 const addedVars = new Set<string>();
                 const addVar = (name: string, detail: string) => {
                     const lower = name.toLowerCase();
@@ -504,12 +493,22 @@ export function provideAttributeValueCompletions(
                     }
                 }
 
-                // 2. Global variables defined in [System: Variable] / [System: Variables]
-                if (scopeManager.projectScope) {
-                    for (const [varName, varInfo] of scopeManager.projectScope.variables.entries()) {
-                        if (context.partial === '' || varName.toLowerCase().includes(context.partial.toLowerCase())) {
-                            addVar(varInfo.name || varName, `Global/System Variable`);
-                        }
+                // 2. Project & Global variables defined in [System: Variable] / external libs
+                for (const varInfo of scopeManager.getAllGlobalVariables()) {
+                    if (varInfo.name && (context.partial === '' || varInfo.name.toLowerCase().includes(context.partial.toLowerCase()))) {
+                        addVar(varInfo.name, `Global/System Variable`);
+                    }
+                }
+            } else if (refersToLower === 'udf' || refersToLower === 'system udf' || refersToLower === 'storage') {
+                for (const udf of scopeManager.getAllUdfs()) {
+                    if (context.partial === '' || udf.name.toLowerCase().includes(context.partial.toLowerCase())) {
+                        items.push({
+                            label: udf.name,
+                            kind: CompletionItemKind.Property,
+                            detail: `UDF (${udf.dataType || 'String'}${udf.udfId !== undefined ? ` #${udf.udfId}` : ''})`,
+                            insertText: udf.name,
+                            sortText: '0_' + udf.name.toLowerCase()
+                        });
                     }
                 }
             } else if (refersToType) {

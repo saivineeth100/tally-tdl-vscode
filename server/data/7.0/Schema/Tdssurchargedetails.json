@@ -1,12 +1,15 @@
 {
   "Properties": {
-    "Deducteedetails": {
-      "Name": "Deducteedetails",
-      "IsComplex": false,
-      "Meta": {}
+    "DeducteeDetails": {
+      "Name": "DeducteeDetails",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Cmp DeducteeDetails",
+        "Is Repeated": "Yes"
+      }
     },
-    "Residential Status": {
-      "Name": "Residential Status",
+    "ResidentialStatus": {
+      "Name": "ResidentialStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -14,9 +17,9 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
+  "Meta": {},
+  "ComplexProperties": {
+    "DeducteeDetails": "Cmp DeducteeDetails"
   },
-  "ComplexProperties": {},
-  "Name": "Tdssurchargedetails"
+  "Name": "TDSSurchargeDetails"
 }

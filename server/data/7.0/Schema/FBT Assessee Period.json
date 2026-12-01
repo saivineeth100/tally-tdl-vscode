@@ -1,0 +1,55 @@
+{
+  "Properties": {
+    "FBT Assessee Addl Surcharge": {
+      "Name": "FBT Assessee Addl Surcharge",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "FBT Assessee Rate": {
+      "Name": "FBT Assessee Rate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "FBT Assessee Surcharge": {
+      "Name": "FBT Assessee Surcharge",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "FBTAssesseeAddlCess": {
+      "Name": "FBTAssesseeAddlCess",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "Period From": {
+      "Name": "Period From",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Date"
+      }
+    },
+    "Period To": {
+      "Name": "Period To",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Date"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {},
+  "Name": "FBT Assessee Period"
+}

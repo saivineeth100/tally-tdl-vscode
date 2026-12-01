@@ -5,171 +5,175 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Stock Item"
       }
     },
-    "Vatadjustmentperiod": {
-      "Name": "Vatadjustmentperiod",
+    "VATAdjustmentPeriod": {
+      "Name": "VATAdjustmentPeriod",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Vatcommodityamount": {
-      "Name": "Vatcommodityamount",
+    "VATCommodityAmount": {
+      "Name": "VATCommodityAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Vatcommoditycode": {
-      "Name": "Vatcommoditycode",
+    "VATCommodityCode": {
+      "Name": "VATCommodityCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Vatcommodityname": {
-      "Name": "Vatcommodityname",
+    "VATCommodityName": {
+      "Name": "VATCommodityName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Tariff Classification"
       }
     },
-    "Vatcommoditytax": {
-      "Name": "Vatcommoditytax",
+    "VATCommodityTax": {
+      "Name": "VATCommodityTax",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Vatorderdate": {
-      "Name": "Vatorderdate",
+    "VATOrderDate": {
+      "Name": "VATOrderDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Vatorderno": {
-      "Name": "Vatorderno",
+    "VATOrderNo": {
+      "Name": "VATOrderNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Vatqty": {
-      "Name": "Vatqty",
+    "VATQty": {
+      "Name": "VATQty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Vatqtyunit": {
-      "Name": "Vatqtyunit",
+    "VATQtyUnit": {
+      "Name": "VATQtyUnit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Vatsellertin": {
-      "Name": "Vatsellertin",
+    "VATSellerTIN": {
+      "Name": "VATSellerTIN",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Vatsubclassamount": {
-      "Name": "Vatsubclassamount",
+    "VATSubclassAmount": {
+      "Name": "VATSubclassAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Vatsubclassname": {
-      "Name": "Vatsubclassname",
+    "VATSubClassName": {
+      "Name": "VATSubClassName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Tax Classification"
       }
     },
-    "Vatsubclassquantity": {
-      "Name": "Vatsubclassquantity",
+    "VATSubClassQuantity": {
+      "Name": "VATSubClassQuantity",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Quantity"
       }
     },
-    "Vatsubclasstax": {
-      "Name": "Vatsubclasstax",
+    "VATSubclassTax": {
+      "Name": "VATSubclassTax",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Vatsubclasstaxrate": {
-      "Name": "Vatsubclasstaxrate",
+    "VATSubClassTaxRate": {
+      "Name": "VATSubClassTaxRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Vatsupplierinvoiceamount": {
-      "Name": "Vatsupplierinvoiceamount",
+    "VATSupplierInvoiceAmount": {
+      "Name": "VATSupplierInvoiceAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Vatsupplierinvoicedate": {
-      "Name": "Vatsupplierinvoicedate",
+    "VATSupplierInvoiceDate": {
+      "Name": "VATSupplierInvoiceDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Vatsupplierinvoiceno": {
-      "Name": "Vatsupplierinvoiceno",
+    "VATSupplierInvoiceNo": {
+      "Name": "VATSupplierInvoiceNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Vatsuppliername": {
-      "Name": "Vatsuppliername",
+    "VATSupplierName": {
+      "Name": "VATSupplierName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Ledger"
       }
     },
-    "Vatwcdeductamt": {
-      "Name": "Vatwcdeductamt",
+    "VATWCDeductAmt": {
+      "Name": "VATWCDeductAmt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Wctotaldeductionamt": {
-      "Name": "Wctotaldeductionamt",
+    "WCTotalDeductionAmt": {
+      "Name": "WCTotalDeductionAmt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -177,9 +181,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Vatstatutorydetails"
+  "Name": "VATStatutoryDetails"
 }

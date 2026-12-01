@@ -77,30 +77,32 @@ describe('Workspace Partitioning and isUriActive Propagation', () => {
         `);
         
         (harness.client as any).workspaceFolders = [{ uri: 'file:///d:/project2', name: 'project2' }];
+        harness.runtime.services.documentStateStore.projectRegistry.setWorkspaceFolders(['d:/project2']);
         
         // Directly index files (simulating a workspace scan)
         await harness.runtime.services.workspaceScanner.indexFile(URI.parse(rootUri).fsPath, new Set(), true, false, false);
         await harness.runtime.services.workspaceScanner.indexFile(URI.parse(childUri).fsPath, new Set(), true, false, false);
         
+        const stateStore = harness.runtime.services.documentStateStore;
+        const projMgr = stateStore.getScopeManager(rootUri);
+        const folderEntry = stateStore.projectRegistry.findContainingWorkspaceFolder(rootUri)!;
+        const nonIncMgr = stateStore.projectRegistry.getNonIncludedScopeManager(folderEntry.uri);
+
         const normRoot = normalizeUri(rootUri);
         const normChild = normalizeUri(childUri);
 
-        // Verify they are inactive initially
-        let scopeManager = harness.runtime.services.documentStateStore.tdlScopeManager;
-        expect(scopeManager.fileMap.get(normRoot)?.parent).toBe(scopeManager.workspaceScope);
-        expect(scopeManager.fileMap.get(normChild)?.parent).toBe(scopeManager.workspaceScope);
+        // Verify closed un-included files sit in nonIncluded pool initially
+        expect(nonIncMgr.fileMap.get(normRoot)?.parent).toBe(nonIncMgr.workspaceScope);
+        expect(nonIncMgr.fileMap.get(normChild)?.parent).toBe(nonIncMgr.workspaceScope);
 
-        // Open one of the files
+        // Open root file -> promotes root + included child into folder ProjectScope
         const rootContent = harness.files.files.get(harness.files.canonicalize(URI.parse(rootUri).fsPath))!;
         harness.simulateOpen(rootUri, 'tdl', rootContent);
         harness.runtime.documentLifecycle.processPendingDocuments();
 
-        // Wait a little for any async include resolution
         await new Promise(r => setTimeout(r, 50));
 
-        // Now they should be active
-        scopeManager = harness.runtime.services.documentStateStore.getScopeManager(rootUri);
-        expect(scopeManager.fileMap.get(normRoot)?.parent).toBe(scopeManager.projectScope);
-        expect(scopeManager.fileMap.get(normChild)?.parent).toBe(scopeManager.projectScope);
+        expect(projMgr.fileMap.get(normRoot)?.parent).toBe(projMgr.projectScope);
+        expect(projMgr.fileMap.get(normChild)?.parent).toBe(projMgr.projectScope);
     });
 });

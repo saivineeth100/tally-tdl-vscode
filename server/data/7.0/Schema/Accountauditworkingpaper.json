@@ -1,30 +1,31 @@
 {
   "Properties": {
-    "Auditperiodfrom": {
-      "Name": "Auditperiodfrom",
+    "AuditPeriodFrom": {
+      "Name": "AuditPeriodFrom",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Audittypename": {
-      "Name": "Audittypename",
+    "AuditTypeName": {
+      "Name": "AuditTypeName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Auditworkingpaperdetail": {
-      "Name": "Auditworkingpaperdetail",
+    "AuditWorkingPaperDetail": {
+      "Name": "AuditWorkingPaperDetail",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Auditworkingpaperdetail"
+        "Object Name": "AuditWorkingPaperDetail",
+        "Is Repeated": "Yes"
       }
     },
-    "Useraccid": {
-      "Name": "Useraccid",
+    "UserAccId": {
+      "Name": "UserAccId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -32,11 +33,9 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Auditworkingpaperdetail": "Auditworkingpaperdetail"
+    "AuditWorkingPaperDetail": "AuditWorkingPaperDetail"
   },
-  "Name": "Accountauditworkingpaper"
+  "Name": "AccountAuditWorkingPaper"
 }

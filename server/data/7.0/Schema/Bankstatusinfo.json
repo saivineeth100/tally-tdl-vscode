@@ -1,31 +1,31 @@
 {
   "Properties": {
-    "Bankcode": {
-      "Name": "Bankcode",
+    "BankCode": {
+      "Name": "BankCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Bankdescription": {
-      "Name": "Bankdescription",
+    "BankDescription": {
+      "Name": "BankDescription",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Errorkey": {
-      "Name": "Errorkey",
+    "ErrorKey": {
+      "Name": "ErrorKey",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Errormessage": {
-      "Name": "Errormessage",
+    "ErrorMessage": {
+      "Name": "ErrorMessage",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -33,9 +33,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Bankstatusinfo"
+  "Name": "BankStatusInfo"
 }

@@ -1,0 +1,161 @@
+{
+  "Properties": {
+    "OnlineBackupBid": {
+      "Name": "OnlineBackupBid",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "OnlineBackupCompanyGUID": {
+      "Name": "OnlineBackupCompanyGUID",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "OnlineBackupCompanyName": {
+      "Name": "OnlineBackupCompanyName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "OnlineBackupCompanyNum": {
+      "Name": "OnlineBackupCompanyNum",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "OnlineBackupCompanyNumStr": {
+      "Name": "OnlineBackupCompanyNumStr",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "OnlineBackupCreatedBy": {
+      "Name": "OnlineBackupCreatedBy",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "OnlineBackupDummyEncrStr": {
+      "Name": "OnlineBackupDummyEncrStr",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "OnlineBackupEncrPrivateKey": {
+      "Name": "OnlineBackupEncrPrivateKey",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "OnlineBackupHaveDeletionRight": {
+      "Name": "OnlineBackupHaveDeletionRight",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "OnlineBackupIsAggregate": {
+      "Name": "OnlineBackupIsAggregate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "OnlineBackupIsOptional": {
+      "Name": "OnlineBackupIsOptional",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "OnlineBackupIsScheduled": {
+      "Name": "OnlineBackupIsScheduled",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "OnlineBackupIsVaulted": {
+      "Name": "OnlineBackupIsVaulted",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "OnlineBackupLastScheduled": {
+      "Name": "OnlineBackupLastScheduled",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "DateTime"
+      }
+    },
+    "OnlineBackupListVerInfo": {
+      "Name": "OnlineBackupListVerInfo",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "OnlineBackupListVersions",
+        "Is Repeated": "Yes"
+      }
+    },
+    "OnlineBackupRestoreAccountId": {
+      "Name": "OnlineBackupRestoreAccountId",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "OnlineBackupRestoreSerialNum": {
+      "Name": "OnlineBackupRestoreSerialNum",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "OnlineBackupRestoreSerialNumIsCurr": {
+      "Name": "OnlineBackupRestoreSerialNumIsCurr",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "OnlineBackupSize": {
+      "Name": "OnlineBackupSize",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {
+    "OnlineBackupListVerInfo": "OnlineBackupListVersions"
+  },
+  "Name": "Backup"
+}

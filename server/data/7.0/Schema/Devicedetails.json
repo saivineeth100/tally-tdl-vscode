@@ -1,15 +1,15 @@
 {
   "Properties": {
-    "Deviceno": {
-      "Name": "Deviceno",
+    "DeviceNo": {
+      "Name": "DeviceNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Devicetype": {
-      "Name": "Devicetype",
+    "DeviceType": {
+      "Name": "DeviceType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -17,9 +17,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Devicedetails"
+  "Name": "DeviceDetails"
 }

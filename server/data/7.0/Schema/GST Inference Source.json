@@ -1,0 +1,314 @@
+{
+  "Properties": {
+    "ApplicableFrom": {
+      "Name": "ApplicableFrom",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Date"
+      }
+    },
+    "CalculationType": {
+      "Name": "CalculationType",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "CessGSTRate": {
+      "Name": "CessGSTRate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "CessGSTRatePerUnit": {
+      "Name": "CessGSTRatePerUnit",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "CessGSTValuationType": {
+      "Name": "CessGSTValuationType",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "CessOnQtyGSTRate": {
+      "Name": "CessOnQtyGSTRate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "CessOnQtyGSTRatePerUnit": {
+      "Name": "CessOnQtyGSTRatePerUnit",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "CessOnQtyGSTValuationType": {
+      "Name": "CessOnQtyGSTValuationType",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "CGSTRate": {
+      "Name": "CGSTRate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "CGSTRatePerUnit": {
+      "Name": "CGSTRatePerUnit",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "CGSTValuationType": {
+      "Name": "CGSTValuationType",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "GSTDetails": {
+      "Name": "GSTDetails",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "GSTDetails",
+        "Is Repeated": "Yes"
+      }
+    },
+    "GSTIneligibleITC": {
+      "Name": "GSTIneligibleITC",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "GSTNatureOfTransaction": {
+      "Name": "GSTNatureOfTransaction",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Has GST Details": {
+      "Name": "Has GST Details",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "Has HSN Details": {
+      "Name": "Has HSN Details",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "HSN": {
+      "Name": "HSN",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "HSN Details": {
+      "Name": "HSN Details",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "HSN Details",
+        "Is Repeated": "Yes"
+      }
+    },
+    "HSNApplicableFrom": {
+      "Name": "HSNApplicableFrom",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Date"
+      }
+    },
+    "HSNCode": {
+      "Name": "HSNCode",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "IGSTRate": {
+      "Name": "IGSTRate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "IGSTRatePerUnit": {
+      "Name": "IGSTRatePerUnit",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "IGSTValuationType": {
+      "Name": "IGSTValuationType",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "IsReverseChargeApplicable": {
+      "Name": "IsReverseChargeApplicable",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "MasterName": {
+      "Name": "MasterName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "MasterType": {
+      "Name": "MasterType",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "SGSTRate": {
+      "Name": "SGSTRate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "SGSTRatePerUnit": {
+      "Name": "SGSTRatePerUnit",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "SGSTValuationType": {
+      "Name": "SGSTValuationType",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "Src of GST Details": {
+      "Name": "Src of GST Details",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "Src of HSN Details": {
+      "Name": "Src of HSN Details",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "StateCessGSTRate": {
+      "Name": "StateCessGSTRate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "StateCessGSTRatePerUnit": {
+      "Name": "StateCessGSTRatePerUnit",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "StateCessGSTValuationType": {
+      "Name": "StateCessGSTValuationType",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "Taxability": {
+      "Name": "Taxability",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "UTGSTRate": {
+      "Name": "UTGSTRate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "UTGSTRatePerUnit": {
+      "Name": "UTGSTRatePerUnit",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "UTGSTValuationType": {
+      "Name": "UTGSTValuationType",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {
+    "GSTDetails": "GSTDetails",
+    "HSN Details": "HSN Details"
+  },
+  "Name": "GST Inference Source"
+}

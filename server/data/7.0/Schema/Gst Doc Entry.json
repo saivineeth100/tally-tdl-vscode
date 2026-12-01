@@ -8,19 +8,18 @@
         "Datatype": "String"
       }
     },
-    "Gst Doc Entry Details": {
-      "Name": "Gst Doc Entry Details",
+    "GSTDocEntryDetails": {
+      "Name": "GSTDocEntryDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Gst Doc Entry Details"
+        "Object Name": "GST DOC Entry Details",
+        "Is Repeated": "Yes"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Gst Doc Entry Details": "Gst Doc Entry Details"
+    "GSTDocEntryDetails": "GST DOC Entry Details"
   },
-  "Name": "Gst Doc Entry"
+  "Name": "GST DOC Entry"
 }

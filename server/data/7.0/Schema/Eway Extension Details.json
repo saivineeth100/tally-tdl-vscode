@@ -40,24 +40,24 @@
         "Datatype": "Logical"
       }
     },
-    "Isextended": {
-      "Name": "Isextended",
+    "IsExtended": {
+      "Name": "IsExtended",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Ispending": {
-      "Name": "Ispending",
+    "IsPending": {
+      "Name": "IsPending",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Pin Code": {
-      "Name": "Pin Code",
+    "PIN Code": {
+      "Name": "PIN Code",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -104,8 +104,8 @@
         "Datatype": "String"
       }
     },
-    "Transportmode": {
-      "Name": "Transportmode",
+    "TransportMode": {
+      "Name": "TransportMode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -120,8 +120,8 @@
         "Datatype": "String"
       }
     },
-    "Vehicletype": {
-      "Name": "Vehicletype",
+    "VehicleType": {
+      "Name": "VehicleType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -129,9 +129,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Eway Extension Details"
+  "Name": "eWay Extension Details"
 }

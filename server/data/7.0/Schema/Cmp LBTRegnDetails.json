@@ -1,0 +1,49 @@
+{
+  "Properties": {
+    "AddrType": {
+      "Name": "AddrType",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "DealerType": {
+      "Name": "DealerType",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "RegDate": {
+      "Name": "RegDate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Date"
+      }
+    },
+    "RegNumber": {
+      "Name": "RegNumber",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Zone": {
+      "Name": "Zone",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    }
+  },
+  "Meta": {
+    "Aliases": "LBTRegnDetails"
+  },
+  "ComplexProperties": {},
+  "Name": "Cmp LBTRegnDetails"
+}

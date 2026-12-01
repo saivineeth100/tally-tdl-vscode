@@ -1,55 +1,56 @@
 {
   "Properties": {
-    "Oldtraderdutytypes": {
-      "Name": "Oldtraderdutytypes",
+    "OldTraderDutyTypes": {
+      "Name": "OldTraderDutyTypes",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Rateofduty": {
-      "Name": "Rateofduty",
+    "RateofDuty": {
+      "Name": "RateofDuty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Rateperunit": {
-      "Name": "Rateperunit",
+    "RatePerUnit": {
+      "Name": "RatePerUnit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Traderdutyamount": {
-      "Name": "Traderdutyamount",
+    "TraderDutyAmount": {
+      "Name": "TraderDutyAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Traderdutytypes": {
-      "Name": "Traderdutytypes",
+    "TraderDutyTypes": {
+      "Name": "TraderDutyTypes",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "ExciseDutyClassification"
       }
     },
-    "Tradermfgrdutyamount": {
-      "Name": "Tradermfgrdutyamount",
+    "TraderMfgrDutyAmount": {
+      "Name": "TraderMfgrDutyAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Traderrateofduty": {
-      "Name": "Traderrateofduty",
+    "TraderRateOfDuty": {
+      "Name": "TraderRateOfDuty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -57,9 +58,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
   "Name": "Excise Duty Allocations"
 }

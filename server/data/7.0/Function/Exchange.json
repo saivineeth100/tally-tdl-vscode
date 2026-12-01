@@ -1,0 +1,140 @@
+{
+  "ExchangeActivityInfo": {
+    "Description": "This function returns value of given method from current Exchange Activity. This is expected to be called from Exchange context.",
+    "Parameters": [
+      {
+        "Description": "Specifies the Exchange Activity method name.",
+        "Parameter Type": "Identifier",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Category": "Exchange",
+      "Execution Mode": "Client",
+      "Is Internal": "Yes"
+    },
+    "Name": "ExchangeActivityInfo"
+  },
+  "ExchangeInfo": {
+    "Description": "This function returns the Exchange related information based on the keyword specified. This is expected to be called from Exchange context.",
+    "Parameters": [
+      {
+        "Description": "Specifies the ExchangeInfo keyword.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Keyword Set": "Exchange Info",
+        "Keywords": "ContributorInfo, ExchangeStatus, Hmac, IsSpecificLogin, LoginMode, NumContributors, NumContributorsInPacket, NumExchangeActivityDone, NumExchangeActivityReq, NumFailedContributors, NumFileDownloadDone, NumFileDownloadReq, NumLoginsDone, NumLoginsRequired, NumPendingContributors, NumPendingSubContributors, NumProcessedContributors, NumProcessedSubContributors, NumSubContributors, PacketNumber, PacketSize, ProcessedPayload, ResponsePayload, SubContributorInfo",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Specifies additional info for the given keyword.",
+        "Parameter Type": "Value",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "2",
+      "Total Mandatory Parameters": "1",
+      "Category": "Exchange",
+      "Execution Mode": "Client",
+      "Is Internal": "Yes"
+    },
+    "Name": "ExchangeInfo"
+  },
+  "ExchangeResponseInfo": {
+    "Description": "This function returns the Exchange API response related information based on the keyword specified. This is expected to be called from Exchange context.",
+    "Parameters": [
+      {
+        "Description": "Specifies the ExchangeResponseInfo keyword.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Keyword Set": "Exchange Response Info",
+        "Keywords": "Detectee, Detector, Header, HttpStatus, InfraError, SubDetectee, SubDetector",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Specifies additional info for the given keyword.",
+        "Parameter Type": "Value",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "2",
+      "Total Mandatory Parameters": "1",
+      "Category": "Exchange",
+      "Execution Mode": "Client",
+      "Is Internal": "Yes"
+    },
+    "Name": "ExchangeResponseInfo"
+  },
+  "ExchangeSetInfo": {
+    "Description": "This function returns the Exchange Set related information based on the keyword specified. This is expected to be called from Exchange Set context.",
+    "Parameters": [
+      {
+        "Description": "Specifies the ExchangeInfo keyword.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Keyword Set": "Exchange Info",
+        "Keywords": "ContributorInfo, ExchangeStatus, Hmac, IsSpecificLogin, LoginMode, NumContributors, NumContributorsInPacket, NumExchangeActivityDone, NumExchangeActivityReq, NumFailedContributors, NumFileDownloadDone, NumFileDownloadReq, NumLoginsDone, NumLoginsRequired, NumPendingContributors, NumPendingSubContributors, NumProcessedContributors, NumProcessedSubContributors, NumSubContributors, PacketNumber, PacketSize, ProcessedPayload, ResponsePayload, SubContributorInfo",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Category": "Exchange",
+      "Execution Mode": "Client",
+      "Is Internal": "Yes"
+    },
+    "Name": "ExchangeSetInfo"
+  },
+  "IsInExchangeContext": {
+    "Description": "This function returns the logical value indicating if it is being executed in Exchange or Exchange Set context (including if present in owner hierarchy).",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "Exchange",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsInExchangeContext"
+  },
+  "SendUPILinkTelemetryInfo": {
+    "Description": "This function sends the Telemetry information request for UPI Link Generation.",
+    "Parameters": [
+      {
+        "Description": "Identifier to be sent as part of Telemetry Info. This is the UPI ID.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Number of Contributors.",
+        "Parameter Type": "Value",
+        "Datatype": "Number",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "2",
+      "Total Mandatory Parameters": "2",
+      "Category": "Exchange",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "SendUPILinkTelemetryInfo"
+  }
+}

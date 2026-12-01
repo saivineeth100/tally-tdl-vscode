@@ -1,0 +1,39 @@
+{
+  "Properties": {
+    "TaskDescription": {
+      "Name": "TaskDescription",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "TaskEventType": {
+      "Name": "TaskEventType",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "TaskLogTs": {
+      "Name": "TaskLogTs",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "DateTime"
+      }
+    },
+    "TaskRunId": {
+      "Name": "TaskRunId",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {},
+  "Name": "TaskLogList"
+}

@@ -1,0 +1,66 @@
+{
+  "Properties": {
+    "CompanyRestoreInfo": {
+      "Name": "CompanyRestoreInfo",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "RestoreCmpInfo",
+        "Is Repeated": "Yes"
+      }
+    },
+    "CompanyRestoreInfoAllItems": {
+      "Name": "CompanyRestoreInfoAllItems",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "RestoreCmpInfo",
+        "Is Repeated": "Yes"
+      }
+    },
+    "RestoreDestinationPath": {
+      "Name": "RestoreDestinationPath",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "RestoreDestIsTads": {
+      "Name": "RestoreDestIsTads",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "RestoreDestTPSEndPoint": {
+      "Name": "RestoreDestTPSEndPoint",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "RestoreDestTPSMachineName": {
+      "Name": "RestoreDestTPSMachineName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "RestoreIsAllItemsSelected": {
+      "Name": "RestoreIsAllItemsSelected",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {
+    "CompanyRestoreInfo": "RestoreCmpInfo",
+    "CompanyRestoreInfoAllItems": "RestoreCmpInfo"
+  },
+  "Name": "MultiRestore"
+}

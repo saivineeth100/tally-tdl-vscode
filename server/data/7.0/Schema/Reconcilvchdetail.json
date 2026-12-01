@@ -1,15 +1,15 @@
 {
   "Properties": {
-    "Creditamt": {
-      "Name": "Creditamt",
+    "CreditAmt": {
+      "Name": "CreditAmt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Debitamt": {
-      "Name": "Debitamt",
+    "DebitAmt": {
+      "Name": "DebitAmt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -24,40 +24,40 @@
         "Datatype": "String"
       }
     },
-    "Recvchid": {
-      "Name": "Recvchid",
+    "RecVchId": {
+      "Name": "RecVchId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Vchdate": {
-      "Name": "Vchdate",
+    "VchDate": {
+      "Name": "VchDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Vchid": {
-      "Name": "Vchid",
+    "VchId": {
+      "Name": "VchId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Vchno": {
-      "Name": "Vchno",
+    "VchNo": {
+      "Name": "VchNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Vchtype": {
-      "Name": "Vchtype",
+    "VchType": {
+      "Name": "VchType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -65,9 +65,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Reconcilvchdetail"
+  "Name": "ReconcilVchDetail"
 }

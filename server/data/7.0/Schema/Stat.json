@@ -1,1156 +1,1160 @@
 {
   "Properties": {
-    "Addlreturnwisedetails": {
-      "Name": "Addlreturnwisedetails",
+    "AddlReturnwiseDetails": {
+      "Name": "AddlReturnwiseDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Returnwisedetails"
+        "Object Name": "ReturnWiseDetails",
+        "Is Repeated": "Yes"
       }
     },
-    "Cmpgstin": {
-      "Name": "Cmpgstin",
+    "CMPGSTIN": {
+      "Name": "CMPGSTIN",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Cmptaxunit": {
-      "Name": "Cmptaxunit",
+    "CmpTaxUnit": {
+      "Name": "CmpTaxUnit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Doctype": {
-      "Name": "Doctype",
+    "DocType": {
+      "Name": "DocType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Domerge": {
-      "Name": "Domerge",
+    "DoMerge": {
+      "Name": "DoMerge",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Fullreturnwisedetails": {
-      "Name": "Fullreturnwisedetails",
+    "FullReturnwiseDetails": {
+      "Name": "FullReturnwiseDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Returnwisedetails"
+        "Object Name": "ReturnWiseDetails",
+        "Is Repeated": "Yes"
       }
     },
-    "Gst Return Status": {
-      "Name": "Gst Return Status",
+    "GSTRegistration": {
+      "Name": "GSTRegistration",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Master Reference)",
+        "Object Name": "TaxUnit"
+      }
+    },
+    "GSTReturnStatus": {
+      "Name": "GSTReturnStatus",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Gst Return Status"
+        "Object Name": "GST Return Status",
+        "Is Repeated": "Yes"
       }
     },
-    "Gstregistration": {
-      "Name": "Gstregistration",
+    "GSTStatusIsCMP08": {
+      "Name": "GSTStatusIsCMP08",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
-      }
-    },
-    "Gststatusiscmp08": {
-      "Name": "Gststatusiscmp08",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusiscmp08excluded": {
-      "Name": "Gststatusiscmp08excluded",
+    "GSTStatusIsCMP08Excluded": {
+      "Name": "GSTStatusIsCMP08Excluded",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusiscommonuncertain": {
-      "Name": "Gststatusiscommonuncertain",
+    "GSTStatusIsCommonUncertain": {
+      "Name": "GSTStatusIsCommonUncertain",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisdeleted": {
-      "Name": "Gststatusisdeleted",
+    "GSTStatusIsDeleted": {
+      "Name": "GSTStatusIsDeleted",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusiseinvapplicable": {
-      "Name": "Gststatusiseinvapplicable",
+    "GSTStatusIsEinvApplicable": {
+      "Name": "GSTStatusIsEinvApplicable",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusiseinvcomnuncertain": {
-      "Name": "Gststatusiseinvcomnuncertain",
+    "GSTStatusIseInvComnUncertain": {
+      "Name": "GSTStatusIseInvComnUncertain",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusiseinvewayuncertain": {
-      "Name": "Gststatusiseinvewayuncertain",
+    "GSTStatusIsEInvEwayUncertain": {
+      "Name": "GSTStatusIsEInvEwayUncertain",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusiseinvexcluded": {
-      "Name": "Gststatusiseinvexcluded",
+    "GSTStatusIsEinvExcluded": {
+      "Name": "GSTStatusIsEinvExcluded",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusiseinvexptdforcancel": {
-      "Name": "Gststatusiseinvexptdforcancel",
+    "GSTStatusIsEinvExptdForCancel": {
+      "Name": "GSTStatusIsEinvExptdForCancel",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusiseinvexptdforgen": {
-      "Name": "Gststatusiseinvexptdforgen",
+    "GSTStatusIsEinvExptdForGen": {
+      "Name": "GSTStatusIsEinvExptdForGen",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusiseinvincluded": {
-      "Name": "Gststatusiseinvincluded",
+    "GSTStatusIsEinvIncluded": {
+      "Name": "GSTStatusIsEinvIncluded",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusiseinvirncancmanual": {
-      "Name": "Gststatusiseinvirncancmanual",
+    "GSTStatusIsEinvIRNCancManual": {
+      "Name": "GSTStatusIsEinvIRNCancManual",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusiseinvirncanconline": {
-      "Name": "Gststatusiseinvirncanconline",
+    "GSTStatusIsEinvIRNCancOnline": {
+      "Name": "GSTStatusIsEinvIRNCancOnline",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusiseinvirngenmanual": {
-      "Name": "Gststatusiseinvirngenmanual",
+    "GSTStatusIsEinvIRNGenManual": {
+      "Name": "GSTStatusIsEinvIRNGenManual",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusiseinvirngenonline": {
-      "Name": "Gststatusiseinvirngenonline",
+    "GSTStatusIsEinvIRNGenOnline": {
+      "Name": "GSTStatusIsEinvIRNGenOnline",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusiseinvmismatchuncertain": {
-      "Name": "Gststatusiseinvmismatchuncertain",
+    "GSTStatusIsEInvMismatchUncertain": {
+      "Name": "GSTStatusIsEInvMismatchUncertain",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusiseinvmodifiedafterirn": {
-      "Name": "Gststatusiseinvmodifiedafterirn",
+    "GSTStatusIsEinvModifiedAfterIRN": {
+      "Name": "GSTStatusIsEinvModifiedAfterIRN",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusiseinvpendcancell": {
-      "Name": "Gststatusiseinvpendcancell",
+    "GSTStatusIsEinvPendCancell": {
+      "Name": "GSTStatusIsEinvPendCancell",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusiseinvpendgeneration": {
-      "Name": "Gststatusiseinvpendgeneration",
+    "GSTStatusIsEinvPendGeneration": {
+      "Name": "GSTStatusIsEinvPendGeneration",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusiseinvrejected": {
-      "Name": "Gststatusiseinvrejected",
+    "GSTStatusIsEinvRejected": {
+      "Name": "GSTStatusIsEinvRejected",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusiseinvretuncerain": {
-      "Name": "Gststatusiseinvretuncerain",
+    "GSTStatusIseInvRetUncerain": {
+      "Name": "GSTStatusIseInvRetUncerain",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusiseinvuncertain": {
-      "Name": "Gststatusiseinvuncertain",
+    "GSTStatusIsEinvUncertain": {
+      "Name": "GSTStatusIsEinvUncertain",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisewayapplicable": {
-      "Name": "Gststatusisewayapplicable",
+    "GSTStatusIsEwayApplicable": {
+      "Name": "GSTStatusIsEwayApplicable",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisewaycancmanual": {
-      "Name": "Gststatusisewaycancmanual",
+    "GSTStatusIsEwayCancManual": {
+      "Name": "GSTStatusIsEwayCancManual",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisewaycanconline": {
-      "Name": "Gststatusisewaycanconline",
+    "GSTStatusIsEwayCancOnline": {
+      "Name": "GSTStatusIsEwayCancOnline",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisewaycomnuncertain": {
-      "Name": "Gststatusisewaycomnuncertain",
+    "GSTStatusIsEwayComnUncertain": {
+      "Name": "GSTStatusIsEwayComnUncertain",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisewayexcluded": {
-      "Name": "Gststatusisewayexcluded",
+    "GSTStatusIsEwayExcluded": {
+      "Name": "GSTStatusIsEwayExcluded",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisewayexpgeneration": {
-      "Name": "Gststatusisewayexpgeneration",
+    "GSTStatusIsEwayExpGeneration": {
+      "Name": "GSTStatusIsEwayExpGeneration",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisewayexpirngeneration": {
-      "Name": "Gststatusisewayexpirngeneration",
+    "GSTStatusIsEwayExpIRNGeneration": {
+      "Name": "GSTStatusIsEwayExpIRNGeneration",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisewayexppartbupdation": {
-      "Name": "Gststatusisewayexppartbupdation",
+    "GSTStatusIsEwayExpPartBUpdation": {
+      "Name": "GSTStatusIsEwayExpPartBUpdation",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisewayexptransidupdation": {
-      "Name": "Gststatusisewayexptransidupdation",
+    "GSTStatusIsEwayExpTransIDUpdation": {
+      "Name": "GSTStatusIsEwayExpTransIDUpdation",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisewaygenwithoutpartb": {
-      "Name": "Gststatusisewaygenwithoutpartb",
+    "GSTStatusIsEwayGenWithoutPartB": {
+      "Name": "GSTStatusIsEwayGenWithoutPartB",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisewaygenwithpartb": {
-      "Name": "Gststatusisewaygenwithpartb",
+    "GSTStatusIsEwayGenWithPartB": {
+      "Name": "GSTStatusIsEwayGenWithPartB",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisewayincluded": {
-      "Name": "Gststatusisewayincluded",
+    "GSTStatusIsEwayIncluded": {
+      "Name": "GSTStatusIsEwayIncluded",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisewaypendcancellation": {
-      "Name": "Gststatusisewaypendcancellation",
+    "GSTStatusIsEwayPendCancellation": {
+      "Name": "GSTStatusIsEwayPendCancellation",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisewaypendextension": {
-      "Name": "Gststatusisewaypendextension",
+    "GSTStatusIsEwayPendExtension": {
+      "Name": "GSTStatusIsEwayPendExtension",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisewaypendgeneration": {
-      "Name": "Gststatusisewaypendgeneration",
+    "GSTStatusIsEwayPendGeneration": {
+      "Name": "GSTStatusIsEwayPendGeneration",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisewaypendirngeneration": {
-      "Name": "Gststatusisewaypendirngeneration",
+    "GSTStatusIsEwayPendIRNGeneration": {
+      "Name": "GSTStatusIsEwayPendIRNGeneration",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisewaypendpartbupdation": {
-      "Name": "Gststatusisewaypendpartbupdation",
+    "GSTStatusIsEwayPendPartBUpdation": {
+      "Name": "GSTStatusIsEwayPendPartBUpdation",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisewaypendtransidupdation": {
-      "Name": "Gststatusisewaypendtransidupdation",
+    "GSTStatusIsEwayPendTransIDUpdation": {
+      "Name": "GSTStatusIsEwayPendTransIDUpdation",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisewayrejected": {
-      "Name": "Gststatusisewayrejected",
+    "GSTStatusIsEwayRejected": {
+      "Name": "GSTStatusIsEwayRejected",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisewayretuncertain": {
-      "Name": "Gststatusisewayretuncertain",
+    "GSTStatusIseWayRetUncertain": {
+      "Name": "GSTStatusIseWayRetUncertain",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisewayuncertain": {
-      "Name": "Gststatusisewayuncertain",
+    "GSTStatusIsEwayUncertain": {
+      "Name": "GSTStatusIsEwayUncertain",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisexcluded": {
-      "Name": "Gststatusisexcluded",
+    "GSTStatusIsExcluded": {
+      "Name": "GSTStatusIsExcluded",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstapplicable": {
-      "Name": "Gststatusisgstapplicable",
+    "GSTStatusIsGSTApplicable": {
+      "Name": "GSTStatusIsGSTApplicable",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstr1": {
-      "Name": "Gststatusisgstr1",
+    "GSTStatusIsGSTR1": {
+      "Name": "GSTStatusIsGSTR1",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstr1deletedaftersigned": {
-      "Name": "Gststatusisgstr1deletedaftersigned",
+    "GSTStatusIsGSTR1DeletedAfterSigned": {
+      "Name": "GSTStatusIsGSTR1DeletedAfterSigned",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstr1deletedfromportal": {
-      "Name": "Gststatusisgstr1deletedfromportal",
+    "GSTStatusIsGSTR1DeletedfromPortal": {
+      "Name": "GSTStatusIsGSTR1DeletedfromPortal",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstr1excluded": {
-      "Name": "Gststatusisgstr1excluded",
+    "GSTStatusIsGSTR1Excluded": {
+      "Name": "GSTStatusIsGSTR1Excluded",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstr1exported": {
-      "Name": "Gststatusisgstr1exported",
+    "GSTStatusIsGSTR1Exported": {
+      "Name": "GSTStatusIsGSTR1Exported",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstr1indiffperiod": {
-      "Name": "Gststatusisgstr1indiffperiod",
+    "GSTStatusIsGSTR1inDiffPeriod": {
+      "Name": "GSTStatusIsGSTR1inDiffPeriod",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstr1mismatch": {
-      "Name": "Gststatusisgstr1mismatch",
+    "GSTStatusIsGSTR1Mismatch": {
+      "Name": "GSTStatusIsGSTR1Mismatch",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstr1modifiedafterupload": {
-      "Name": "Gststatusisgstr1modifiedafterupload",
+    "GSTStatusIsGSTR1ModifiedAfterUpload": {
+      "Name": "GSTStatusIsGSTR1ModifiedAfterUpload",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstr1modifiedinbooks": {
-      "Name": "Gststatusisgstr1modifiedinbooks",
+    "GSTStatusIsGSTR1ModifiedinBooks": {
+      "Name": "GSTStatusIsGSTR1ModifiedinBooks",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstr1modifiedinportal": {
-      "Name": "Gststatusisgstr1modifiedinportal",
+    "GSTStatusIsGSTR1ModifiedinPortal": {
+      "Name": "GSTStatusIsGSTR1ModifiedinPortal",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstr1multiinvreturns": {
-      "Name": "Gststatusisgstr1multiinvreturns",
+    "GSTStatusIsGSTR1MultiInvReturns": {
+      "Name": "GSTStatusIsGSTR1MultiInvReturns",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstr1neverexported": {
-      "Name": "Gststatusisgstr1neverexported",
+    "GSTStatusIsGSTR1NeverExported": {
+      "Name": "GSTStatusIsGSTR1NeverExported",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstr1onlyinbooks": {
-      "Name": "Gststatusisgstr1onlyinbooks",
+    "GSTStatusIsGSTR1onlyinBooks": {
+      "Name": "GSTStatusIsGSTR1onlyinBooks",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstr1onlyinportal": {
-      "Name": "Gststatusisgstr1onlyinportal",
+    "GSTStatusIsGSTR1onlyinPortal": {
+      "Name": "GSTStatusIsGSTR1onlyinPortal",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstr1reconciled": {
-      "Name": "Gststatusisgstr1reconciled",
+    "GSTStatusIsGSTR1Reconciled": {
+      "Name": "GSTStatusIsGSTR1Reconciled",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstr1summaryvch": {
-      "Name": "Gststatusisgstr1summaryvch",
+    "GSTStatusIsGSTR1SummaryVch": {
+      "Name": "GSTStatusIsGSTR1SummaryVch",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstr1uploaded": {
-      "Name": "Gststatusisgstr1uploaded",
+    "GSTStatusIsGSTR1Uploaded": {
+      "Name": "GSTStatusIsGSTR1Uploaded",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstr1uploadinprogress": {
-      "Name": "Gststatusisgstr1uploadinprogress",
+    "GSTStatusIsGSTR1UploadInProgress": {
+      "Name": "GSTStatusIsGSTR1UploadInProgress",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstr1uploadrejected": {
-      "Name": "Gststatusisgstr1uploadrejected",
+    "GSTStatusIsGSTR1UploadRejected": {
+      "Name": "GSTStatusIsGSTR1UploadRejected",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstr2a": {
-      "Name": "Gststatusisgstr2a",
+    "GSTStatusIsGSTR2A": {
+      "Name": "GSTStatusIsGSTR2A",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstr2adeletedaftersigned": {
-      "Name": "Gststatusisgstr2adeletedaftersigned",
+    "GSTStatusIsGSTR2ADeletedAfterSigned": {
+      "Name": "GSTStatusIsGSTR2ADeletedAfterSigned",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstr2aexcluded": {
-      "Name": "Gststatusisgstr2aexcluded",
+    "GSTStatusIsGSTR2AExcluded": {
+      "Name": "GSTStatusIsGSTR2AExcluded",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstr2aindiffperiod": {
-      "Name": "Gststatusisgstr2aindiffperiod",
+    "GSTStatusIsGSTR2AinDiffPeriod": {
+      "Name": "GSTStatusIsGSTR2AinDiffPeriod",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstr2amismatch": {
-      "Name": "Gststatusisgstr2amismatch",
+    "GSTStatusIsGSTR2AMismatch": {
+      "Name": "GSTStatusIsGSTR2AMismatch",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstr2amultiinvreturns": {
-      "Name": "Gststatusisgstr2amultiinvreturns",
+    "GSTStatusIsGSTR2AMultiInvReturns": {
+      "Name": "GSTStatusIsGSTR2AMultiInvReturns",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstr2aonlyinbooks": {
-      "Name": "Gststatusisgstr2aonlyinbooks",
+    "GSTStatusIsGSTR2AonlyinBooks": {
+      "Name": "GSTStatusIsGSTR2AonlyinBooks",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstr2aonlyinportal": {
-      "Name": "Gststatusisgstr2aonlyinportal",
+    "GSTStatusIsGSTR2AonlyinPortal": {
+      "Name": "GSTStatusIsGSTR2AonlyinPortal",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstr2aonlyinportalexcluded": {
-      "Name": "Gststatusisgstr2aonlyinportalexcluded",
+    "GSTStatusIsGSTR2AOnlyInPortalExcluded": {
+      "Name": "GSTStatusIsGSTR2AOnlyInPortalExcluded",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstr2areconciled": {
-      "Name": "Gststatusisgstr2areconciled",
+    "GSTStatusIsGSTR2AReconciled": {
+      "Name": "GSTStatusIsGSTR2AReconciled",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstr2b": {
-      "Name": "Gststatusisgstr2b",
+    "GSTStatusIsGSTR2B": {
+      "Name": "GSTStatusIsGSTR2B",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstr2bdeletedaftersigned": {
-      "Name": "Gststatusisgstr2bdeletedaftersigned",
+    "GSTStatusIsGSTR2BDeletedAfterSigned": {
+      "Name": "GSTStatusIsGSTR2BDeletedAfterSigned",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstr2bdiffdeclitc": {
-      "Name": "Gststatusisgstr2bdiffdeclitc",
+    "GSTStatusIsGSTR2BDiffDeclITC": {
+      "Name": "GSTStatusIsGSTR2BDiffDeclITC",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstr2bdocrejecteddata": {
-      "Name": "Gststatusisgstr2bdocrejecteddata",
+    "GSTStatusIsGSTR2BDocRejectedData": {
+      "Name": "GSTStatusIsGSTR2BDocRejectedData",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstr2bexcluded": {
-      "Name": "Gststatusisgstr2bexcluded",
+    "GSTStatusIsGSTR2BExcluded": {
+      "Name": "GSTStatusIsGSTR2BExcluded",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstr2bindiffperiod": {
-      "Name": "Gststatusisgstr2bindiffperiod",
+    "GSTStatusIsGSTR2BInDiffPeriod": {
+      "Name": "GSTStatusIsGSTR2BInDiffPeriod",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstr2bmismatch": {
-      "Name": "Gststatusisgstr2bmismatch",
+    "GSTStatusIsGSTR2BMismatch": {
+      "Name": "GSTStatusIsGSTR2BMismatch",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstr2bmultiinvreturns": {
-      "Name": "Gststatusisgstr2bmultiinvreturns",
+    "GSTStatusIsGSTR2BMultiInvReturns": {
+      "Name": "GSTStatusIsGSTR2BMultiInvReturns",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstr2bonlyinbooks": {
-      "Name": "Gststatusisgstr2bonlyinbooks",
+    "GSTStatusIsGSTR2BonlyinBooks": {
+      "Name": "GSTStatusIsGSTR2BonlyinBooks",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstr2bonlyinportal": {
-      "Name": "Gststatusisgstr2bonlyinportal",
+    "GSTStatusIsGSTR2BonlyinPortal": {
+      "Name": "GSTStatusIsGSTR2BonlyinPortal",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstr2bonlyinportalexcluded": {
-      "Name": "Gststatusisgstr2bonlyinportalexcluded",
+    "GSTStatusIsGSTR2BOnlyInPortalExcluded": {
+      "Name": "GSTStatusIsGSTR2BOnlyInPortalExcluded",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstr2breconciled": {
-      "Name": "Gststatusisgstr2breconciled",
+    "GSTStatusIsGSTR2BReconciled": {
+      "Name": "GSTStatusIsGSTR2BReconciled",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstr3b": {
-      "Name": "Gststatusisgstr3b",
+    "GSTStatusIsGSTR3B": {
+      "Name": "GSTStatusIsGSTR3B",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstr3bamended": {
-      "Name": "Gststatusisgstr3bamended",
+    "GSTStatusIsGSTR3BAmended": {
+      "Name": "GSTStatusIsGSTR3BAmended",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstr3bdeletedaftersigned": {
-      "Name": "Gststatusisgstr3bdeletedaftersigned",
+    "GSTStatusIsGSTR3BDeletedAfterSigned": {
+      "Name": "GSTStatusIsGSTR3BDeletedAfterSigned",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstr3bexcluded": {
-      "Name": "Gststatusisgstr3bexcluded",
+    "GSTStatusIsGSTR3BExcluded": {
+      "Name": "GSTStatusIsGSTR3BExcluded",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstr4": {
-      "Name": "Gststatusisgstr4",
+    "GSTStatusIsGSTR4": {
+      "Name": "GSTStatusIsGSTR4",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstr4excluded": {
-      "Name": "Gststatusisgstr4excluded",
+    "GSTStatusIsGSTR4Excluded": {
+      "Name": "GSTStatusIsGSTR4Excluded",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstr9": {
-      "Name": "Gststatusisgstr9",
+    "GSTStatusIsGSTR9": {
+      "Name": "GSTStatusIsGSTR9",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstr9excluded": {
-      "Name": "Gststatusisgstr9excluded",
+    "GSTStatusIsGSTR9Excluded": {
+      "Name": "GSTStatusIsGSTR9Excluded",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstretuncertain": {
-      "Name": "Gststatusisgstretuncertain",
+    "GSTStatusIsGSTRetUncertain": {
+      "Name": "GSTStatusIsGSTRetUncertain",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstrimsactaccepted": {
-      "Name": "Gststatusisgstrimsactaccepted",
+    "GSTStatusIsGSTRIMSActAccepted": {
+      "Name": "GSTStatusIsGSTRIMSActAccepted",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstrimsactnotacted": {
-      "Name": "Gststatusisgstrimsactnotacted",
+    "GSTStatusIsGSTRIMSActNotActed": {
+      "Name": "GSTStatusIsGSTRIMSActNotActed",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstrimsactpending": {
-      "Name": "Gststatusisgstrimsactpending",
+    "GSTStatusIsGSTRIMSActPending": {
+      "Name": "GSTStatusIsGSTRIMSActPending",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstrimsactrejected": {
-      "Name": "Gststatusisgstrimsactrejected",
+    "GSTStatusIsGSTRIMSActRejected": {
+      "Name": "GSTStatusIsGSTRIMSActRejected",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstrimsdiffdeclitc": {
-      "Name": "Gststatusisgstrimsdiffdeclitc",
+    "GSTStatusIsGSTRIMSDiffDeclITC": {
+      "Name": "GSTStatusIsGSTRIMSDiffDeclITC",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstrimsfiled": {
-      "Name": "Gststatusisgstrimsfiled",
+    "GSTStatusIsGSTRIMSFiled": {
+      "Name": "GSTStatusIsGSTRIMSFiled",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstrimsinward": {
-      "Name": "Gststatusisgstrimsinward",
+    "GSTStatusIsGSTRIMSInward": {
+      "Name": "GSTStatusIsGSTRIMSInward",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstrimsmismatch": {
-      "Name": "Gststatusisgstrimsmismatch",
+    "GSTStatusIsGSTRIMSMismatch": {
+      "Name": "GSTStatusIsGSTRIMSMismatch",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstrimsmodifiedafterupload": {
-      "Name": "Gststatusisgstrimsmodifiedafterupload",
+    "GSTStatusIsGSTRIMSModifiedAfterUpload": {
+      "Name": "GSTStatusIsGSTRIMSModifiedAfterUpload",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstrimsneveruploaded": {
-      "Name": "Gststatusisgstrimsneveruploaded",
+    "GSTStatusIsGSTRIMSNeverUploaded": {
+      "Name": "GSTStatusIsGSTRIMSNeverUploaded",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstrimsnotfiled": {
-      "Name": "Gststatusisgstrimsnotfiled",
+    "GSTStatusIsGSTRIMSNotFiled": {
+      "Name": "GSTStatusIsGSTRIMSNotFiled",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstrimsonlyinbooks": {
-      "Name": "Gststatusisgstrimsonlyinbooks",
+    "GSTStatusIsGSTRIMSonlyinBooks": {
+      "Name": "GSTStatusIsGSTRIMSonlyinBooks",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstrimsonlyinportal": {
-      "Name": "Gststatusisgstrimsonlyinportal",
+    "GSTStatusIsGSTRIMSonlyinPortal": {
+      "Name": "GSTStatusIsGSTRIMSonlyinPortal",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstrimsreconciled": {
-      "Name": "Gststatusisgstrimsreconciled",
+    "GSTStatusIsGSTRIMSReconciled": {
+      "Name": "GSTStatusIsGSTRIMSReconciled",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstrimsrejectedbygstn": {
-      "Name": "Gststatusisgstrimsrejectedbygstn",
+    "GSTStatusIsGSTRIMSRejectedbyGSTN": {
+      "Name": "GSTStatusIsGSTRIMSRejectedbyGSTN",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstrimsuploaded": {
-      "Name": "Gststatusisgstrimsuploaded",
+    "GSTStatusIsGSTRIMSUploaded": {
+      "Name": "GSTStatusIsGSTRIMSUploaded",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisgstrimsuploadinprogress": {
-      "Name": "Gststatusisgstrimsuploadinprogress",
+    "GSTStatusIsGSTRIMSUploadInProgress": {
+      "Name": "GSTStatusIsGSTRIMSUploadInProgress",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisincluded": {
-      "Name": "Gststatusisincluded",
+    "GSTStatusIsIncluded": {
+      "Name": "GSTStatusIsIncluded",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisinward": {
-      "Name": "Gststatusisinward",
+    "GSTStatusIsInward": {
+      "Name": "GSTStatusIsInward",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusiskfca": {
-      "Name": "Gststatusiskfca",
+    "GSTStatusIsKFCA": {
+      "Name": "GSTStatusIsKFCA",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusiskfcaexcluded": {
-      "Name": "Gststatusiskfcaexcluded",
+    "GSTStatusIsKFCAExcluded": {
+      "Name": "GSTStatusIsKFCAExcluded",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusismarkedfordeletion": {
-      "Name": "Gststatusismarkedfordeletion",
+    "GSTStatusIsMarkedForDeletion": {
+      "Name": "GSTStatusIsMarkedForDeletion",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisnatureadjustment": {
-      "Name": "Gststatusisnatureadjustment",
+    "GSTStatusIsNatureAdjustment": {
+      "Name": "GSTStatusIsNatureAdjustment",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisnatureadvancepayment": {
-      "Name": "Gststatusisnatureadvancepayment",
+    "GSTStatusIsNatureAdvancePayment": {
+      "Name": "GSTStatusIsNatureAdvancePayment",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisnatureadvancereceipt": {
-      "Name": "Gststatusisnatureadvancereceipt",
+    "GSTStatusIsNatureAdvanceReceipt": {
+      "Name": "GSTStatusIsNatureAdvanceReceipt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisnaturedeliverynote": {
-      "Name": "Gststatusisnaturedeliverynote",
+    "GSTStatusIsNatureDeliveryNote": {
+      "Name": "GSTStatusIsNatureDeliveryNote",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisnaturepurchase": {
-      "Name": "Gststatusisnaturepurchase",
+    "GSTStatusIsNaturePurchase": {
+      "Name": "GSTStatusIsNaturePurchase",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisnaturepurchasereturn": {
-      "Name": "Gststatusisnaturepurchasereturn",
+    "GSTStatusIsNaturePurchaseReturn": {
+      "Name": "GSTStatusIsNaturePurchaseReturn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisnaturereceiptnote": {
-      "Name": "Gststatusisnaturereceiptnote",
+    "GSTStatusIsNatureReceiptNote": {
+      "Name": "GSTStatusIsNatureReceiptNote",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisnaturesales": {
-      "Name": "Gststatusisnaturesales",
+    "GSTStatusIsNatureSales": {
+      "Name": "GSTStatusIsNatureSales",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisnaturesalesreturn": {
-      "Name": "Gststatusisnaturesalesreturn",
+    "GSTStatusIsNatureSalesReturn": {
+      "Name": "GSTStatusIsNatureSalesReturn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisnatureunknown": {
-      "Name": "Gststatusisnatureunknown",
+    "GSTStatusIsNatureUnknown": {
+      "Name": "GSTStatusIsNatureUnknown",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisoptionaluncertain": {
-      "Name": "Gststatusisoptionaluncertain",
+    "GSTStatusIsOptionalUncertain": {
+      "Name": "GSTStatusIsOptionalUncertain",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisoutward": {
-      "Name": "Gststatusisoutward",
+    "GSTStatusIsOutward": {
+      "Name": "GSTStatusIsOutward",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisoverrdn": {
-      "Name": "Gststatusisoverrdn",
+    "GSTStatusIsOverrdn": {
+      "Name": "GSTStatusIsOverrdn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisreteffdateoverrdn": {
-      "Name": "Gststatusisreteffdateoverrdn",
+    "GSTStatusIsReteffDateOverrdn": {
+      "Name": "GSTStatusIsReteffDateOverrdn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisretindiffdate": {
-      "Name": "Gststatusisretindiffdate",
+    "GSTStatusIsRetInDiffDate": {
+      "Name": "GSTStatusIsRetInDiffDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisturegtypecomposition": {
-      "Name": "Gststatusisturegtypecomposition",
+    "GSTStatusIsTURegTypeComposition": {
+      "Name": "GSTStatusIsTURegTypeComposition",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisturegtyperegular": {
-      "Name": "Gststatusisturegtyperegular",
+    "GSTStatusIsTURegTypeRegular": {
+      "Name": "GSTStatusIsTURegTypeRegular",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisturegtypesez": {
-      "Name": "Gststatusisturegtypesez",
+    "GSTStatusIsTURegTypeSEZ": {
+      "Name": "GSTStatusIsTURegTypeSEZ",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisturegtypeunknown": {
-      "Name": "Gststatusisturegtypeunknown",
+    "GSTStatusIsTURegTypeUnknown": {
+      "Name": "GSTStatusIsTURegTypeUnknown",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gststatusisuncertain": {
-      "Name": "Gststatusisuncertain",
+    "GSTStatusIsUncertain": {
+      "Name": "GSTStatusIsUncertain",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -1165,96 +1169,96 @@
         "Datatype": "Logical"
       }
     },
-    "Isdeleted": {
-      "Name": "Isdeleted",
+    "IsDeleted": {
+      "Name": "IsDeleted",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isfetchedonly": {
-      "Name": "Isfetchedonly",
+    "IsFetchedOnly": {
+      "Name": "IsFetchedOnly",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Issystem": {
-      "Name": "Issystem",
+    "IsSystem": {
+      "Name": "IsSystem",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Issystemkey": {
-      "Name": "Issystemkey",
+    "IsSystemKey": {
+      "Name": "IsSystemKey",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Mergeintovchid": {
-      "Name": "Mergeintovchid",
+    "MergeIntoVchId": {
+      "Name": "MergeIntoVchId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Parentprimaryobj": {
-      "Name": "Parentprimaryobj",
+    "ParentPrimaryObj": {
+      "Name": "ParentPrimaryObj",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Partytin": {
-      "Name": "Partytin",
+    "PartyTIN": {
+      "Name": "PartyTIN",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Platformappldate": {
-      "Name": "Platformappldate",
+    "PlatformApplDate": {
+      "Name": "PlatformApplDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Platformdetailsversion": {
-      "Name": "Platformdetailsversion",
+    "PlatformDetailsVersion": {
+      "Name": "PlatformDetailsVersion",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Platformversion": {
-      "Name": "Platformversion",
+    "PlatformVersion": {
+      "Name": "PlatformVersion",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Purposestatname": {
-      "Name": "Purposestatname",
+    "PurposeStatName": {
+      "Name": "PurposeStatName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Purposetype": {
-      "Name": "Purposetype",
+    "PurposeType": {
+      "Name": "PurposeType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -1269,11 +1273,12 @@
         "Datatype": "String"
       }
     },
-    "Returnwisedetails": {
-      "Name": "Returnwisedetails",
+    "ReturnwiseDetails": {
+      "Name": "ReturnwiseDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Returnwisedetails"
+        "Object Name": "ReturnWiseDetails",
+        "Is Repeated": "Yes"
       }
     },
     "Stat Date": {
@@ -1284,117 +1289,122 @@
         "Datatype": "Date"
       }
     },
-    "Statid": {
-      "Name": "Statid",
+    "StatId": {
+      "Name": "StatId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Statkey": {
-      "Name": "Statkey",
+    "StatKey": {
+      "Name": "StatKey",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Statstatusdate": {
-      "Name": "Statstatusdate",
+    "StatStatusDate": {
+      "Name": "StatStatusDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Statstatusdummysysid": {
-      "Name": "Statstatusdummysysid",
+    "StatStatusDummySysId": {
+      "Name": "StatStatusDummySysId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Statstatusisfetchedonly": {
-      "Name": "Statstatusisfetchedonly",
+    "StatStatusIsFetchedOnly": {
+      "Name": "StatStatusIsFetchedOnly",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Statstatuspurposetype": {
-      "Name": "Statstatuspurposetype",
+    "StatStatusPurposeType": {
+      "Name": "StatStatusPurposeType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Statstatustaxunit": {
-      "Name": "Statstatustaxunit",
+    "StatStatusTaxUnit": {
+      "Name": "StatStatusTaxUnit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "TaxUnit"
       }
     },
-    "Statstatusvchid": {
-      "Name": "Statstatusvchid",
+    "StatStatusVchId": {
+      "Name": "StatStatusVchId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Statstatusvchtype": {
-      "Name": "Statstatusvchtype",
+    "StatStatusVchType": {
+      "Name": "StatStatusVchType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Voucher Type"
       }
     },
-    "Tallycontentnett": {
-      "Name": "Tallycontentnett",
+    "TallyContentNett": {
+      "Name": "TallyContentNett",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Content"
+        "Object Name": "Content",
+        "Is Repeated": "Yes"
       }
     },
-    "Tallycontentuser": {
-      "Name": "Tallycontentuser",
+    "TallyContentUser": {
+      "Name": "TallyContentUser",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Content"
+        "Object Name": "Content",
+        "Is Repeated": "Yes"
       }
     },
-    "Updatetype": {
-      "Name": "Updatetype",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "String (Sysname)"
-      }
-    },
-    "User Subaction": {
-      "Name": "User Subaction",
+    "UpdateType": {
+      "Name": "UpdateType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Userreturnwisedetails": {
-      "Name": "Userreturnwisedetails",
-      "IsComplex": true,
+    "User SubAction": {
+      "Name": "User SubAction",
+      "IsComplex": false,
       "Meta": {
-        "Object Name": "Returnwisedetails"
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
       }
     },
-    "Vchmergemasterid": {
-      "Name": "Vchmergemasterid",
+    "UserReturnwiseDetails": {
+      "Name": "UserReturnwiseDetails",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "ReturnWiseDetails",
+        "Is Repeated": "Yes"
+      }
+    },
+    "VchMergeMasterId": {
+      "Name": "VchMergeMasterId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "Yes",
@@ -1402,17 +1412,15 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Addlreturnwisedetails": "Returnwisedetails",
-    "Fullreturnwisedetails": "Returnwisedetails",
-    "Gst Return Status": "Gst Return Status",
-    "Returnwisedetails": "Returnwisedetails",
-    "Tallycontentnett": "Content",
-    "Tallycontentuser": "Content",
-    "Userreturnwisedetails": "Returnwisedetails"
+    "AddlReturnwiseDetails": "ReturnWiseDetails",
+    "FullReturnwiseDetails": "ReturnWiseDetails",
+    "GSTReturnStatus": "GST Return Status",
+    "ReturnwiseDetails": "ReturnWiseDetails",
+    "TallyContentNett": "Content",
+    "TallyContentUser": "Content",
+    "UserReturnwiseDetails": "ReturnWiseDetails"
   },
   "Name": "Stat"
 }

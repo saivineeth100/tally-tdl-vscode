@@ -1,0 +1,23 @@
+{
+  "Properties": {
+    "ColumnName": {
+      "Name": "ColumnName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "HeaderName": {
+      "Name": "HeaderName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {},
+  "Name": "UniqueOnColumns"
+}

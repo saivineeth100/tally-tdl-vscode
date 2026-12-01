@@ -24,8 +24,8 @@
         "Datatype": "Number"
       }
     },
-    "Uom": {
-      "Name": "Uom",
+    "UOM": {
+      "Name": "UOM",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -33,9 +33,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Xbrlrawmaterialcons"
+  "Name": "XBRLRawMaterialCons"
 }

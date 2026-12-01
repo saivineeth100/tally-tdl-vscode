@@ -1,0 +1,123 @@
+{
+  "Properties": {
+    "Message Attachment": {
+      "Name": "Message Attachment",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "Message Attachment FileName": {
+      "Name": "Message Attachment FileName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Message Attachment Name": {
+      "Name": "Message Attachment Name",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Message Category": {
+      "Name": "Message Category",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Message Detail Desc": {
+      "Name": "Message Detail Desc",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Message GUID": {
+      "Name": "Message GUID",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Message ID": {
+      "Name": "Message ID",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "Message Important": {
+      "Name": "Message Important",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "Message Received ON": {
+      "Name": "Message Received ON",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "DateTime"
+      }
+    },
+    "Message Short Desc": {
+      "Name": "Message Short Desc",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Message Subject": {
+      "Name": "Message Subject",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Message System Flag": {
+      "Name": "Message System Flag",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "Message Unread": {
+      "Name": "Message Unread",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "MessageFiles": {
+      "Name": "MessageFiles",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "TallyMsgFiles",
+        "Is Repeated": "Yes"
+      }
+    }
+  },
+  "Meta": {
+    "Is Primary": "Yes"
+  },
+  "ComplexProperties": {
+    "MessageFiles": "TallyMsgFiles"
+  },
+  "Name": "TallyMessages"
+}

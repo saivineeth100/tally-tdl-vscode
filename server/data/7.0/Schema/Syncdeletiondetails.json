@@ -1,39 +1,39 @@
 {
   "Properties": {
-    "Syncdelobjaltid": {
-      "Name": "Syncdelobjaltid",
+    "SyncDelObjAltId": {
+      "Name": "SyncDelObjAltId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Syncdelobjid": {
-      "Name": "Syncdelobjid",
+    "SyncDelObjId": {
+      "Name": "SyncDelObjId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Syncdelobjname": {
-      "Name": "Syncdelobjname",
+    "SyncDelObjName": {
+      "Name": "SyncDelObjName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Syncdelobjremoteid": {
-      "Name": "Syncdelobjremoteid",
+    "SyncDelObjRemoteId": {
+      "Name": "SyncDelObjRemoteId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Syncdelobjtype": {
-      "Name": "Syncdelobjtype",
+    "SyncDelObjType": {
+      "Name": "SyncDelObjType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -41,9 +41,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Syncdeletiondetails"
+  "Name": "SyncDeletionDetails"
 }

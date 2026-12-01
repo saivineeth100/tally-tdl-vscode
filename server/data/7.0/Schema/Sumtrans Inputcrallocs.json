@@ -1,143 +1,145 @@
 {
   "Properties": {
-    "Sumvch Incrorigvchdate": {
-      "Name": "Sumvch Incrorigvchdate",
+    "SumVch IncrOrigVchDate": {
+      "Name": "SumVch IncrOrigVchDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Sumvch Invoicenumber": {
-      "Name": "Sumvch Invoicenumber",
+    "SumVch InvoiceNumber": {
+      "Name": "SumVch InvoiceNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Name": {
-      "Name": "Sumvch Name",
+    "SumVch Name": {
+      "Name": "SumVch Name",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Link Master Reference)"
+        "Datatype": "String (Link Master Reference)",
+        "Object Name": "InputCrLinkMaster"
       }
     },
-    "Sumvch Origassessablevalue": {
-      "Name": "Sumvch Origassessablevalue",
+    "SumVch OrigAssessableValue": {
+      "Name": "SumVch OrigAssessableValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sumvch Party Name": {
-      "Name": "Sumvch Party Name",
+    "SumVch PartyName": {
+      "Name": "SumVch PartyName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Ledger"
       }
     },
-    "Sumvch Proddate": {
-      "Name": "Sumvch Proddate",
+    "SumVch ProdDate": {
+      "Name": "SumVch ProdDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Sumvch Rateofsubtax": {
-      "Name": "Sumvch Rateofsubtax",
+    "SumVch RateOfSubTax": {
+      "Name": "SumVch RateOfSubTax",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Sumvch Rateofvat": {
-      "Name": "Sumvch Rateofvat",
+    "SumVch RateOfVAT": {
+      "Name": "SumVch RateOfVAT",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Sumvch Schedule": {
-      "Name": "Sumvch Schedule",
+    "SumVch Schedule": {
+      "Name": "SumVch Schedule",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Scheduleserialnumber": {
-      "Name": "Sumvch Scheduleserialnumber",
+    "SumVch ScheduleSerialNumber": {
+      "Name": "SumVch ScheduleSerialNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Subtaxclaimableamt": {
-      "Name": "Sumvch Subtaxclaimableamt",
+    "SumVch SubTaxClaimableAmt": {
+      "Name": "SumVch SubTaxClaimableAmt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sumvch Subtaxclaimedamt": {
-      "Name": "Sumvch Subtaxclaimedamt",
+    "SumVch SubTaxClaimedAmt": {
+      "Name": "SumVch SubTaxClaimedAmt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sumvch Supplierinvoicedate": {
-      "Name": "Sumvch Supplierinvoicedate",
+    "SumVch SupplierInvoiceDate": {
+      "Name": "SumVch SupplierInvoiceDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Sumvch Supplierinvoicenumber": {
-      "Name": "Sumvch Supplierinvoicenumber",
+    "SumVch SupplierInvoiceNumber": {
+      "Name": "SumVch SupplierInvoiceNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Taxclaimableamt": {
-      "Name": "Sumvch Taxclaimableamt",
+    "SumVch TaxClaimableAmt": {
+      "Name": "SumVch TaxClaimableAmt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sumvch Taxclaimedamt": {
-      "Name": "Sumvch Taxclaimedamt",
+    "SumVch TaxClaimedAmt": {
+      "Name": "SumVch TaxClaimedAmt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sumvch Vatcommoditycode": {
-      "Name": "Sumvch Vatcommoditycode",
+    "SumVch VATCommodityCode": {
+      "Name": "SumVch VATCommodityCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Vatcommodityname": {
-      "Name": "Sumvch Vatcommodityname",
+    "SumVch VATCommodityName": {
+      "Name": "SumVch VATCommodityName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -145,9 +147,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Sumtrans Inputcrallocs"
+  "Name": "SumTrans InputCrAllocs"
 }

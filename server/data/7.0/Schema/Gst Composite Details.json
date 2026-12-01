@@ -1,39 +1,39 @@
 {
   "Properties": {
-    "Basis Of Tax Calculation": {
-      "Name": "Basis Of Tax Calculation",
+    "Basis of Tax Calculation": {
+      "Name": "Basis of Tax Calculation",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Fromdate": {
-      "Name": "Fromdate",
+    "FromDate": {
+      "Name": "FromDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Istaxratezero": {
-      "Name": "Istaxratezero",
+    "IsTaxRateZero": {
+      "Name": "IsTaxRateZero",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Taxrate": {
-      "Name": "Taxrate",
+    "TaxRate": {
+      "Name": "TaxRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Turnovertype": {
-      "Name": "Turnovertype",
+    "TurnoverType": {
+      "Name": "TurnoverType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -41,9 +41,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Gst Composite Details"
+  "Name": "GST Composite Details"
 }

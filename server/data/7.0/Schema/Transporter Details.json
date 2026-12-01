@@ -24,96 +24,96 @@
         "Datatype": "String"
       }
     },
-    "Ignore Partb Validation": {
-      "Name": "Ignore Partb Validation",
+    "Ignore PartB Validation": {
+      "Name": "Ignore PartB Validation",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Ignore Transid Validation": {
-      "Name": "Ignore Transid Validation",
+    "Ignore TransID Validation": {
+      "Name": "Ignore TransID Validation",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Ignorevehiclenovalidation": {
-      "Name": "Ignorevehiclenovalidation",
+    "IgnoreVehicleNoValidation": {
+      "Name": "IgnoreVehicleNoValidation",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Is Exported For Partb": {
-      "Name": "Is Exported For Partb",
+    "Is Exported for PartB": {
+      "Name": "Is Exported for PartB",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Is Exported For Transporterid": {
-      "Name": "Is Exported For Transporterid",
+    "Is Exported for TransporterID": {
+      "Name": "Is Exported for TransporterID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Ispartbpending": {
-      "Name": "Ispartbpending",
+    "IsPartbPending": {
+      "Name": "IsPartbPending",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Ispartbupdated": {
-      "Name": "Ispartbupdated",
+    "IsPartbUpdated": {
+      "Name": "IsPartbUpdated",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Istransidpending": {
-      "Name": "Istransidpending",
+    "IsTransIdPending": {
+      "Name": "IsTransIdPending",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Istransidupdated": {
-      "Name": "Istransidupdated",
+    "IsTransIdUpdated": {
+      "Name": "IsTransIdUpdated",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Oldvehicletype": {
-      "Name": "Oldvehicletype",
+    "OldVehicleType": {
+      "Name": "OldVehicleType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Place Of Change": {
-      "Name": "Place Of Change",
+    "Place of Change": {
+      "Name": "Place of Change",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Reason Of Change": {
-      "Name": "Reason Of Change",
+    "Reason of Change": {
+      "Name": "Reason of Change",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -128,8 +128,8 @@
         "Datatype": "String"
       }
     },
-    "State Of Change": {
-      "Name": "State Of Change",
+    "State of Change": {
+      "Name": "State of Change",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -144,16 +144,16 @@
         "Datatype": "String"
       }
     },
-    "Transportername": {
-      "Name": "Transportername",
+    "TransporterName": {
+      "Name": "TransporterName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Transportmode": {
-      "Name": "Transportmode",
+    "TransportMode": {
+      "Name": "TransportMode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -168,8 +168,8 @@
         "Datatype": "String"
       }
     },
-    "Vehicletype": {
-      "Name": "Vehicletype",
+    "VehicleType": {
+      "Name": "VehicleType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -177,9 +177,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
   "Name": "Transporter Details"
 }

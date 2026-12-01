@@ -1,47 +1,47 @@
 {
   "Properties": {
-    "Iteminqty": {
-      "Name": "Iteminqty",
+    "ItemInQty": {
+      "Name": "ItemInQty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Quantity"
       }
     },
-    "Iteminvalue": {
-      "Name": "Iteminvalue",
+    "ItemInValue": {
+      "Name": "ItemInValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Itemnettqty": {
-      "Name": "Itemnettqty",
+    "ItemNettQty": {
+      "Name": "ItemNettQty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Quantity"
       }
     },
-    "Itemnettvalue": {
-      "Name": "Itemnettvalue",
+    "ItemNettValue": {
+      "Name": "ItemNettValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Itemoutqty": {
-      "Name": "Itemoutqty",
+    "ItemOutQty": {
+      "Name": "ItemOutQty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Quantity"
       }
     },
-    "Itemoutvalue": {
-      "Name": "Itemoutvalue",
+    "ItemOutValue": {
+      "Name": "ItemOutValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -61,13 +61,12 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Stock Item"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Itemcostallocations"
+  "Name": "ItemCostAllocations"
 }

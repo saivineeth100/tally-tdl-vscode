@@ -1,23 +1,23 @@
 {
   "Properties": {
-    "Cfgkey": {
-      "Name": "Cfgkey",
+    "CfgKey": {
+      "Name": "CfgKey",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Cfgmajorversion": {
-      "Name": "Cfgmajorversion",
+    "CfgMajorVersion": {
+      "Name": "CfgMajorVersion",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Cfgminorversion": {
-      "Name": "Cfgminorversion",
+    "CfgMinorVersion": {
+      "Name": "CfgMinorVersion",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -32,24 +32,24 @@
         "Datatype": "String"
       }
     },
-    "Configdatafor": {
-      "Name": "Configdatafor",
+    "ConfigDataFor": {
+      "Name": "ConfigDataFor",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Configtype": {
-      "Name": "Configtype",
+    "ConfigType": {
+      "Name": "ConfigType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Configtypename": {
-      "Name": "Configtypename",
+    "ConfigTypeName": {
+      "Name": "ConfigTypeName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -64,8 +64,8 @@
         "Datatype": "Logical"
       }
     },
-    "Ismastermap": {
-      "Name": "Ismastermap",
+    "IsMasterMap": {
+      "Name": "IsMasterMap",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -88,16 +88,16 @@
         "Datatype": "String"
       }
     },
-    "Reporttitle": {
-      "Name": "Reporttitle",
+    "ReportTitle": {
+      "Name": "ReportTitle",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "View Created by": {
-      "Name": "View Created by",
+    "View Created By": {
+      "Name": "View Created By",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -110,5 +110,5 @@
     "Is Primary": "Yes"
   },
   "ComplexProperties": {},
-  "Name": "Configdata"
+  "Name": "ConfigData"
 }

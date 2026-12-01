@@ -17,7 +17,7 @@ describe('Validation - [deftype:defname]', () => {
 
     beforeEach(() => {
         harness = new ServerTestHarness();
-        mockScopeManager = harness.runtime.services.documentStateStore.tdlScopeManager;
+        mockScopeManager = harness.runtime.services.documentStateStore.getScopeManager('file:///test.tdl');
         
         // Setup initial global definitions
         mockScopeManager.globalScope.definitions = new Map([

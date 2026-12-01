@@ -70,7 +70,7 @@ export const TallyObjectBlock: React.FC<TallyObjectBlockProps> = ({
         const inputNorm = normalizePropKey(cleanName);
         const matchingProp = schemaProps.find(p => normalizePropKey(p.name) === inputNorm || normalizePropKey(p.name) === cleanName.toLowerCase());
 
-        const isComplex = matchingProp ? (matchingProp.isComplex || !!matchingProp.objectName) : (
+        const isComplex = matchingProp ? matchingProp.isComplex : (
             inputNorm.includes('entries') || 
             inputNorm.includes('allocations') || 
             inputNorm.includes('details')
@@ -84,7 +84,7 @@ export const TallyObjectBlock: React.FC<TallyObjectBlockProps> = ({
 
         const baseTag = (matchingProp ? matchingProp.name : cleanName).replace(/\s+/g, '').toUpperCase().replace(/\.LIST$/i, '');
         const containerTag = isList ? `${baseTag}.LIST` : baseTag;
-        const childSchemaType = matchingProp?.objectName || (isComplex ? baseTag : '');
+        const childSchemaType = isComplex ? (matchingProp?.objectName || baseTag) : '';
 
         return {
             matchingProp,

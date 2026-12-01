@@ -8,42 +8,42 @@
         "Datatype": "Quantity"
       }
     },
-    "Addlcostallocperc": {
-      "Name": "Addlcostallocperc",
+    "AddlCostAllocPerc": {
+      "Name": "AddlCostAllocPerc",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Godown Name": {
-      "Name": "Godown Name",
+    "GodownName": {
+      "Name": "GodownName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Godown"
       }
     },
-    "Natureofitem": {
-      "Name": "Natureofitem",
+    "NatureOfItem": {
+      "Name": "NatureOfItem",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Stock Item Name": {
-      "Name": "Stock Item Name",
+    "StockItemName": {
+      "Name": "StockItemName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Stock Item"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Multicomponentitemlist"
+  "Name": "MultiComponentItemList"
 }

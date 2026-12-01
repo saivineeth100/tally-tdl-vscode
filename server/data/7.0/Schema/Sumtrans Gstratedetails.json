@@ -1,31 +1,31 @@
 {
   "Properties": {
-    "Sumvch Gstrate": {
-      "Name": "Sumvch Gstrate",
+    "SumVch GSTRate": {
+      "Name": "SumVch GSTRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Sumvch Gstratedutyhead": {
-      "Name": "Sumvch Gstratedutyhead",
+    "SumVch GSTRateDutyHead": {
+      "Name": "SumVch GSTRateDutyHead",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Sumvch Gstrateperunit": {
-      "Name": "Sumvch Gstrateperunit",
+    "SumVch GSTRatePerUnit": {
+      "Name": "SumVch GSTRatePerUnit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Sumvch Gstratevaluationtype": {
-      "Name": "Sumvch Gstratevaluationtype",
+    "SumVch GSTRateValuationType": {
+      "Name": "SumVch GSTRateValuationType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -33,9 +33,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Sumtrans Gstratedetails"
+  "Name": "SumTrans GSTRateDetails"
 }

@@ -73,7 +73,6 @@ describe('TDL Suggestions Tests', () => {
         };
         
         const scopeManager = new ScopeManager();
-        scopeManager.initializeGlobalScope();
         
         // Build file scope so it can be resolved
         const mockSourceFile = {
@@ -103,14 +102,23 @@ describe('TDL Suggestions Tests', () => {
             end: 0,
             definitionType: 'Formula'
         };
-        (scopeManager as any).projectScope = { formulas: new Map([['globalformula', globalSymbol]]) };
+        scopeManager.projectScope.formulas.set('globalformula', globalSymbol as any);
         mockManager = {
             get: () => ({
                 sourceFile: mockSourceFile
             }),
 
             getScopeManager: () => scopeManager,
-            getProjectNodes: () => new Set(['untitled:Untitled-1', 'test'])
+            getProjectNodes: () => new Set(['untitled:Untitled-1', 'test']),
+            projectRegistry: {
+                getActiveProject: () => ({
+                    id: 'basic-test-global',
+                    name: 'basic-test-global',
+                    kind: 'untitled',
+                    scopeManager
+                }),
+                getNonIncludedCompletionCandidates: () => []
+            }
         };
         
         const contextResolver = new DocumentContextResolver(mockDocuments as any, mockManager as any, mockManager as any);
@@ -145,7 +153,6 @@ describe('TDL Suggestions Tests', () => {
         const doc = TextDocument.create('untitled:Untitled-2', 'tdl', 1, tdlContent);
         const mockDocs = { get: () => doc };
         const scopeManager = new ScopeManager();
-        scopeManager.initializeGlobalScope();
         
         const mockSourceFile = {
             definitions: [],
@@ -182,7 +189,16 @@ describe('TDL Suggestions Tests', () => {
             get: () => ({ sourceFile: mockSourceFile }),
 
             getScopeManager: () => scopeManager,
-            getProjectNodes: () => new Set(['untitled:Untitled-2', 'test'])
+            getProjectNodes: () => new Set(['untitled:Untitled-2', 'test']),
+            projectRegistry: {
+                getActiveProject: () => ({
+                    id: 'basic-test',
+                    name: 'basic-test',
+                    kind: 'untitled',
+                    scopeManager
+                }),
+                getNonIncludedCompletionCandidates: () => []
+            }
         };
         
         const contextResolver = new DocumentContextResolver(mockDocs as any, mockMgr as any, mockMgr as any);

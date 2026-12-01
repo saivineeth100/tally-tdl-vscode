@@ -1,26 +1,25 @@
 {
   "Properties": {
-    "Applicable For": {
-      "Name": "Applicable For",
+    "ApplicableFor": {
+      "Name": "ApplicableFor",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Itclassificationperiod": {
-      "Name": "Itclassificationperiod",
+    "ITClassificationPeriod": {
+      "Name": "ITClassificationPeriod",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Itclassifperiod"
+        "Object Name": "ITClassifPeriod",
+        "Is Repeated": "Yes"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Itclassificationperiod": "Itclassifperiod"
+    "ITClassificationPeriod": "ITClassifPeriod"
   },
-  "Name": "Itclassificationdetails"
+  "Name": "ITClassificationDetails"
 }

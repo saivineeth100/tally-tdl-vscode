@@ -1,7 +1,7 @@
 {
   "Properties": {
-    "Purposeid": {
-      "Name": "Purposeid",
+    "PurposeId": {
+      "Name": "PurposeId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -9,9 +9,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Platformversioninfo"
+  "Name": "PlatformVersionInfo"
 }

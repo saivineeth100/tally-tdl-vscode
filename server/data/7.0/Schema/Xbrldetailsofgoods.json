@@ -1,87 +1,87 @@
 {
   "Properties": {
-    "Classofgoods": {
-      "Name": "Classofgoods",
+    "ClassOfGoods": {
+      "Name": "ClassOfGoods",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Natureofgoods": {
-      "Name": "Natureofgoods",
+    "NatureOfGoods": {
+      "Name": "NatureOfGoods",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Pyqtyofstockgoods": {
-      "Name": "Pyqtyofstockgoods",
+    "PYQtyOfStockGoods": {
+      "Name": "PYQtyOfStockGoods",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Pyvalueofstockgoods": {
-      "Name": "Pyvalueofstockgoods",
+    "PYValueOfStockGoods": {
+      "Name": "PYValueOfStockGoods",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Qtyofgoodspurchased": {
-      "Name": "Qtyofgoodspurchased",
+    "QtyOfGoodsPurchased": {
+      "Name": "QtyOfGoodsPurchased",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Qtyofgoodssold": {
-      "Name": "Qtyofgoodssold",
+    "QtyOfGoodsSold": {
+      "Name": "QtyOfGoodsSold",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Qtyofstockgoods": {
-      "Name": "Qtyofstockgoods",
+    "QtyOfStockGoods": {
+      "Name": "QtyOfStockGoods",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Uom": {
-      "Name": "Uom",
+    "UOM": {
+      "Name": "UOM",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Valueofgoodspurchased": {
-      "Name": "Valueofgoodspurchased",
+    "ValueOfGoodsPurchased": {
+      "Name": "ValueOfGoodsPurchased",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Valueofgoodssold": {
-      "Name": "Valueofgoodssold",
+    "ValueOfGoodsSold": {
+      "Name": "ValueOfGoodsSold",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Valueofstockgoods": {
-      "Name": "Valueofstockgoods",
+    "ValueOfStockGoods": {
+      "Name": "ValueOfStockGoods",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -89,9 +89,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Xbrldetailsofgoods"
+  "Name": "XBRLDetailsofGoods"
 }

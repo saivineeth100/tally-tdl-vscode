@@ -1,25 +1,24 @@
 {
   "Properties": {
-    "Isdefault": {
-      "Name": "Isdefault",
+    "IsDefault": {
+      "Name": "IsDefault",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Vtypnumseriesid": {
-      "Name": "Vtypnumseriesid",
+    "VtypNumSeriesId": {
+      "Name": "VtypNumSeriesId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Voucher Number Series"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Voucher Numbering Series Id"
+  "Name": "Voucher Numbering Series ID"
 }

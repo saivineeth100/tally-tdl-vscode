@@ -1,0 +1,146 @@
+{
+  "Properties": {
+    "Aggr Qua Date": {
+      "Name": "Aggr Qua Date",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Date"
+      }
+    },
+    "Aggr Qua Is Yes": {
+      "Name": "Aggr Qua Is Yes",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "Aggr Qua Master Id": {
+      "Name": "Aggr Qua Master Id",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "Aggr Qua Master Name": {
+      "Name": "Aggr Qua Master Name",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Aggr Qua Master Type": {
+      "Name": "Aggr Qua Master Type",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Aggr Qua Number": {
+      "Name": "Aggr Qua Number",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "Aggr Qua String": {
+      "Name": "Aggr Qua String",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Aggr Qua SysId": {
+      "Name": "Aggr Qua SysId",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "Aggr Qua SysName": {
+      "Name": "Aggr Qua SysName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "Aggr Qua Type": {
+      "Name": "Aggr Qua Type",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Aggr Qua Type Id": {
+      "Name": "Aggr Qua Type Id",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "Aggregate Value": {
+      "Name": "Aggregate Value",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Aggregate Value",
+        "Is Repeated": "Yes"
+      }
+    },
+    "AggrKey": {
+      "Name": "AggrKey",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "AggrKeyInfo": {
+      "Name": "AggrKeyInfo",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Aggregate Key Info",
+        "Is Repeated": "Yes"
+      }
+    },
+    "PurposeType": {
+      "Name": "PurposeType",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "SubPurposeId": {
+      "Name": "SubPurposeId",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "SubPurposeTypeId": {
+      "Name": "SubPurposeTypeId",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {
+    "Aggregate Value": "Aggregate Value",
+    "AggrKeyInfo": "Aggregate Key Info"
+  },
+  "Name": "Aggregate Value"
+}

@@ -1,23 +1,24 @@
 {
   "Properties": {
-    "Sumvch Exciseassessable Amount": {
-      "Name": "Sumvch Exciseassessable Amount",
+    "SumVch ExciseAssessable Amount": {
+      "Name": "SumVch ExciseAssessable Amount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sumvch Ledger Name": {
-      "Name": "Sumvch Ledger Name",
+    "SumVch LedgerName": {
+      "Name": "SumVch LedgerName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Ledger"
       }
     },
-    "Sumvch Vatassessable Amount": {
-      "Name": "Sumvch Vatassessable Amount",
+    "SumVch VATAssessable Amount": {
+      "Name": "SumVch VATAssessable Amount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -25,9 +26,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Sumtrans Expense Allocations"
+  "Name": "SumTrans Expense Allocations"
 }

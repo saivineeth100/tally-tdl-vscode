@@ -1,39 +1,40 @@
 {
   "Properties": {
-    "Sumvch Dutyhead": {
-      "Name": "Sumvch Dutyhead",
+    "SumVch DutyHead": {
+      "Name": "SumVch DutyHead",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "ExciseDutyClassification"
       }
     },
-    "Sumvch Originalrate": {
-      "Name": "Sumvch Originalrate",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "Number"
-      }
-    },
-    "Sumvch Originalrateperunit": {
-      "Name": "Sumvch Originalrateperunit",
+    "SumVch OriginalRate": {
+      "Name": "SumVch OriginalRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Sumvch Revisedrate": {
-      "Name": "Sumvch Revisedrate",
+    "SumVch OriginalRateperUnit": {
+      "Name": "SumVch OriginalRateperUnit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Sumvch Revisedrateperunit": {
-      "Name": "Sumvch Revisedrateperunit",
+    "SumVch RevisedRate": {
+      "Name": "SumVch RevisedRate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "SumVch RevisedRateperUnit": {
+      "Name": "SumVch RevisedRateperUnit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -41,9 +42,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Sumtrans Supplementarydutyheaddetails"
+  "Name": "SumTrans SupplementaryDutyHeadDetails"
 }

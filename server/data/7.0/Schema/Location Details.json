@@ -1,15 +1,15 @@
 {
   "Properties": {
-    "Locationcode": {
-      "Name": "Locationcode",
+    "LocationCode": {
+      "Name": "LocationCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Locationname": {
-      "Name": "Locationname",
+    "LocationName": {
+      "Name": "LocationName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -17,9 +17,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Location Details"
+  "Name": "Location details"
 }

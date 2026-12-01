@@ -1,15 +1,15 @@
 {
   "Properties": {
-    "Sumvch State Name": {
-      "Name": "Sumvch State Name",
+    "SumVch StateName": {
+      "Name": "SumVch StateName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Sumvch Threshold Limit": {
-      "Name": "Sumvch Threshold Limit",
+    "SumVch Threshold Limit": {
+      "Name": "SumVch Threshold Limit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -17,9 +17,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Sumtrans State Wise Threshold"
+  "Name": "SumTrans State Wise Threshold"
 }

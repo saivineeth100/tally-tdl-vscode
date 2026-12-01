@@ -1,0 +1,15 @@
+{
+  "Properties": {
+    "IsTABK": {
+      "Name": "IsTABK",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {},
+  "Name": "Auto Backups On Disk"
+}

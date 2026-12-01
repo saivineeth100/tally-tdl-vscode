@@ -8,8 +8,8 @@
         "Datatype": "Number"
       }
     },
-    "Ending at": {
-      "Name": "Ending at",
+    "Ending At": {
+      "Name": "Ending At",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -33,9 +33,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Pricelevellist"
+  "Name": "PriceLevelList"
 }

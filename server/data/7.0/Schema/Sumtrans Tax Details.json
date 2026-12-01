@@ -1,23 +1,23 @@
 {
   "Properties": {
-    "Sumvch Amount": {
-      "Name": "Sumvch Amount",
+    "SumVch Amount": {
+      "Name": "SumVch Amount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sumvch Taxrate": {
-      "Name": "Sumvch Taxrate",
+    "SumVch Tax Rate": {
+      "Name": "SumVch Tax Rate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Sumvch Taxrateperunit": {
-      "Name": "Sumvch Taxrateperunit",
+    "SumVch TaxRatePerUnit": {
+      "Name": "SumVch TaxRatePerUnit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -25,9 +25,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Sumtrans Tax Details"
+  "Name": "SumTrans Tax Details"
 }

@@ -1,119 +1,119 @@
 {
   "Properties": {
-    "Annexurestatus": {
-      "Name": "Annexurestatus",
+    "AnnexureStatus": {
+      "Name": "AnnexureStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "Yes",
         "Datatype": "String (Sysname)"
       }
     },
-    "Auditaddlinfo": {
-      "Name": "Auditaddlinfo",
+    "AuditAddlInfo": {
+      "Name": "AuditAddlInfo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Auditamount": {
-      "Name": "Auditamount",
+    "AuditAmount": {
+      "Name": "AuditAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Auditcategory": {
-      "Name": "Auditcategory",
+    "AuditCategory": {
+      "Name": "AuditCategory",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Auditclarification": {
-      "Name": "Auditclarification",
+    "AuditClarification": {
+      "Name": "AuditClarification",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Auditclarificationfrom": {
-      "Name": "Auditclarificationfrom",
+    "AuditClarificationFrom": {
+      "Name": "AuditClarificationFrom",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Auditdate": {
-      "Name": "Auditdate",
+    "AuditDate": {
+      "Name": "AuditDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Auditedby": {
-      "Name": "Auditedby",
+    "AuditedBy": {
+      "Name": "AuditedBy",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Auditname": {
-      "Name": "Auditname",
+    "AuditName": {
+      "Name": "AuditName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Auditnote": {
-      "Name": "Auditnote",
+    "AuditNote": {
+      "Name": "AuditNote",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Auditperiodfrom": {
-      "Name": "Auditperiodfrom",
+    "AuditPeriodFrom": {
+      "Name": "AuditPeriodFrom",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Auditpriority": {
-      "Name": "Auditpriority",
+    "AuditPriority": {
+      "Name": "AuditPriority",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Auditstatus": {
-      "Name": "Auditstatus",
+    "AuditStatus": {
+      "Name": "AuditStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Audittime": {
-      "Name": "Audittime",
+    "AuditTime": {
+      "Name": "AuditTime",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Audittype": {
-      "Name": "Audittype",
+    "AuditType": {
+      "Name": "AuditType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -121,9 +121,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
   "Name": "Audit Entries"
 }

@@ -1,62 +1,65 @@
 {
   "Properties": {
-    "Balancingtype": {
-      "Name": "Balancingtype",
+    "BalancingType": {
+      "Name": "BalancingType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Defaultcreditparent": {
-      "Name": "Defaultcreditparent",
+    "DefaultCreditParent": {
+      "Name": "DefaultCreditParent",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Group"
       }
     },
-    "Defaultdebitparent": {
-      "Name": "Defaultdebitparent",
+    "DefaultDebitParent": {
+      "Name": "DefaultDebitParent",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Group"
       }
     },
-    "Period From": {
-      "Name": "Period From",
+    "PeriodFrom": {
+      "Name": "PeriodFrom",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Schvicreditparent": {
-      "Name": "Schvicreditparent",
+    "SchVICreditParent": {
+      "Name": "SchVICreditParent",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Schvidebitparent": {
-      "Name": "Schvidebitparent",
+    "SchVIDebitParent": {
+      "Name": "SchVIDebitParent",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Schvientries": {
-      "Name": "Schvientries",
+    "SchVIEntries": {
+      "Name": "SchVIEntries",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Schvientries"
+        "Object Name": "SchVIEntries",
+        "Is Repeated": "Yes"
       }
     },
-    "Schviparent": {
-      "Name": "Schviparent",
+    "SchVIParent": {
+      "Name": "SchVIParent",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -64,11 +67,9 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Schvientries": "Schvientries"
+    "SchVIEntries": "SchVIEntries"
   },
-  "Name": "Schvidetails"
+  "Name": "SchVIDetails"
 }

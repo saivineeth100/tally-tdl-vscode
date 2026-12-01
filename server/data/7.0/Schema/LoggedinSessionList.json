@@ -1,0 +1,23 @@
+{
+  "Properties": {
+    "LoginSessionEmail": {
+      "Name": "LoginSessionEmail",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "LoginValidTill": {
+      "Name": "LoginValidTill",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "DateTime"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {},
+  "Name": "LoggedinSessionList"
+}

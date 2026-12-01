@@ -8,11 +8,12 @@
         "Datatype": "Quantity"
       }
     },
-    "Additional Details": {
-      "Name": "Additional Details",
+    "AdditionalDetails": {
+      "Name": "AdditionalDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Additional Details"
+        "Object Name": "Additional Details",
+        "Is Repeated": "Yes"
       }
     },
     "Addl Amount": {
@@ -23,8 +24,8 @@
         "Datatype": "Amount"
       }
     },
-    "Addlexpenseamount": {
-      "Name": "Addlexpenseamount",
+    "Addl Expense Amount": {
+      "Name": "Addl Expense Amount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -60,7 +61,8 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Link Master Reference)"
+        "Datatype": "String (Link Master Reference)",
+        "Object Name": "Batch"
       }
     },
     "Batch Phys Diff": {
@@ -79,8 +81,8 @@
         "Datatype": "Rate"
       }
     },
-    "Batchdiffval": {
-      "Name": "Batchdiffval",
+    "BatchDiffVal": {
+      "Name": "BatchDiffVal",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -100,35 +102,38 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Godown"
       }
     },
-    "Dynamiccstiscleared": {
-      "Name": "Dynamiccstiscleared",
+    "DynamicCstIsCleared": {
+      "Name": "DynamicCstIsCleared",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Dynamiccstno": {
-      "Name": "Dynamiccstno",
+    "DynamicCstNo": {
+      "Name": "DynamicCstNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Link Master Reference)"
+        "Datatype": "String (Link Master Reference)",
+        "Object Name": "ItemDynamicCst"
       }
     },
-    "Dynamiccstparentitem": {
-      "Name": "Dynamiccstparentitem",
+    "DynamicCstParentItem": {
+      "Name": "DynamicCstParentItem",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Stock Item"
       }
     },
-    "Escalationrate": {
-      "Name": "Escalationrate",
+    "EscalationRate": {
+      "Name": "EscalationRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -148,11 +153,12 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Godown"
       }
     },
-    "Inclvatrate": {
-      "Name": "Inclvatrate",
+    "InclVATRate": {
+      "Name": "InclVATRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -172,11 +178,12 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Link Master Reference)"
+        "Datatype": "String (Link Master Reference)",
+        "Object Name": "Indent"
       }
     },
-    "Indentduedate": {
-      "Name": "Indentduedate",
+    "IndentDueDate": {
+      "Name": "IndentDueDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -215,128 +222,130 @@
         "Datatype": "Date"
       }
     },
-    "Orderduedate": {
-      "Name": "Orderduedate",
+    "OrderDueDate": {
+      "Name": "OrderDueDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Due Date"
       }
     },
-    "Orderno": {
-      "Name": "Orderno",
+    "OrderNo": {
+      "Name": "OrderNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Link Master Reference)"
+        "Datatype": "String (Link Master Reference)",
+        "Object Name": "Order"
       }
     },
-    "Orderpreclosuredate": {
-      "Name": "Orderpreclosuredate",
+    "OrderPreclosureDate": {
+      "Name": "OrderPreclosureDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Orderpreclosureqty": {
-      "Name": "Orderpreclosureqty",
+    "OrderPreclosureQty": {
+      "Name": "OrderPreclosureQty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Quantity"
       }
     },
-    "Orderpreclosurereason": {
-      "Name": "Orderpreclosurereason",
+    "OrderPreclosureReason": {
+      "Name": "OrderPreclosureReason",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Ordertype": {
-      "Name": "Ordertype",
+    "OrderType": {
+      "Name": "OrderType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Origactualqty": {
-      "Name": "Origactualqty",
+    "OrigActualQty": {
+      "Name": "OrigActualQty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Quantity"
       }
     },
-    "Origbilledqty": {
-      "Name": "Origbilledqty",
+    "OrigBilledQty": {
+      "Name": "OrigBilledQty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Quantity"
       }
     },
-    "Origrate": {
-      "Name": "Origrate",
+    "OrigRate": {
+      "Name": "OrigRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Rate"
       }
     },
-    "Parentitem": {
-      "Name": "Parentitem",
+    "ParentItem": {
+      "Name": "ParentItem",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Stock Item"
       }
     },
-    "Revisedrate": {
-      "Name": "Revisedrate",
+    "RevisedRate": {
+      "Name": "RevisedRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Rate"
       }
     },
-    "Sumbatchname": {
-      "Name": "Sumbatchname",
+    "SumBatchName": {
+      "Name": "SumBatchName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumdynamiccstno": {
-      "Name": "Sumdynamiccstno",
+    "SumDynamicCstNo": {
+      "Name": "SumDynamicCstNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumindentno": {
-      "Name": "Sumindentno",
+    "SumIndentNo": {
+      "Name": "SumIndentNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumorderno": {
-      "Name": "Sumorderno",
+    "SumOrderNo": {
+      "Name": "SumOrderNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumtrackingnumber": {
-      "Name": "Sumtrackingnumber",
+    "SumTrackingNumber": {
+      "Name": "SumTrackingNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -356,7 +365,8 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Link Master Reference)"
+        "Datatype": "String (Link Master Reference)",
+        "Object Name": "Tracking Number"
       }
     },
     "Tracking Year End": {
@@ -367,21 +377,19 @@
         "Datatype": "Date"
       }
     },
-    "Vouchercomponentlist": {
-      "Name": "Vouchercomponentlist",
+    "VoucherComponentList": {
+      "Name": "VoucherComponentList",
       "IsComplex": true,
       "Meta": {
         "Object Name": "Inventory Entry",
-        "Schema Missing": "Yes"
+        "Is Repeated": "Yes"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Additional Details": "Additional Details",
-    "Vouchercomponentlist": "Inventory Entry"
+    "AdditionalDetails": "Additional Details",
+    "VoucherComponentList": "Inventory Entry"
   },
   "Name": "Batch Allocations"
 }

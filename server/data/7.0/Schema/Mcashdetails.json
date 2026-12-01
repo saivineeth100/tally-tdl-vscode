@@ -1,7 +1,7 @@
 {
   "Properties": {
-    "Cin": {
-      "Name": "Cin",
+    "CIN": {
+      "Name": "CIN",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -32,8 +32,8 @@
         "Datatype": "Number"
       }
     },
-    "Pan": {
-      "Name": "Pan",
+    "PAN": {
+      "Name": "PAN",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -57,9 +57,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Mcashdetails"
+  "Name": "MCASHDetails"
 }

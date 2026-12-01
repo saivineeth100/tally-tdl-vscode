@@ -1,47 +1,47 @@
 {
   "Properties": {
-    "Sumvch Contentquadate": {
-      "Name": "Sumvch Contentquadate",
+    "SumVch ContentQuaDate": {
+      "Name": "SumVch ContentQuaDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Sumvch Contentqualong": {
-      "Name": "Sumvch Contentqualong",
+    "SumVch ContentQuaLong": {
+      "Name": "SumVch ContentQuaLong",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Sumvch Contentquanum": {
-      "Name": "Sumvch Contentquanum",
+    "SumVch ContentQuaNum": {
+      "Name": "SumVch ContentQuaNum",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Sumvch Contentquastring": {
-      "Name": "Sumvch Contentquastring",
+    "SumVch ContentQuaString": {
+      "Name": "SumVch ContentQuaString",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Contentquasysid": {
-      "Name": "Sumvch Contentquasysid",
+    "SumVch ContentQuaSysId": {
+      "Name": "SumVch ContentQuaSysId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Sumvch Contentquatype": {
-      "Name": "Sumvch Contentquatype",
+    "SumVch ContentQuaType": {
+      "Name": "SumVch ContentQuaType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -49,9 +49,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Sumtrans Content Qualifier"
+  "Name": "SumTrans Content Qualifier"
 }

@@ -12,13 +12,12 @@
       "Name": "Employee Entry",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Employee Entry"
+        "Object Name": "Employee Entry",
+        "Is Repeated": "Yes"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
     "Employee Entry": "Employee Entry"
   },

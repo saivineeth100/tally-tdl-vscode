@@ -8,16 +8,16 @@
         "Datatype": "String"
       }
     },
-    "Closing Balance": {
-      "Name": "Closing Balance",
+    "ClosingBalance": {
+      "Name": "ClosingBalance",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Consumedamt": {
-      "Name": "Consumedamt",
+    "ConsumedAmt": {
+      "Name": "ConsumedAmt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -32,24 +32,24 @@
         "Datatype": "String"
       }
     },
-    "Opening Balance": {
-      "Name": "Opening Balance",
+    "OpeningBalance": {
+      "Name": "OpeningBalance",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Salesamt": {
-      "Name": "Salesamt",
+    "SalesAmt": {
+      "Name": "SalesAmt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Stock Item Name": {
-      "Name": "Stock Item Name",
+    "StockItemName": {
+      "Name": "StockItemName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -57,9 +57,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Mcarawmaterials"
+  "Name": "MCARawMaterials"
 }

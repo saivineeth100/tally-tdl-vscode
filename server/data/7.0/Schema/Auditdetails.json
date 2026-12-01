@@ -1,135 +1,135 @@
 {
   "Properties": {
-    "Auditperiodfrom": {
-      "Name": "Auditperiodfrom",
+    "AuditPeriodFrom": {
+      "Name": "AuditPeriodFrom",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Businesstype": {
-      "Name": "Businesstype",
+    "BusinessType": {
+      "Name": "BusinessType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Isclause17applicable": {
-      "Name": "Isclause17applicable",
+    "IsClause17Applicable": {
+      "Name": "IsClause17Applicable",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isgroupforloanpymnt": {
-      "Name": "Isgroupforloanpymnt",
+    "IsGroupForLoanPymnt": {
+      "Name": "IsGroupForLoanPymnt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isgroupforloanrcpt": {
-      "Name": "Isgroupforloanrcpt",
+    "IsGroupForLoanRcpt": {
+      "Name": "IsGroupForLoanRcpt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isperiodicledger": {
-      "Name": "Isperiodicledger",
+    "IsPeriodicLedger": {
+      "Name": "IsPeriodicLedger",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isrelatedparty": {
-      "Name": "Isrelatedparty",
+    "IsRelatedParty": {
+      "Name": "IsRelatedParty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Msmeregnumber": {
-      "Name": "Msmeregnumber",
+    "MSMERegNumber": {
+      "Name": "MSMERegNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Relationtype": {
-      "Name": "Relationtype",
+    "RelationType": {
+      "Name": "RelationType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Samplingamtonefactor": {
-      "Name": "Samplingamtonefactor",
+    "SamplingAmtOneFactor": {
+      "Name": "SamplingAmtOneFactor",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Samplingamttwofactor": {
-      "Name": "Samplingamttwofactor",
+    "SamplingAmtTwoFactor": {
+      "Name": "SamplingAmtTwoFactor",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Samplingdateonefactor": {
-      "Name": "Samplingdateonefactor",
+    "SamplingDateOneFactor": {
+      "Name": "SamplingDateOneFactor",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Samplingdatetwofactor": {
-      "Name": "Samplingdatetwofactor",
+    "SamplingDateTwoFactor": {
+      "Name": "SamplingDateTwoFactor",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Samplingmethod": {
-      "Name": "Samplingmethod",
+    "SamplingMethod": {
+      "Name": "SamplingMethod",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Samplingnumonefactor": {
-      "Name": "Samplingnumonefactor",
+    "SamplingNumOneFactor": {
+      "Name": "SamplingNumOneFactor",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Samplingnumtwofactor": {
-      "Name": "Samplingnumtwofactor",
+    "SamplingNumTwoFactor": {
+      "Name": "SamplingNumTwoFactor",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Samplingstronefactor": {
-      "Name": "Samplingstronefactor",
+    "SamplingStrOneFactor": {
+      "Name": "SamplingStrOneFactor",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -137,9 +137,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Auditdetails"
+  "Name": "AuditDetails"
 }

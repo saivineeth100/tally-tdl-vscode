@@ -1,22 +1,23 @@
 {
   "Properties": {
-    "Payinsfielddescription": {
-      "Name": "Payinsfielddescription",
+    "PayInsFieldDescription": {
+      "Name": "PayInsFieldDescription",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Payinsfielddescription"
+        "Object Name": "PayInsFieldDescription",
+        "Is Repeated": "Yes"
       }
     },
-    "Payinslinefieldcount": {
-      "Name": "Payinslinefieldcount",
+    "PayInsLineFieldCount": {
+      "Name": "PayInsLineFieldCount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Payinslinename": {
-      "Name": "Payinslinename",
+    "PayInsLineName": {
+      "Name": "PayInsLineName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -24,11 +25,9 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Payinsfielddescription": "Payinsfielddescription"
+    "PayInsFieldDescription": "PayInsFieldDescription"
   },
-  "Name": "Payinslinedescription"
+  "Name": "PayInsLineDescription"
 }

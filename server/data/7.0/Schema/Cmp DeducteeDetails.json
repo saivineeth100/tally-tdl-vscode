@@ -1,0 +1,27 @@
+{
+  "Properties": {
+    "DeducteeStatus": {
+      "Name": "DeducteeStatus",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "SurchargeRateDetails": {
+      "Name": "SurchargeRateDetails",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "SurchargeRateDetails",
+        "Is Repeated": "Yes"
+      }
+    }
+  },
+  "Meta": {
+    "Aliases": "DeducteeDetails"
+  },
+  "ComplexProperties": {
+    "SurchargeRateDetails": "SurchargeRateDetails"
+  },
+  "Name": "Cmp DeducteeDetails"
+}

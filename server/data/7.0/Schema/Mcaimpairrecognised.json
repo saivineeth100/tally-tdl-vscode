@@ -1,71 +1,71 @@
 {
   "Properties": {
-    "Iacashgenunit Note": {
-      "Name": "Iacashgenunit Note",
+    "IACashGenUnit Note": {
+      "Name": "IACashGenUnit Note",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Iacashgenunit Value": {
-      "Name": "Iacashgenunit Value",
+    "IACashGenUnit Value": {
+      "Name": "IACashGenUnit Value",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Iaindividual Note": {
-      "Name": "Iaindividual Note",
+    "IAIndividual Note": {
+      "Name": "IAIndividual Note",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Iaindividual Value": {
-      "Name": "Iaindividual Value",
+    "IAIndividual Value": {
+      "Name": "IAIndividual Value",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Impid": {
-      "Name": "Impid",
+    "ImpID": {
+      "Name": "ImpID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Tacashgenunit Note": {
-      "Name": "Tacashgenunit Note",
+    "TACashGenUnit Note": {
+      "Name": "TACashGenUnit Note",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Tacashgenunit Value": {
-      "Name": "Tacashgenunit Value",
+    "TACashGenUnit Value": {
+      "Name": "TACashGenUnit Value",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Taindividual Note": {
-      "Name": "Taindividual Note",
+    "TAIndividual Note": {
+      "Name": "TAIndividual Note",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Taindividual Value": {
-      "Name": "Taindividual Value",
+    "TAIndividual Value": {
+      "Name": "TAIndividual Value",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -73,9 +73,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Mcaimpairrecognised"
+  "Name": "MCAImpairRecognised"
 }

@@ -1,0 +1,15 @@
+{
+  "Properties": {
+    "EmailAddress": {
+      "Name": "EmailAddress",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "Yes",
+        "Datatype": "String"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {},
+  "Name": "EmailAddress"
+}

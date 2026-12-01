@@ -1,14 +1,15 @@
 {
   "Properties": {
-    "Checklistdetail": {
-      "Name": "Checklistdetail",
+    "CheckListDetail": {
+      "Name": "CheckListDetail",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Checklistdetail"
+        "Object Name": "CheckListDetail",
+        "Is Repeated": "Yes"
       }
     },
-    "Clauseid": {
-      "Name": "Clauseid",
+    "ClauseID": {
+      "Name": "ClauseID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -24,11 +25,9 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Checklistdetail": "Checklistdetail"
+    "CheckListDetail": "CheckListDetail"
   },
-  "Name": "Aecarodetail"
+  "Name": "AECaroDetail"
 }

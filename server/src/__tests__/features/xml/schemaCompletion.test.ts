@@ -32,7 +32,7 @@ describe('XML Schema Completion', () => {
             isPrimary: true
         };
         
-        scopeManager.globalScope.schemas.set('VOUCHER', voucherSchema);
+        scopeManager.globalScope.schemas.set('voucher', voucherSchema);
         
         const ledgerSchema: SchemaSymbol = {
             name: 'Ledger Entry',
@@ -48,7 +48,7 @@ describe('XML Schema Completion', () => {
             isPrimary: false
         };
         
-        scopeManager.globalScope.schemas.set('LEDGERENTRY', ledgerSchema);
+        scopeManager.globalScope.schemas.set('ledgerentry', ledgerSchema);
     });
 
     const getItems = async (xmlText: string, offset: number): Promise<CompletionItem[]> => {
@@ -72,7 +72,15 @@ describe('XML Schema Completion', () => {
         const mockMgr = {
             get: () => ({ sourceFile: { definitions: [] } }),
             getScopeManager: () => scopeManager,
-            getProjectNodes: () => new Set(['test://file.xml'])
+            getProjectNodes: () => new Set(['test://file.xml']),
+            projectRegistry: {
+                getActiveProject: () => ({
+                    id: 'xml-test',
+                    name: 'xml-test',
+                    kind: 'standalone',
+                    scopeManager
+                })
+            }
         };
         
         const contextResolver = new DocumentContextResolver(dummyDocs as any, mockMgr as any, mockMgr as any);

@@ -1,7 +1,7 @@
 {
   "Properties": {
-    "Displayname": {
-      "Name": "Displayname",
+    "DisplayName": {
+      "Name": "DisplayName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -16,16 +16,16 @@
         "Datatype": "String"
       }
     },
-    "Parentid": {
-      "Name": "Parentid",
+    "ParentID": {
+      "Name": "ParentID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Sort Position": {
-      "Name": "Sort Position",
+    "SortPosition": {
+      "Name": "SortPosition",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -33,9 +33,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Schvidisplaydetail"
+  "Name": "SchVIDisplayDetail"
 }

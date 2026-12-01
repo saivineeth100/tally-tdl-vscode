@@ -1,111 +1,111 @@
 {
   "Properties": {
-    "Naturecurryear": {
-      "Name": "Naturecurryear",
+    "NatureCurrYear": {
+      "Name": "NatureCurrYear",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Nomvalauthsharecy": {
-      "Name": "Nomvalauthsharecy",
+    "NomValAuthshareCY": {
+      "Name": "NomValAuthshareCY",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Nomvalissuedsharecy": {
-      "Name": "Nomvalissuedsharecy",
+    "NomValIssuedShareCY": {
+      "Name": "NomValIssuedShareCY",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Nomvalpaidupsharecy": {
-      "Name": "Nomvalpaidupsharecy",
+    "NomValPaidupShareCY": {
+      "Name": "NomValPaidupShareCY",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Nomvalsubssharecy": {
-      "Name": "Nomvalsubssharecy",
+    "NomValSubsShareCY": {
+      "Name": "NomValSubsShareCY",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Noofauthsharecy": {
-      "Name": "Noofauthsharecy",
+    "NoofAuthshareCY": {
+      "Name": "NoofAuthshareCY",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Noofissuedsharecy": {
-      "Name": "Noofissuedsharecy",
+    "NoofIssuedShareCY": {
+      "Name": "NoofIssuedShareCY",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Numberofsubsharecy": {
-      "Name": "Numberofsubsharecy",
+    "NumberofSubShareCY": {
+      "Name": "NumberofSubShareCY",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Numofpaidupsharecy": {
-      "Name": "Numofpaidupsharecy",
+    "NumofPaidupShareCY": {
+      "Name": "NumofPaidupShareCY",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Typecurryear": {
-      "Name": "Typecurryear",
+    "TypeCurrYear": {
+      "Name": "TypeCurrYear",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Valofpaidupsharecy": {
-      "Name": "Valofpaidupsharecy",
+    "ValofPaidupShareCY": {
+      "Name": "ValofPaidupShareCY",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Valueofauthsharecy": {
-      "Name": "Valueofauthsharecy",
+    "ValueofAuthshareCY": {
+      "Name": "ValueofAuthshareCY",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Valueofissuedsharecy": {
-      "Name": "Valueofissuedsharecy",
+    "ValueofIssuedShareCY": {
+      "Name": "ValueofIssuedShareCY",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Valueofsubsharecy": {
-      "Name": "Valueofsubsharecy",
+    "ValueofSubShareCY": {
+      "Name": "ValueofSubShareCY",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -113,9 +113,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Xbrlsharecapital"
+  "Name": "XBRLShareCapital"
 }

@@ -1,46 +1,47 @@
 {
   "Properties": {
-    "Addlqualifiers": {
-      "Name": "Addlqualifiers",
+    "Addl qualifiers": {
+      "Name": "Addl qualifiers",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Content Qualifier"
+        "Object Name": "Content Qualifier",
+        "Is Repeated": "Yes"
       }
     },
-    "Contritranscontentversionid": {
-      "Name": "Contritranscontentversionid",
+    "ContriTransContentVersionId": {
+      "Name": "ContriTransContentVersionId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Contritransdefunc": {
-      "Name": "Contritransdefunc",
+    "ContriTransDefunc": {
+      "Name": "ContriTransDefunc",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Contritransremotevchid": {
-      "Name": "Contritransremotevchid",
+    "ContriTransRemoteVchId": {
+      "Name": "ContriTransRemoteVchId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Contritransstatid": {
-      "Name": "Contritransstatid",
+    "ContriTransStatId": {
+      "Name": "ContriTransStatId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Contritransvchid": {
-      "Name": "Contritransvchid",
+    "ContriTransVchId": {
+      "Name": "ContriTransVchId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -55,16 +56,16 @@
         "Datatype": "Date"
       }
     },
-    "Returnname": {
-      "Name": "Returnname",
+    "Return Name": {
+      "Name": "Return Name",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Sectionname": {
-      "Name": "Sectionname",
+    "Section Name": {
+      "Name": "Section Name",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -72,11 +73,9 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Addlqualifiers": "Content Qualifier"
+    "Addl qualifiers": "Content Qualifier"
   },
   "Name": "Contri Trans"
 }

@@ -1,39 +1,40 @@
 {
   "Properties": {
-    "Dutyhead": {
-      "Name": "Dutyhead",
+    "DutyHead": {
+      "Name": "DutyHead",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "ExciseDutyClassification"
       }
     },
-    "Originalrate": {
-      "Name": "Originalrate",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "Number"
-      }
-    },
-    "Originalrateperunit": {
-      "Name": "Originalrateperunit",
+    "OriginalRate": {
+      "Name": "OriginalRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Revisedrate": {
-      "Name": "Revisedrate",
+    "OriginalRateperUnit": {
+      "Name": "OriginalRateperUnit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Revisedrateperunit": {
-      "Name": "Revisedrateperunit",
+    "RevisedRate": {
+      "Name": "RevisedRate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "RevisedRateperUnit": {
+      "Name": "RevisedRateperUnit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -41,9 +42,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Supplementarydutyheaddetails"
+  "Name": "SupplementaryDutyHeadDetails"
 }

@@ -1,15 +1,15 @@
 {
   "Properties": {
-    "Transferchallannumberfrom": {
-      "Name": "Transferchallannumberfrom",
+    "TransferChallanNumberFrom": {
+      "Name": "TransferChallanNumberFrom",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Transferchallannumberto": {
-      "Name": "Transferchallannumberto",
+    "TransferChallanNumberTo": {
+      "Name": "TransferChallanNumberTo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -17,9 +17,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Interunitprimarytransferchallans"
+  "Name": "InterunitPrimaryTransferChallans"
 }

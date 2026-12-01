@@ -1,15 +1,15 @@
 {
   "Properties": {
-    "Notification Number": {
-      "Name": "Notification Number",
+    "NotificationNumber": {
+      "Name": "NotificationNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Notificationserialno": {
-      "Name": "Notificationserialno",
+    "NotificationSerialNo": {
+      "Name": "NotificationSerialNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -17,9 +17,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Nontariffdetails"
+  "Name": "NonTariffDetails"
 }

@@ -32,56 +32,56 @@
         "Datatype": "Amount"
       }
     },
-    "Addlexternalinward Value": {
-      "Name": "Addlexternalinward Value",
+    "AddlExternalInward Value": {
+      "Name": "AddlExternalInward Value",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Addlexternaloutward Value": {
-      "Name": "Addlexternaloutward Value",
+    "AddlExternalOutward Value": {
+      "Name": "AddlExternalOutward Value",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Addlinternalinward Value": {
-      "Name": "Addlinternalinward Value",
+    "AddlInternalInward Value": {
+      "Name": "AddlInternalInward Value",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Addlinternaloutward Value": {
-      "Name": "Addlinternaloutward Value",
+    "AddlInternalOutward Value": {
+      "Name": "AddlInternalOutward Value",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Alteredby": {
-      "Name": "Alteredby",
+    "AlteredBy": {
+      "Name": "AlteredBy",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Alterid": {
-      "Name": "Alterid",
+    "AlterID": {
+      "Name": "AlterID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Asoriginal": {
-      "Name": "Asoriginal",
+    "AsOriginal": {
+      "Name": "AsOriginal",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -120,191 +120,192 @@
         "Datatype": "Number"
       }
     },
-    "Enteredby": {
-      "Name": "Enteredby",
+    "EnteredBy": {
+      "Name": "EnteredBy",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Errinfo": {
-      "Name": "Errinfo",
+    "ErrInfo": {
+      "Name": "ErrInfo",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Error Info"
+        "Object Name": "Error Info",
+        "Is Repeated": "Yes"
       }
     },
-    "Errkey": {
-      "Name": "Errkey",
+    "ErrKey": {
+      "Name": "ErrKey",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Externalclosingbalance": {
-      "Name": "Externalclosingbalance",
+    "ExternalClosingBalance": {
+      "Name": "ExternalClosingBalance",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Quantity"
       }
     },
-    "Externalclosingrate": {
-      "Name": "Externalclosingrate",
+    "ExternalClosingRate": {
+      "Name": "ExternalClosingRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Rate"
       }
     },
-    "Externalclosingvalue": {
-      "Name": "Externalclosingvalue",
+    "ExternalClosingValue": {
+      "Name": "ExternalClosingValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Externalinward Quantity": {
-      "Name": "Externalinward Quantity",
+    "ExternalInward Quantity": {
+      "Name": "ExternalInward Quantity",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Quantity"
       }
     },
-    "Externalinward Value": {
-      "Name": "Externalinward Value",
+    "ExternalInward Value": {
+      "Name": "ExternalInward Value",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Externalopeningbalance": {
-      "Name": "Externalopeningbalance",
+    "ExternalOpeningBalance": {
+      "Name": "ExternalOpeningBalance",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Quantity"
       }
     },
-    "Externalopeningrate": {
-      "Name": "Externalopeningrate",
+    "ExternalOpeningRate": {
+      "Name": "ExternalOpeningRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Rate"
       }
     },
-    "Externalopeningvalue": {
-      "Name": "Externalopeningvalue",
+    "ExternalOpeningValue": {
+      "Name": "ExternalOpeningValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Externaloutward Quantity": {
-      "Name": "Externaloutward Quantity",
+    "ExternalOutward Quantity": {
+      "Name": "ExternalOutward Quantity",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Quantity"
       }
     },
-    "Externaloutward Value": {
-      "Name": "Externaloutward Value",
+    "ExternalOutward Value": {
+      "Name": "ExternalOutward Value",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Guid": {
-      "Name": "Guid",
+    "GUID": {
+      "Name": "GUID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Internalclosingbalance": {
-      "Name": "Internalclosingbalance",
+    "InternalClosingBalance": {
+      "Name": "InternalClosingBalance",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Quantity"
       }
     },
-    "Internalclosingrate": {
-      "Name": "Internalclosingrate",
+    "InternalClosingRate": {
+      "Name": "InternalClosingRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Rate"
       }
     },
-    "Internalclosingvalue": {
-      "Name": "Internalclosingvalue",
+    "InternalClosingValue": {
+      "Name": "InternalClosingValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Internalinward Quantity": {
-      "Name": "Internalinward Quantity",
+    "InternalInward Quantity": {
+      "Name": "InternalInward Quantity",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Quantity"
       }
     },
-    "Internalinward Value": {
-      "Name": "Internalinward Value",
+    "InternalInward Value": {
+      "Name": "InternalInward Value",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Internalopeningbalance": {
-      "Name": "Internalopeningbalance",
+    "InternalOpeningBalance": {
+      "Name": "InternalOpeningBalance",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Quantity"
       }
     },
-    "Internalopeningrate": {
-      "Name": "Internalopeningrate",
+    "InternalOpeningRate": {
+      "Name": "InternalOpeningRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Rate"
       }
     },
-    "Internalopeningvalue": {
-      "Name": "Internalopeningvalue",
+    "InternalOpeningValue": {
+      "Name": "InternalOpeningValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Internaloutward Quantity": {
-      "Name": "Internaloutward Quantity",
+    "InternalOutward Quantity": {
+      "Name": "InternalOutward Quantity",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Quantity"
       }
     },
-    "Internaloutward Value": {
-      "Name": "Internaloutward Value",
+    "InternalOutward Value": {
+      "Name": "InternalOutward Value",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -327,14 +328,6 @@
         "Datatype": "Amount"
       }
     },
-    "Is Deemed Positive": {
-      "Name": "Is Deemed Positive",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "Logical"
-      }
-    },
     "Is Security On When Entered": {
       "Name": "Is Security On When Entered",
       "IsComplex": false,
@@ -343,24 +336,32 @@
         "Datatype": "Logical"
       }
     },
-    "Isdeleted": {
-      "Name": "Isdeleted",
+    "IsDeemedPositive": {
+      "Name": "IsDeemedPositive",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Ismstfromsync": {
-      "Name": "Ismstfromsync",
+    "IsDeleted": {
+      "Name": "IsDeleted",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isupdatingtargetid": {
-      "Name": "Isupdatingtargetid",
+    "IsMstFromSync": {
+      "Name": "IsMstFromSync",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "IsUpdatingTargetId": {
+      "Name": "IsUpdatingTargetId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -383,32 +384,32 @@
         "Datatype": "Amount"
       }
     },
-    "Journalinqty": {
-      "Name": "Journalinqty",
+    "JournalInQty": {
+      "Name": "JournalInQty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Quantity"
       }
     },
-    "Journalinvalue": {
-      "Name": "Journalinvalue",
+    "JournalInValue": {
+      "Name": "JournalInValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Journaloutqty": {
-      "Name": "Journaloutqty",
+    "JournalOutQty": {
+      "Name": "JournalOutQty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Quantity"
       }
     },
-    "Journaloutvalue": {
-      "Name": "Journaloutvalue",
+    "JournalOutValue": {
+      "Name": "JournalOutValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -419,11 +420,12 @@
       "Name": "Language Name",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Language Name"
+        "Object Name": "LanguageName",
+        "Is Repeated": "Yes"
       }
     },
-    "Masterid": {
-      "Name": "Masterid",
+    "MasterId": {
+      "Name": "MasterId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -446,8 +448,8 @@
         "Datatype": "String"
       }
     },
-    "Objectupdateaction": {
-      "Name": "Objectupdateaction",
+    "ObjectUpdateAction": {
+      "Name": "ObjectUpdateAction",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -470,24 +472,24 @@
         "Datatype": "Amount"
       }
     },
-    "Originaldepth": {
-      "Name": "Originaldepth",
+    "OriginalDepth": {
+      "Name": "OriginalDepth",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Originalname": {
-      "Name": "Originalname",
+    "OriginalName": {
+      "Name": "OriginalName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Originalsortposition": {
-      "Name": "Originalsortposition",
+    "OriginalSortPosition": {
+      "Name": "OriginalSortPosition",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -515,7 +517,8 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Stock Category"
       }
     },
     "Parent Hierarchy": {
@@ -526,64 +529,64 @@
         "Datatype": "String"
       }
     },
-    "Purcqty": {
-      "Name": "Purcqty",
+    "PurcQty": {
+      "Name": "PurcQty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Quantity"
       }
     },
-    "Purcvalue": {
-      "Name": "Purcvalue",
+    "PurcValue": {
+      "Name": "PurcValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Remotealterid": {
-      "Name": "Remotealterid",
+    "RemoteAlterID": {
+      "Name": "RemoteAlterID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Remotealtguid": {
-      "Name": "Remotealtguid",
+    "RemoteAltGUID": {
+      "Name": "RemoteAltGUID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Remoteguid": {
-      "Name": "Remoteguid",
+    "RemoteGUID": {
+      "Name": "RemoteGUID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Requestorrule": {
-      "Name": "Requestorrule",
+    "RequestorRule": {
+      "Name": "RequestorRule",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Saleqty": {
-      "Name": "Saleqty",
+    "SaleQty": {
+      "Name": "SaleQty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Quantity"
       }
     },
-    "Salevalue": {
-      "Name": "Salevalue",
+    "SaleValue": {
+      "Name": "SaleValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -598,24 +601,24 @@
         "Datatype": "Number (Integer)"
       }
     },
-    "Targetremoteid": {
-      "Name": "Targetremoteid",
+    "TargetRemoteId": {
+      "Name": "TargetRemoteId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "Yes",
         "Datatype": "String"
       }
     },
-    "Typeofupdateactivity": {
-      "Name": "Typeofupdateactivity",
+    "TypeOfUpdateActivity": {
+      "Name": "TypeOfUpdateActivity",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Updateddatetime": {
-      "Name": "Updateddatetime",
+    "UpdatedDateTime": {
+      "Name": "UpdatedDateTime",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -628,8 +631,8 @@
     "Is Primary": "Yes"
   },
   "ComplexProperties": {
-    "Errinfo": "Error Info",
-    "Language Name": "Language Name"
+    "ErrInfo": "Error Info",
+    "Language Name": "LanguageName"
   },
   "Name": "Stock Category"
 }

@@ -1,39 +1,39 @@
 {
   "Properties": {
-    "Additionaltax": {
-      "Name": "Additionaltax",
+    "AdditionalTax": {
+      "Name": "AdditionalTax",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Cessonvat": {
-      "Name": "Cessonvat",
+    "CessOnVAT": {
+      "Name": "CessOnVAT",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Rate Of Vat": {
-      "Name": "Rate Of Vat",
+    "RateOfVAT": {
+      "Name": "RateOfVAT",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Tax Type": {
-      "Name": "Tax Type",
+    "TaxType": {
+      "Name": "TaxType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Toitemrate": {
-      "Name": "Toitemrate",
+    "ToItemRate": {
+      "Name": "ToItemRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -41,9 +41,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Vatitem Slabrates"
+  "Name": "VATItem SlabRates"
 }

@@ -1,16 +1,14 @@
 import * as fs from 'fs';
 import * as path from 'path';
-import * as v8 from 'v8';
 import { ScopeManager, ScopeKind, DefinitionScope } from '../semantics/scopeManager/index';
 import { loadMetadata } from '../semantics/metadataLoader';
 import { Parser } from '../core/parser/parser';
 import { buildFileScope } from '../semantics/scopeManager/scopeBuilder';
-import { SourceFile } from '../core/ast/ast';
-import { URI } from 'vscode-uri';
 import { normalizeTypeName } from '../utils/normalizeUtils';
 import { zipVersionCache, zipSamplesFolder } from '../semantics/cacheBuilder';
+import { compactBaseTdlCache, serializeCacheBuffer } from '../semantics/cacheCodec';
 
-async function scanAndParse(dirPath: string, scopeManager: ScopeManager, version: string, stats: { parsed: number, errors: number }, baseTdlDir: string) {
+async function scanAndParse(dirPath: string, scopeManager: ScopeManager, version: string, stats: { parsed: number, errors: number }, baseTdlDir: string, excludeDirs: Set<string>) {
     const entries = await fs.promises.readdir(dirPath, { withFileTypes: true });
 
     for (const entry of entries) {
@@ -29,8 +27,8 @@ async function scanAndParse(dirPath: string, scopeManager: ScopeManager, version
             }
 
             if (isDir) {
-                if (!entry.name.startsWith('.') && entry.name !== 'node_modules') {
-                    await scanAndParse(fullPath, scopeManager, version, stats, baseTdlDir);
+                if (!entry.name.startsWith('.') && entry.name !== 'node_modules' && !excludeDirs.has(entry.name.toLowerCase())) {
+                    await scanAndParse(fullPath, scopeManager, version, stats, baseTdlDir, excludeDirs);
                 }
             }
         }
@@ -60,7 +58,8 @@ async function scanAndParse(dirPath: string, scopeManager: ScopeManager, version
 
                         // Need function arity for proper parsing
                         const getFunctionArity = (name: string): number | null => {
-                            const func = scopeManager.globalScope.functions.get(name.toLowerCase());
+                            const norm = normalizeTypeName(name);
+                            const func = scopeManager.projectScope.functions.get(norm) || scopeManager.globalScope.functions.get(norm);
                             if (!func || !func.parameters) return null;
                             let hasVarArgs = false;
                             for (const p of func.parameters) {
@@ -78,9 +77,6 @@ async function scanAndParse(dirPath: string, scopeManager: ScopeManager, version
 
                         // Build the scope for this file directly into the scopeManager's project/global scopes
                         buildFileScope(scopeManager, virtualUri, sourceFile);
-                        
-                        // Index references for the UI
-                        scopeManager.globalScope.referenceIndex.indexFile(virtualUri, sourceFile);
 
                         // Populate definition type labels to retain original casing
                         for (const def of sourceFile.definitions) {
@@ -102,7 +98,7 @@ async function scanAndParse(dirPath: string, scopeManager: ScopeManager, version
     }
 }
 
-async function buildCacheForVersion(version: string, baseTdlDir?: string, skipSamples?: boolean, samplesDir?: string) {
+async function buildCacheForVersion(version: string, baseTdlDir?: string, skipSamples?: boolean, samplesDir?: string, excludeDirs: Set<string> = new Set()) {
     const dataPath = path.join(__dirname, '..', '..', 'data');
     const versionPath = path.join(dataPath, version);
 
@@ -124,7 +120,12 @@ async function buildCacheForVersion(version: string, baseTdlDir?: string, skipSa
     console.time("Serializing Metadata Cache");
     const metadataCacheFile = path.join(dataPath, `${version}_metadata.bin`);
     console.log(`Serializing Metadata to ${metadataCacheFile}...`);
-    const metaBuffer = v8.serialize(scopeManager);
+    const metaBuffer = serializeCacheBuffer({
+        globalScope: scopeManager.globalScope,
+        keywordSets: scopeManager.keywordSets,
+        primarySchemaNames: scopeManager.primarySchemaNames,
+        definitionTypeLabels: scopeManager.definitionTypeLabels
+    });
     fs.writeFileSync(metadataCacheFile, metaBuffer);
     console.timeEnd("Serializing Metadata Cache");
 
@@ -133,7 +134,7 @@ async function buildCacheForVersion(version: string, baseTdlDir?: string, skipSa
         console.log(`Scanning Base TDL files in ${baseTdlDir}...`);
         console.time("Scanning and Parsing Base TDL");
         const stats = { parsed: 0, errors: 0 };
-        await scanAndParse(baseTdlDir, scopeManager, version, stats, baseTdlDir);
+        await scanAndParse(baseTdlDir, scopeManager, version, stats, baseTdlDir, excludeDirs);
         
         console.log(`\nCompleted scanning ${stats.parsed} files with ${stats.errors} errors.`);
 
@@ -194,14 +195,33 @@ async function buildCacheForVersion(version: string, baseTdlDir?: string, skipSa
         for (const [name, sym] of scopeManager.projectScope.formulas.entries()) {
             scopeManager.globalScope.formulas.set(name, sym);
         }
+        for (const [name, sym] of scopeManager.projectScope.udfs.entries()) {
+            scopeManager.globalScope.udfs.set(name, sym);
+        }
+        for (const [subType, itemMap] of scopeManager.projectScope.systemItems.entries()) {
+            let dest = scopeManager.globalScope.systemItems.get(subType);
+            if (!dest) {
+                dest = new Map();
+                scopeManager.globalScope.systemItems.set(subType, dest);
+            }
+            for (const [k, v] of itemMap.entries()) {
+                dest.set(k, v);
+            }
+        }
 
         // Transfer referenceIndex to globalScope so it's cached in Base TDL
         // (It is already populated in globalScope.referenceIndex during scanAndParse)
+
+        // Preserve Base TDL [Function: ...] symbols (parameters & returnType) before clearing metadata functions
+        const baseFunctions = new Map(scopeManager.projectScope.functions);
 
         // Clear projectScope to save space and avoid duplication
         // We do NOT clear scopeIndex anymore, as we replaced its entries with lightweight scopes above
         scopeManager.projectScope.variables.clear();
         scopeManager.projectScope.formulas.clear();
+        scopeManager.projectScope.functions.clear();
+        scopeManager.projectScope.udfs.clear();
+        scopeManager.projectScope.systemItems.clear();
         
         // Replace projectScope's referenceIndex with a fresh one so the massive Map isn't serialized twice!
         const { ReferenceIndex } = require('../semantics/symbols/referenceIndex');
@@ -217,21 +237,34 @@ async function buildCacheForVersion(version: string, baseTdlDir?: string, skipSa
 
         // Clear metadata fields from globalScope before serializing basetdl to avoid duplication
         scopeManager.globalScope.functions.clear();
+        for (const [fnKey, fnSym] of baseFunctions.entries()) {
+            scopeManager.globalScope.functions.set(fnKey, fnSym);
+        }
         scopeManager.globalScope.actions.clear();
         scopeManager.globalScope.attributes.clear();
         scopeManager.globalScope.schemas.clear();
+        scopeManager.globalScope.schemaAliases?.clear();
         scopeManager.globalScope.interchangeableTypesMap?.clear();
         scopeManager.globalScope.interchangeableAttributesMap?.clear();
         scopeManager.globalScope.interchangeableTypesAliasesMap?.clear();
         scopeManager.keywordSets?.clear();
         scopeManager.definitionTypeLabels?.clear();
 
-        // Serialize basetdl cache
+        // Serialize basetdl cache using compact v2 format + Brotli compression
         console.time("Serializing Base TDL Cache");
         const basetdlCacheFile = path.join(dataPath, `${version}_basetdl.bin`);
         console.log(`Serializing Base TDL ScopeManager to ${basetdlCacheFile}...`);
 
-        const baseBuffer = v8.serialize(scopeManager);
+        const compactPayload = compactBaseTdlCache({
+            globalScope: scopeManager.globalScope,
+            childDefinitions: scopeManager.childDefinitions,
+            parentDefinitions: scopeManager.parentDefinitions,
+            useInheritance: scopeManager.useInheritance,
+            inUseInheritance: scopeManager.inUseInheritance,
+            scopeIndex: scopeManager.scopeIndex,
+            modifierContributions: scopeManager.modifierContributions
+        });
+        const baseBuffer = serializeCacheBuffer(compactPayload);
         fs.writeFileSync(basetdlCacheFile, baseBuffer);
 
         console.timeEnd("Serializing Base TDL Cache");
@@ -292,10 +325,20 @@ async function main() {
         samplesDir = args[samplesDirIndex + 1];
     }
     
-    // Filter out --samples-dir and its value from args
+    // Parse --exclude <dir1,dir2>
+    const excludeDirs = new Set<string>();
+    const excludeIndex = args.indexOf('--exclude');
+    if (excludeIndex !== -1 && excludeIndex + 1 < args.length) {
+        for (const name of args[excludeIndex + 1].split(',')) {
+            const trimmed = name.trim().toLowerCase();
+            if (trimmed) excludeDirs.add(trimmed);
+        }
+    }
+
+    // Filter out --samples-dir, --exclude and their values from args
     const filteredArgs = [];
     for (let i = 0; i < args.length; i++) {
-        if (args[i] === '--samples-dir') {
+        if (args[i] === '--samples-dir' || args[i] === '--exclude') {
             i++; // skip next arg
             continue;
         }
@@ -307,7 +350,7 @@ async function main() {
 
     if (baseTdlDir && !fs.existsSync(baseTdlDir)) {
         console.error(`Error: Base TDL directory not found: ${baseTdlDir}`);
-        console.error(`Usage: ts-node buildVersionCache.ts [path/to/base/tdl/files] [--skip-samples] [--samples-dir <path>]`);
+        console.error(`Usage: ts-node buildVersionCache.ts [path/to/base/tdl/files] [--skip-samples] [--samples-dir <path>] [--exclude <dir1,dir2>]`);
         process.exit(1);
     }
 
@@ -320,7 +363,7 @@ async function main() {
         if (entry.isDirectory()) {
             // Check if it looks like a version folder (e.g., '7.0', '8.0')
             if (/^\d+\.\d+$/.test(entry.name)) {
-                await buildCacheForVersion(entry.name, baseTdlDir, skipSamples, samplesDir);
+                await buildCacheForVersion(entry.name, baseTdlDir, skipSamples, samplesDir, excludeDirs);
             }
         }
     }

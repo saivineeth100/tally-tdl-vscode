@@ -1,7 +1,7 @@
 {
   "Properties": {
-    "Applicable For": {
-      "Name": "Applicable For",
+    "ApplicableFor": {
+      "Name": "ApplicableFor",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -32,64 +32,64 @@
         "Datatype": "Amount"
       }
     },
-    "Declaredamount": {
-      "Name": "Declaredamount",
+    "DeclaredAmount": {
+      "Name": "DeclaredAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Iseligible": {
-      "Name": "Iseligible",
+    "IsEligible": {
+      "Name": "IsEligible",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Nameonlandlord": {
-      "Name": "Nameonlandlord",
+    "NameonLandLord": {
+      "Name": "NameonLandLord",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Numunits": {
-      "Name": "Numunits",
+    "NumUnits": {
+      "Name": "NumUnits",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Panonlandlord": {
-      "Name": "Panonlandlord",
+    "PANonLandLord": {
+      "Name": "PANonLandLord",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Payableamount": {
-      "Name": "Payableamount",
+    "PayableAmount": {
+      "Name": "PayableAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Period From": {
-      "Name": "Period From",
+    "PeriodFrom": {
+      "Name": "PeriodFrom",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Period To": {
-      "Name": "Period To",
+    "PeriodTo": {
+      "Name": "PeriodTo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -120,16 +120,16 @@
         "Datatype": "Amount"
       }
     },
-    "Proofamount": {
-      "Name": "Proofamount",
+    "ProofAmount": {
+      "Name": "ProofAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Taxableamount": {
-      "Name": "Taxableamount",
+    "TaxableAmount": {
+      "Name": "TaxableAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -137,9 +137,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Itdeclarationperiod"
+  "Name": "ITDeclarationPeriod"
 }

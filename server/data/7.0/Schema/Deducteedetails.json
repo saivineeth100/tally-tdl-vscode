@@ -1,71 +1,71 @@
 {
   "Properties": {
-    "Assessable Amount": {
-      "Name": "Assessable Amount",
+    "AssessableAmount": {
+      "Name": "AssessableAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Bookingdate": {
-      "Name": "Bookingdate",
+    "BookingDate": {
+      "Name": "BookingDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Deductee Type": {
-      "Name": "Deductee Type",
+    "DeducteeType": {
+      "Name": "DeducteeType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Deductiondate": {
-      "Name": "Deductiondate",
+    "DeductionDate": {
+      "Name": "DeductionDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Educess": {
-      "Name": "Educess",
+    "EduCess": {
+      "Name": "EduCess",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Incometax": {
-      "Name": "Incometax",
+    "IncomeTax": {
+      "Name": "IncomeTax",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Party Name": {
-      "Name": "Party Name",
+    "PartyName": {
+      "Name": "PartyName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Partypan": {
-      "Name": "Partypan",
+    "PartyPan": {
+      "Name": "PartyPan",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Seducess": {
-      "Name": "Seducess",
+    "SEduCess": {
+      "Name": "SEduCess",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -80,8 +80,8 @@
         "Datatype": "Amount"
       }
     },
-    "Taxrate": {
-      "Name": "Taxrate",
+    "TaxRate": {
+      "Name": "TaxRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -89,9 +89,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Deducteedetails"
+  "Name": "DeducteeDetails"
 }

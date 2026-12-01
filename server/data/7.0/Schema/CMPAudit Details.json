@@ -1,0 +1,63 @@
+{
+  "Properties": {
+    "CMPAdditionalNote": {
+      "Name": "CMPAdditionalNote",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "Yes",
+        "Datatype": "String"
+      }
+    },
+    "CMPAuditBy": {
+      "Name": "CMPAuditBy",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "CMPAuditDate": {
+      "Name": "CMPAuditDate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Date"
+      }
+    },
+    "CMPAuditName": {
+      "Name": "CMPAuditName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "CMPAuditNote": {
+      "Name": "CMPAuditNote",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "CMPAuditStatus": {
+      "Name": "CMPAuditStatus",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "CMPAuditType": {
+      "Name": "CMPAuditType",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {},
+  "Name": "CMPAudit Details"
+}

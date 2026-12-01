@@ -8,8 +8,8 @@
         "Datatype": "Amount"
       }
     },
-    "Taxhead": {
-      "Name": "Taxhead",
+    "TaxHead": {
+      "Name": "TaxHead",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -17,9 +17,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Stpymtdetails"
+  "Name": "STPymtDetails"
 }

@@ -1,31 +1,32 @@
 {
   "Properties": {
-    "Sumvch Istdsdeducted": {
-      "Name": "Sumvch Istdsdeducted",
+    "SumVch IsTDSDeducted": {
+      "Name": "SumVch IsTDSDeducted",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Sumvch Natureofpayment": {
-      "Name": "Sumvch Natureofpayment",
+    "SumVch NatureOfPayment": {
+      "Name": "SumVch NatureOfPayment",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "TDS Rate"
       }
     },
-    "Sumvch Overridebasedonrealization": {
-      "Name": "Sumvch Overridebasedonrealization",
+    "SumVch OverrideBasedOnRealization": {
+      "Name": "SumVch OverrideBasedOnRealization",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Sumvch Tdsassessablevalue": {
-      "Name": "Sumvch Tdsassessablevalue",
+    "SumVch TDSAssessableValue": {
+      "Name": "SumVch TDSAssessableValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -33,9 +34,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Sumtrans Tdsexpenseallocations"
+  "Name": "SumTrans TDSExpenseAllocations"
 }

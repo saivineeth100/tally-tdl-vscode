@@ -72,13 +72,27 @@
     },
     "Name": "Break"
   },
+  "Cancel Target": {
+    "Description": "This action performs cancel object on target object. Cancel object is allowed only for vouchers",
+    "Parameters": [],
+    "Meta": {
+      "Aliases": "Cancel Target",
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "Generic Operations",
+      "Mode": "Edit",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "Cancel Target"
+  },
   "Close Encrypted Target File": {
     "Description": "This action is used to close an opened target file as encrypted file.",
     "Parameters": [
       {
-        "Description": "Type of encryption. Currently only support SCBPKCS7 for PKCS\u0026 encrytion supported by SCB and BOBAES256CBC for AES 256 supported by BOB. Later will support other symmetric and assymetric algo",
+        "Description": "Type of encryption. Currently only support SCBPKCS7 for PKCS& encrytion supported by SCB and BOBAES256CBC for AES 256 supported by BOB. Later will support other symmetric and assymetric algo",
         "Parameter Type": "Identifier",
-        "Is Constant": "Yes",
+        "Is Constant": "No",
         "Datatype": "Long",
         "Is Mandatory": "Yes",
         "Keyword Set": "Encryption Type",
@@ -142,6 +156,51 @@
     },
     "Name": "Continue"
   },
+  "Debug Break": {
+    "Description": "",
+    "Parameters": [],
+    "Meta": {
+      "Aliases": "Debug Break",
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "Procedural-Debugging",
+      "Mode": "Edit",
+      "Is Internal": "Yes"
+    },
+    "Name": "Debug Break"
+  },
+  "Debug Exec": {
+    "Description": "",
+    "Parameters": [
+      {
+        "Description": "The action to be executed",
+        "Parameter Type": "Keyword",
+        "Is Constant": "No",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Keyword Set": "TDL Actions",
+        "Keywords": "Accept Alter, Accept Create, Accept Object, Accept OnTheFly File, Access, Action, Add Sheet, Add Tile, Alter, Alter Collection, Alter Column, Alter Current Collection, Alter Current Report, Alter Ex, Alter Object, Alter Target, Append, Audit Form, Audit Object, Auto Backup, Auto Columns, Auto Install TLS, Auto Set, Autoform Report, Backup Company, BPS Connect, BPS Disconnect, Break, Browse Url, Browse Url Ex, BrowseURLHelpPage, Calculator, Call, Call From Menu, Cancel, Cancel Object, Cancel Target, CB Login, Change Crypt Company, Change Field Alignment, Change Field Background, Change Field Color, Change Field Image, Change Field Style, Change Field Value, Change Form BackGround, Change Form BG Theme, Change Form Color, Change Form Font, Change Label Field Visibility, Change Output Mode, Change Table, Change User, Change User Password, Change View, Clear Event Log, Clear Table Stack, Clear Task Run Info, Close Application, Close Company, Close Company Logout, Close Encrypted Target File, Close File, Close Target File, Configuration, Connect All Companies, Connect Bank, Connect Companies, Connect Current Company, Connect Link Server, Consume Offline Req File, Continue, Convert To Regular, Copy Excel Sheets, Copy File, Copy To Clipboard, Copy Udf Values, Copy Variable, Copy Variables, Create, Create Collection, Create Column, Create Ex, Create Target, CreateGatewayIni, Cycle Back, Dashboard Scroll Down, Dashboard Scroll Up, DCT Capsule Transfer, Debug Break, Debug Exec, Decrement, Delete, Delete All Excel Maps, Delete All Report Views, Delete Backup, Delete Collection Object, Delete Column, Delete Config Data, Delete File, Delete Object, Delete Print Template View, Delete Report View, Delete Search History, Delete Target, DeleteNotifications, DeleteOnlineBackup, DeLink TallyPlugin, DeLink TallyPlugins, Disconnect All Companies, Disconnect Bank, Disconnect Companies, Disconnect Current Company, Disconnect Specific Company, DisconnectUser, Dismiss Notification, Display, Display Collection, Display Current Collection, Display Current Report, Display Ex, Display Help, Display Line Object, Display Msg, Display Object, Display Startup Warning, Do If, Download CBBackup, Dump Active Tile, Dump Debug, Dump Profile, Dump Record, Dump Recording, Dump Screen, Duplicate, Else, Enable Search Bar, End Bank Request, End Batch Post, End Block, End For, End If, End Msg, End Msg Box, End Progress, End Report, End Sub, End Unzip, End Vat Session, End Walk, End While, End XSub, End Zip, Event Log, Exchange, Exchange Data, Exchange Data Simple, Exchange Login, Exchange Logout, Exchange Reset Logins, Exchange Set Refresh, Exchange Set Tracked, Exchange Set Untracked, Exec COM Interface, Exec Command, Exec Command Ex, Exec Excel Macro, Execute, Execute Ex, Execute Obj Actions, Execute TDL, ExecuteObjectMap, Expand Tile, Explode, Export, Export Collection, Export Current Collection, Export Current Report, Export Report, Export Snapshot, Export Tracked, Extract Path, Fetch Object Info, Field Accept, Field Backspace, Field Blank, Field CB Copy, Field CB Paste, Field Char Delete, Field Char Delete Left, Field Char Left, Field Char NewLine, Field Char Right, Field Copy, Field Cut, Field Down, Field End, Field Erase, Field Home, Field Insert Mode, Field New Line, Field Next, Field Next Field SFD, Field Paste, Field Prev, Field Select End, Field Select Home, Field Select Left Char, Field Select Left Word, Field Select Right Char, Field Select Right Word, Field Select Word, Field Sub Form, Field Table Accept, Field Table Explode, Field Table Match, Field Table Match Reduce, Field Table Match Regular, Field Table Maximize, Field Table Mode, Field Table PageDn, Field Table PageUp, Field Toggle case, Field Undo, Field Up, Field Word Delete, Field Word Delete Left, Field Word Delete Right, Field Word Left, Field Word Right, Finalize Bank Data, Finalize ProgressBar, Focus Above Tile, Focus Below Tile, Focus Next Tile, Focus Previous Tile, For Coll, For Collection, For Each, For In, For Range, For Token, ForceDisconnectUser, Form Accept, Form End, Form Home, Form Http Post, Form Next Part, Form Next Part SFD, Form Prev Part, Form Query Accept, Form Query Reject, Form Reject, Form Reject to Menu, Form Return, Form Select End, Form Select Home, Form Select Next Part, Form Select Prev Part, Form Select Range, Format Excel Sheet, Get Product Edition, GetLicenseServersList, GetReleaseList, Goto Report, HTTP Post, HTTP Request, If, Ignore Field, Import, Import Object, Import Snapshot, Increment, Index Current Company, InitClientSync, Initialize Bank Data, Initialize Dynamic Server, Initialize ProgressBar, Insert, Insert Collection Object, Install Lic Server, InstallGatewayServer, InstallLicSrvForGoldLic, InstallUpdate, Invert Selection, Lic Activate, Lic Activate Site, Lic Change Flavour, Lic Client Restart, Lic Confirm Now, Lic Destroy, Lic Reactivate, Lic Reactivate Site, Lic Surrender, Lic Unlock, Lic Work Edu, Lic Work Enc Lic, Line Delete, Line Delete Left, Line Delete Right, Line Display End, Line Disply Home, Line Down, Line End, Line Home, Line Up, LinkStat, List Add, List Add Ex, List Append, List Append Ex, List Delete, List Delete Ex, List Expand, List Fill, List Key Sort, List Remove, List Remove Ex, List Reset Sort, List Set, List Sort, List Value Sort, Load Language, Load Report View, Load TallyPlugin TDL, Load TDL, Load Variable, Load Variables, Log, Log Object, Log Target, Logical Migration, Logout CB Session, Mail, Mail Collection, Mail Current Collection, Mail Current Report, Mail Report, MailEx, Make Dir, Mark Company Notification As Read, Mark Company Notification As Seen, MasterImport, MaximizeRestore Application, Menu, Menu Bottom, Menu Down, Menu Execute, Menu First, Menu Last, Menu Left, Menu Reject, Menu Reject All, Menu Reject To First, Menu Right, Menu Section Down, Menu Section Up, Menu Top, Menu Unconditional Reject, Menu Up, Message Box, Message Report, Minimize Application, Modify Dashboard Variables, Modify Object, Modify Original, Modify System, Modify Transaction Limit, Modify Variables, Modify Variables Only, Move File, Msg Box, Multi Field Set, Multi Set, New Object, Next Report, Next Tile Report In Focus, Online Snapshot Exchange, Open Encrypted File, Open File, Open Notification Report, Open Remote Company, Part End, Part Home, Part Left, Part Next Line, Part Next Line SFD, Part PgDn, Part PgUp, Part Prev Line, Part Right, Pause Record, Pause Recording, Playback Key, Popup Menu, Prev Report, Prev Tile Report In Focus, Print, Print Collection, Print Current Collection, Print Current Report, Print Report, Process Notification, Process OnTheFly In File Selection, ProgressBar Set Active Stage, ProgressBar Set ItemsDone, ProgressBar Update Activity Name, ProgressBar Update Context, ProgressBar Update Note, ProgressBar Update Process Name, ProgressBar Update Progress Indication, ProgressBar Update SubContext, ProgressBar Update Total Count, Query Box, Query Box Ex, Query Report, Quit Application, Quit Application No Confirm, RaiseNotification, RecomputeByContext, ReComputePendingVch, Refresh Data, Refresh Remote User, Refresh TDL, RefreshNotificationActivity, Register Companies, ReinstallApplication, Reject Filter, Related Display, Remote Login, Remote Logout, Remote User Logout, Remove Line, Remove Sheet, Remove Tile, Rename Sheet, Repair TallyPlugins, RepairApplication, Replace, Replace Report, Replace With, Report Replaceable, Resend Restore Key, Reset Message File, Reset Password, Reset Report View, Reset User Data History, Reset Value, Restart Application, Restart Lic Server, Restore Company, Resume Record, Resume Recording, Return, Run Task, Sample Display, Save Print Template View, Save Report View, Save Target, Save Variable, Save Variables, Seek File, Seek Source File, Select All, Select Company, Select Display, Selection Down, Selection Up, SendHeartBeat, Set, Set Active Sheet, Set Bank Data, Set Cfg Var, Set Field, Set File Log Off, Set File Log On, Set Log Off, Set Log On, Set Meta Data, Set Object, Set Object Values, Set Target, Set Tile Focus, Set Value, Show Build Info, Show Last Removed Line, Show Progress, Show Removed Lines, Show Window, Shut All companies, Shut Company, Shut Company Collection, Sleep, SnoozeNotification, Start Bank Request, Start Batch Post, Start Block, Start Debug, Start Msg Box, Start Profile, Start Progress, Start Record, Start Recording, Start Service, Start Sub, Start Timer, Start Unzip, Start Vat Session, Start XSub, Start Zip, StartScheduler, Stop Debug, Stop Profile, Stop Record, Stop Recording, Stop Service, Stop Timer, Sub Action, Sub Form, Surrender License, Switchto Report, Synchronize, Synchronize Fixed, TallyNet Reset Password, TNetServiceForFile, Toggle Default Report View, Toggle Selection, Transfer Task, Trigger Key, Truncate File, UnLinkStat, UnLoad TallyPlugin TDL, Unload TDL, Unregister Companies, Unselect All, Unwind Report Stack, Unzip, Unzip Exclude Path, Update GST Return, Update GST Summary, Upload, Upload Report, Upload Vat Return, Validate License, Walk Collection, WhatsApp, WhatsApp Collection, WhatsApp Current Collection, WhatsApp Current Report, WhatsApp Report, While, Write Cell, Write Cell Ex, Write Column, Write File, Write File Line, Write Row, WriteINI, XSub Action, Zip, Zip Add Path, Zip Exclude Path, Zoom Report",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "The parameters to the action to be executed.",
+        "Parameter Type": "Identifier",
+        "Is Constant": "No",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Aliases": "Debug Exec",
+      "Total Parameters": "2",
+      "Total Mandatory Parameters": "1",
+      "Category": "Procedural-Debugging",
+      "Mode": "Edit",
+      "Is Internal": "Yes"
+    },
+    "Name": "Debug Exec"
+  },
   "Decrement": {
     "Description": "This Action is used to decrement the value of a Variable by the specified Number. If the decrement number is not specified then by default the value is decremented by 1.",
     "Parameters": [
@@ -171,6 +230,59 @@
       "Mode": "Both"
     },
     "Name": "Decrement"
+  },
+  "Delete Collection Object": {
+    "Description": "",
+    "Parameters": [
+      {
+        "Description": "",
+        "Parameter Type": "Identifier",
+        "Is Constant": "No",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Refers To": "Collection ",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "",
+        "Parameter Type": "Value",
+        "Is Constant": "No",
+        "Datatype": "Long",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "",
+        "Parameter Type": "Value",
+        "Is Constant": "No",
+        "Datatype": "Long",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Aliases": "Delete Collection Object",
+      "Total Parameters": "3",
+      "Total Mandatory Parameters": "1",
+      "Category": "Procedural-Object/Collection",
+      "Mode": "Both",
+      "Is Internal": "Yes"
+    },
+    "Name": "Delete Collection Object"
+  },
+  "Delete Target": {
+    "Description": "",
+    "Parameters": [],
+    "Meta": {
+      "Aliases": "Delete Target",
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "Generic Operations",
+      "Mode": "Edit",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "Delete Target"
   },
   "Display Msg": {
     "Description": "This action is used to display a message box to user in Async mode. It doesnt Wait for an Input from user.",
@@ -309,7 +421,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Target Folder for extraction.",
+        "Description": "Whether to overwrite existing files or not.",
         "Parameter Type": "Value",
         "Is Constant": "No",
         "Datatype": "Logical",
@@ -441,14 +553,14 @@
       {
         "Description": "This is the name of variable used for the iteration.",
         "Parameter Type": "Identifier",
-        "Is Constant": "Yes",
+        "Is Constant": "No",
         "Datatype": "String",
         "Is Mandatory": "Yes",
         "Refers To": "Variable ",
         "Variable Argument": "No"
       },
       {
-        "Description": "This is the name of variable used for the iteration.",
+        "Description": "It can be any expression which evaluates to collection name.",
         "Parameter Type": "Value",
         "Is Constant": "No",
         "Datatype": "String",
@@ -463,7 +575,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "It can be an expression and the value of this is returned in the iterator variable. If the value expression is not specified the name of the object is returned.",
+        "Description": "It can be an expression which evaluates to logical value. If it is True then the collection objects are traversed in reverse order. This parameter is optional. The Default value is False. This is an optional Parameter.",
         "Parameter Type": "Value",
         "Is Constant": "No",
         "Datatype": "Logical",
@@ -486,14 +598,14 @@
       {
         "Description": "It is the name of the variable which holds the Key value in every occurrence of the iteration.",
         "Parameter Type": "Identifier",
-        "Is Constant": "Yes",
+        "Is Constant": "No",
         "Datatype": "String",
         "Is Mandatory": "Yes",
         "Refers To": "Variable ",
         "Variable Argument": "No"
       },
       {
-        "Description": "It is the name of the variable which holds the Key value in every occurrence of the iteration.",
+        "Description": "It is the name of Simple List or Compound List Variable.",
         "Parameter Type": "Identifier",
         "Is Constant": "No",
         "Datatype": "String",
@@ -517,16 +629,16 @@
       {
         "Description": "It is the name of variable used for the iteration.",
         "Parameter Type": "Identifier",
-        "Is Constant": "Yes",
+        "Is Constant": "No",
         "Datatype": "String",
         "Is Mandatory": "Yes",
         "Refers To": "Variable ",
         "Variable Argument": "No"
       },
       {
-        "Description": "It is the name of variable used for the iteration.",
+        "Description": "It can be Number or Date only.",
         "Parameter Type": "Identifier",
-        "Is Constant": "Yes",
+        "Is Constant": "No",
         "Is Mandatory": "Yes",
         "Variable Argument": "No"
       },
@@ -539,7 +651,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to number or date values. It refers to the starting value of the range.",
+        "Description": "It is an expression which evaluates to number or date values. It refers to the end value of the range.",
         "Parameter Type": "Value",
         "Is Constant": "No",
         "Datatype": "Number",
@@ -547,7 +659,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to number by which the \u003CStartRangeExpr\u003E value is incremented. Its optional and the default value is one.",
+        "Description": "This is an expression which evaluates to number by which the <StartRangeExpr> value is incremented. Its optional and the default value is one.",
         "Parameter Type": "Value",
         "Is Constant": "No",
         "Datatype": "Number",
@@ -555,9 +667,9 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to number by which the \u003CStartRangeExpr\u003E value is incremented. Its optional and the default value is one.",
+        "Description": "This is an optional and only applicable if the data type is Date. The values can be any one of 'Day', 'Week', 'Month' and 'Year'.",
         "Parameter Type": "Identifier",
-        "Is Constant": "Yes",
+        "Is Constant": "No",
         "Datatype": "String",
         "Is Mandatory": "No",
         "Variable Argument": "No"
@@ -578,14 +690,14 @@
       {
         "Description": "This is the name of variable used for the iteration.",
         "Parameter Type": "Identifier",
-        "Is Constant": "Yes",
+        "Is Constant": "No",
         "Datatype": "String",
         "Is Mandatory": "Yes",
         "Refers To": "Variable ",
         "Variable Argument": "No"
       },
       {
-        "Description": "This is the name of variable used for the iteration.",
+        "Description": "This can be any string expression separated by a delimiter character.",
         "Parameter Type": "Value",
         "Is Constant": "No",
         "Datatype": "String",
@@ -593,7 +705,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "It can be any expression which evaluates into a character used for separating string expression. It is optional. The default separator char is \u0027:\u0027.",
+        "Description": "It can be any expression which evaluates into a character used for separating string expression. It is optional. The default separator char is ':'.",
         "Parameter Type": "Value",
         "Is Constant": "No",
         "Datatype": "String",
@@ -601,7 +713,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "It can be any expression which evaluates into a character used for separating string expression. It is optional. The default separator char is \u0027:\u0027.",
+        "Description": "This is an Optional paramter which evalutes to Logical.",
         "Parameter Type": "Value",
         "Is Constant": "No",
         "Datatype": "Logical",
@@ -632,7 +744,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Property that is to be modified in the excel sheet. Supported properties are ColumnWidth, CellTextWrap.",
+        "Description": "Parameters for the specified property",
         "Parameter Type": "Value",
         "Is Constant": "No",
         "Is Mandatory": "Yes",
@@ -728,14 +840,14 @@
       {
         "Description": "Name of the collection.",
         "Parameter Type": "Identifier",
-        "Is Constant": "Yes",
+        "Is Constant": "No",
         "Datatype": "String",
         "Is Mandatory": "Yes",
         "Refers To": "Collection ",
         "Variable Argument": "No"
       },
       {
-        "Description": "Name of the collection.",
+        "Description": "This is an expression whose value after evaluation is used as Index.",
         "Parameter Type": "Value",
         "Is Constant": "No",
         "Datatype": "Long",
@@ -762,7 +874,7 @@
     "Name": "Insert Collection Object"
   },
   "Log": {
-    "Description": "During expression evaluation, intermediate values of the expression can be passed to calculator window and a log file \u0027tdlfunc.log\u0027 inside the application directory.",
+    "Description": "During expression evaluation, intermediate values of the expression can be passed to calculator window and a log file 'tdlfunc.log' inside the application directory.",
     "Parameters": [
       {
         "Description": "This is an expression whose value need to be passed to the calculator window.",
@@ -786,15 +898,15 @@
     "Description": "This action is used to create the log of object, its method and collection for the target object to the specified file.  It accepts filename as a parameter.",
     "Parameters": [
       {
-        "Description": "It accepts the name of file along with the path in which the log is created. If no file name is specified the contents of object are logged in \u0027TDLfunc.log\u0027 when logging is disabled otherwise it logs in to the Calculator pane.",
+        "Description": "It accepts the name of file along with the path in which the log is created. If no file name is specified the contents of object are logged in 'TDLfunc.log' when logging is disabled otherwise it logs in to the Calculator pane.",
         "Parameter Type": "Identifier",
-        "Is Constant": "Yes",
+        "Is Constant": "No",
         "Datatype": "String",
         "Is Mandatory": "No",
         "Variable Argument": "No"
       },
       {
-        "Description": "It accepts the name of file along with the path in which the log is created. If no file name is specified the contents of object are logged in \u0027TDLfunc.log\u0027 when logging is disabled otherwise it logs in to the Calculator pane.",
+        "Description": "It is used to specify whether the contents should be appended or overwritten.",
         "Parameter Type": "Value",
         "Is Constant": "No",
         "Datatype": "Logical",
@@ -817,14 +929,14 @@
       {
         "Description": "Name of Report to be used as message box.",
         "Parameter Type": "Identifier",
-        "Is Constant": "Yes",
+        "Is Constant": "No",
         "Datatype": "String",
         "Is Mandatory": "Yes",
         "Refers To": "Report ",
         "Variable Argument": "No"
       },
       {
-        "Description": "Name of Report to be used as message box.",
+        "Description": "Any expression which displays the title of the Message for the Message Report. This value can be extracted using $$InfoString.",
         "Parameter Type": "Value",
         "Is Constant": "No",
         "Datatype": "String",
@@ -840,7 +952,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Any expression which displays the actual message in the Message Report. This value can be extracted using $$InfoParam in the report context.",
+        "Description": "Any expression which will evaluate to a valid Help ID.",
         "Parameter Type": "Value",
         "Is Constant": "No",
         "Datatype": "Long",
@@ -869,7 +981,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is the value displayed on the title bar of the message window.",
+        "Description": "This is an expression and it is the actual message which is displayed in the box.",
         "Parameter Type": "Value",
         "Is Constant": "No",
         "Datatype": "String",
@@ -900,7 +1012,7 @@
       {
         "Description": "This is the type of the object to be created.",
         "Parameter Type": "Identifier",
-        "Is Constant": "Yes",
+        "Is Constant": "No",
         "Datatype": "String",
         "Is Mandatory": "Yes",
         "Refers To": "Object ",
@@ -915,7 +1027,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This  is the unique identifier of the object.",
+        "Description": "This is an optional logical expression optional and it is required only if the Object Identifier is specified.This forces the creation of an empty blank object in case the Object with Identifier does not exist in the database.",
         "Parameter Type": "Value",
         "Is Constant": "No",
         "Datatype": "Logical",
@@ -933,6 +1045,39 @@
     },
     "Name": "New Object"
   },
+  "Open Encrypted File": {
+    "Description": "This action is used to open a encrypted file for read operation.",
+    "Parameters": [
+      {
+        "Description": "Filename to be opened.",
+        "Parameter Type": "Value",
+        "Is Constant": "No",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Type of encryption. Currently only supports BOB AES 256 CBC.",
+        "Parameter Type": "Identifier",
+        "Is Constant": "No",
+        "Datatype": "Long",
+        "Is Mandatory": "Yes",
+        "Keyword Set": "Encryption Type",
+        "Keywords": "BOBAES256CBC, SCBPKCS7",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Aliases": "Open Encrypted File",
+      "Total Parameters": "2",
+      "Total Mandatory Parameters": "2",
+      "Category": "Procedural-File I/O",
+      "Mode": "Both",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "Open Encrypted File"
+  },
   "Open File": {
     "Description": "This action is used to open a text/excel file for read/write operations.",
     "Parameters": [
@@ -945,9 +1090,9 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Filename to be opened.",
+        "Description": "File Format.",
         "Parameter Type": "Identifier",
-        "Is Constant": "Yes",
+        "Is Constant": "No",
         "Datatype": "Long",
         "Is Mandatory": "No",
         "Keyword Set": "File Format",
@@ -957,7 +1102,7 @@
       {
         "Description": "File Open mode.",
         "Parameter Type": "Identifier",
-        "Is Constant": "Yes",
+        "Is Constant": "No",
         "Datatype": "Long",
         "Is Mandatory": "No",
         "Keyword Set": "File open mode",
@@ -965,9 +1110,9 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "File Open mode.",
+        "Description": "Encoding (Applicable only in Write mode.",
         "Parameter Type": "Identifier",
-        "Is Constant": "Yes",
+        "Is Constant": "No",
         "Datatype": "Long",
         "Is Mandatory": "No",
         "Keyword Set": "Encoding",
@@ -1186,7 +1331,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is the message which is displayed inside the box. This can be an expression.",
+        "Description": "This indicates if the background window to be greyed out during message display. It takes two values ie YES/NO.",
         "Parameter Type": "Value",
         "Is Constant": "No",
         "Datatype": "Logical",
@@ -1241,14 +1386,14 @@
       {
         "Description": "Name of Report to be used as query box.",
         "Parameter Type": "Identifier",
-        "Is Constant": "Yes",
+        "Is Constant": "No",
         "Datatype": "String",
         "Is Mandatory": "Yes",
         "Refers To": "Report ",
         "Variable Argument": "No"
       },
       {
-        "Description": "Name of Report to be used as query box.",
+        "Description": "Any expression which displays the title of the Query for the Query Report. This value can be extracted using $$InfoString.",
         "Parameter Type": "Value",
         "Is Constant": "No",
         "Datatype": "String",
@@ -1264,7 +1409,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Any expression which displays the actual message in the Query Report. This value can be extracted using $$InfoParam in the report context.",
+        "Description": "Any expression which will evaluate to a valid Help ID.",
         "Parameter Type": "Value",
         "Is Constant": "No",
         "Datatype": "Long",
@@ -1340,7 +1485,7 @@
       {
         "Description": "This is the name of the method.",
         "Parameter Type": "Identifier",
-        "Is Constant": "Yes",
+        "Is Constant": "No",
         "Datatype": "String",
         "Is Mandatory": "No",
         "Variable Argument": "No"
@@ -1431,7 +1576,7 @@
     "Description": "This action is used to change the active sheet during read and write operations.",
     "Parameters": [
       {
-        "Description": "\u003CSheet Name\u003E can be an expression which evaluates to the string and will be considered as the name of the sheet. Sheet name to be made active.",
+        "Description": "<Sheet Name> can be an expression which evaluates to the string and will be considered as the name of the sheet. Sheet name to be made active.",
         "Parameter Type": "Value",
         "Is Constant": "No",
         "Datatype": "String",
@@ -1450,7 +1595,7 @@
     "Name": "Set Active Sheet"
   },
   "Set File Log Off": {
-    "Description": "This Action is used in conjunction with SET FILE LOG ON. Logging to the file \u0027tdlfunc.log\u0027 can be stopped by action SET FILE LOG OFF. ",
+    "Description": "This Action is used in conjunction with SET FILE LOG ON. Logging to the file 'tdlfunc.log' can be stopped by action SET FILE LOG OFF. ",
     "Parameters": [],
     "Meta": {
       "Aliases": "Set File Log Off",
@@ -1462,7 +1607,7 @@
     "Name": "Set File Log Off"
   },
   "Set File Log On": {
-    "Description": "This action is used to Log the values of an expression to log file \u0027tdlfunc.log\u0027.",
+    "Description": "This action is used to Log the values of an expression to log file 'tdlfunc.log'.",
     "Parameters": [],
     "Meta": {
       "Aliases": "Set File Log On",
@@ -1474,7 +1619,7 @@
     "Name": "Set File Log On"
   },
   "Set Log Off": {
-    "Description": "This Action is used in conjunction with SET FILE LOG ON. Logging to the file \u0027tdlfunc.log\u0027 can be stopped by action SET FILE LOG OFF. ",
+    "Description": "This Action is used in conjunction with SET FILE LOG ON. Logging to the file 'tdlfunc.log' can be stopped by action SET FILE LOG OFF. ",
     "Parameters": [],
     "Meta": {
       "Aliases": "Set Log Off",
@@ -1486,7 +1631,7 @@
     "Name": "Set Log Off"
   },
   "Set Log On": {
-    "Description": "This action is used to Log the values of an expression to log file \u0027tdlfunc.log\u0027.",
+    "Description": "This action is used to Log the values of an expression to log file 'tdlfunc.log'.",
     "Parameters": [],
     "Meta": {
       "Aliases": "Set Log On",
@@ -1503,7 +1648,7 @@
       {
         "Description": "This is an optional parameter and it is the name of the secondary object.",
         "Parameter Type": "Identifier",
-        "Is Constant": "Yes",
+        "Is Constant": "No",
         "Datatype": "String",
         "Is Mandatory": "No",
         "Variable Argument": "No"
@@ -1524,7 +1669,7 @@
       {
         "Description": "This is the name of the secondary object.",
         "Parameter Type": "Identifier",
-        "Is Constant": "Yes",
+        "Is Constant": "No",
         "Datatype": "String",
         "Is Mandatory": "No",
         "Variable Argument": "No"
@@ -1545,7 +1690,7 @@
       {
         "Description": "This is the name of the method of the Target Object which needs to be set.",
         "Parameter Type": "Identifier",
-        "Is Constant": "Yes",
+        "Is Constant": "No",
         "Datatype": "String",
         "Is Mandatory": "No",
         "Variable Argument": "No"
@@ -1642,7 +1787,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "It denotes the whole task quantified as a number.",
+        "Description": "Shows the Title.",
         "Parameter Type": "Value",
         "Is Constant": "No",
         "Datatype": "String",
@@ -1658,7 +1803,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "It shows the Sub Title.",
+        "Description": "It shows the subject of Progress Bar.",
         "Parameter Type": "Value",
         "Is Constant": "No",
         "Datatype": "String",
@@ -1676,7 +1821,7 @@
     "Name": "Start Progress"
   },
   "Start Sub": {
-    "Description": "This is used to execute a set of actions as a \u0027sub\u0027 procedure effecting the dependency accumulation and triggering.",
+    "Description": "This is used to execute a set of actions as a 'sub' procedure effecting the dependency accumulation and triggering.",
     "Parameters": [],
     "Meta": {
       "Aliases": "Start Sub",
@@ -1699,7 +1844,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Source Zip file name.",
+        "Description": "Password for zip file.",
         "Parameter Type": "Value",
         "Is Constant": "No",
         "Datatype": "String",
@@ -1726,7 +1871,7 @@
     "Name": "Start Unzip"
   },
   "Start XSub": {
-    "Description": "This is used to execute a set of actions as an exclusive \u0027sub\u0027 procedure effecting the dependency accumulation and triggering.",
+    "Description": "This is used to execute a set of actions as an exclusive 'sub' procedure effecting the dependency accumulation and triggering.",
     "Parameters": [],
     "Meta": {
       "Aliases": "Start XSub",
@@ -1768,22 +1913,22 @@
     "Name": "Start Zip"
   },
   "Sub Action": {
-    "Description": "This action is to execute action considering it as a \u0027sub\u0027 procedure and effecting the dependency accumulation and triggering.",
+    "Description": "This action is to execute action considering it as a 'sub' procedure and effecting the dependency accumulation and triggering.",
     "Parameters": [
       {
         "Description": "Action keyword to be executed as a SUB",
         "Parameter Type": "Keyword",
-        "Is Constant": "Yes",
+        "Is Constant": "No",
         "Datatype": "Long",
         "Is Mandatory": "Yes",
         "Keyword Set": "TDL Actions",
-        "Keywords": "Accept Alter, Accept Create, Accept Object, Action, Add Sheet, Add Tile, Alter, Alter Collection, Alter Column, Alter Current Collection, Alter Current Report, Alter Ex, Alter Object, Alter Target, Append, Audit Form, Audit Object, Auto Columns, Autoform Report, Auto Set, Backup Company, Break, Browse Url, Browse Url Ex, Calculator, Call, Cancel, Cancel Object, Change Crypt Company, Change Output Mode, Change Table, Clear Table Stack, Close Company, Close Encrypted Target File, Close File, Close Target File, Configuration, Continue, Copy File, Copy To Clipboard, Copy Variable, Copy Variables, Create, Create Collection, Create Column, Create Ex, Create Target, Cycle Back, Decrement, Delete, Delete Column, Delete Config Data, Delete File, DeleteNotifications, Delete Object, DisconnectUser, Display, Display Collection, Display Current Collection, Display Current Report, Display Ex, Display Help, Display Msg, Display Object, Do If, Dump Debug, Dump Profile, Dump Record, Dump Recording, Duplicate, Else, End Batch Post, End Block, End For, End If, End Msg, End Msg Box, End Progress, End Report, End Sub, End Unzip, End Walk, End While, End XSub, End Zip, Exchange, Exec COM Interface, Exec Command, Exec Command Ex, Exec Excel Macro, Execute, Execute Ex, Execute Obj Actions, ExecuteObjectMap, Execute TDL, Expand Tile, Explode, Export, Export Collection, Export Current Collection, Export Current Report, Export Report, Export Snapshot, Extract Path, Field Accept, Field Backspace, Field Blank, Field Char Delete, Field Char Delete Left, Field Char Left, Field Char NewLine, Field Char Right, Field Copy, Field Cut, Field Down, Field End, Field Erase, Field Home, Field Insert Mode, Field New Line, Field Next, Field Next Field SFD, Field Paste, Field Prev, Field Select End, Field Select Home, Field Select Left Char, Field Select Left Word, Field Select Right Char, Field Select Right Word, Field Select Word, Field Sub Form, Field Table Accept, Field Table Maximize, Field Table Mode,",
+        "Keywords": "Accept Alter, Accept Create, Accept Object, Accept OnTheFly File, Access, Action, Add Sheet, Add Tile, Alter, Alter Collection, Alter Column, Alter Current Collection, Alter Current Report, Alter Ex, Alter Object, Alter Target, Append, Audit Form, Audit Object, Auto Backup, Auto Columns, Auto Install TLS, Auto Set, Autoform Report, Backup Company, BPS Connect, BPS Disconnect, Break, Browse Url, Browse Url Ex, BrowseURLHelpPage, Calculator, Call, Call From Menu, Cancel, Cancel Object, Cancel Target, CB Login, Change Crypt Company, Change Field Alignment, Change Field Background, Change Field Color, Change Field Image, Change Field Style, Change Field Value, Change Form BackGround, Change Form BG Theme, Change Form Color, Change Form Font, Change Label Field Visibility, Change Output Mode, Change Table, Change User, Change User Password, Change View, Clear Event Log, Clear Table Stack, Clear Task Run Info, Close Application, Close Company, Close Company Logout, Close Encrypted Target File, Close File, Close Target File, Configuration, Connect All Companies, Connect Bank, Connect Companies, Connect Current Company, Connect Link Server, Consume Offline Req File, Continue, Convert To Regular, Copy Excel Sheets, Copy File, Copy To Clipboard, Copy Udf Values, Copy Variable, Copy Variables, Create, Create Collection, Create Column, Create Ex, Create Target, CreateGatewayIni, Cycle Back, Dashboard Scroll Down, Dashboard Scroll Up, DCT Capsule Transfer, Debug Break, Debug Exec, Decrement, Delete, Delete All Excel Maps, Delete All Report Views, Delete Backup, Delete Collection Object, Delete Column, Delete Config Data, Delete File, Delete Object, Delete Print Template View, Delete Report View, Delete Search History, Delete Target, DeleteNotifications, DeleteOnlineBackup, DeLink TallyPlugin, DeLink TallyPlugins, Disconnect All Companies, Disconnect Bank, Disconnect Companies, Disconnect Current Company, Disconnect Specific Company, DisconnectUser, Dismiss Notification, Display, Display Collection, Display Current Collection, Display Current Report, Display Ex, Display Help, Display Line Object, Display Msg, Display Object, Display Startup Warning, Do If, Download CBBackup, Dump Active Tile, Dump Debug, Dump Profile, Dump Record, Dump Recording, Dump Screen, Duplicate, Else, Enable Search Bar, End Bank Request, End Batch Post, End Block, End For, End If, End Msg, End Msg Box, End Progress, End Report, End Sub, End Unzip, End Vat Session, End Walk, End While, End XSub, End Zip, Event Log, Exchange, Exchange Data, Exchange Data Simple, Exchange Login, Exchange Logout, Exchange Reset Logins, Exchange Set Refresh, Exchange Set Tracked, Exchange Set Untracked, Exec COM Interface, Exec Command, Exec Command Ex, Exec Excel Macro, Execute, Execute Ex, Execute Obj Actions, Execute TDL, ExecuteObjectMap, Expand Tile, Explode, Export, Export Collection, Export Current Collection, Export Current Report, Export Report, Export Snapshot, Export Tracked, Extract Path, Fetch Object Info, Field Accept, Field Backspace, Field Blank, Field CB Copy, Field CB Paste, Field Char Delete, Field Char Delete Left, Field Char Left, Field Char NewLine, Field Char Right, Field Copy, Field Cut, Field Down, Field End, Field Erase, Field Home, Field Insert Mode, Field New Line, Field Next, Field Next Field SFD, Field Paste, Field Prev, Field Select End, Field Select Home, Field Select Left Char, Field Select Left Word, Field Select Right Char, Field Select Right Word, Field Select Word, Field Sub Form, Field Table Accept, Field Table Explode, Field Table Match, Field Table Match Reduce, Field Table Match Regular, Field Table Maximize, Field Table Mode, Field Table PageDn, Field Table PageUp, Field Toggle case, Field Undo, Field Up, Field Word Delete, Field Word Delete Left, Field Word Delete Right, Field Word Left, Field Word Right, Finalize Bank Data, Finalize ProgressBar, Focus Above Tile, Focus Below Tile, Focus Next Tile, Focus Previous Tile, For Coll, For Collection, For Each, For In, For Range, For Token, ForceDisconnectUser, Form Accept, Form End, Form Home, Form Http Post, Form Next Part, Form Next Part SFD, Form Prev Part, Form Query Accept, Form Query Reject, Form Reject, Form Reject to Menu, Form Return, Form Select End, Form Select Home, Form Select Next Part, Form Select Prev Part, Form Select Range, Format Excel Sheet, Get Product Edition, GetLicenseServersList, GetReleaseList, Goto Report, HTTP Post, HTTP Request, If, Ignore Field, Import, Import Object, Import Snapshot, Increment, Index Current Company, InitClientSync, Initialize Bank Data, Initialize Dynamic Server, Initialize ProgressBar, Insert, Insert Collection Object, Install Lic Server, InstallGatewayServer, InstallLicSrvForGoldLic, InstallUpdate, Invert Selection, Lic Activate, Lic Activate Site, Lic Change Flavour, Lic Client Restart, Lic Confirm Now, Lic Destroy, Lic Reactivate, Lic Reactivate Site, Lic Surrender, Lic Unlock, Lic Work Edu, Lic Work Enc Lic, Line Delete, Line Delete Left, Line Delete Right, Line Display End, Line Disply Home, Line Down, Line End, Line Home, Line Up, LinkStat, List Add, List Add Ex, List Append, List Append Ex, List Delete, List Delete Ex, List Expand, List Fill, List Key Sort, List Remove, List Remove Ex, List Reset Sort, List Set, List Sort, List Value Sort, Load Language, Load Report View, Load TallyPlugin TDL, Load TDL, Load Variable, Load Variables, Log, Log Object, Log Target, Logical Migration, Logout CB Session, Mail, Mail Collection, Mail Current Collection, Mail Current Report, Mail Report, MailEx, Make Dir, Mark Company Notification As Read, Mark Company Notification As Seen, MasterImport, MaximizeRestore Application, Menu, Menu Bottom, Menu Down, Menu Execute, Menu First, Menu Last, Menu Left, Menu Reject, Menu Reject All, Menu Reject To First, Menu Right, Menu Section Down, Menu Section Up, Menu Top, Menu Unconditional Reject, Menu Up, Message Box, Message Report, Minimize Application, Modify Dashboard Variables, Modify Object, Modify Original, Modify System, Modify Transaction Limit, Modify Variables, Modify Variables Only, Move File, Msg Box, Multi Field Set, Multi Set, New Object, Next Report, Next Tile Report In Focus, Online Snapshot Exchange, Open Encrypted File, Open File, Open Notification Report, Open Remote Company, Part End, Part Home, Part Left, Part Next Line, Part Next Line SFD, Part PgDn, Part PgUp, Part Prev Line, Part Right, Pause Record, Pause Recording, Playback Key, Popup Menu, Prev Report, Prev Tile Report In Focus, Print, Print Collection, Print Current Collection, Print Current Report, Print Report, Process Notification, Process OnTheFly In File Selection, ProgressBar Set Active Stage, ProgressBar Set ItemsDone, ProgressBar Update Activity Name, ProgressBar Update Context, ProgressBar Update Note, ProgressBar Update Process Name, ProgressBar Update Progress Indication, ProgressBar Update SubContext, ProgressBar Update Total Count, Query Box, Query Box Ex, Query Report, Quit Application, Quit Application No Confirm, RaiseNotification, RecomputeByContext, ReComputePendingVch, Refresh Data, Refresh Remote User, Refresh TDL, RefreshNotificationActivity, Register Companies, ReinstallApplication, Reject Filter, Related Display, Remote Login, Remote Logout, Remote User Logout, Remove Line, Remove Sheet, Remove Tile, Rename Sheet, Repair TallyPlugins, RepairApplication, Replace, Replace Report, Replace With, Report Replaceable, Resend Restore Key, Reset Message File, Reset Password, Reset Report View, Reset User Data History, Reset Value, Restart Application, Restart Lic Server, Restore Company, Resume Record, Resume Recording, Return, Run Task, Sample Display, Save Print Template View, Save Report View, Save Target, Save Variable, Save Variables, Seek File, Seek Source File, Select All, Select Company, Select Display, Selection Down, Selection Up, SendHeartBeat, Set, Set Active Sheet, Set Bank Data, Set Cfg Var, Set Field, Set File Log Off, Set File Log On, Set Log Off, Set Log On, Set Meta Data, Set Object, Set Object Values, Set Target, Set Tile Focus, Set Value, Show Build Info, Show Last Removed Line, Show Progress, Show Removed Lines, Show Window, Shut All companies, Shut Company, Shut Company Collection, Sleep, SnoozeNotification, Start Bank Request, Start Batch Post, Start Block, Start Debug, Start Msg Box, Start Profile, Start Progress, Start Record, Start Recording, Start Service, Start Sub, Start Timer, Start Unzip, Start Vat Session, Start XSub, Start Zip, StartScheduler, Stop Debug, Stop Profile, Stop Record, Stop Recording, Stop Service, Stop Timer, Sub Action, Sub Form, Surrender License, Switchto Report, Synchronize, Synchronize Fixed, TallyNet Reset Password, TNetServiceForFile, Toggle Default Report View, Toggle Selection, Transfer Task, Trigger Key, Truncate File, UnLinkStat, UnLoad TallyPlugin TDL, Unload TDL, Unregister Companies, Unselect All, Unwind Report Stack, Unzip, Unzip Exclude Path, Update GST Return, Update GST Summary, Upload, Upload Report, Upload Vat Return, Validate License, Walk Collection, WhatsApp, WhatsApp Collection, WhatsApp Current Collection, WhatsApp Current Report, WhatsApp Report, While, Write Cell, Write Cell Ex, Write Column, Write File, Write File Line, Write Row, WriteINI, XSub Action, Zip, Zip Add Path, Zip Exclude Path, Zoom Report",
         "Variable Argument": "No"
       },
       {
-        "Description": "Action keyword to be executed as a SUB",
+        "Description": "Parameters accepted by the specified action.",
         "Parameter Type": "Value",
-        "Is Constant": "Yes",
+        "Is Constant": "No",
         "Is Mandatory": "No",
         "Variable Argument": "No"
       }
@@ -1895,7 +2040,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Row Number",
+        "Description": "Column Number",
         "Parameter Type": "Value",
         "Is Constant": "No",
         "Datatype": "Long",
@@ -1941,7 +2086,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Column Number",
+        "Description": "Data to be written in the cell specified.",
         "Parameter Type": "Value",
         "Is Constant": "No",
         "Datatype": "String",
@@ -1971,7 +2116,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Variable Row Number from where to start writing cell data",
+        "Description": "Fixed Column Number in which to write the content",
         "Parameter Type": "Value",
         "Is Constant": "No",
         "Datatype": "Long",
@@ -2061,7 +2206,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Variable Column Number from where to start writing data.",
+        "Description": "Comma separated contents to be written.",
         "Parameter Type": "Value",
         "Is Constant": "No",
         "Datatype": "String",
@@ -2080,22 +2225,22 @@
     "Name": "Write Row"
   },
   "XSub Action": {
-    "Description": "This action is to execute action considering it as an exclusive \u0027sub\u0027 procedure and effecting the dependency accumulation and triggering.",
+    "Description": "This action is to execute action considering it as an exclusive 'sub' procedure and effecting the dependency accumulation and triggering.",
     "Parameters": [
       {
         "Description": "Action keyword to be executed as a SUB",
         "Parameter Type": "Keyword",
-        "Is Constant": "Yes",
+        "Is Constant": "No",
         "Datatype": "Long",
         "Is Mandatory": "Yes",
         "Keyword Set": "TDL Actions",
-        "Keywords": "Accept Alter, Accept Create, Accept Object, Action, Add Sheet, Add Tile, Alter, Alter Collection, Alter Column, Alter Current Collection, Alter Current Report, Alter Ex, Alter Object, Alter Target, Append, Audit Form, Audit Object, Auto Columns, Autoform Report, Auto Set, Backup Company, Break, Browse Url, Browse Url Ex, Calculator, Call, Cancel, Cancel Object, Change Crypt Company, Change Output Mode, Change Table, Clear Table Stack, Close Company, Close Encrypted Target File, Close File, Close Target File, Configuration, Continue, Copy File, Copy To Clipboard, Copy Variable, Copy Variables, Create, Create Collection, Create Column, Create Ex, Create Target, Cycle Back, Decrement, Delete, Delete Column, Delete Config Data, Delete File, DeleteNotifications, Delete Object, DisconnectUser, Display, Display Collection, Display Current Collection, Display Current Report, Display Ex, Display Help, Display Msg, Display Object, Do If, Dump Debug, Dump Profile, Dump Record, Dump Recording, Duplicate, Else, End Batch Post, End Block, End For, End If, End Msg, End Msg Box, End Progress, End Report, End Sub, End Unzip, End Walk, End While, End XSub, End Zip, Exchange, Exec COM Interface, Exec Command, Exec Command Ex, Exec Excel Macro, Execute, Execute Ex, Execute Obj Actions, ExecuteObjectMap, Execute TDL, Expand Tile, Explode, Export, Export Collection, Export Current Collection, Export Current Report, Export Report, Export Snapshot, Extract Path, Field Accept, Field Backspace, Field Blank, Field Char Delete, Field Char Delete Left, Field Char Left, Field Char NewLine, Field Char Right, Field Copy, Field Cut, Field Down, Field End, Field Erase, Field Home, Field Insert Mode, Field New Line, Field Next, Field Next Field SFD, Field Paste, Field Prev, Field Select End, Field Select Home, Field Select Left Char, Field Select Left Word, Field Select Right Char, Field Select Right Word, Field Select Word, Field Sub Form, Field Table Accept, Field Table Maximize, Field Table Mode,",
+        "Keywords": "Accept Alter, Accept Create, Accept Object, Accept OnTheFly File, Access, Action, Add Sheet, Add Tile, Alter, Alter Collection, Alter Column, Alter Current Collection, Alter Current Report, Alter Ex, Alter Object, Alter Target, Append, Audit Form, Audit Object, Auto Backup, Auto Columns, Auto Install TLS, Auto Set, Autoform Report, Backup Company, BPS Connect, BPS Disconnect, Break, Browse Url, Browse Url Ex, BrowseURLHelpPage, Calculator, Call, Call From Menu, Cancel, Cancel Object, Cancel Target, CB Login, Change Crypt Company, Change Field Alignment, Change Field Background, Change Field Color, Change Field Image, Change Field Style, Change Field Value, Change Form BackGround, Change Form BG Theme, Change Form Color, Change Form Font, Change Label Field Visibility, Change Output Mode, Change Table, Change User, Change User Password, Change View, Clear Event Log, Clear Table Stack, Clear Task Run Info, Close Application, Close Company, Close Company Logout, Close Encrypted Target File, Close File, Close Target File, Configuration, Connect All Companies, Connect Bank, Connect Companies, Connect Current Company, Connect Link Server, Consume Offline Req File, Continue, Convert To Regular, Copy Excel Sheets, Copy File, Copy To Clipboard, Copy Udf Values, Copy Variable, Copy Variables, Create, Create Collection, Create Column, Create Ex, Create Target, CreateGatewayIni, Cycle Back, Dashboard Scroll Down, Dashboard Scroll Up, DCT Capsule Transfer, Debug Break, Debug Exec, Decrement, Delete, Delete All Excel Maps, Delete All Report Views, Delete Backup, Delete Collection Object, Delete Column, Delete Config Data, Delete File, Delete Object, Delete Print Template View, Delete Report View, Delete Search History, Delete Target, DeleteNotifications, DeleteOnlineBackup, DeLink TallyPlugin, DeLink TallyPlugins, Disconnect All Companies, Disconnect Bank, Disconnect Companies, Disconnect Current Company, Disconnect Specific Company, DisconnectUser, Dismiss Notification, Display, Display Collection, Display Current Collection, Display Current Report, Display Ex, Display Help, Display Line Object, Display Msg, Display Object, Display Startup Warning, Do If, Download CBBackup, Dump Active Tile, Dump Debug, Dump Profile, Dump Record, Dump Recording, Dump Screen, Duplicate, Else, Enable Search Bar, End Bank Request, End Batch Post, End Block, End For, End If, End Msg, End Msg Box, End Progress, End Report, End Sub, End Unzip, End Vat Session, End Walk, End While, End XSub, End Zip, Event Log, Exchange, Exchange Data, Exchange Data Simple, Exchange Login, Exchange Logout, Exchange Reset Logins, Exchange Set Refresh, Exchange Set Tracked, Exchange Set Untracked, Exec COM Interface, Exec Command, Exec Command Ex, Exec Excel Macro, Execute, Execute Ex, Execute Obj Actions, Execute TDL, ExecuteObjectMap, Expand Tile, Explode, Export, Export Collection, Export Current Collection, Export Current Report, Export Report, Export Snapshot, Export Tracked, Extract Path, Fetch Object Info, Field Accept, Field Backspace, Field Blank, Field CB Copy, Field CB Paste, Field Char Delete, Field Char Delete Left, Field Char Left, Field Char NewLine, Field Char Right, Field Copy, Field Cut, Field Down, Field End, Field Erase, Field Home, Field Insert Mode, Field New Line, Field Next, Field Next Field SFD, Field Paste, Field Prev, Field Select End, Field Select Home, Field Select Left Char, Field Select Left Word, Field Select Right Char, Field Select Right Word, Field Select Word, Field Sub Form, Field Table Accept, Field Table Explode, Field Table Match, Field Table Match Reduce, Field Table Match Regular, Field Table Maximize, Field Table Mode, Field Table PageDn, Field Table PageUp, Field Toggle case, Field Undo, Field Up, Field Word Delete, Field Word Delete Left, Field Word Delete Right, Field Word Left, Field Word Right, Finalize Bank Data, Finalize ProgressBar, Focus Above Tile, Focus Below Tile, Focus Next Tile, Focus Previous Tile, For Coll, For Collection, For Each, For In, For Range, For Token, ForceDisconnectUser, Form Accept, Form End, Form Home, Form Http Post, Form Next Part, Form Next Part SFD, Form Prev Part, Form Query Accept, Form Query Reject, Form Reject, Form Reject to Menu, Form Return, Form Select End, Form Select Home, Form Select Next Part, Form Select Prev Part, Form Select Range, Format Excel Sheet, Get Product Edition, GetLicenseServersList, GetReleaseList, Goto Report, HTTP Post, HTTP Request, If, Ignore Field, Import, Import Object, Import Snapshot, Increment, Index Current Company, InitClientSync, Initialize Bank Data, Initialize Dynamic Server, Initialize ProgressBar, Insert, Insert Collection Object, Install Lic Server, InstallGatewayServer, InstallLicSrvForGoldLic, InstallUpdate, Invert Selection, Lic Activate, Lic Activate Site, Lic Change Flavour, Lic Client Restart, Lic Confirm Now, Lic Destroy, Lic Reactivate, Lic Reactivate Site, Lic Surrender, Lic Unlock, Lic Work Edu, Lic Work Enc Lic, Line Delete, Line Delete Left, Line Delete Right, Line Display End, Line Disply Home, Line Down, Line End, Line Home, Line Up, LinkStat, List Add, List Add Ex, List Append, List Append Ex, List Delete, List Delete Ex, List Expand, List Fill, List Key Sort, List Remove, List Remove Ex, List Reset Sort, List Set, List Sort, List Value Sort, Load Language, Load Report View, Load TallyPlugin TDL, Load TDL, Load Variable, Load Variables, Log, Log Object, Log Target, Logical Migration, Logout CB Session, Mail, Mail Collection, Mail Current Collection, Mail Current Report, Mail Report, MailEx, Make Dir, Mark Company Notification As Read, Mark Company Notification As Seen, MasterImport, MaximizeRestore Application, Menu, Menu Bottom, Menu Down, Menu Execute, Menu First, Menu Last, Menu Left, Menu Reject, Menu Reject All, Menu Reject To First, Menu Right, Menu Section Down, Menu Section Up, Menu Top, Menu Unconditional Reject, Menu Up, Message Box, Message Report, Minimize Application, Modify Dashboard Variables, Modify Object, Modify Original, Modify System, Modify Transaction Limit, Modify Variables, Modify Variables Only, Move File, Msg Box, Multi Field Set, Multi Set, New Object, Next Report, Next Tile Report In Focus, Online Snapshot Exchange, Open Encrypted File, Open File, Open Notification Report, Open Remote Company, Part End, Part Home, Part Left, Part Next Line, Part Next Line SFD, Part PgDn, Part PgUp, Part Prev Line, Part Right, Pause Record, Pause Recording, Playback Key, Popup Menu, Prev Report, Prev Tile Report In Focus, Print, Print Collection, Print Current Collection, Print Current Report, Print Report, Process Notification, Process OnTheFly In File Selection, ProgressBar Set Active Stage, ProgressBar Set ItemsDone, ProgressBar Update Activity Name, ProgressBar Update Context, ProgressBar Update Note, ProgressBar Update Process Name, ProgressBar Update Progress Indication, ProgressBar Update SubContext, ProgressBar Update Total Count, Query Box, Query Box Ex, Query Report, Quit Application, Quit Application No Confirm, RaiseNotification, RecomputeByContext, ReComputePendingVch, Refresh Data, Refresh Remote User, Refresh TDL, RefreshNotificationActivity, Register Companies, ReinstallApplication, Reject Filter, Related Display, Remote Login, Remote Logout, Remote User Logout, Remove Line, Remove Sheet, Remove Tile, Rename Sheet, Repair TallyPlugins, RepairApplication, Replace, Replace Report, Replace With, Report Replaceable, Resend Restore Key, Reset Message File, Reset Password, Reset Report View, Reset User Data History, Reset Value, Restart Application, Restart Lic Server, Restore Company, Resume Record, Resume Recording, Return, Run Task, Sample Display, Save Print Template View, Save Report View, Save Target, Save Variable, Save Variables, Seek File, Seek Source File, Select All, Select Company, Select Display, Selection Down, Selection Up, SendHeartBeat, Set, Set Active Sheet, Set Bank Data, Set Cfg Var, Set Field, Set File Log Off, Set File Log On, Set Log Off, Set Log On, Set Meta Data, Set Object, Set Object Values, Set Target, Set Tile Focus, Set Value, Show Build Info, Show Last Removed Line, Show Progress, Show Removed Lines, Show Window, Shut All companies, Shut Company, Shut Company Collection, Sleep, SnoozeNotification, Start Bank Request, Start Batch Post, Start Block, Start Debug, Start Msg Box, Start Profile, Start Progress, Start Record, Start Recording, Start Service, Start Sub, Start Timer, Start Unzip, Start Vat Session, Start XSub, Start Zip, StartScheduler, Stop Debug, Stop Profile, Stop Record, Stop Recording, Stop Service, Stop Timer, Sub Action, Sub Form, Surrender License, Switchto Report, Synchronize, Synchronize Fixed, TallyNet Reset Password, TNetServiceForFile, Toggle Default Report View, Toggle Selection, Transfer Task, Trigger Key, Truncate File, UnLinkStat, UnLoad TallyPlugin TDL, Unload TDL, Unregister Companies, Unselect All, Unwind Report Stack, Unzip, Unzip Exclude Path, Update GST Return, Update GST Summary, Upload, Upload Report, Upload Vat Return, Validate License, Walk Collection, WhatsApp, WhatsApp Collection, WhatsApp Current Collection, WhatsApp Current Report, WhatsApp Report, While, Write Cell, Write Cell Ex, Write Column, Write File, Write File Line, Write Row, WriteINI, XSub Action, Zip, Zip Add Path, Zip Exclude Path, Zoom Report",
         "Variable Argument": "No"
       },
       {
-        "Description": "Action keyword to be executed as a SUB",
+        "Description": "Parameters accepted by the specified action.",
         "Parameter Type": "Value",
-        "Is Constant": "Yes",
+        "Is Constant": "No",
         "Is Mandatory": "No",
         "Variable Argument": "No"
       }
@@ -2121,7 +2266,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Path to be zipped.",
+        "Description": "Whether to look into subdirectories or not (In case of path containing wildcards).",
         "Parameter Type": "Value",
         "Is Constant": "No",
         "Datatype": "Logical",

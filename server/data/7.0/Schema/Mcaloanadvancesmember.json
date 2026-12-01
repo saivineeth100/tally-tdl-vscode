@@ -1,34 +1,33 @@
 {
   "Properties": {
-    "Loanadvid": {
-      "Name": "Loanadvid",
+    "LoanAdvId": {
+      "Name": "LoanAdvId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Loanadvnote": {
-      "Name": "Loanadvnote",
+    "LoanAdvNote": {
+      "Name": "LoanAdvNote",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Mcaloanadvmemberdetail": {
-      "Name": "Mcaloanadvmemberdetail",
+    "MCALoanAdvMemberDetail": {
+      "Name": "MCALoanAdvMemberDetail",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Mcaloanadvmemberdetail"
+        "Object Name": "MCALoanAdvMemberDetail",
+        "Is Repeated": "Yes"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Mcaloanadvmemberdetail": "Mcaloanadvmemberdetail"
+    "MCALoanAdvMemberDetail": "MCALoanAdvMemberDetail"
   },
-  "Name": "Mcaloanadvancesmember"
+  "Name": "MCALoanAdvancesMember"
 }

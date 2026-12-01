@@ -1,4 +1,4 @@
-import { SymbolInfo, SymbolKind, FunctionSymbol, VariableSymbol, FormulaSymbol, DefinitionSymbol, ActionSymbol, AttributeSymbol, SchemaSymbol } from 'tally-tdl-shared';
+import { SymbolInfo, SymbolKind, FunctionSymbol, VariableSymbol, FormulaSymbol, DefinitionSymbol, ActionSymbol, AttributeSymbol, SchemaSymbol, UdfSymbol, TDLSchemaProperty } from 'tally-tdl-shared';
 import { SemanticTokenTypes, SymbolKind as LSPSymbolKind } from 'vscode-languageserver';
 import { normalizeTypeName } from '../../utils/normalizeUtils';
 
@@ -33,13 +33,30 @@ export interface BaseScope {
     uri?: string;
 }
 
+export interface ObjectExtensionContribution {
+    targetObjectName: string; // normalized object name
+    originalObjectName: string;
+    uri: string;
+    isModifier: boolean;
+    modifierKind?: '#' | '!' | '*';
+    storages: Map<string, TDLSchemaProperty>;
+    collections: Map<string, { targetObject: string; prop: TDLSchemaProperty }>;
+    methods: Map<string, FormulaSymbol>;
+    variables: Map<string, VariableSymbol>;
+    uses: Set<string>;
+    deletedMembers: Set<string>;
+}
+
 export interface GlobalScope extends BaseScope {
     kind: ScopeKind.Global;
     functions: Map<string, FunctionSymbol>;
     actions: Map<string, ActionSymbol>;
     attributes: Map<string, Map<string, AttributeSymbol>>; // Outer key: definitionType (e.g. 'Field'), Inner key: attribute name
     schemas: Map<string, SchemaSymbol>;
+    schemaAliases?: Map<string, string>; // Normalized alias -> normalized canonical schema key
     definitions: Map<string, Map<string, DefinitionSymbol>>; // Outer key: definitionType (e.g. 'Form'), Inner key: name
+    udfs: Map<string, UdfSymbol>;
+    systemItems: Map<string, Map<string, SymbolInfo>>;
 
     interchangeableTypesMap: Map<string, string>;
     interchangeableAttributesMap: Map<string, string>;
@@ -50,6 +67,12 @@ export interface GlobalScope extends BaseScope {
 
 export interface ProjectScope extends BaseScope {
     kind: ScopeKind.Project;
+    functions: Map<string, FunctionSymbol>;
+    udfs: Map<string, UdfSymbol>;
+    systemItems: Map<string, Map<string, SymbolInfo>>;
+    schemas: Map<string, SchemaSymbol>;
+    schemaAliases: Map<string, string>;
+    objectExtensions: Map<string, ObjectExtensionContribution[]>;
     referenceIndex: ReferenceIndex;
 }
 
@@ -114,6 +137,8 @@ export interface ModifierContribution {
     range: OffsetRange;
     scope: Scope;
     order: number;
+    deletedChildren?: Map<string, Set<string>>;
+    replacedChildren?: Map<string, Map<string, string>>;
 }
 
 export const SYSTEM_DEFINITION_NAMES = [
@@ -176,6 +201,7 @@ function Direct(defType: string): SymbolKind {
         case 'ruleset': return SymbolKind.Ruleset;
         case 'table': return SymbolKind.Table;
         case 'theme': return SymbolKind.Theme;
+        case 'udf': return SymbolKind.UDF;
         case 'variable': return SymbolKind.Variable;
         case 'variables': return SymbolKind.Variable;
         case 'formula': return SymbolKind.Formula;
@@ -218,6 +244,7 @@ export function getSemanticTypeFromSymbol(symbol: SymbolInfo): string {
         case SymbolKind.Theme:
             return SemanticTokenTypes.class;
         case SymbolKind.Function: return SemanticTokenTypes.function;
+        case SymbolKind.UDF: return SemanticTokenTypes.property;
         case SymbolKind.Variable:
         case SymbolKind.Formula:
             return SemanticTokenTypes.variable;
@@ -244,6 +271,7 @@ export function symbolKindToLSPSymbolKind(kind: SymbolKind): LSPSymbolKind {
         case SymbolKind.Style: return LSPSymbolKind.Object;
         case SymbolKind.Color: return LSPSymbolKind.Constant;
         case SymbolKind.Function: return LSPSymbolKind.Function;
+        case SymbolKind.UDF: return LSPSymbolKind.Property;
         case SymbolKind.Variable: return LSPSymbolKind.Variable;
         case SymbolKind.Object:
         case SymbolKind.Exchange:

@@ -1,26 +1,25 @@
 {
   "Properties": {
-    "Id": {
-      "Name": "Id",
+    "ID": {
+      "Name": "ID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Mcaloanadvancesmember": {
-      "Name": "Mcaloanadvancesmember",
+    "MCALoanAdvancesMember": {
+      "Name": "MCALoanAdvancesMember",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Mcaloanadvancesmember"
+        "Object Name": "MCALoanAdvancesMember",
+        "Is Repeated": "Yes"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Mcaloanadvancesmember": "Mcaloanadvancesmember"
+    "MCALoanAdvancesMember": "MCALoanAdvancesMember"
   },
-  "Name": "Mcaloansandadvances"
+  "Name": "MCALoansandAdvances"
 }

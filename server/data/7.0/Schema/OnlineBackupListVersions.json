@@ -1,0 +1,143 @@
+{
+  "Properties": {
+    "OnlineBackupCmpNameChanged": {
+      "Name": "OnlineBackupCmpNameChanged",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "OnlineBackupIsFullVersion": {
+      "Name": "OnlineBackupIsFullVersion",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "OnlineBackupIsLatest": {
+      "Name": "OnlineBackupIsLatest",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "OnlineBackupPwdChanged": {
+      "Name": "OnlineBackupPwdChanged",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "OnlineBackupVerCompanyName": {
+      "Name": "OnlineBackupVerCompanyName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "OnlineBackupVerCompanyNum": {
+      "Name": "OnlineBackupVerCompanyNum",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "OnlineBackupVerCompressedLen": {
+      "Name": "OnlineBackupVerCompressedLen",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "OnlineBackupVerIsAggregate": {
+      "Name": "OnlineBackupVerIsAggregate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "OnlineBackupVersionBid": {
+      "Name": "OnlineBackupVersionBid",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "OnlineBackupVersionDate": {
+      "Name": "OnlineBackupVersionDate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Date"
+      }
+    },
+    "OnlineBackupVersionDeskKey": {
+      "Name": "OnlineBackupVersionDeskKey",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "OnlineBackupVersionEncrPrivateKey": {
+      "Name": "OnlineBackupVersionEncrPrivateKey",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "OnlineBackupVersionEncrPrivSampleStr": {
+      "Name": "OnlineBackupVersionEncrPrivSampleStr",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "OnlineBackupVersionNumber": {
+      "Name": "OnlineBackupVersionNumber",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "OnlineBackupVersionSerialNumber": {
+      "Name": "OnlineBackupVersionSerialNumber",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "OnlineBackupVersionTime": {
+      "Name": "OnlineBackupVersionTime",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Time"
+      }
+    },
+    "OnlineBackupVerUncompressedLen": {
+      "Name": "OnlineBackupVerUncompressedLen",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {},
+  "Name": "OnlineBackupListVersions"
+}

@@ -54,9 +54,8 @@ export function provideSignatureHelp(
     }
     
     if (foundDollar && functionNameStr) {
-        const scope = scopeManager.getScopeAt(doc.uri, offset);
-        const func = scope ? scopeManager.resolveFunction(functionNameStr, scope) : 
-                             scopeManager.globalScope.functions.get(normalizeTypeName(functionNameStr));
+        const scope = scopeManager.getScopeAt(doc.uri, offset) || scopeManager.projectScope;
+        const func = scopeManager.resolveFunction(functionNameStr, scope);
         if (func) {
             const parameters: ParameterInformation[] = (func.parameters || []).map((p: any) => ({
                 label: p.ParameterType || 'Parameter',
@@ -114,7 +113,7 @@ export function provideSignatureHelp(
     
     for (let i = parts.length - 2; i >= 0; i--) {
         const possibleActionName = parts[i].trim();
-        const action = scopeManager.globalScope.actions.get(normalizeTypeName(possibleActionName));
+        const action = scopeManager.resolveAction(possibleActionName, scopeManager.projectScope);
         if (action) {
             const parameters: ParameterInformation[] = (action.parameters || []).map((p: any) => ({
                 label: p.ParameterType || 'Parameter',

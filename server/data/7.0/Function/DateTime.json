@@ -1,6 +1,6 @@
 {
   "DateTime": {
-    "Description": "The function $$datetime is used to convert a datetime specified in string format into the \u0027Date Time\u0027 data type.This is mainly required when a string contains a datetime on which manipulations are to be performed treating it as a date time format eg: filtering the data based on the date time comparison.TDL allows Addition or substraction of a number to a date time type field and in turn it will return a date time type field.",
+    "Description": "The function $$datetime is used to convert a datetime specified in string format into the 'Date Time' data type.This is mainly required when a string contains a datetime on which manipulations are to be performed treating it as a date time format eg: filtering the data based on the date time comparison.TDL allows Addition or substraction of a number to a date time type field and in turn it will return a date time type field.",
     "Parameters": [
       {
         "Description": "To specify  String expression which is to beconverted into datetime.",
@@ -18,5 +18,86 @@
       "Return Type": "DateTime"
     },
     "Name": "DateTime"
+  },
+  "DateTimeToThirdParty": {
+    "Description": "This function converts Tally DateTime to ThirdParty DateTime",
+    "Parameters": [
+      {
+        "Description": "Tally DateTime to be converted",
+        "Parameter Type": "Value",
+        "Datatype": "DateTime",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Specifies third party name",
+        "Parameter Type": "Keyword",
+        "Is Mandatory": "Yes",
+        "Keyword Set": "Exchange Provider",
+        "Keywords": "EInvoice, EWayBill, GST, Paytm, PayU, RazorPay, TallyConnect, TallyConnectBanking, UAE-MP, WhatsApp",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "2",
+      "Total Mandatory Parameters": "2",
+      "Category": "DateTime",
+      "Execution Mode": "Client",
+      "Is Internal": "Yes"
+    },
+    "Name": "DateTimeToThirdParty"
+  },
+  "DateTimeToTimestamp": {
+    "Description": "This function converts a DateTime value into a timestamp string based on the format passed. This can be used to generate timestamp strings as expected by third parties during integration.",
+    "Parameters": [
+      {
+        "Description": "Expected format of the output timestamp string.",
+        "Parameter Type": "Value",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "DateTime value used to construct the timestamp string.",
+        "Parameter Type": "Value",
+        "Datatype": "DateTime",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "2",
+      "Total Mandatory Parameters": "2",
+      "Category": "DateTime",
+      "Execution Mode": "Client",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "DateTimeToTimestamp"
+  },
+  "TimestampToDateTime": {
+    "Description": "This function takes the timestamp string and its format and uses that information to populate a DateTime value.",
+    "Parameters": [
+      {
+        "Description": "Format string to specify the format of the timestamp string used to process the components of DateTime.",
+        "Parameter Type": "Value",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Time stamp string which is to be interpreted as a DateTime value.",
+        "Parameter Type": "Value",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "2",
+      "Total Mandatory Parameters": "2",
+      "Category": "DateTime",
+      "Execution Mode": "Client",
+      "Return Type": "DateTime",
+      "Is Internal": "Yes"
+    },
+    "Name": "TimestampToDateTime"
   }
 }

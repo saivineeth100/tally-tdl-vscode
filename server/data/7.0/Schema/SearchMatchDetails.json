@@ -1,0 +1,33 @@
+{
+  "Properties": {
+    "SearchFieldInfo": {
+      "Name": "SearchFieldInfo",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "SearchFieldInfo",
+        "Is Repeated": "Yes"
+      }
+    },
+    "SearchFieldLabel": {
+      "Name": "SearchFieldLabel",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "SearchFieldValue": {
+      "Name": "SearchFieldValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {
+    "SearchFieldInfo": "SearchFieldInfo"
+  },
+  "Name": "SearchMatchDetails"
+}

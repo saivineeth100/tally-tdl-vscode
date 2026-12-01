@@ -1,0 +1,45 @@
+{
+  "Properties": {
+    "AggrKey": {
+      "Name": "AggrKey",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "AggrKeyInfo": {
+      "Name": "AggrKeyInfo",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Aggregate Key Info",
+        "Is Repeated": "Yes"
+      }
+    },
+    "AggrViewId": {
+      "Name": "AggrViewId",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "QuaAggrValueInfo": {
+      "Name": "QuaAggrValueInfo",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Disk Aggregate Value",
+        "Is Repeated": "Yes"
+      }
+    }
+  },
+  "Meta": {
+    "SDF Id": "AK",
+    "Is Primary": "Yes"
+  },
+  "ComplexProperties": {
+    "AggrKeyInfo": "Aggregate Key Info",
+    "QuaAggrValueInfo": "Disk Aggregate Value"
+  },
+  "Name": "AggrKey"
+}

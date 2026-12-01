@@ -8,8 +8,8 @@
         "Datatype": "Amount"
       }
     },
-    "Basicpay": {
-      "Name": "Basicpay",
+    "BasicPay": {
+      "Name": "BasicPay",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -32,16 +32,16 @@
         "Datatype": "String"
       }
     },
-    "Dob": {
-      "Name": "Dob",
+    "DOB": {
+      "Name": "DOB",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Idnumber": {
-      "Name": "Idnumber",
+    "IdNumber": {
+      "Name": "IdNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -56,8 +56,8 @@
         "Datatype": "String"
       }
     },
-    "Othercompensation": {
-      "Name": "Othercompensation",
+    "OtherCompensation": {
+      "Name": "OtherCompensation",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -72,8 +72,8 @@
         "Datatype": "Amount"
       }
     },
-    "Postretirementbenefits": {
-      "Name": "Postretirementbenefits",
+    "PostRetirementBenefits": {
+      "Name": "PostRetirementBenefits",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -104,24 +104,24 @@
         "Datatype": "Number"
       }
     },
-    "Sittingfees": {
-      "Name": "Sittingfees",
+    "SittingFees": {
+      "Name": "SittingFees",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Stockcompensation": {
-      "Name": "Stockcompensation",
+    "StockCompensation": {
+      "Name": "StockCompensation",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Totalsalary": {
-      "Name": "Totalsalary",
+    "TotalSalary": {
+      "Name": "TotalSalary",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -129,9 +129,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Directorsrenumdet"
+  "Name": "DirectorsRenumDet"
 }

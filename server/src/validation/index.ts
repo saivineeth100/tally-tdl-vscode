@@ -7,7 +7,7 @@ import { normalizeUri } from '../utils/uri';
 import { ScopeManager } from '../semantics/scopeManager';
 import { validateLabelSequences } from './sequenceValidator';
 import { validateDefinitionAttributes, validateSchemaObject } from "./attributeValidation";
-import { DiagnosticRules, createDiagnostic, createDiagnosticWithData, MissingEndStatementData } from '../diagnostics';
+import { DiagnosticRules, createDiagnostic, createDiagnosticWithData, MissingDefinitionData, MissingEndStatementData, ModifierMissingTargetData, UndefinedVariableData } from '../diagnostics';
 import { URI } from 'vscode-uri';
 import { DocumentLoader } from '../services/documentLoader';
 import { DocumentStateStore } from '../services/documentStateStore';
@@ -21,23 +21,76 @@ import { validateActionArity } from './arityValidation';
 import { SymbolKind } from 'tally-tdl-shared';
 
 /**
- * Validate an entire source file
- * Runs all metadata-based validations
+ * Validates a source file across all ProjectContexts that own it,
+ * aggregating & deduplicating shared diagnostics while tagging project-specific ones.
+ */
+export async function validateSourceFileForProjects(
+    sourceFile: SourceFile,
+    doc: TextDocument,
+    projects: import('../services/projectRegistry').ProjectContext[],
+    resolveIncludePath?: (currentPath: string, name: string) => string | null,
+    includeGraphManager?: import('../services/includeGraphManager').IncludeGraphManager
+): Promise<Diagnostic[]> {
+    if (!projects || projects.length === 0) {
+        return [];
+    }
+    if (projects.length === 1) {
+        return validateSourceFile(sourceFile, doc, undefined, projects[0].scopeManager, resolveIncludePath, includeGraphManager, projects[0].id);
+    }
+
+    const perProject = await Promise.all(
+        projects.map(async (proj) => ({
+            proj,
+            diags: await validateSourceFile(sourceFile, doc, undefined, proj.scopeManager, resolveIncludePath, includeGraphManager, proj.id)
+        }))
+    );
+
+    const grouped = new Map<string, { diag: Diagnostic; projectNames: string[]; tagged: Diagnostic[] }>();
+    for (const { proj, diags } of perProject) {
+        for (const d of diags) {
+            const key = `${String(d.code ?? '')}|${d.range.start.line}:${d.range.start.character}-${d.range.end.line}:${d.range.end.character}|${d.message}`;
+            let entry = grouped.get(key);
+            if (!entry) {
+                entry = { diag: d, projectNames: [], tagged: [] };
+                grouped.set(key, entry);
+            }
+            if (!entry.projectNames.includes(proj.name)) {
+                entry.projectNames.push(proj.name);
+                entry.tagged.push({ ...d, message: `[${proj.name}] ${d.message}` });
+            }
+        }
+    }
+
+    const merged: Diagnostic[] = [];
+    for (const entry of grouped.values()) {
+        if (entry.projectNames.length === projects.length) {
+            merged.push(entry.diag);
+        } else {
+            merged.push(...entry.tagged);
+        }
+    }
+    return merged;
+}
+
+/**
+ * Validate an entire source file within a single ProjectContext's ScopeManager.
+ * Runs all metadata-based and semantic validations.
  */
 export async function validateSourceFile(
     sourceFile: SourceFile,
     doc: TextDocument,
-    symbolTable?: any, // Deprecated, keep signature for backward compatibility just in case but we pass undefined in docManager
+    symbolTable?: any,
     scopeManager?: ScopeManager,
     resolveIncludePath?: (currentPath: string, name: string) => string | null,
-    includeGraphManager?: import('../services/includeGraphManager').IncludeGraphManager
+    includeGraphManager?: import('../services/includeGraphManager').IncludeGraphManager,
+    projectId?: string
 ): Promise<Diagnostic[]> {
     const diagnostics: Diagnostic[] = [];
     const isXml = doc.languageId === 'xml' || doc.languageId === 'tdlxml' || doc.uri.toLowerCase().endsWith('.xml') || doc.uri.toLowerCase().endsWith('.tdlxml');
 
     let projectNodes: Set<string> | undefined;
     if (includeGraphManager) {
-        projectNodes = includeGraphManager.getProjectNodes(doc.uri);
+        projectNodes = includeGraphManager.getProjectNodes(doc.uri, projectId);
     }
 
     if (!scopeManager) {
@@ -48,9 +101,7 @@ export async function validateSourceFile(
     for (const dir of sourceFile.directives) {
         if (dir.kind === SyntaxKind.DefTypeDirective) {
             const defTypeDir = dir as DefTypeDirectiveNode;
-            const normalizedType = normalizeTypeName(defTypeDir.defType);
-            const existingDefMap = scopeManager.globalScope.definitions.get(normalizedType);
-            if (!existingDefMap) {
+            if (!scopeManager.isKnownDefinitionType(defTypeDir.defType)) {
                 diagnostics.push(createDiagnostic(
                     DiagnosticRules.UnknownDefinitionType,
                     { start: doc.positionAt(defTypeDir.defTypeStart), end: doc.positionAt(defTypeDir.defTypeEnd) },
@@ -73,7 +124,7 @@ export async function validateSourceFile(
                 scopeManager.globalScope.attributes.has(normalizedType) ||
                 scopeManager.definitionTypeLabels.has(normalizedType);
 
-            if (!isTdlDefinition && scopeManager.globalScope.schemas.has(normalizedType)) {
+            if (!isTdlDefinition && scopeManager.resolveSchema(normalizedType)) {
                 validateSchemaObject(def, def.type.text, doc, scopeManager, diagnostics);
                 continue;
             }
@@ -95,10 +146,9 @@ export async function validateSourceFile(
             const isImplicitDeftype = hasDeftypeDirective && !def.colon;
 
             if (!isImplicitDeftype) {
-                const isKnownType = 
+                const isKnownType =
                     isTdlDefinition ||
-                    scopeManager.globalScope.schemas.has(normalizedType) ||
-                    scopeManager.scopeIndex.has(normalizedType);
+                    scopeManager.isKnownDefinitionType(normalizedType);
 
                 if (!isKnownType) {
                     diagnostics.push(createDiagnostic(
@@ -143,41 +193,19 @@ export async function validateSourceFile(
 
             // Skip duplicate checks for Include and Import
             if (lowerDefType !== 'include' && lowerDefType !== 'import') {
-                const typeMap = scopeManager.globalScope.definitions.get(normalizeTypeName(defType));
-                const existsInMetadata = typeMap ? typeMap.has(normalizeTypeName(defName)) : false;
+                const normType = normalizeTypeName(defType);
+                const normName = normalizeTypeName(defName);
+                const typeMap = scopeManager.globalScope.definitions.get(normType);
+                const existsInMetadata = typeMap ? typeMap.has(normName) : false;
 
                 if (!def.modifier || def.modifier.Text === '!') {
-                // Rule 1: No duplicate new definitions allowed (including optional '!' modifiers)
-                // Check against Default TDL
-                if (existsInMetadata) {
-                    const startPos = doc.positionAt(def.name.start);
-                    const endPos = doc.positionAt(def.name.end);
-
-                    const ruleToUse = (def.modifier && def.modifier.Text === '!') 
-                        ? DiagnosticRules.InvalidOptionalModifier 
-                        : DiagnosticRules.DuplicateDefinition;
-
-                    diagnostics.push(createDiagnostic(
-                        ruleToUse,
-                        { start: startPos, end: endPos },
-                        defName
-                    ));
-                } else if (scopeManager) {
-                    // Check against Workspace (excluding modifiers) using ScopeManager to flag ALL occurrences
-                    const allOccurrences = scopeManager.findGlobalSymbolsByName(defName, projectNodes);
-                    
-                    const duplicates = allOccurrences.filter((sym: any) => 
-                        !sym.isModifier && 
-                        sym.definitionType && sym.definitionType.toLowerCase() === lowerDefType
-                    );
-                    
-                    if (duplicates.length > 1) {
-                        logger.info(`[Debug] Duplicate def found for ${defName}. Duplicates are in: ${duplicates.map((d: any) => d.uri).join(', ')}`);
+                    // Rule 1: No duplicate new definitions allowed (including optional '!' modifiers)
+                    if (existsInMetadata) {
                         const startPos = doc.positionAt(def.name.start);
                         const endPos = doc.positionAt(def.name.end);
 
-                        const ruleToUse = (def.modifier && def.modifier.Text === '!') 
-                            ? DiagnosticRules.InvalidOptionalModifier 
+                        const ruleToUse = (def.modifier && def.modifier.Text === '!')
+                            ? DiagnosticRules.InvalidOptionalModifier
                             : DiagnosticRules.DuplicateDefinition;
 
                         diagnostics.push(createDiagnostic(
@@ -185,23 +213,49 @@ export async function validateSourceFile(
                             { start: startPos, end: endPos },
                             defName
                         ));
+                    } else if (scopeManager) {
+                        // Check against current Project Scope only (strictly isolated from other projects)
+                        const allOccurrences = scopeManager.findGlobalSymbolsByName(defName, projectNodes);
+
+                        const duplicates = allOccurrences.filter((sym: any) =>
+                            !sym.isModifier &&
+                            sym.definitionType && sym.definitionType.toLowerCase() === lowerDefType
+                        );
+
+                        if (duplicates.length > 1) {
+                            logger.info(`[Debug] Duplicate def found for ${defName}. Duplicates are in: ${duplicates.map((d: any) => d.uri).join(', ')}`);
+                            const startPos = doc.positionAt(def.name.start);
+                            const endPos = doc.positionAt(def.name.end);
+
+                            const ruleToUse = (def.modifier && def.modifier.Text === '!')
+                                ? DiagnosticRules.InvalidOptionalModifier
+                                : DiagnosticRules.DuplicateDefinition;
+
+                            diagnostics.push(createDiagnostic(
+                                ruleToUse,
+                                { start: startPos, end: endPos },
+                                defName
+                            ));
+                        }
                     }
-                }
-            } else {
-                // Rule 2: Modifiers must modify an existing definition
-                if (scopeManager) {
-                    const existingDefMap = scopeManager.scopeIndex.get(normalizeTypeName(defType));
-                    const existsInWorkspace = existingDefMap ? existingDefMap.has(normalizeTypeName(defName)) : false;
-                    
-                    if (!existsInMetadata && !existsInWorkspace) {
-                        diagnostics.push(createDiagnostic(
+                } else {
+                    // Rule 2: Modifiers (#, *, etc.) must modify an existing target in metadata, external libs, or current project
+                    const resolvedTargets = scopeManager.resolveDefinition(defName, defType, scopeManager.projectScope, projectNodes);
+                    const hasTarget =
+                        existsInMetadata ||
+                        (normType === 'object' && !!scopeManager.resolveSchema(defName)) ||
+                        (normType === 'function' && !!scopeManager.resolveFunction(defName, scopeManager.projectScope, projectNodes)) ||
+                        resolvedTargets.some(t => !t.isModifier);
+
+                    if (!hasTarget) {
+                        diagnostics.push(createDiagnosticWithData<ModifierMissingTargetData>(
                             DiagnosticRules.ModifierMissingTarget,
                             { start: doc.positionAt(def.name.start), end: doc.positionAt(def.name.end) },
+                            { name: defName, type: defType },
                             defName
                         ));
                     }
                 }
-            }
             }
         }
         
@@ -219,10 +273,7 @@ export async function validateSourceFile(
                         }
                         
                         if (targetDefType && targetDefName) {
-                            const normalizedType = normalizeTypeName(targetDefType);
-                            const existingDefMap = scopeManager.globalScope.definitions.get(normalizedType);
-                            
-                            if (!existingDefMap) {
+                            if (!scopeManager.isKnownDefinitionType(targetDefType)) {
                                 diagnostics.push(createDiagnostic(
                                     DiagnosticRules.UnknownDefinitionType,
                                     { start: doc.positionAt(target.typeStart || dir.start), end: doc.positionAt(target.typeEnd || dir.end) },
@@ -233,10 +284,10 @@ export async function validateSourceFile(
                                 const exists = resolvedDefs && resolvedDefs.length > 0;
                                 
                                 if (!exists) {
-                                    // Default severity for MissingDefinition is Warning
-                                    diagnostics.push(createDiagnostic(
+                                    diagnostics.push(createDiagnosticWithData<MissingDefinitionData>(
                                         DiagnosticRules.MissingDefinition,
                                         { start: doc.positionAt(target.defNameStart || dir.start), end: doc.positionAt(target.defNameEnd || dir.end) },
+                                        { name: targetDefName, type: targetDefType },
                                         targetDefName,
                                         targetDefType
                                     ));
@@ -245,9 +296,10 @@ export async function validateSourceFile(
                                     if (resolvedDef.uri && resolvedDef.uri !== 'global:metadata' && !resolvedDef.uri.startsWith('basetdl://')) {
                                         const normUri = normalizeUri(resolvedDef.uri);
                                         if (!projectNodes.has(normUri)) {
-                                            const diag = createDiagnostic(
+                                            const diag = createDiagnosticWithData<MissingDefinitionData>(
                                                 DiagnosticRules.MissingDefinition,
                                                 { start: doc.positionAt(target.defNameStart || dir.start), end: doc.positionAt(target.defNameEnd || dir.end) },
+                                                { name: targetDefName, type: targetDefType },
                                                 targetDefName,
                                                 targetDefType
                                             );
@@ -274,16 +326,14 @@ export async function validateSourceFile(
                         if (ident.text.startsWith('##') || ident.text.startsWith('#')) {
                             const isVariable = ident.text.startsWith('##');
                             const varName = ident.text.replace(/^##?/, '');
-                            let resolved;
-                            if (isVariable) {
-                                resolved = scopeManager.resolveVariable(varName, scope);
-                            } else {
-                                resolved = scopeManager.resolveFormula(varName, scope);
-                            }
+                            const resolved = isVariable
+                                ? scopeManager.resolveVariable(varName, scope, projectNodes)
+                                : scopeManager.resolveFormula(varName, scope, projectNodes);
                             if (!resolved) {
-                                diagnostics.push(createDiagnostic(
+                                diagnostics.push(createDiagnosticWithData<UndefinedVariableData>(
                                     DiagnosticRules.UndefinedVariable,
                                     { start: doc.positionAt(node.start), end: doc.positionAt(node.end) },
+                                    { name: varName, isVariable },
                                     ident.text
                                 ));
                             }

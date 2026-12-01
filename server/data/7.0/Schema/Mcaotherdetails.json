@@ -1,47 +1,47 @@
 {
   "Properties": {
-    "Odamount": {
-      "Name": "Odamount",
+    "ODAmount": {
+      "Name": "ODAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Oddate": {
-      "Name": "Oddate",
+    "ODDate": {
+      "Name": "ODDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Odid": {
-      "Name": "Odid",
+    "ODId": {
+      "Name": "ODId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Odnote": {
-      "Name": "Odnote",
+    "ODNote": {
+      "Name": "ODNote",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Odnotehtml": {
-      "Name": "Odnotehtml",
+    "ODNoteHTML": {
+      "Name": "ODNoteHTML",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Odnumber": {
-      "Name": "Odnumber",
+    "ODNumber": {
+      "Name": "ODNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -49,9 +49,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Mcaotherdetails"
+  "Name": "MCAOtherDetails"
 }

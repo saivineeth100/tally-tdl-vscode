@@ -1,39 +1,39 @@
 {
   "Properties": {
-    "Componentname": {
-      "Name": "Componentname",
+    "Component Name": {
+      "Name": "Component Name",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Importedpercentage": {
-      "Name": "Importedpercentage",
+    "ImportedPercentage": {
+      "Name": "ImportedPercentage",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Importedvalue": {
-      "Name": "Importedvalue",
+    "ImportedValue": {
+      "Name": "ImportedValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Indigenouspercentage": {
-      "Name": "Indigenouspercentage",
+    "IndigenousPercentage": {
+      "Name": "IndigenousPercentage",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Indigenousvalue": {
-      "Name": "Indigenousvalue",
+    "IndigenousValue": {
+      "Name": "IndigenousValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -41,9 +41,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Mcacomponents"
+  "Name": "MCAComponents"
 }

@@ -1,31 +1,31 @@
 {
   "Properties": {
-    "Supplementryvchamt": {
-      "Name": "Supplementryvchamt",
+    "SupplementryVchAmt": {
+      "Name": "SupplementryVchAmt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Supplementryvchid": {
-      "Name": "Supplementryvchid",
+    "SupplementryVchId": {
+      "Name": "SupplementryVchId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Supplementryvchqty": {
-      "Name": "Supplementryvchqty",
+    "SupplementryVchQty": {
+      "Name": "SupplementryVchQty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Quantity"
       }
     },
-    "Supplementryvchrate": {
-      "Name": "Supplementryvchrate",
+    "SupplementryVchRate": {
+      "Name": "SupplementryVchRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -33,9 +33,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Refvoucherdetails"
+  "Name": "RefVoucherDetails"
 }

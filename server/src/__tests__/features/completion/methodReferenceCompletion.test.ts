@@ -42,10 +42,10 @@ describe('Method Reference Completion Tests', () => {
             isPrimary: false
         };
         
-        const scopeManager = harness.runtime.services.documentStateStore.tdlScopeManager;
-        scopeManager.primarySchemaNames = ['LEDGER', 'BILL'];
-        scopeManager.globalScope.schemas.set('ledger', ledgerSchema);
-        scopeManager.globalScope.schemas.set('bill', billSchema);
+        const globalStore = harness.runtime.services.documentStateStore.globalStore;
+        globalStore.primarySchemaNames = ['LEDGER', 'BILL'];
+        globalStore.globalScope.schemas.set('ledger', ledgerSchema);
+        globalStore.globalScope.schemas.set('bill', billSchema);
     });
 
     it('Completion for method schema type $(|)', async () => {

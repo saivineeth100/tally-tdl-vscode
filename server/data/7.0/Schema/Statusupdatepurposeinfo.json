@@ -1,26 +1,25 @@
 {
   "Properties": {
-    "Purposetype": {
-      "Name": "Purposetype",
+    "PurposeType": {
+      "Name": "PurposeType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Statusupdatestatinfo": {
-      "Name": "Statusupdatestatinfo",
+    "StatusUpdateStatInfo": {
+      "Name": "StatusUpdateStatInfo",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Statusupdatestatinfo"
+        "Object Name": "StatusUpdateStatInfo",
+        "Is Repeated": "Yes"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Statusupdatestatinfo": "Statusupdatestatinfo"
+    "StatusUpdateStatInfo": "StatusUpdateStatInfo"
   },
-  "Name": "Statusupdatepurposeinfo"
+  "Name": "StatusUpdatePurposeInfo"
 }

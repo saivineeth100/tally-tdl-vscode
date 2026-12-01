@@ -1,0 +1,15 @@
+{
+  "Properties": {
+    "BIDList": {
+      "Name": "BIDList",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {},
+  "Name": "BIDsList"
+}

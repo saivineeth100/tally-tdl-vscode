@@ -1,0 +1,25 @@
+{
+  "Properties": {
+    "LinkRecId": {
+      "Name": "LinkRecId",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "LinkRecordContriDetails": {
+      "Name": "LinkRecordContriDetails",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "LinkRecordContriDetails",
+        "Is Repeated": "Yes"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {
+    "LinkRecordContriDetails": "LinkRecordContriDetails"
+  },
+  "Name": "LinkRecordDetails"
+}

@@ -4,6 +4,8 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { logger } from '../../logger';
 import { ServerTestHarness } from '../harness/serverTestHarness';
+import { normalizeUri } from '../../utils/uri';
+import { Parser } from '../../core/parser/parser';
 
 // Mock fs to control what scanDirectoryForProjects / scanDirectoryForStandaloneFiles find
 vi.mock('fs', async () => {
@@ -28,7 +30,7 @@ describe('Workspace scan and Folder cleanup', () => {
         harness = new ServerTestHarness();
         
         // Disable real indexing so tests run fast
-        vi.spyOn(harness.runtime.services.workspaceScanner, 'indexFile').mockResolvedValue(undefined);
+        vi.spyOn(harness.runtime.services.workspaceScanner, 'indexFileIntoScope').mockResolvedValue(undefined);
     });
 
     describe('Workspace scan', () => {
@@ -46,12 +48,12 @@ describe('Workspace scan and Folder cleanup', () => {
             harness.files.files.set(harness.files.canonicalize(standalonePath), '');
             harness.files.files.set(harness.files.canonicalize(docsPath), '');
 
-            const indexFileSpy = vi.spyOn(harness.runtime.services.workspaceScanner, 'indexFile');
+            const indexFileSpy = vi.spyOn(harness.runtime.services.workspaceScanner, 'indexFileIntoScope');
             await (harness.runtime.services.workspaceScanner as any)['scanFolder'](URI.file(folderPath).toString());
 
             expect(indexFileSpy).toHaveBeenCalledTimes(2);
-            expect(indexFileSpy).toHaveBeenCalledWith(path.join(folderPath, 'standalone.tdl'), expect.any(Set), true, false, false);
-            expect(indexFileSpy).toHaveBeenCalledWith(path.join(folderPath, 'docs.txt'), expect.any(Set), true, false, false);
+            expect(indexFileSpy).toHaveBeenCalledWith(path.join(folderPath, 'standalone.tdl'), expect.anything(), expect.any(Set), true, false, false, false);
+            expect(indexFileSpy).toHaveBeenCalledWith(path.join(folderPath, 'docs.txt'), expect.anything(), expect.any(Set), true, false, false, false);
         });
 
         it('does not double-index files referenced by .tpj AND found standalone', async () => {
@@ -70,31 +72,42 @@ describe('Workspace scan and Folder cleanup', () => {
             // Referenced file must exist in fileAccess so fileAccess.exists() returns true
             harness.files.files.set(harness.files.canonicalize(refPath), ``);
             
-            const indexFileSpy = vi.spyOn(harness.runtime.services.workspaceScanner, 'indexFile');
+            const indexFileSpy = vi.spyOn(harness.runtime.services.workspaceScanner, 'indexFileIntoScope');
             await (harness.runtime.services.workspaceScanner as any)['scanFolder'](URI.file(folderPath).toString());
             
             expect(indexFileSpy).toHaveBeenCalledTimes(1);
-            expect(indexFileSpy).toHaveBeenCalledWith(path.join(folderPath, 'referenced.tdl'), expect.any(Set), true, false, true);
+            expect(indexFileSpy).toHaveBeenCalledWith(
+                path.join(folderPath, 'referenced.tdl'),
+                expect.anything(),
+                expect.any(Set),
+                true,
+                false,
+                true,
+                true
+            );
         });
     });
 
     describe('Folder cleanup', () => {
-        it('clearFolderSymbols removes ScopeManager scopes for folder URIs', () => {
+        it('clearFolderSymbols removes ProjectContexts and non-included managers under folderPath', () => {
             const folderPath = 'd:\\test-workspace\\folder1';
+            const folder2Path = 'd:\\test-workspace\\folder2';
             const uri1 = URI.file(path.join(folderPath, 'file1.tdl')).toString();
-            const uri2 = URI.file('d:\\test-workspace\\folder2\\file2.tdl').toString();
-            
-            // Add fake files to scope managers
-            harness.runtime.services.documentStateStore.tdlScopeManager.fileMap.set(uri1, { id: 'file1', kind: 3 } as any);
-            harness.runtime.services.documentStateStore.tdlScopeManager.fileMap.set(uri2, { id: 'file2', kind: 3 } as any);
-            
-            vi.spyOn(harness.runtime.services.documentStateStore.tdlScopeManager, 'removeFileScope');
-            
+            const uri2 = URI.file(path.join(folder2Path, 'file2.tdl')).toString();
+
+            const registry = harness.runtime.services.documentStateStore.projectRegistry;
+            registry.setWorkspaceFolders([folderPath, folder2Path]);
+            const proj1 = registry.getOrCreateFolderProject(folderPath);
+            const proj2 = registry.getOrCreateFolderProject(folder2Path);
+            proj1.scopeManager.fileMap.set(normalizeUri(uri1), { id: 'file1', kind: 3 } as any);
+            proj1.includedUris.add(normalizeUri(uri1));
+            proj2.scopeManager.fileMap.set(normalizeUri(uri2), { id: 'file2', kind: 3 } as any);
+            proj2.includedUris.add(normalizeUri(uri2));
+
             harness.runtime.services.workspaceScanner.clearFolderSymbols(folderPath);
-            
-            // Should only remove uri1
-            expect(harness.runtime.services.documentStateStore.tdlScopeManager.removeFileScope).toHaveBeenCalledWith(uri1);
-            expect(harness.runtime.services.documentStateStore.tdlScopeManager.removeFileScope).not.toHaveBeenCalledWith(uri2);
+
+            expect(registry.getProject(proj1.id)).toBeUndefined();
+            expect(registry.getProject(proj2.id)).toBeDefined();
         });
 
         it('clearFolderSymbols cleans parent graph entries pointing to folder', () => {
@@ -113,27 +126,27 @@ describe('Workspace scan and Folder cleanup', () => {
             expect(children?.has('some-other-uri')).toBe(true);
         });
 
-        it('revalidateAll skips deleted files gracefully', async () => {
+        it('revalidateAll handles missing closed files gracefully', async () => {
+            const tpjUri = URI.file('d:\\test-workspace\\app.tpj').toString();
             const uri1 = URI.file('d:\\test-workspace\\exists.tdl').toString();
             const uri2 = URI.file('d:\\test-workspace\\deleted.tdl').toString();
-            
-            harness.runtime.services.includeGraphManager.tpjFiles.add(uri1);
-            harness.runtime.services.includeGraphManager.tpjFiles.add(uri2);
+
+            harness.runtime.services.documentStateStore.projectRegistry.registerTpjProject(tpjUri, [uri1, uri2], 'd:\\test-workspace');
+            harness.runtime.services.includeGraphManager.registerTpjRoots(tpjUri, [uri1, uri2]);
             harness.runtime.services.includeGraphManager.includeGraph.set(uri1, new Set());
             harness.runtime.services.includeGraphManager.includeGraph.set(uri2, new Set());
-            harness.runtime.services.documentStateStore.setIndexed(uri1, {} as any);
-            harness.runtime.services.documentStateStore.setIndexed(uri2, {} as any);
-            
-            // Mock indexFile to throw for deleted.tdl to simulate ENOENT
-            const indexFileSpy = vi.spyOn(harness.runtime.services.workspaceScanner, 'indexFile').mockImplementation(async (fsPath: any) => {
+            harness.runtime.services.documentStateStore.setIndexed(uri1, { sourceFile: new Parser('').parse(), diagnostics: [] });
+            harness.runtime.services.documentStateStore.setIndexed(uri2, { sourceFile: new Parser('').parse(), diagnostics: [] });
+
+            // Simulate readFile throwing ENOENT for deleted.tdl
+            vi.spyOn(harness.files, 'readFile').mockImplementation(async (fsPath: string) => {
                 if (fsPath.includes('deleted')) throw new Error('ENOENT');
+                return '';
             });
-            const loggerSpy = vi.spyOn(logger, 'error').mockImplementation(() => {});
+            vi.spyOn(logger, 'error').mockImplementation(() => {});
 
             (harness.runtime.services.workspaceScanner as any)['hasInitialScanStarted'] = true;
             await expect(harness.runtime.services.workspaceScanner.revalidateAll([])).resolves.not.toThrow();
-            
-            expect(indexFileSpy).toHaveBeenCalledTimes(2);
         });
     });
 });

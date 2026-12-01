@@ -1,15 +1,15 @@
 {
   "Properties": {
-    "Paymentfrom": {
-      "Name": "Paymentfrom",
+    "PaymentFrom": {
+      "Name": "PaymentFrom",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Paymentto": {
-      "Name": "Paymentto",
+    "PaymentTo": {
+      "Name": "PaymentTo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -17,9 +17,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Cashpaymentrange"
+  "Name": "CashPaymentRange"
 }

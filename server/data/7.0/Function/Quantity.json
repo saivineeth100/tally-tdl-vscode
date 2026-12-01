@@ -10,7 +10,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to Logical value.",
+        "Description": "This is an expression which evaluates to Quantity.",
         "Parameter Type": "Value",
         "Datatype": "Quantity",
         "Is Mandatory": "Yes",
@@ -80,6 +80,33 @@
       "Return Type": "Quantity"
     },
     "Name": "AsQty"
+  },
+  "AsQtyEx": {
+    "Description": "This function converts the numeric expression to quantity using properties present in given RF of the context object.",
+    "Parameters": [
+      {
+        "Description": "This can be any numeric expression.",
+        "Parameter Type": "Value",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "This can be RFName expression of any Quantity Field.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "2",
+      "Total Mandatory Parameters": "2",
+      "Category": "Quantity",
+      "Execution Mode": "Client",
+      "Return Type": "Quantity",
+      "Is Internal": "Yes"
+    },
+    "Name": "AsQtyEx"
   },
   "AsSignedQty": {
     "Description": "This function is used to change the sign of the supplied value.",

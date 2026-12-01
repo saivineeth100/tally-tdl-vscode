@@ -1,15 +1,15 @@
 {
   "Properties": {
-    "Sumvch Exch Err Code": {
-      "Name": "Sumvch Exch Err Code",
+    "SumVch Exch Err Code": {
+      "Name": "SumVch Exch Err Code",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Exch Err Msg": {
-      "Name": "Sumvch Exch Err Msg",
+    "SumVch Exch Err Msg": {
+      "Name": "SumVch Exch Err Msg",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -17,9 +17,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Sumtrans Eway Bill Error List"
+  "Name": "SumTrans eWay Bill Error List"
 }

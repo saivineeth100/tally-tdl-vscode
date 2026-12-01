@@ -1,0 +1,66 @@
+{
+  "Properties": {
+    "IsFetchedInfo": {
+      "Name": "IsFetchedInfo",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "LinkedStatInfo": {
+      "Name": "LinkedStatInfo",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "LinkedStatInfo",
+        "Is Repeated": "Yes"
+      }
+    },
+    "SrcAddl qualifiers": {
+      "Name": "SrcAddl qualifiers",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Content Qualifier",
+        "Is Repeated": "Yes"
+      }
+    },
+    "SrcDate": {
+      "Name": "SrcDate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Date"
+      }
+    },
+    "SrcReturnId": {
+      "Name": "SrcReturnId",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "SrcSectionId": {
+      "Name": "SrcSectionId",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "SrcStatId": {
+      "Name": "SrcStatId",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {
+    "LinkedStatInfo": "LinkedStatInfo",
+    "SrcAddl qualifiers": "Content Qualifier"
+  },
+  "Name": "StatLink"
+}

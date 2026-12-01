@@ -1,34 +1,33 @@
 {
   "Properties": {
-    "Mcaid": {
-      "Name": "Mcaid",
+    "MCAId": {
+      "Name": "MCAId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Mcanote": {
-      "Name": "Mcanote",
+    "MCANote": {
+      "Name": "MCANote",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Mcaotherdetails": {
-      "Name": "Mcaotherdetails",
+    "MCAOtherDetails": {
+      "Name": "MCAOtherDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Mcaotherdetails"
+        "Object Name": "MCAOtherDetails",
+        "Is Repeated": "Yes"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Mcaotherdetails": "Mcaotherdetails"
+    "MCAOtherDetails": "MCAOtherDetails"
   },
-  "Name": "Mcadetails"
+  "Name": "MCADetails"
 }

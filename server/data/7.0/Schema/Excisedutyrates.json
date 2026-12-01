@@ -1,39 +1,39 @@
 {
   "Properties": {
-    "Applicablefrom": {
-      "Name": "Applicablefrom",
+    "ApplicableFrom": {
+      "Name": "ApplicableFrom",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Applicableto": {
-      "Name": "Applicableto",
+    "ApplicableTo": {
+      "Name": "ApplicableTo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Methodofcalc": {
-      "Name": "Methodofcalc",
+    "MethodOfCalc": {
+      "Name": "MethodOfCalc",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Rateofexciseduty": {
-      "Name": "Rateofexciseduty",
+    "RateOfExciseDuty": {
+      "Name": "RateOfExciseDuty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Rateofexcisequantity": {
-      "Name": "Rateofexcisequantity",
+    "RateOfExciseQuantity": {
+      "Name": "RateOfExciseQuantity",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -41,9 +41,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Excisedutyrates"
+  "Name": "ExciseDutyRates"
 }

@@ -1,15 +1,15 @@
 {
   "Properties": {
-    "Invoicenumberfrom": {
-      "Name": "Invoicenumberfrom",
+    "InvoiceNumberFrom": {
+      "Name": "InvoiceNumberFrom",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Invoicenumberto": {
-      "Name": "Invoicenumberto",
+    "InvoiceNumberTo": {
+      "Name": "InvoiceNumberTo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -17,9 +17,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Issuedinvoices"
+  "Name": "IssuedInvoices"
 }

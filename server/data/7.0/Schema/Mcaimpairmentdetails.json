@@ -1,18 +1,19 @@
 {
   "Properties": {
-    "Id": {
-      "Name": "Id",
+    "ID": {
+      "Name": "ID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Mcaimpairrecognised": {
-      "Name": "Mcaimpairrecognised",
+    "MCAImpairRecognised": {
+      "Name": "MCAImpairRecognised",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Mcaimpairrecognised"
+        "Object Name": "MCAImpairRecognised",
+        "Is Repeated": "Yes"
       }
     },
     "Note": {
@@ -24,11 +25,9 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Mcaimpairrecognised": "Mcaimpairrecognised"
+    "MCAImpairRecognised": "MCAImpairRecognised"
   },
-  "Name": "Mcaimpairmentdetails"
+  "Name": "MCAImpairmentDetails"
 }

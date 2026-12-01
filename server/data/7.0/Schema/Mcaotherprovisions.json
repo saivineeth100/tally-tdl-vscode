@@ -1,15 +1,15 @@
 {
   "Properties": {
-    "Id": {
-      "Name": "Id",
+    "ID": {
+      "Name": "ID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Legalproc Value": {
-      "Name": "Legalproc Value",
+    "LegalProc Value": {
+      "Name": "LegalProc Value",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -73,9 +73,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Mcaotherprovisions"
+  "Name": "MCAOtherProvisions"
 }

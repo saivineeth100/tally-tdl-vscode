@@ -1,0 +1,39 @@
+{
+  "Properties": {
+    "OccursAtTime": {
+      "Name": "OccursAtTime",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Time"
+      }
+    },
+    "OccursMonthlyOnDate": {
+      "Name": "OccursMonthlyOnDate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "OccursOnceOnDate": {
+      "Name": "OccursOnceOnDate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Date"
+      }
+    },
+    "OccursWeeklyOnDay": {
+      "Name": "OccursWeeklyOnDay",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {},
+  "Name": "FreqDetails"
+}

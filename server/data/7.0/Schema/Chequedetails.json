@@ -1,31 +1,31 @@
 {
   "Properties": {
-    "Chequedate": {
-      "Name": "Chequedate",
+    "ChequeDate": {
+      "Name": "ChequeDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Chequeremarks": {
-      "Name": "Chequeremarks",
+    "ChequeRemarks": {
+      "Name": "ChequeRemarks",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Chequestatus": {
-      "Name": "Chequestatus",
+    "ChequeStatus": {
+      "Name": "ChequeStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Instrument Number": {
-      "Name": "Instrument Number",
+    "InstrumentNumber": {
+      "Name": "InstrumentNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -41,9 +41,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Chequedetails"
+  "Name": "ChequeDetails"
 }

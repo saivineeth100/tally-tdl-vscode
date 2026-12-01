@@ -34,6 +34,7 @@ export class MockClientGateway implements ClientGateway {
     public errorMessages: string[] = [];
     public semanticTokensRefreshed = false;
     public configuration: Record<string, unknown> = {};
+    public scopedConfiguration = new Map<string, Record<string, unknown>>();
     public workspaceFolders: WorkspaceFolder[] | null = null;
 
     notify<T>(method: string, params: T): void {
@@ -56,8 +57,20 @@ export class MockClientGateway implements ClientGateway {
         // No-op in mock
     }
 
-    async getConfiguration<T>(section: string): Promise<T | undefined> {
-        return this.configuration[section] as any;
+    async getConfiguration<T>(section: string, scopeUri?: string): Promise<T | undefined> {
+        if (scopeUri) {
+            const direct = this.scopedConfiguration.get(scopeUri);
+            if (direct && section in direct) {
+                return direct[section] as T;
+            }
+            const normTarget = scopeUri.replace(/\\/g, '/').toLowerCase();
+            for (const [k, v] of this.scopedConfiguration.entries()) {
+                if (k.replace(/\\/g, '/').toLowerCase() === normTarget && section in v) {
+                    return v[section] as T;
+                }
+            }
+        }
+        return this.configuration[section] as T | undefined;
     }
 
     async getWorkspaceFolders(): Promise<WorkspaceFolder[] | null> {

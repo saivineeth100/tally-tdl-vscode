@@ -1,85 +1,87 @@
 {
   "Properties": {
-    "Ismultistat": {
-      "Name": "Ismultistat",
+    "IsMultiStat": {
+      "Name": "IsMultiStat",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isoverridden": {
-      "Name": "Isoverridden",
+    "IsOverridden": {
+      "Name": "IsOverridden",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Numversion": {
-      "Name": "Numversion",
+    "NumVersion": {
+      "Name": "NumVersion",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Ondiskstat": {
-      "Name": "Ondiskstat",
+    "OnDiskStat": {
+      "Name": "OnDiskStat",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Stat"
+        "Object Name": "Stat",
+        "Is Repeated": "Yes"
       }
     },
-    "Platformappldate": {
-      "Name": "Platformappldate",
+    "PlatformApplDate": {
+      "Name": "PlatformApplDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Platformdetailsversion": {
-      "Name": "Platformdetailsversion",
+    "PlatformDetailsVersion": {
+      "Name": "PlatformDetailsVersion",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Platformversion": {
-      "Name": "Platformversion",
+    "PlatformVersion": {
+      "Name": "PlatformVersion",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Purposeovrdndetails": {
-      "Name": "Purposeovrdndetails",
+    "PurposeOvrdnDetails": {
+      "Name": "PurposeOvrdnDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Overridden Return Wise Details"
+        "Object Name": "Overridden Return Wise Details",
+        "Is Repeated": "Yes"
       }
     },
-    "Purposestatname": {
-      "Name": "Purposestatname",
+    "PurposeStatName": {
+      "Name": "PurposeStatName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "Yes",
         "Datatype": "String (Sysname)"
       }
     },
-    "Purposetype": {
-      "Name": "Purposetype",
+    "PurposeType": {
+      "Name": "PurposeType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Resetoverride": {
-      "Name": "Resetoverride",
+    "ResetOverride": {
+      "Name": "ResetOverride",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -90,11 +92,12 @@
       "Name": "Stat",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Stat"
+        "Object Name": "Stat",
+        "Is Repeated": "Yes"
       }
     },
-    "Vchversionno": {
-      "Name": "Vchversionno",
+    "VchVersionNo": {
+      "Name": "VchVersionNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -102,12 +105,10 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Ondiskstat": "Stat",
-    "Purposeovrdndetails": "Overridden Return Wise Details",
+    "OnDiskStat": "Stat",
+    "PurposeOvrdnDetails": "Overridden Return Wise Details",
     "Stat": "Stat"
   },
   "Name": "Purpose"

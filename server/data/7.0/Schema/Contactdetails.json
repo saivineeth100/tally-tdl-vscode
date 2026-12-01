@@ -1,15 +1,15 @@
 {
   "Properties": {
-    "Countryisdcode": {
-      "Name": "Countryisdcode",
+    "CountryISDCode": {
+      "Name": "CountryISDCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Isdefaultwhatsappnum": {
-      "Name": "Isdefaultwhatsappnum",
+    "IsDefaultWhatsappNum": {
+      "Name": "IsDefaultWhatsappNum",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -24,8 +24,8 @@
         "Datatype": "String"
       }
     },
-    "Phonenumber": {
-      "Name": "Phonenumber",
+    "Phone Number": {
+      "Name": "Phone Number",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -33,9 +33,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Contactdetails"
+  "Name": "ContactDetails"
 }

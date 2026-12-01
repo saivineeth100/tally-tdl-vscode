@@ -1,0 +1,34 @@
+{
+  "Properties": {
+    "AdjClassState Period": {
+      "Name": "AdjClassState Period",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "AdjClassState Period",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Applicable DealerType": {
+      "Name": "Applicable DealerType",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "StateName": {
+      "Name": "StateName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Master Reference)",
+        "Object Name": "State"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {
+    "AdjClassState Period": "AdjClassState Period"
+  },
+  "Name": "AdjClassStateList"
+}

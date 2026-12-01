@@ -10,17 +10,16 @@ describe('Active URIs IPC', () => {
     });
 
     it('should correctly notify the client with the list of active URIs', () => {
-        const scopeMgr = harness.runtime.services.documentStateStore.tdlScopeManager;
+        const stateStore = harness.runtime.services.documentStateStore;
+        const scopeMgr1 = stateStore.getScopeManager('file:///active1.tdl');
+        const scopeMgr2 = stateStore.getScopeManager('file:///active2.tdl');
 
         // Set up active files by making them open
-        harness.runtime.services.documentStateStore.setOpen('file:///active1.tdl', {} as any);
-        harness.runtime.services.documentStateStore.setOpen('file:///active2.tdl', {} as any);
+        stateStore.setOpen('file:///active1.tdl', {} as any);
+        stateStore.setOpen('file:///active2.tdl', {} as any);
 
-        scopeMgr.fileMap.set('file:///active1.tdl', {} as any);
-        scopeMgr.fileMap.set('file:///active2.tdl', {} as any);
-
-        // Set up inactive file
-        scopeMgr.fileMap.set('file:///inactive.tdl', {} as any);
+        scopeMgr1.fileMap.set('file:///active1.tdl', {} as any);
+        scopeMgr2.fileMap.set('file:///active2.tdl', {} as any);
 
         // Call the notification method
         harness.runtime.services.includeGraphManager.notifyActiveUrisChanged();

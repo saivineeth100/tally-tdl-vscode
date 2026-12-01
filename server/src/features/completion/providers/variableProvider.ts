@@ -33,9 +33,32 @@ export function provideVariableCompletions(
         }
     }
     
-    // 2. Fallback to Definition Index (All project variables)
-    items.push(...getSuggestionsForDefinitionType('Variable', partial, scopeManager, isActive));
-    items.push(...getSuggestionsForDefinitionType('System Variable', partial, scopeManager, isActive));
+    // 2. Project & Global variables + definitions (strictly within active Project Scope)
+    const seen = new Set(items.map(i => i.label.toLowerCase()));
+    for (const varInfo of scopeManager.getAllGlobalVariables()) {
+        const lower = (varInfo.name || '').toLowerCase();
+        if (!lower || seen.has(lower)) continue;
+        if (partial === '' || lower.includes(partial.toLowerCase())) {
+            seen.add(lower);
+            items.push({
+                label: varInfo.name,
+                kind: CompletionItemKind.Variable,
+                detail: varInfo.definitionType || 'Variable',
+                insertText: varInfo.name,
+                sortText: '1_' + lower
+            });
+        }
+    }
+    for (const item of [
+        ...getSuggestionsForDefinitionType('Variable', partial, scopeManager, isActive),
+        ...getSuggestionsForDefinitionType('System Variable', partial, scopeManager, isActive)
+    ]) {
+        const lower = item.label.toLowerCase();
+        if (!seen.has(lower)) {
+            seen.add(lower);
+            items.push(item);
+        }
+    }
 
     return items;
 }
@@ -70,27 +93,18 @@ export function provideFormulaCompletions(
             }
         }
     } else {
-        // Global formula definitions (for @@)
-        // These are stored in projectScope and globalScope directly via [System: Formula] processing
-        const addGlobalFormulas = (formulas: Map<string, import('tally-tdl-shared').FormulaSymbol>) => {
-            for (const [varName, varInfo] of formulas.entries()) {
-                if (partial === '' || varName.toLowerCase().includes(partial.toLowerCase())) {
-                    items.push({
-                        label: varInfo.name || varName,
-                        kind: CompletionItemKind.Value,
-                        detail: `Global Formula`,
-                        insertText: varInfo.name || varName,
-                        sortText: '0_' + varName.toLowerCase()
-                    });
-                }
+        // Global & Project formula definitions (for @@)
+        for (const varInfo of scopeMgr.getAllFormulas()) {
+            const label = varInfo.name;
+            if (label && (partial === '' || label.toLowerCase().includes(partial.toLowerCase()))) {
+                items.push({
+                    label,
+                    kind: CompletionItemKind.Value,
+                    detail: `Global Formula`,
+                    insertText: label,
+                    sortText: '0_' + label.toLowerCase()
+                });
             }
-        };
-
-        if (scopeMgr.projectScope) {
-            addGlobalFormulas(scopeMgr.projectScope.formulas);
-        }
-        if (scopeMgr.globalScope) {
-            addGlobalFormulas(scopeMgr.globalScope.formulas);
         }
     }
 

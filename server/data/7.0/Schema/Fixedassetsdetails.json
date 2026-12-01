@@ -1,7 +1,7 @@
 {
   "Properties": {
-    "Elementname": {
-      "Name": "Elementname",
+    "ElementName": {
+      "Name": "ElementName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -12,15 +12,14 @@
       "Name": "Revaluation Details",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Revaluation Details"
+        "Object Name": "Revaluation Details",
+        "Is Repeated": "Yes"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
     "Revaluation Details": "Revaluation Details"
   },
-  "Name": "Fixedassetsdetails"
+  "Name": "FixedAssetsDetails"
 }

@@ -1,15 +1,15 @@
 {
   "Properties": {
-    "Sttaxliabtype": {
-      "Name": "Sttaxliabtype",
+    "STTaxLiabType": {
+      "Name": "STTaxLiabType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sttaxliabtypeaplfrom": {
-      "Name": "Sttaxliabtypeaplfrom",
+    "STTaxLiabTypeAplFrom": {
+      "Name": "STTaxLiabTypeAplFrom",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -17,9 +17,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Sttaxliabcomputedtls"
+  "Name": "STTaxLiabComputeDtls"
 }

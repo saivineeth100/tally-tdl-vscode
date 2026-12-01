@@ -1,47 +1,47 @@
 {
   "Properties": {
-    "Fromdate": {
-      "Name": "Fromdate",
+    "FromDate": {
+      "Name": "FromDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Statreport": {
-      "Name": "Statreport",
+    "StatReport": {
+      "Name": "StatReport",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Todate": {
-      "Name": "Todate",
+    "ToDate": {
+      "Name": "ToDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Uploadedby": {
-      "Name": "Uploadedby",
+    "UploadedBy": {
+      "Name": "UploadedBy",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Uploadedon": {
-      "Name": "Uploadedon",
+    "UploadedOn": {
+      "Name": "UploadedOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Uploadstatus": {
-      "Name": "Uploadstatus",
+    "UploadStatus": {
+      "Name": "UploadStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -49,9 +49,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Uploadentries"
+  "Name": "UploadEntries"
 }

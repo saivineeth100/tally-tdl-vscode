@@ -3,6 +3,16 @@ export interface MissingDefinitionData {
     type: string;
 }
 
+export interface ModifierMissingTargetData {
+    name: string;
+    type: string;
+}
+
+export interface UndefinedVariableData {
+    name: string;
+    isVariable: boolean;
+}
+
 export interface DefinitionNotInScopeData {
     name: string;
     type: string;

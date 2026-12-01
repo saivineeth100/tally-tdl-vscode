@@ -1,0 +1,171 @@
+{
+  "Properties": {
+    "Actual Qty": {
+      "Name": "Actual Qty",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Quantity"
+      }
+    },
+    "Addl Amount": {
+      "Name": "Addl Amount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "Amount": {
+      "Name": "Amount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "AvgPurcCost": {
+      "Name": "AvgPurcCost",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Rate"
+      }
+    },
+    "AvgPurcPrice": {
+      "Name": "AvgPurcPrice",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Rate"
+      }
+    },
+    "AvgSalePrice": {
+      "Name": "AvgSalePrice",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Rate"
+      }
+    },
+    "Batch Name": {
+      "Name": "Batch Name",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Billed Qty": {
+      "Name": "Billed Qty",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Quantity"
+      }
+    },
+    "Date": {
+      "Name": "Date",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Date"
+      }
+    },
+    "Expiry Period": {
+      "Name": "Expiry Period",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Due Date"
+      }
+    },
+    "Godown Name": {
+      "Name": "Godown Name",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Is Inwards": {
+      "Name": "Is Inwards",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "Ledger Name": {
+      "Name": "Ledger Name",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Mfd On": {
+      "Name": "Mfd On",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Date"
+      }
+    },
+    "PurcValue": {
+      "Name": "PurcValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "SaleValue": {
+      "Name": "SaleValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "STAT Content": {
+      "Name": "STAT Content",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Voucher",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Voucher Type Name": {
+      "Name": "Voucher Type Name",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Voucher with STAT Content": {
+      "Name": "Voucher with STAT Content",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Voucher",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Vouchers": {
+      "Name": "Vouchers",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Voucher",
+        "Is Repeated": "Yes"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {
+    "STAT Content": "Voucher",
+    "Voucher with STAT Content": "Voucher",
+    "Vouchers": "Voucher"
+  },
+  "Name": "Item Movement"
+}

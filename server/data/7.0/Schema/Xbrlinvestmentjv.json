@@ -8,27 +8,26 @@
         "Datatype": "String"
       }
     },
-    "Disclosurehtml": {
-      "Name": "Disclosurehtml",
+    "DisclosureHtml": {
+      "Name": "DisclosureHtml",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Investmentdetail": {
-      "Name": "Investmentdetail",
+    "InvestmentDetail": {
+      "Name": "InvestmentDetail",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Investmentdetail"
+        "Object Name": "InvestmentDetail",
+        "Is Repeated": "Yes"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Investmentdetail": "Investmentdetail"
+    "InvestmentDetail": "InvestmentDetail"
   },
-  "Name": "Xbrlinvestmentjv"
+  "Name": "XBRLInvestmentJV"
 }

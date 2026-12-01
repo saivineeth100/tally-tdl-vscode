@@ -1,7 +1,7 @@
 {
   "Properties": {
-    "Vchmasterid": {
-      "Name": "Vchmasterid",
+    "VchMasterId": {
+      "Name": "VchMasterId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -9,9 +9,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Newvoucherlist"
+  "Name": "NewVoucherList"
 }

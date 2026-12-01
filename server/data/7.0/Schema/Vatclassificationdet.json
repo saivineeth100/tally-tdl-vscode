@@ -1,7 +1,7 @@
 {
   "Properties": {
-    "Businessnature": {
-      "Name": "Businessnature",
+    "BusinessNature": {
+      "Name": "BusinessNature",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -16,24 +16,25 @@
         "Datatype": "Date"
       }
     },
-    "Partyorgtype": {
-      "Name": "Partyorgtype",
+    "PartyOrgType": {
+      "Name": "PartyOrgType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Statclassificationname": {
-      "Name": "Statclassificationname",
+    "StatClassificationName": {
+      "Name": "StatClassificationName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Tax Classification"
       }
     },
-    "Statnaturename": {
-      "Name": "Statnaturename",
+    "StatNatureName": {
+      "Name": "StatNatureName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -41,9 +42,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Vatclassificationdet"
+  "Name": "VatClassificationDet"
 }

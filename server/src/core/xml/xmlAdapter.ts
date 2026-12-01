@@ -130,8 +130,7 @@ export function parseXmlToAst(xmlText: string, scopeManager?: ScopeManager): Sou
             // Check if it's a primary schema
             let isPrimarySchema = false;
             if (scopeManager) {
-                // TODO: Maybe use globalScope.schemas instead
-                isPrimarySchema = scopeManager.globalScope.schemas.has(tagUpper);
+                isPrimarySchema = !!scopeManager.resolveSchema(tagUpper);
             }
 
             if (insideTdlMessage > 0 || hasName || knownDefTypes.has(tagUpper) || isPrimarySchema) {
@@ -226,7 +225,7 @@ export function parseXmlToAst(xmlText: string, scopeManager?: ScopeManager): Sou
         }
 
         let isNewDef = false;
-        if (scopeManager && !scopeManager.globalScope.schemas.has(tagUpper)) {
+        if (scopeManager && !scopeManager.resolveSchema(tagUpper)) {
             if (knownDefTypes.has(tagUpper) && node.attributes['NAME'] !== undefined) {
                 isNewDef = true;
             }

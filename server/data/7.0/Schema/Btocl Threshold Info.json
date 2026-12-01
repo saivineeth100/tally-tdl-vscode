@@ -1,15 +1,15 @@
 {
   "Properties": {
-    "Btocl Threshold Value": {
-      "Name": "Btocl Threshold Value",
+    "BTOCL Threshold Value": {
+      "Name": "BTOCL Threshold Value",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Fromdate": {
-      "Name": "Fromdate",
+    "FromDate": {
+      "Name": "FromDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -25,9 +25,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Btocl Threshold Info"
+  "Name": "BTOCL Threshold Info"
 }

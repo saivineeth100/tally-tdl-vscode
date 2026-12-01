@@ -1,0 +1,31 @@
+{
+  "Properties": {
+    "TCP Author Name": {
+      "Name": "TCP Author Name",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Aggregate"
+      }
+    },
+    "TCP Description": {
+      "Name": "TCP Description",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "TCP Is Enabled": {
+      "Name": "TCP Is Enabled",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {},
+  "Name": "TCP Products"
+}

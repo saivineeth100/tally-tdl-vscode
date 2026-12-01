@@ -1,0 +1,162 @@
+{
+  "Properties": {
+    "CollectionName": {
+      "Name": "CollectionName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "ColumnName": {
+      "Name": "ColumnName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "ComputeList": {
+      "Name": "ComputeList",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "ComputeValue",
+        "Is Repeated": "Yes"
+      }
+    },
+    "ComputeType": {
+      "Name": "ComputeType",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "CreateDefaultParentObject": {
+      "Name": "CreateDefaultParentObject",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "DataType": {
+      "Name": "DataType",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "DisplayText": {
+      "Name": "DisplayText",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "ExplodeType": {
+      "Name": "ExplodeType",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "FieldColumnMap": {
+      "Name": "FieldColumnMap",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "FieldColumnMap",
+        "Is Repeated": "Yes"
+      }
+    },
+    "FixedValue": {
+      "Name": "FixedValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "HeaderName": {
+      "Name": "HeaderName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "IsInwardOutwardType": {
+      "Name": "IsInwardOutwardType",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "IsKeyField": {
+      "Name": "IsKeyField",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "IsMandatory": {
+      "Name": "IsMandatory",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "IsQualifier": {
+      "Name": "IsQualifier",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "IsUDF": {
+      "Name": "IsUDF",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "MethodName": {
+      "Name": "MethodName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "ObjectType": {
+      "Name": "ObjectType",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "ParentCollectionNames": {
+      "Name": "ParentCollectionNames",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {
+    "ComputeList": "ComputeValue",
+    "FieldColumnMap": "FieldColumnMap"
+  },
+  "Name": "FieldColumnMap"
+}

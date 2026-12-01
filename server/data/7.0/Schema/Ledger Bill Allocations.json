@@ -44,7 +44,8 @@
       "Name": "Interest Collection",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Interest Collection"
+        "Object Name": "Interest Collection",
+        "Is Repeated": "Yes"
       }
     },
     "Interest From Type": {
@@ -104,9 +105,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
     "Interest Collection": "Interest Collection"
   },

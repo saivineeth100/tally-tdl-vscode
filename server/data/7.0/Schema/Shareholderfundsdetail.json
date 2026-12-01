@@ -1,63 +1,63 @@
 {
   "Properties": {
-    "Facevalue": {
-      "Name": "Facevalue",
+    "FaceValue": {
+      "Name": "FaceValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Netvalue": {
-      "Name": "Netvalue",
+    "NetValue": {
+      "Name": "NetValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Paidupamt": {
-      "Name": "Paidupamt",
+    "PaidUpAmt": {
+      "Name": "PaidUpAmt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Shareclass": {
-      "Name": "Shareclass",
+    "ShareClass": {
+      "Name": "ShareClass",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Sharenumber": {
-      "Name": "Sharenumber",
+    "ShareNumber": {
+      "Name": "ShareNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Sharesbought": {
-      "Name": "Sharesbought",
+    "SharesBought": {
+      "Name": "SharesBought",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Sharesissued": {
-      "Name": "Sharesissued",
+    "SharesIssued": {
+      "Name": "SharesIssued",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Sharetype": {
-      "Name": "Sharetype",
+    "ShareType": {
+      "Name": "ShareType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -65,9 +65,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Shareholderfundsdetail"
+  "Name": "ShareHolderFundsDetail"
 }

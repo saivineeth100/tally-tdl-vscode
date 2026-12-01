@@ -4,7 +4,8 @@
       "Name": "Employee Rate",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Employee Rate"
+        "Object Name": "Employee Rate",
+        "Is Repeated": "Yes"
       }
     },
     "Period From": {
@@ -24,9 +25,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
     "Employee Rate": "Employee Rate"
   },

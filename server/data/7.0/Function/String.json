@@ -31,7 +31,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Type of case conversion to be performed.",
+        "Description": "This is an string expression for which case conversion is required.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -138,7 +138,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "master name",
+        "Description": "String parameters",
         "Parameter Type": "Value",
         "Is Mandatory": "No",
         "Variable Argument": "Yes"
@@ -173,6 +173,41 @@
     },
     "Name": "ExtractNumbers"
   },
+  "ExtractPattern": {
+    "Description": "This function extracts the values mentioned in the pattern from the string",
+    "Parameters": [
+      {
+        "Description": "Alpha numeric input string",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Pattern to be extracted, could be a set of characters or/and range of characters. Eg : A, z, 9, a-f",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Retain Spaces in the pattern. Default : No",
+        "Parameter Type": "Value",
+        "Datatype": "Logical",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "3",
+      "Total Mandatory Parameters": "2",
+      "Category": "String",
+      "Execution Mode": "Client",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "ExtractPattern"
+  },
   "ExtractPatternEx": {
     "Description": "This function extracts the values mentioned in the pattern from the string",
     "Parameters": [
@@ -191,7 +226,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This Parameter is used for the pattern to be extracted, which could be a set of characters or/and range of characters. For example: A, z, 9, a-f",
+        "Description": "This parameter is used to retain Spaces in the pattern. Default: No",
         "Parameter Type": "Value",
         "Datatype": "Logical",
         "Is Mandatory": "No",
@@ -205,7 +240,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This parameter is used to retain commas in the pattern. Default: No",
+        "Description": "This parameter is used to retain hyphens in the pattern. Default: No",
         "Parameter Type": "Value",
         "Datatype": "Logical",
         "Is Mandatory": "No",
@@ -244,7 +279,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify the name of the collection.",
+        "Description": "To specify the method names seperated by colon.",
         "Parameter Type": "Value",
         "Is Mandatory": "Yes",
         "Variable Argument": "No"
@@ -270,7 +305,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify the separator character.",
+        "Description": "To specify the name of the collection.",
         "Parameter Type": "Identifier",
         "Is Mandatory": "Yes",
         "Refers To": "Collection ",
@@ -291,6 +326,19 @@
       "Return Type": "String"
     },
     "Name": "FullListEx"
+  },
+  "GetFirstFieldValue": {
+    "Description": "This function provides the value of the first field definition which is non-empty, non-compound, active and visible in the line definition from where it is triggered.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "String",
+      "Execution Mode": "Client",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetFirstFieldValue"
   },
   "GetMethodNameValue": {
     "Description": "This function is used to get value of the method.",
@@ -542,7 +590,7 @@
     "Name": "GroupDirectIncomes"
   },
   "GroupDuties": {
-    "Description": "This function returns the name of the Reserved Group Name Duties \u0026 Taxes.",
+    "Description": "This function returns the name of the Reserved Group Name Duties & Taxes.",
     "Parameters": [
       {
         "Description": "To specify the Name of the Company.",
@@ -713,7 +761,7 @@
     "Name": "GroupPurchase"
   },
   "GroupReserves": {
-    "Description": "It returns the name of the Reserved Group Reserves \u0026 Surplus.",
+    "Description": "It returns the name of the Reserved Group Reserves & Surplus.",
     "Parameters": [
       {
         "Description": "To specify the Name of the Group.",
@@ -876,6 +924,227 @@
     },
     "Name": "GSTTaxUnitFirstApplDate"
   },
+  "HasTaxUnitByRegType": {
+    "Description": "This function is used to determine if there is any Tax Unit configured in the system which is configured with given Registration Type.",
+    "Parameters": [
+      {
+        "Description": "This parameter specifies the Registration Type",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Category": "String",
+      "Execution Mode": "Server",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "HasTaxUnitByRegType"
+  },
+  "IfValue": {
+    "Description": "If the First parameter is empty return second parameter value or else return first parameter value.",
+    "Parameters": [
+      {
+        "Description": "This is an expression.",
+        "Parameter Type": "Value",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "This is an expression.",
+        "Parameter Type": "Value",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "2",
+      "Total Mandatory Parameters": "1",
+      "Category": "String",
+      "Execution Mode": "Client",
+      "Is Internal": "Yes"
+    },
+    "Name": "IfValue"
+  },
+  "IfValueAmount": {
+    "Description": "If the First parameter is empty return second parameter value or else return first parameter value. If Both are empty initialize result as amount type",
+    "Parameters": [
+      {
+        "Description": "This is an amount expression.",
+        "Parameter Type": "Value",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "This is an amount expression.",
+        "Parameter Type": "Value",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "2",
+      "Total Mandatory Parameters": "1",
+      "Category": "String",
+      "Execution Mode": "Client",
+      "Is Internal": "Yes"
+    },
+    "Name": "IfValueAmount"
+  },
+  "IfValueDate": {
+    "Description": "If the First parameter is empty return second parameter value or else return first parameter value. If Both are empty initialize result as Date type",
+    "Parameters": [
+      {
+        "Description": "This is an Date expression.",
+        "Parameter Type": "Value",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "This is an Date expression.",
+        "Parameter Type": "Value",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "2",
+      "Total Mandatory Parameters": "1",
+      "Category": "String",
+      "Execution Mode": "Client",
+      "Is Internal": "Yes"
+    },
+    "Name": "IfValueDate"
+  },
+  "IfValueLogical": {
+    "Description": "If the First parameter is empty return second parameter value or else return first parameter value. If Both are empty initialize result as Logical type",
+    "Parameters": [
+      {
+        "Description": "This is an Logical expression.",
+        "Parameter Type": "Value",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "This is an Logical expression.",
+        "Parameter Type": "Value",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "2",
+      "Total Mandatory Parameters": "1",
+      "Category": "String",
+      "Execution Mode": "Client",
+      "Is Internal": "Yes"
+    },
+    "Name": "IfValueLogical"
+  },
+  "IfValueNumber": {
+    "Description": "If the First parameter is empty return second parameter value or else return first parameter value. If Both are empty initialize result as Number type",
+    "Parameters": [
+      {
+        "Description": "This is an Number expression.",
+        "Parameter Type": "Value",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "This is an Number expression.",
+        "Parameter Type": "Value",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "2",
+      "Total Mandatory Parameters": "1",
+      "Category": "String",
+      "Execution Mode": "Client",
+      "Is Internal": "Yes"
+    },
+    "Name": "IfValueNumber"
+  },
+  "IfValueQty": {
+    "Description": "If the First parameter is empty return second parameter value or else return first parameter value. If Both are empty initialize result as Quantity type",
+    "Parameters": [
+      {
+        "Description": "This is an Quantity expression.",
+        "Parameter Type": "Value",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "This is an Quantity expression.",
+        "Parameter Type": "Value",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "2",
+      "Total Mandatory Parameters": "1",
+      "Category": "String",
+      "Execution Mode": "Client",
+      "Is Internal": "Yes"
+    },
+    "Name": "IfValueQty"
+  },
+  "IfValueRate": {
+    "Description": "If the First parameter is empty return second parameter value or else return first parameter value. If Both are empty initialize result as Rate type",
+    "Parameters": [
+      {
+        "Description": "This is an Rate expression.",
+        "Parameter Type": "Value",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "This is an Rate expression.",
+        "Parameter Type": "Value",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "2",
+      "Total Mandatory Parameters": "1",
+      "Category": "String",
+      "Execution Mode": "Client",
+      "Is Internal": "Yes"
+    },
+    "Name": "IfValueRate"
+  },
+  "IfValueString": {
+    "Description": "If the First parameter is empty return second parameter value or else return first parameter value. If Both are empty initialize result as String type",
+    "Parameters": [
+      {
+        "Description": "This is an String expression.",
+        "Parameter Type": "Value",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "This is an String expression.",
+        "Parameter Type": "Value",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "2",
+      "Total Mandatory Parameters": "1",
+      "Category": "String",
+      "Execution Mode": "Client",
+      "Is Internal": "Yes"
+    },
+    "Name": "IfValueString"
+  },
   "IgnoreTallyNoiseCharsUCase": {
     "Description": "Return string after removing noise characters and converting it to upper case",
     "Parameters": [
@@ -897,7 +1166,7 @@
     "Name": "IgnoreTallyNoiseCharsUCase"
   },
   "IsActuals": {
-    "Description": "To check whether the value of the parameter is \u0027Actual\u0027.",
+    "Description": "To check whether the value of the parameter is 'Actual'.",
     "Parameters": [
       {
         "Description": "To specify the Budget Name.",
@@ -992,7 +1261,7 @@
     "Name": "IsAnyEmpty"
   },
   "IsCurrent": {
-    "Description": "This function will return true if variable value is blank or sysname \u0027Stock-In-Hand\u0027. It\u0027s same as \u0027IsCurrentVar\u0027 but used for repeated variable.",
+    "Description": "This function will return true if variable value is blank or sysname 'Stock-In-Hand'. It's same as 'IsCurrentVar' but used for repeated variable.",
     "Parameters": [
       {
         "Description": "This is an expression which evaluates to String.",
@@ -1012,7 +1281,7 @@
     "Name": "IsCurrent"
   },
   "IsDefault": {
-    "Description": "This function returns true if the value passed to it is TDLSysName \u0027Default\u0027.",
+    "Description": "This function returns true if the value passed to it is TDLSysName 'Default'.",
     "Parameters": [
       {
         "Description": "This is an expression which evaluates to String.",
@@ -1091,7 +1360,7 @@
     "Name": "IsEndOfList"
   },
   "IsEqual": {
-    "Description": "To check whether the two parameters passed is equal or not.The function $$IsEqual is used to check whether the parameters that is passed to the function is equal or not. These parameters can be of any type and the function returns a logical value \u0027Yes\u0027 if they are equal otherwise it returns \u0027No\u0027.",
+    "Description": "To check whether the two parameters passed is equal or not.The function $$IsEqual is used to check whether the parameters that is passed to the function is equal or not. These parameters can be of any type and the function returns a logical value 'Yes' if they are equal otherwise it returns 'No'.",
     "Parameters": [
       {
         "Description": "This is a  Parameter of any Data Type.",
@@ -1100,7 +1369,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is a  Parameter of any Data Type.",
+        "Description": "This can be a parameter of any Data Type.",
         "Parameter Type": "Value",
         "Is Mandatory": "Yes",
         "Variable Argument": "No"
@@ -1163,7 +1432,7 @@
     "Name": "IsExcelColumnRangeValid"
   },
   "IsGroupAdvances": {
-    "Description": "This function is used to  check  if the current object is the group  ?Loans \u0026 Advances?.",
+    "Description": "This function is used to  check  if the current object is the group  ?Loans & Advances?.",
     "Parameters": [
       {
         "Description": "To specify the Name of the Group.",
@@ -1563,7 +1832,7 @@
     "Name": "IsGroupPurchase"
   },
   "IsGroupReserves": {
-    "Description": "This function is used to check if the specified group belongs to Reserves \u0026 Surplus or not.",
+    "Description": "This function is used to check if the specified group belongs to Reserves & Surplus or not.",
     "Parameters": [
       {
         "Description": "To specify the Name of the Group.",
@@ -1723,7 +1992,7 @@
     "Name": "IsGroupUnsecuredLoans"
   },
   "IsLedgerProfit": {
-    "Description": "This function is used to check if the specified Ledger is  Profit \u0026 Loss A/c or not. If no parameter is specified then it checks whether the current object is Profit \u0026 Loss A/c or not.",
+    "Description": "This function is used to check if the specified Ledger is  Profit & Loss A/c or not. If no parameter is specified then it checks whether the current object is Profit & Loss A/c or not.",
     "Parameters": [
       {
         "Description": "To specify the Name of the Ledger.",
@@ -1819,7 +2088,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is to specify the regex pattern",
+        "Description": "This is to specify whether we want to match regex with text in case insensitive manner or not.",
         "Parameter Type": "Value",
         "Datatype": "Logical",
         "Is Mandatory": "No",
@@ -1835,8 +2104,49 @@
     },
     "Name": "IsPatternMatch"
   },
+  "IsPrintableACSIIOnly": {
+    "Description": "This function checks whether the input string contains any invisible characters.",
+    "Parameters": [
+      {
+        "Description": "This is an expression which evaluates to String .",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Category": "String",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsPrintableACSIIOnly"
+  },
+  "IsStandardASCII": {
+    "Description": "To check if the parameter passed has only Standard ASCII characters.",
+    "Parameters": [
+      {
+        "Description": "String that has to be checked if it has Standard ASCII characters.",
+        "Parameter Type": "Value",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Category": "String",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsStandardASCII"
+  },
   "IsSysName": {
-    "Description": "This function returns \u0027Yes\u0027 if the expression passed as parameter is a System Name or not.",
+    "Description": "This function returns 'Yes' if the expression passed as parameter is a System Name or not.",
     "Parameters": [
       {
         "Description": "This is an expression which evaluates to Method/Storage/Formula/Variable etc",
@@ -1855,7 +2165,7 @@
     "Name": "IsSysName"
   },
   "IsSysNameEqual": {
-    "Description": "This Function takes two parameters as input and checks if the string value passed is equivalent to the SysName which is given as first parameter. If it is equal then it returns \u0027Yes\u0027 Else \u0027No\u0027.",
+    "Description": "This Function takes two parameters as input and checks if the string value passed is equivalent to the SysName which is given as first parameter. If it is equal then it returns 'Yes' Else 'No'.",
     "Parameters": [
       {
         "Description": "To specify System name.",
@@ -1880,7 +2190,7 @@
     "Name": "IsSysNameEqual"
   },
   "IsTDLSysNameEqual": {
-    "Description": "This Function takes two parameters as input and checks if the string value passed is equivalent to the TDLSysName which is given as first parameter. If it is equal then it returns \u0027Yes\u0027 Else \u0027No\u0027.",
+    "Description": "This Function takes two parameters as input and checks if the string value passed is equivalent to the TDLSysName which is given as first parameter. If it is equal then it returns 'Yes' Else 'No'.",
     "Parameters": [
       {
         "Description": "To specify TDL System name.",
@@ -1905,6 +2215,19 @@
       "Return Type": "Logical"
     },
     "Name": "IsTDLSysNameEqual"
+  },
+  "IsTriggeredFromPreview": {
+    "Description": "This function checks if the last edit report is accepted or rejected. The function will return 'Yes' if the report was rejected, and 'No' if it was accepted.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "String",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsTriggeredFromPreview"
   },
   "IsValidFileName": {
     "Description": "This function is used to check whether the entered File name contains disallowed characters, If found it will return FALSE.",
@@ -2501,7 +2824,7 @@
     "Name": "NumScenarios"
   },
   "NumSerialNumber": {
-    "Description": "Gives the number of serial number\u0027s available.",
+    "Description": "Gives the number of serial number's available.",
     "Parameters": [
       {
         "Description": "To specify the name of the serial number master .",
@@ -2813,6 +3136,33 @@
     },
     "Name": "PercEncode"
   },
+  "QuotedFullList": {
+    "Description": "This function returns a list of comma separated quoted strings of a given particular method specified as 2nd parameter from a collection which is passed as 1st parameter.",
+    "Parameters": [
+      {
+        "Description": "To specify the name of the collection.",
+        "Parameter Type": "Identifier",
+        "Is Mandatory": "Yes",
+        "Refers To": "Collection ",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the method name.",
+        "Parameter Type": "Value",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "2",
+      "Total Mandatory Parameters": "2",
+      "Category": "String",
+      "Execution Mode": "Client",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "QuotedFullList"
+  },
   "RemoveChar": {
     "Description": "This function removes the specified character from the string.",
     "Parameters": [
@@ -2824,14 +3174,14 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Character to be removed. e.g., : \u0027 \u0027, \u0027!\u0027 ",
+        "Description": "Character to be removed. e.g., : ' ', '!' ",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
         "Variable Argument": "No"
       },
       {
-        "Description": "Character to be removed. e.g., : \u0027 \u0027, \u0027!\u0027 ",
+        "Description": "Remove the leading characters. Default : Yes",
         "Parameter Type": "Value",
         "Datatype": "Logical",
         "Is Mandatory": "No",
@@ -2845,7 +3195,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Remove the enclosed characters between other characters. Default : Yes",
+        "Description": "Remove the trailing characters. Default : Yes",
         "Parameter Type": "Value",
         "Datatype": "Logical",
         "Is Mandatory": "No",
@@ -3005,7 +3355,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Find this sub-string in the string",
+        "Description": "Replace with this substring",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -3049,7 +3399,7 @@
     "Name": "StringLength"
   },
   "StringPart": {
-    "Description": "This function is used to extract \u0026 return characters from an expression which is passed as 1st parameter. This function starts fetching the characters from the 1st parameter with the starting position as 2nd parameter. Now the number of characters to fetch is specified as 3rd parameter.The first character of an expression is identified as 0th position.i.e., the position of Nth character of an expression is identified as (N-1). Therefore to fetch Nth character of an expression the 2nd parameter should be (N-1) and 3rd parameter is 1.",
+    "Description": "This function is used to extract & return characters from an expression which is passed as 1st parameter. This function starts fetching the characters from the 1st parameter with the starting position as 2nd parameter. Now the number of characters to fetch is specified as 3rd parameter.The first character of an expression is identified as 0th position.i.e., the position of Nth character of an expression is identified as (N-1). Therefore to fetch Nth character of an expression the 2nd parameter should be (N-1) and 3rd parameter is 1.",
     "Parameters": [
       {
         "Description": "This is an expression which evaluates to String/Numeric/Amount.",
@@ -3059,7 +3409,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to String/Numeric/Amount.",
+        "Description": "To specify the Starting position of type Number.",
         "Parameter Type": "Value",
         "Datatype": "Number",
         "Is Mandatory": "Yes",
@@ -3100,7 +3450,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Suffix string to be removed from input string",
+        "Description": "Specify whether to remove Suffix. Default is NO (when not specified)",
         "Parameter Type": "Value",
         "Datatype": "Logical",
         "Is Mandatory": "No",
@@ -3127,7 +3477,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is  a Numeric expression to specify the position of the word in the string expression.",
+        "Description": "This is an expression which returns String value.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -3154,7 +3504,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is a Numeric expression to specify the position of the word in the string expression.",
+        "Description": "This is an expression which returns String value.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -3181,7 +3531,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Tdl expression with seperator",
+        "Description": "Seperator",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -3194,7 +3544,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Position of the value in the given expression",
+        "Description": "If contents in round brackets and quotes should be ignored",
         "Parameter Type": "Value",
         "Datatype": "Logical",
         "Is Mandatory": "No",
@@ -3260,7 +3610,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to String.",
+        "Description": "This specifies the language id, if not specified then by default this is English.",
         "Parameter Type": "Value",
         "Datatype": "Long",
         "Is Mandatory": "No",
@@ -3314,7 +3664,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify the Separator character for list.",
+        "Description": "To specify the Starting position (inclusive).",
         "Parameter Type": "Value",
         "Datatype": "Long",
         "Is Mandatory": "No",
@@ -3336,6 +3686,34 @@
       "Return Type": "String"
     },
     "Name": "VarRangeValue"
+  },
+  "VerifyPattern": {
+    "Description": "This function verifies if a pattern is present in the string",
+    "Parameters": [
+      {
+        "Description": "Alpha numeric input string",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Pattern to be verified. Eg : ^AB, YZ$, *MNO*",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "2",
+      "Total Mandatory Parameters": "2",
+      "Category": "String",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "VerifyPattern"
   },
   "ZeroFill": {
     "Description": "This function will prefix the string specified by the first argument with the number of zeros based on the length of the string specified by the second argument. In the Syntax String is the  parameter which is passed. Num is the maximum length of the String.",

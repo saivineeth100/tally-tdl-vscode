@@ -1,39 +1,39 @@
 {
   "Properties": {
-    "Arheading": {
-      "Name": "Arheading",
+    "ARHeading": {
+      "Name": "ARHeading",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Arid": {
-      "Name": "Arid",
+    "ARID": {
+      "Name": "ARID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Arinfo": {
-      "Name": "Arinfo",
+    "ARInfo": {
+      "Name": "ARInfo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Arslno": {
-      "Name": "Arslno",
+    "ARSlNo": {
+      "Name": "ARSlNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Arsortorder": {
-      "Name": "Arsortorder",
+    "ARSortOrder": {
+      "Name": "ARSortOrder",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -41,9 +41,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Auditorsreportdetail"
+  "Name": "AuditorsReportDetail"
 }

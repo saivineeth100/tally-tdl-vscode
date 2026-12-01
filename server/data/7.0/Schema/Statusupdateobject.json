@@ -1,10 +1,11 @@
 {
   "Properties": {
-    "Statusupdatepurposeinfo": {
-      "Name": "Statusupdatepurposeinfo",
+    "StatusUpdatePurposeInfo": {
+      "Name": "StatusUpdatePurposeInfo",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Statusupdatepurposeinfo"
+        "Object Name": "StatusUpdatePurposeInfo",
+        "Is Repeated": "Yes"
       }
     }
   },
@@ -12,7 +13,7 @@
     "Is Primary": "Yes"
   },
   "ComplexProperties": {
-    "Statusupdatepurposeinfo": "Statusupdatepurposeinfo"
+    "StatusUpdatePurposeInfo": "StatusUpdatePurposeInfo"
   },
-  "Name": "Statusupdateobject"
+  "Name": "StatusUpdateObject"
 }

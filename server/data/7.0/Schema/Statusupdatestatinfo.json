@@ -1,30 +1,31 @@
 {
   "Properties": {
-    "Statid": {
-      "Name": "Statid",
+    "StatId": {
+      "Name": "StatId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Statkey": {
-      "Name": "Statkey",
+    "StatKey": {
+      "Name": "StatKey",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Statusupdatereturninfo": {
-      "Name": "Statusupdatereturninfo",
+    "StatusUpdateReturnInfo": {
+      "Name": "StatusUpdateReturnInfo",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Statusupdatereturninfo"
+        "Object Name": "StatusUpdateReturnInfo",
+        "Is Repeated": "Yes"
       }
     },
-    "Voucherid": {
-      "Name": "Voucherid",
+    "VoucherId": {
+      "Name": "VoucherId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -32,11 +33,9 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Statusupdatereturninfo": "Statusupdatereturninfo"
+    "StatusUpdateReturnInfo": "StatusUpdateReturnInfo"
   },
-  "Name": "Statusupdatestatinfo"
+  "Name": "StatusUpdateStatInfo"
 }

@@ -1,0 +1,153 @@
+{
+  "Properties": {
+    "BackupSourcePath": {
+      "Name": "BackupSourcePath",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "CompanyRestoreVerInfo": {
+      "Name": "CompanyRestoreVerInfo",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "RestoreCmpVerInfo",
+        "Is Repeated": "Yes"
+      }
+    },
+    "IsRestoreCmpDownloaded": {
+      "Name": "IsRestoreCmpDownloaded",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "IsRestoreCmpEncrypted": {
+      "Name": "IsRestoreCmpEncrypted",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "RestoreAccountId": {
+      "Name": "RestoreAccountId",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "RestoreBid": {
+      "Name": "RestoreBid",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "RestoreCmpEncrSample": {
+      "Name": "RestoreCmpEncrSample",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "RestoreCmpIndex": {
+      "Name": "RestoreCmpIndex",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "RestoreCmpPrivKey": {
+      "Name": "RestoreCmpPrivKey",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "RestoreCompanyIsSixDigit": {
+      "Name": "RestoreCompanyIsSixDigit",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "RestoreCompanyName": {
+      "Name": "RestoreCompanyName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "RestoreCompanyNum": {
+      "Name": "RestoreCompanyNum",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "RestoreCompanyNumStr": {
+      "Name": "RestoreCompanyNumStr",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "RestoreFileName": {
+      "Name": "RestoreFileName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "RestoreIsAutoBackup": {
+      "Name": "RestoreIsAutoBackup",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "RestoreIsOldBackupType": {
+      "Name": "RestoreIsOldBackupType",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "RestoreSelectedVersionNum": {
+      "Name": "RestoreSelectedVersionNum",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "RestoreSerialNumber": {
+      "Name": "RestoreSerialNumber",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {
+    "CompanyRestoreVerInfo": "RestoreCmpVerInfo"
+  },
+  "Name": "RestoreCmpInfo"
+}

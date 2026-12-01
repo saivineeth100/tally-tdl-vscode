@@ -8,8 +8,8 @@
         "Datatype": "Number"
       }
     },
-    "Attdtypevalue": {
-      "Name": "Attdtypevalue",
+    "AttdTypeValue": {
+      "Name": "AttdTypeValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -21,7 +21,8 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Attendance Type"
       }
     },
     "Name": {
@@ -29,13 +30,12 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Cost Centre"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
   "Name": "Attendance Entry"
 }

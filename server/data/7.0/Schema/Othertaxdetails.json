@@ -8,74 +8,72 @@
         "Datatype": "Amount"
       }
     },
-    "Assessablevalue": {
-      "Name": "Assessablevalue",
+    "AssessableValue": {
+      "Name": "AssessableValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Istaxinfotrue": {
-      "Name": "Istaxinfotrue",
+    "IsTaxInfoTrue": {
+      "Name": "IsTaxInfoTrue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Rateoftax": {
-      "Name": "Rateoftax",
+    "RateOfTax": {
+      "Name": "RateOfTax",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Tax Name": {
-      "Name": "Tax Name",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "String"
-      }
-    },
-    "Taxableqty": {
-      "Name": "Taxableqty",
+    "TaxableQty": {
+      "Name": "TaxableQty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Quantity"
       }
     },
-    "Taxdesc": {
-      "Name": "Taxdesc",
+    "TaxDesc": {
+      "Name": "TaxDesc",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Taxinfodate": {
-      "Name": "Taxinfodate",
+    "TaxInfoDate": {
+      "Name": "TaxInfoDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Taxinfonum": {
-      "Name": "Taxinfonum",
+    "TaxInfoNum": {
+      "Name": "TaxInfoNum",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
+    },
+    "TaxName": {
+      "Name": "TaxName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Othertaxdetails"
+  "Name": "OtherTaxDetails"
 }

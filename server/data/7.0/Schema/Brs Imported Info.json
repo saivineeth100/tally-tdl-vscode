@@ -1,15 +1,15 @@
 {
   "Properties": {
-    "Brs Imported Amount": {
-      "Name": "Brs Imported Amount",
+    "BRS Imported Amount": {
+      "Name": "BRS Imported Amount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Brs Imported Info": {
-      "Name": "Brs Imported Info",
+    "BRS Imported Info": {
+      "Name": "BRS Imported Info",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -17,9 +17,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Brs Imported Info"
+  "Name": "BRS Imported Info"
 }

@@ -1,11 +1,22 @@
-import { CodeActionParams, CodeAction, CodeActionKind, TextEdit } from "vscode-languageserver";
+import { CodeActionParams, CodeAction, CodeActionKind, TextEdit } from 'vscode-languageserver';
 import { DocumentStateStore } from '../services/documentStateStore';
 import { DocumentRepository } from '../ports/documentRepository';
-import { findClosestMatch } from "../utils/stringUtils";
-import { StatementNode, BlockStatementNode, IdentifierNode, LiteralNode, SyntaxKind } from "../core/ast/ast";
-import { DiagnosticRules, LabelSequenceData, MissingDefinitionData, MissingEndStatementData, UnknownDefinitionTypeData, UnknownAttributeData, UnknownSchemaPropertyData } from "../diagnostics";
-import { incrementLabel, matchesSequencePattern } from "../utils/labelUtils";
+import { findClosestMatch } from '../utils/stringUtils';
+import { StatementNode, BlockStatementNode, IdentifierNode, LiteralNode, SyntaxKind } from '../core/ast/ast';
+import {
+    DiagnosticRules,
+    LabelSequenceData,
+    MissingDefinitionData,
+    MissingEndStatementData,
+    ModifierMissingTargetData,
+    UndefinedVariableData,
+    UnknownDefinitionTypeData,
+    UnknownAttributeData,
+    UnknownSchemaPropertyData
+} from '../diagnostics';
+import { incrementLabel, matchesSequencePattern } from '../utils/labelUtils';
 import { normalizeTypeName } from '../utils/normalizeUtils';
+import { createIncludeTextEdit } from '../utils/includeEditUtils';
 
 export function provideCodeActions(
     params: CodeActionParams,
@@ -120,6 +131,8 @@ export function provideCodeActions(
         } else if (diagnostic.code === DiagnosticRules.MissingDefinition.code) {
             const data = diagnostic.data as MissingDefinitionData | undefined;
             if (data && data.name && data.type) {
+                appendAutoIncludeActions(actions, diagnostic, doc, docState, stateStore, params.textDocument.uri, data.name, data.type);
+
                 // Determine the end of the document to append the new definition
                 const endPos = doc.positionAt(doc.getText().length);
                 const newText = `\n\n[${data.type}: ${data.name}]\n    \n`;
@@ -136,6 +149,25 @@ export function provideCodeActions(
                         }
                     }
                 });
+            }
+        } else if (diagnostic.code === DiagnosticRules.ModifierMissingTarget.code) {
+            const data = diagnostic.data as ModifierMissingTargetData | undefined;
+            if (data && data.name && data.type) {
+                appendAutoIncludeActions(actions, diagnostic, doc, docState, stateStore, params.textDocument.uri, data.name, data.type);
+            }
+        } else if (diagnostic.code === DiagnosticRules.UndefinedVariable.code) {
+            const data = diagnostic.data as UndefinedVariableData | undefined;
+            if (data && data.name) {
+                appendAutoIncludeActions(
+                    actions,
+                    diagnostic,
+                    doc,
+                    docState,
+                    stateStore,
+                    params.textDocument.uri,
+                    data.name,
+                    data.isVariable ? 'Variable' : 'Formula'
+                );
             }
         } else if (diagnostic.code === DiagnosticRules.MissingEndStatement.code) {
             const expectedEnd = (diagnostic.data as MissingEndStatementData | undefined)?.expectedEnd;
@@ -204,7 +236,7 @@ export function provideCodeActions(
         } else if (diagnostic.code === DiagnosticRules.UnknownSchemaProperty.code) {
             const data = diagnostic.data as UnknownSchemaPropertyData | undefined;
             if (data?.attrName && data?.schemaName && scopeManager) {
-                const schema = scopeManager.globalScope.schemas.get(normalizeTypeName(data.schemaName));
+                const schema = scopeManager.resolveSchema(data.schemaName);
                 if (schema) {
                     const props = Array.from(schema.properties.keys());
                     const closest = findClosestMatch(data.attrName, props);
@@ -241,4 +273,33 @@ export function provideCodeActions(
     }
 
     return actions;
+}
+
+function appendAutoIncludeActions(
+    actions: CodeAction[],
+    diagnostic: CodeActionParams['context']['diagnostics'][number],
+    doc: import('vscode-languageserver-textdocument').TextDocument,
+    docState: NonNullable<ReturnType<DocumentStateStore['get']>>,
+    stateStore: DocumentStateStore,
+    uri: string,
+    symbolName: string,
+    expectedType: string
+): void {
+    const matches = stateStore.projectRegistry.findNonIncludedSymbols(uri, symbolName, expectedType);
+    for (const match of matches) {
+        const includeEdit = createIncludeTextEdit(doc, docState.sourceFile, match.relativePath);
+        if (!includeEdit) continue;
+
+        actions.push({
+            title: `Include '${match.relativePath}' (defines '${match.name}')`,
+            kind: CodeActionKind.QuickFix,
+            diagnostics: [diagnostic],
+            isPreferred: true,
+            edit: {
+                changes: {
+                    [uri]: [includeEdit]
+                }
+            }
+        });
+    }
 }

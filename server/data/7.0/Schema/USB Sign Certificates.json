@@ -1,0 +1,47 @@
+{
+  "Properties": {
+    "Is Certificate Expired": {
+      "Name": "Is Certificate Expired",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "Issuer Name": {
+      "Name": "Issuer Name",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "SHA1 Hash": {
+      "Name": "SHA1 Hash",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Signer Name": {
+      "Name": "Signer Name",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Valid Until": {
+      "Name": "Valid Until",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "DateTime"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {},
+  "Name": "USB Sign Certificates"
+}

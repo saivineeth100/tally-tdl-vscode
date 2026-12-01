@@ -1,0 +1,81 @@
+{
+  "Properties": {
+    "Exception Count": {
+      "Name": "Exception Count",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "FailedContributorsCount": {
+      "Name": "FailedContributorsCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "File Path": {
+      "Name": "File Path",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "IgnoredContributorsCount": {
+      "Name": "IgnoredContributorsCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "Is Processed": {
+      "Name": "Is Processed",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "ProcessedContributorsCount": {
+      "Name": "ProcessedContributorsCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "Source Id": {
+      "Name": "Source Id",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "TelemetryKey": {
+      "Name": "TelemetryKey",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "URL": {
+      "Name": "URL",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "ExchangeURL",
+        "Is Repeated": "Yes"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {
+    "URL": "ExchangeURL"
+  },
+  "Name": "ExchangeImportSourceObj"
+}

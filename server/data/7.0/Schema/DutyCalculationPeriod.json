@@ -1,0 +1,24 @@
+{
+  "Properties": {
+    "Applicable From": {
+      "Name": "Applicable From",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Date"
+      }
+    },
+    "DutyCalculationMethod": {
+      "Name": "DutyCalculationMethod",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "Yes",
+        "Datatype": "String (Master Reference)",
+        "Object Name": "ExciseDutyClassification"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {},
+  "Name": "DutyCalculationPeriod"
+}

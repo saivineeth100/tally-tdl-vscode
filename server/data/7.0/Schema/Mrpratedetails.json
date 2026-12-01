@@ -1,23 +1,23 @@
 {
   "Properties": {
-    "Mrprate": {
-      "Name": "Mrprate",
+    "MRPRate": {
+      "Name": "MRPRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Rate"
       }
     },
-    "Prior State Name": {
-      "Name": "Prior State Name",
+    "PriorStateName": {
+      "Name": "PriorStateName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "State Name": {
-      "Name": "State Name",
+    "StateName": {
+      "Name": "StateName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -25,9 +25,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Mrpratedetails"
+  "Name": "MRPRateDetails"
 }

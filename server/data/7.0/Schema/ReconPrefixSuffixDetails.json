@@ -1,0 +1,25 @@
+{
+  "Properties": {
+    "Applicable From": {
+      "Name": "Applicable From",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Date"
+      }
+    },
+    "ReconPrefixSuffixDetailsByParty": {
+      "Name": "ReconPrefixSuffixDetailsByParty",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "ReconPrefixSuffixByParty",
+        "Is Repeated": "Yes"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {
+    "ReconPrefixSuffixDetailsByParty": "ReconPrefixSuffixByParty"
+  },
+  "Name": "ReconPrefixSuffixDetails"
+}

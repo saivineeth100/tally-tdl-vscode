@@ -1,41 +1,41 @@
 {
   "Properties": {
-    "Sumvch Attd Type Time Value": {
-      "Name": "Sumvch Attd Type Time Value",
+    "SumVch Attd Type Time Value": {
+      "Name": "SumVch Attd Type Time Value",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Sumvch Attdtypevalue": {
-      "Name": "Sumvch Attdtypevalue",
+    "SumVch AttdTypeValue": {
+      "Name": "SumVch AttdTypeValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Quantity"
       }
     },
-    "Sumvch Attendance Type": {
-      "Name": "Sumvch Attendance Type",
+    "SumVch Attendance Type": {
+      "Name": "SumVch Attendance Type",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Attendance Type"
       }
     },
-    "Sumvch Name": {
-      "Name": "Sumvch Name",
+    "SumVch Name": {
+      "Name": "SumVch Name",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Cost Centre"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Sumtrans Attendance Entry"
+  "Name": "SumTrans Attendance Entry"
 }

@@ -1,23 +1,23 @@
 {
   "Properties": {
-    "Applicablefrom": {
-      "Name": "Applicablefrom",
+    "ApplicableFrom": {
+      "Name": "ApplicableFrom",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Applicabletill": {
-      "Name": "Applicabletill",
+    "ApplicableTill": {
+      "Name": "ApplicableTill",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Rateoftax": {
-      "Name": "Rateoftax",
+    "RateOfTax": {
+      "Name": "RateOfTax",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -25,9 +25,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Tdsnonpanratedetails"
+  "Name": "TDSNonPANRateDetails"
 }

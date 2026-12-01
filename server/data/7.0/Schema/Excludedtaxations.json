@@ -1,15 +1,15 @@
 {
   "Properties": {
-    "Formname": {
-      "Name": "Formname",
+    "FormName": {
+      "Name": "FormName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Tax Type": {
-      "Name": "Tax Type",
+    "TaxType": {
+      "Name": "TaxType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -17,9 +17,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Excludedtaxations"
+  "Name": "ExcludedTaxations"
 }

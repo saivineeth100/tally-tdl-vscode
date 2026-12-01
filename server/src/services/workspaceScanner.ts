@@ -1,4 +1,3 @@
-import * as fs from 'fs';
 import * as path from 'path';
 import { URI } from 'vscode-uri';
 import { TextDocument } from 'vscode-languageserver-textdocument';
@@ -8,60 +7,22 @@ import { Parser } from '../core/parser/parser';
 import { parseXmlToAst } from '../core/xml/xmlAdapter';
 import { normalizeUri } from '../utils/uri';
 import { logger } from '../logger';
-import { validateSourceFile } from '../validation';
+import { validateSourceFileForProjects } from '../validation';
 import { DocumentStateStore } from './documentStateStore';
 import { IncludeGraphManager } from './includeGraphManager';
 import { FileAccess } from '../ports/fileAccess';
 import { DiagnosticPublisher } from '../ports/diagnosticPublisher';
 import { filterDiagnostics } from '../utils/settingsManager';
+import { ScopeManager } from '../semantics/scopeManager';
 
 /**
- * Handles workspace-wide file scanning, parsing, and bulk validations.
- * Builds the complete directed graph of all TDL/TXT files in the workspace.
+ * Handles workspace-wide file scanning, parsing, and multi-project bulk validations.
  *
- * ## File Parsing and Workspace Scanning Architecture
- *
- * The `WorkspaceScanner` builds a complete directed graph of all TDL/TXT files in the workspace.
- * Its scanning logic operates in two globally-separated phases:
- *
- * ### Phase 1: Project Discovery (`scanDirectoryForProjects`)
- *   - Recursively walks ALL directories to locate every `.tpj` (Tally Project) file.
- *   - Each `.tpj` file is parsed (`parseProjectFile`) to find its root `Project File`
- *     entries (usually `.txt` or `.tdl` files).
- *   - Root files are added to `graphManager.tpjFiles`.
- *   - Root files are parsed via `indexFile` with `isActive=true`, which recursively
- *     extracts `[Include: ...]` / `[Import: ...]` directives.
- *   - All included files are recursively parsed and added to the `includeGraph` and `parentGraph`
- *     (managed by `IncludeGraphManager`), and placed in **project scope**.
- *   - This phase runs **sequentially** to ensure all project files are fully discovered
- *     before standalone file processing begins.
- *
- * ### Phase 2: Standalone Files (`scanDirectoryForStandaloneFiles`)
- *   - Recursively scans for `.txt`/`.tdl`/`.xml`/`.tdlxml`/`.dat` files that were:
- *     (a) NOT root entries of any `.tpj` file (checked via `tpjFiles` set), AND
- *     (b) NOT already indexed during Phase 1 (checked via shared `visited` set).
- *   - These standalone files are parsed independently with `isActive=false` and placed
- *     in **workspace scope**.
- *   - Their symbols are available for auto-completion but they receive no diagnostics.
- *   - This phase runs in parallel for performance.
- *
- * ### Why Two Global Phases?
- *   Running both phases per-directory (the old approach) created a race condition:
- *   subdirectories were scanned concurrently via `Promise.all`, so a file included
- *   by a project in `src/` could be indexed as standalone from `lib/` before the
- *   project scan discovered it — permanently placing it in workspace scope instead
- *   of project scope. Separating into two global passes ensures ALL `.tpj` files
- *   and their include chains are resolved first.
- *
- * ### Post-Scan Revalidation (`revalidateAll`)
- *   - After all scanning completes, open documents and project files are revalidated.
- *   - Diagnostics are only shown for files logically connected to an active editor
- *     window OR a `.tpj` file.
- *   - If a `.tpj` file exists, revalidation traverses its `includeGraph` and validates
- *     all connected files.
- *   - If NO `.tpj` file exists, revalidation only finds the active open document,
- *     walks UP to its root via `parentGraph`, then walks DOWN via `includeGraph`.
- *   - This guarantees loose files only validate their immediate dependency graph.
+ * - Folders WITH `.tpj` files: each `.tpj` builds its own isolated `ProjectContext`
+ *   using a per-project `visited` set (so shared files like `common.tdl` are scoped into
+ *   all including projects without re-parsing), while remaining non-included files are
+ *   indexed into the folder's `nonIncludedScopeManager` for Auto-Include & decorations.
+ * - Folders WITHOUT `.tpj` files: files are scoped strictly to that `workspaceFolder`.
  */
 export class WorkspaceScanner {
     public scanningInProgress = false;
@@ -70,11 +31,12 @@ export class WorkspaceScanner {
     public workspaceFolders: string[] = [];
 
     public excludePaths: string[] = [];
-    private excludeRegexes: { regex: RegExp | null, pattern: string }[] = [];
+    private excludeRegexes: { regex: RegExp | null; pattern: string }[] = [];
     public fileTimestamps = new Map<string, number>();
     public onScanComplete?: () => void;
 
     private revalidateTimeout: NodeJS.Timeout | null = null;
+    private disposed = false;
     public documentLifecycle?: import('./documentLifecycleService').DocumentLifecycleService;
 
     constructor(
@@ -84,38 +46,39 @@ export class WorkspaceScanner {
         private diagnosticPublisher: DiagnosticPublisher,
         private resolveIncludePath?: (currentPath: string, name: string) => string | null,
         private documentLoader?: import('./documentLoader').DocumentLoader
-    ) { }
+    ) {}
 
-    /**
-     * Store patterns indicating which files/folders should be skipped during scan.
-     */
     public setExcludePaths(paths: string[]): void {
         this.excludePaths = paths;
         this.excludeRegexes = [];
         for (const pattern of paths) {
             try {
                 this.excludeRegexes.push({ regex: new RegExp(pattern.replace(/\\/g, '\\\\'), 'i'), pattern });
-            } catch (e) {
+            } catch {
                 this.excludeRegexes.push({ regex: null, pattern });
             }
         }
-        this.cleanupExcludedFiles();
+        this.pruneExcludedFiles();
     }
 
-    private cleanupExcludedFiles(): void {
-        const excludedUris: string[] = [];
+    private pruneExcludedFiles(): void {
+        if (this.excludeRegexes.length === 0) return;
 
+        const excludedUris: string[] = [];
         const checkAndCollect = (uri: string) => {
             try {
-                const fsPath = URI.parse(normalizeUri(uri)).fsPath;
+                const fsPath = URI.parse(uri).fsPath;
                 if (this.isExcluded(fsPath)) {
                     excludedUris.push(uri);
                 }
-            } catch {}
+            } catch {
+                // Ignore invalid URIs
+            }
         };
 
-        for (const uri of this.stateStore.tdlScopeManager.fileMap.keys()) checkAndCollect(uri);
-        for (const uri of this.stateStore.xmlScopeManager.fileMap.keys()) checkAndCollect(uri);
+        for (const mgr of this.stateStore.getAllScopeManagers()) {
+            for (const uri of mgr.fileMap.keys()) checkAndCollect(uri);
+        }
         for (const [uri] of this.stateStore.getAllDocs()) checkAndCollect(uri);
         for (const uri of this.stateStore.getAllIndexedUris()) checkAndCollect(uri);
 
@@ -125,22 +88,20 @@ export class WorkspaceScanner {
         logger.info(`[Exclude Cleanup] Removing ${uniqueUris.length} excluded files from state and diagnostics.`);
 
         for (const uri of uniqueUris) {
-            // 1. Remove scopes
-            this.stateStore.tdlScopeManager.removeFileScope(uri);
-            this.stateStore.xmlScopeManager.removeFileScope(uri);
+            for (const mgr of this.stateStore.getAllScopeManagers()) {
+                mgr.removeFileScope(uri);
+                mgr.projectScope.referenceIndex.clearFile(uri);
+            }
+            for (const proj of this.stateStore.getAllProjectContexts()) {
+                this.stateStore.projectRegistry.removeUriFromProject(uri, proj.id);
+            }
 
-            // 2. Clear diagnostics in VS Code
             this.diagnosticPublisher.publish(uri, []);
-
-            // 3. Delete from state store
             this.stateStore.deleteOpen(uri);
             this.stateStore.deleteIndexed(uri);
-
-            // 4. Clean up include graphs
             this.graphManager.includeGraph.delete(uri);
             this.graphManager.parentGraph.delete(uri);
 
-            // Clean up parents and children references
             for (const [parent, children] of this.graphManager.includeGraph.entries()) {
                 if (children.has(uri)) {
                     children.delete(uri);
@@ -163,17 +124,13 @@ export class WorkspaceScanner {
         for (const entry of this.excludeRegexes) {
             if (entry.regex) {
                 if (entry.regex.test(fullPath)) return true;
-            } else {
-                if (fullPath.toLowerCase().includes(entry.pattern.toLowerCase())) return true;
+            } else if (fullPath.toLowerCase().includes(entry.pattern.toLowerCase())) {
+                return true;
             }
         }
         return false;
     }
 
-    /**
-     * Scan workspace folders for TDL files (async, non-blocking)
-     * @param workspaceFolders Array of workspace folder URIs
-     */
     public scanWorkspaceFolders(workspaceFolders: string[]): Promise<void> {
         this.hasInitialScanStarted = true;
         if (this.scanningInProgress) {
@@ -184,13 +141,21 @@ export class WorkspaceScanner {
 
         return new Promise<void>((resolve) => {
             setTimeout(async () => {
+                if (this.disposed) {
+                    this.scanningInProgress = false;
+                    resolve();
+                    return;
+                }
                 const startTime = Date.now();
                 logger.trace(`[Perf] Starting workspace scan for ${workspaceFolders.length} folders...`);
                 try {
                     for (const folderUri of workspaceFolders) {
                         await this.scanFolder(folderUri);
                     }
-                    const count = this.stateStore.tdlScopeManager.getSymbolCount();
+                    let count = 0;
+                    for (const proj of this.stateStore.getAllProjectContexts()) {
+                        count += proj.scopeManager.getSymbolCount();
+                    }
                     logger.trace(`[Perf] Workspace scan complete in ${Date.now() - startTime}ms. ${count} definitions indexed.`);
                 } catch (error) {
                     logger.error(`Workspace scan error: ${error}`);
@@ -209,62 +174,84 @@ export class WorkspaceScanner {
         });
     }
 
-    /**
-     * Completes initial startup tasks. Marks initial scan as started/completed
-     * and processes any pending opens.
-     */
     public completeInitialScan(): void {
         this.hasInitialScanStarted = true;
         this.scanningInProgress = false;
 
-        // Process any open documents that were queued during the scan
         if (this.documentLifecycle) {
             this.documentLifecycle.processPendingDocuments();
         }
-        // All queued scans complete! Revalidate open docs so initial 'Missing Definition' diagnostics go away.
-        const openDocs = Array.from(this.stateStore.getAllDocs()).map(([_, state]) => ({ uri: _, ...state }));
+
+        const openDocs = Array.from(this.stateStore.getAllDocs()).map(([uri, state]) => ({ uri, ...state }));
         this.revalidateAll(openDocs).catch(e => logger.error(`Revalidation failed: ${e}`));
-        // Also notify the client of the initial active URIs list
         this.graphManager.notifyActiveUrisChanged();
+
         if (this.onScanComplete) {
             this.onScanComplete();
         }
     }
 
-    /**
-     * Orchestrates scanning of a single workspace folder.
-     * Performs a single directory traversal to collect all .tpj and standalone files.
-     *   Phase 1: Process ALL .tpj files (sequential to ensure include chains are mapped)
-     *   Phase 2: Index standalone files not covered by any project (parallel)
-     */
     private async scanFolder(folderUri: string): Promise<void> {
         const folderPath = URI.parse(normalizeUri(folderUri)).fsPath;
+        const folderEntry = this.stateStore.projectRegistry.addWorkspaceFolder(folderPath);
+
         try {
-            const visited = new Set<string>();
             const tpjList: string[] = [];
             const tdlList: string[] = [];
 
-            // Single pass traversal to collect all relevant files
             await this.collectFiles(folderPath, tpjList, tdlList);
 
-            // Phase 1: Process project files first to build the complete include graph
-            // and determine which files are active.
-            for (const tpj of tpjList) {
-                await this.parseProjectFile(tpj, visited);
-            }
+            if (tpjList.length > 0) {
+                this.stateStore.projectRegistry.markFolderHasTpj(folderEntry.uri);
 
-            // Phase 2: Recursively process standalone files that were not part
-            // of any project.
-            const standalonePromises: Promise<void>[] = [];
-            for (const tdl of tdlList) {
-                const fullUri = normalizeUri(URI.file(tdl).toString());
-                if (!this.graphManager.isUriActive(fullUri)) {
-                    standalonePromises.push(this.indexFile(tdl, visited, true, false, false));
+                // Phase 1: Parse each .tpj project with an isolated per-project visited set
+                for (const tpj of tpjList) {
+                    await this.parseProjectFile(tpj, folderEntry.fsPath);
                 }
-            }
 
-            if (standalonePromises.length > 0) {
-                await Promise.all(standalonePromises);
+                // Phase 2: Index remaining non-included files in this folder into nonIncludedScopeManager
+                const nonIncMgr = this.stateStore.projectRegistry.getNonIncludedScopeManager(folderEntry.uri);
+                const nonIncVisited = new Set<string>();
+                const nonIncPromises: Promise<void>[] = [];
+
+                for (const tdl of tdlList) {
+                    const fullUri = normalizeUri(URI.file(tdl).toString());
+                    const owners = this.stateStore.projectRegistry.getOwningProjects(fullUri);
+                    if (owners.length === 0) {
+                        nonIncPromises.push(
+                            this.indexFileIntoScope(tdl, nonIncMgr, nonIncVisited, true, false, false, false)
+                        );
+                    }
+                }
+                if (nonIncPromises.length > 0) {
+                    await Promise.all(nonIncPromises);
+                }
+            } else {
+                // No .tpj in this workspace folder: scope strictly to this workspaceFolder
+                this.stateStore.projectRegistry.clearFolderTpjMarks(folderEntry.uri);
+                const folderProj = this.stateStore.projectRegistry.getOrCreateFolderProject(folderEntry);
+                const nonIncMgr = this.stateStore.projectRegistry.getNonIncludedScopeManager(folderEntry.uri);
+                const visited = new Set<string>();
+                const filePromises: Promise<void>[] = [];
+
+                for (const tdl of tdlList) {
+                    const normUri = normalizeUri(URI.file(tdl).toString());
+                    const isActive = this.graphManager.isUriActive(normUri);
+                    if (isActive) {
+                        this.stateStore.projectRegistry.addUriToProject(normUri, folderProj.id);
+                        filePromises.push(
+                            this.indexFileIntoScope(tdl, folderProj.scopeManager, visited, true, false, true, true)
+                        );
+                    } else {
+                        // Index un-included closed files in nonIncluded so they never pollute open files until [Include:]d
+                        filePromises.push(
+                            this.indexFileIntoScope(tdl, nonIncMgr, visited, true, false, false, false)
+                        );
+                    }
+                }
+                if (filePromises.length > 0) {
+                    await Promise.all(filePromises);
+                }
             }
         } catch (error) {
             logger.error(`Error scanning ${folderPath}: ${error}`);
@@ -276,7 +263,6 @@ export class WorkspaceScanner {
 
         try {
             const entries = await this.fileAccess.readDirectory(dirPath);
-
 
             for (const entry of entries) {
                 const entryName = typeof entry === 'string' ? entry : (entry as any).name;
@@ -314,12 +300,14 @@ export class WorkspaceScanner {
         }
     }
 
-    private async parseProjectFile(tpjPath: string, visited: Set<string>): Promise<void> {
+    private async parseProjectFile(tpjPath: string, folderFsPath: string): Promise<void> {
         try {
+            const tpjUri = normalizeUri(URI.file(tpjPath).toString());
             const content = await this.fileAccess.readFile(tpjPath, 'utf-8');
             const lines = content.split(/\r?\n/);
             const dirPath = path.dirname(tpjPath);
-            const promises: Promise<void>[] = [];
+            const rootPaths: string[] = [];
+            const rootUris: string[] = [];
 
             for (let line of lines) {
                 line = line.trim();
@@ -338,13 +326,21 @@ export class WorkspaceScanner {
                     entryFile = entryFile.replace(/^["']|["']$/g, '');
                     const targetPath = path.resolve(dirPath, entryFile);
                     if (await this.fileAccess.exists(targetPath)) {
-                        const targetUri = normalizeUri(URI.file(targetPath).toString());
-                        this.graphManager.tpjFiles.add(targetUri);
-                        this.graphManager.invalidateCache();
-                        promises.push(this.indexFile(targetPath, visited, true, false, true));
+                        rootPaths.push(targetPath);
+                        rootUris.push(normalizeUri(URI.file(targetPath).toString()));
                     }
                 }
+            }
 
+            const projCtx = this.stateStore.projectRegistry.registerTpjProject(tpjUri, rootUris, folderFsPath);
+            this.graphManager.registerTpjRoots(tpjUri, rootUris);
+
+            // Per-project visited set guarantees shared files (like common.tdl) are indexed into EVERY owning project
+            const projectVisited = new Set<string>();
+            const promises: Promise<void>[] = [];
+
+            for (const targetPath of rootPaths) {
+                promises.push(this.indexFileIntoScope(targetPath, projCtx.scopeManager, projectVisited, true, false, true, true));
                 if (promises.length >= 50) {
                     await Promise.all(promises);
                     promises.length = 0;
@@ -354,64 +350,116 @@ export class WorkspaceScanner {
             if (promises.length > 0) {
                 await Promise.all(promises);
             }
+
+            // Record every root and transitively reached file as owned by this .tpj project
+            for (const ru of rootUris) {
+                projectVisited.add(normalizeUri(ru));
+            }
+            this.stateStore.projectRegistry.setProjectIncludedUris(projCtx.id, projectVisited);
+            for (const includedUri of projectVisited) {
+                this.stateStore.projectRegistry.removeUriFromNonIncluded(includedUri);
+            }
         } catch (err) {
             logger.warn(`Error parsing .tpj file ${tpjPath}: ${err instanceof Error ? err.stack || err.message : String(err)}`);
         }
     }
 
     /**
-     * Index a single file: parse it, build its scope, update the include graph,
-     * and recursively index any files it includes via `[Include: ...]` directives.
-     *
-     * @param filePath    - Absolute filesystem path to the file
-     * @param indexed     - Shared visited set preventing circular includes and duplicate indexing.
-     *                      This set is the bridge between Phase 1 (project) and Phase 2 (standalone):
-     *                      files indexed during Phase 1 are added here, causing Phase 2 to skip them.
-     * @param skipValidation  - If true, skip semantic validation (used during initial scan to
-     *                          avoid incomplete-graph errors and improve scan speed)
-     * @param forceValidation - If true, re-validate even if the file hasn't changed on disk
-     *                          (used by revalidateAll after scan completes)
-     * @param isActive    - If true, file is placed in project scope (visible for diagnostics).
-     *                      If false, file is placed in workspace scope (symbols available for
-     *                      auto-completion only, no diagnostics).
+     * Public single-file indexer routing to the active ProjectContext or containing folder's non-included pool.
      */
-    public async indexFile(filePath: string, indexed: Set<string> = new Set(), skipValidation: boolean = false, forceValidation: boolean = false, isActive: boolean = false): Promise<void> {
+    public async indexFile(
+        filePath: string,
+        indexed: Set<string> = new Set(),
+        skipValidation: boolean = false,
+        forceValidation: boolean = false,
+        isActive: boolean = false
+    ): Promise<void> {
+        const uri = normalizeUri(URI.file(filePath).toString());
+        const owners = this.stateStore.projectRegistry.getOwningProjects(uri);
+        const folder = this.stateStore.projectRegistry.findContainingWorkspaceFolder(uri);
+
+        if (owners.length > 0 && (isActive || owners.some(o => o.kind === 'tpj'))) {
+            for (const owner of owners) {
+                const branchVisited = owners.length > 1 ? new Set(indexed) : indexed;
+                await this.indexFileIntoScope(
+                    filePath,
+                    owner.scopeManager,
+                    branchVisited,
+                    skipValidation,
+                    forceValidation,
+                    isActive || owner.kind === 'tpj',
+                    true
+                );
+            }
+            return;
+        }
+
+        if (!isActive && folder) {
+            const nonIncMgr = this.stateStore.projectRegistry.getNonIncludedScopeManager(folder.uri);
+            await this.indexFileIntoScope(filePath, nonIncMgr, indexed, skipValidation, forceValidation, false, false);
+            return;
+        }
+
+        const scopeMgr = this.stateStore.getScopeManager(uri);
+        await this.indexFileIntoScope(filePath, scopeMgr, indexed, skipValidation, forceValidation, isActive, true);
+    }
+
+    /**
+     * Parses a file once (reusing `stateStore.indexedDocs` AST cache when `mtimeMs` matches),
+     * builds its FileScope into `targetScopeManager`, updates `includeGraph`, and recurses includes.
+     */
+    public async indexFileIntoScope(
+        filePath: string,
+        targetScopeManager: ScopeManager,
+        indexed: Set<string> = new Set(),
+        skipValidation: boolean = false,
+        forceValidation: boolean = false,
+        isActive: boolean = false,
+        recurseIncludes: boolean = true
+    ): Promise<void> {
         const uri = normalizeUri(URI.file(filePath).toString());
         if (indexed.has(uri)) return;
         indexed.add(uri);
 
-        // If file is open in editor, skip parsing but still recursively index its includes in the correct scope
+        const ext = path.extname(filePath).toLowerCase();
+        const isXml = ext === '.xml' || ext === '.tdlxml';
+
         const openState = this.stateStore.getOpen(uri);
         if (openState) {
-            const scopeMgr = this.stateStore.getScopeManager(uri);
-            const hasScope = scopeMgr.fileMap.has(uri);
-            const wasWorkspace = hasScope ? scopeMgr.isFileWorkspaceScope(uri) : undefined;
-            const isWorkspace = !isActive;
-
-            if (!hasScope || wasWorkspace !== isWorkspace) {
-                scopeMgr.buildFileScope(uri, openState.sourceFile, isWorkspace);
-                scopeMgr.projectScope.referenceIndex.clearFile(uri);
-                if (!uri.endsWith('.xml') && !uri.endsWith('.tdlxml')) {
-                    scopeMgr.projectScope.referenceIndex.indexFile(uri, openState.sourceFile);
+            if (!isXml) {
+                const hasScope = targetScopeManager.fileMap.has(uri);
+                const wasWorkspace = hasScope ? targetScopeManager.isFileWorkspaceScope(uri) : undefined;
+                const isWorkspace = !isActive;
+                if (!hasScope || wasWorkspace !== isWorkspace) {
+                    targetScopeManager.buildFileScope(uri, openState.sourceFile, isWorkspace);
+                    targetScopeManager.projectScope.referenceIndex.clearFile(uri);
+                    targetScopeManager.projectScope.referenceIndex.indexFile(uri, openState.sourceFile);
                 }
             }
 
-            const includes = this.graphManager.updateIncludeGraph(uri, openState.sourceFile);
-            const promises: Promise<void>[] = [];
-            for (const includedUri of includes) {
-                promises.push(this.indexFile(URI.parse(normalizeUri(includedUri)).fsPath, indexed, skipValidation, forceValidation, isActive));
-            }
-            if (promises.length > 0) {
-                await Promise.all(promises);
+            if (recurseIncludes) {
+                const includes = this.graphManager.updateIncludeGraph(uri, openState.sourceFile);
+                const promises: Promise<void>[] = [];
+                for (const includedUri of includes) {
+                    promises.push(
+                        this.indexFileIntoScope(
+                            URI.parse(normalizeUri(includedUri)).fsPath,
+                            targetScopeManager,
+                            indexed,
+                            skipValidation,
+                            forceValidation,
+                            isActive,
+                            recurseIncludes
+                        )
+                    );
+                }
+                if (promises.length > 0) await Promise.all(promises);
             }
             return;
         }
 
         let sourceFile: SourceFile;
-        let content: string;
-        const ext = path.extname(filePath).toLowerCase();
-        const isXml = ext === '.xml' || ext === '.tdlxml';
-        const scopeMgr = this.stateStore.getScopeManager(uri);
+        let content: string | undefined;
 
         try {
             const stat = await this.fileAccess.stat(filePath);
@@ -419,51 +467,114 @@ export class WorkspaceScanner {
 
             const lastMtime = this.fileTimestamps.get(uri);
             const cached = this.stateStore.getIndexed(uri);
-            const wasWorkspace = scopeMgr.isFileWorkspaceScope(uri);
+            const hasScope = targetScopeManager.fileMap.has(uri);
+            const wasWorkspace = hasScope ? targetScopeManager.isFileWorkspaceScope(uri) : undefined;
             const isWorkspace = !isActive;
 
-            if (lastMtime !== undefined && lastMtime === stat.mtimeMs && cached && wasWorkspace === isWorkspace) {
+            if (lastMtime !== undefined && lastMtime === stat.mtimeMs && cached) {
+                sourceFile = cached.sourceFile;
+
+                // Reuse cached AST across multiple projects without re-parsing!
+                if (!hasScope || wasWorkspace !== isWorkspace) {
+                    targetScopeManager.buildFileScope(uri, sourceFile, isWorkspace);
+                    if (!isXml) {
+                        targetScopeManager.projectScope.referenceIndex.clearFile(uri);
+                        targetScopeManager.projectScope.referenceIndex.indexFile(uri, sourceFile);
+                    }
+                }
+
+                if (recurseIncludes) {
+                    const includes = this.graphManager.updateIncludeGraph(uri, sourceFile);
+                    const promises: Promise<void>[] = [];
+                    for (const includedUri of includes) {
+                        promises.push(
+                            this.indexFileIntoScope(
+                                URI.parse(normalizeUri(includedUri)).fsPath,
+                                targetScopeManager,
+                                indexed,
+                                skipValidation,
+                                forceValidation,
+                                isActive,
+                                recurseIncludes
+                            )
+                        );
+                    }
+                    if (promises.length > 0) await Promise.all(promises);
+                } else {
+                    this.graphManager.updateIncludeGraph(uri, sourceFile);
+                }
+
                 if (!forceValidation) {
                     return;
                 }
-                sourceFile = cached.sourceFile;
-                content = await this.fileAccess.readFile(filePath, 'utf-8');
             } else {
                 this.fileTimestamps.set(uri, stat.mtimeMs);
-                content = await this.fileAccess.readFile(filePath, 'utf-8'); // FileAccess handles UTF-16LE BOM detection automatically
+                content = await this.fileAccess.readFile(filePath, 'utf-8');
 
-                // Yield to event loop right before heavy CPU work (AST parsing)
-                // This prevents event loop starvation/blocking and keeps the LSP responsive
                 await new Promise(resolve => setImmediate(resolve));
 
-                const scopeMgr = this.stateStore.getScopeManager(uri);
                 if (isXml) {
-                    sourceFile = parseXmlToAst(content, scopeMgr);
+                    sourceFile = parseXmlToAst(content, targetScopeManager);
                 } else {
-                    const parser = new Parser(content, undefined, scopeMgr.getFunctionArity.bind(scopeMgr));
+                    const parser = new Parser(content, undefined, targetScopeManager.getFunctionArity.bind(targetScopeManager));
                     sourceFile = parser.parse();
                 }
 
-                scopeMgr.buildFileScope(uri, sourceFile, !isActive);
+                if (!isXml) {
+                    this.stateStore.setIndexed(uri, { sourceFile, diagnostics: [], mtimeMs: stat.mtimeMs });
+                }
 
+                targetScopeManager.buildFileScope(uri, sourceFile, !isActive);
                 const includes = this.graphManager.updateIncludeGraph(uri, sourceFile);
 
-                const promises: Promise<void>[] = [];
-                for (const includedUri of includes) {
-                    promises.push(this.indexFile(URI.parse(normalizeUri(includedUri)).fsPath, indexed, skipValidation, forceValidation, isActive));
-                }
+                if (recurseIncludes) {
+                    const promises: Promise<void>[] = [];
+                    for (const includedUri of includes) {
+                        promises.push(
+                            this.indexFileIntoScope(
+                                URI.parse(normalizeUri(includedUri)).fsPath,
+                                targetScopeManager,
+                                indexed,
+                                skipValidation,
+                                forceValidation,
+                                isActive,
+                                recurseIncludes
+                            )
+                        );
+                    }
 
-                scopeMgr.projectScope.referenceIndex.clearFile(uri);
-                if (!isXml) {
-                    scopeMgr.projectScope.referenceIndex.indexFile(uri, sourceFile);
-                }
+                    targetScopeManager.projectScope.referenceIndex.clearFile(uri);
+                    if (!isXml) {
+                        targetScopeManager.projectScope.referenceIndex.indexFile(uri, sourceFile);
+                    }
 
-                if (promises.length > 0) {
-                    await Promise.all(promises);
+                    if (promises.length > 0) await Promise.all(promises);
+                } else if (!isXml) {
+                    targetScopeManager.projectScope.referenceIndex.clearFile(uri);
+                    targetScopeManager.projectScope.referenceIndex.indexFile(uri, sourceFile);
                 }
             }
 
+            if (skipValidation) {
+                this.diagnosticPublisher.publish(uri, []);
+                return;
+            }
+
+            const shouldValidate =
+                this.stateStore.isMetadataLoaded &&
+                !this.scanningInProgress &&
+                (isActive || this.graphManager.isUriActive(uri));
+
+            if (!shouldValidate) {
+                this.diagnosticPublisher.publish(uri, []);
+                return;
+            }
+
+            if (content === undefined) {
+                content = await this.fileAccess.readFile(filePath, 'utf-8');
+            }
             const doc = TextDocument.create(uri, isXml ? 'xml' : 'tdl', 1, content);
+            const owners = this.stateStore.getAllProjectsForUri(uri, doc.languageId);
 
             const diagnostics: Diagnostic[] = sourceFile.errors.map(error => ({
                 severity: DiagnosticSeverity.Error,
@@ -473,35 +584,26 @@ export class WorkspaceScanner {
                 source: 'tdl'
             }));
 
-            if (skipValidation) {
-                diagnostics.length = 0;
-                const finalDiagnostics = filterDiagnostics(diagnostics);
-                this.diagnosticPublisher.publish(uri, finalDiagnostics);
-                if (!isXml) {
-                    this.stateStore.setIndexed(uri, { sourceFile, diagnostics: finalDiagnostics });
-                }
-                return;
-            }
-
-            const shouldValidate = this.stateStore.isMetadataLoaded && !this.scanningInProgress && (isActive || this.graphManager.isUriActive(uri));
-
-            if (!shouldValidate) {
-                diagnostics.length = 0;
-                const finalDiagnostics = filterDiagnostics(diagnostics);
-                this.diagnosticPublisher.publish(uri, finalDiagnostics);
-                if (!isXml) {
-                    this.stateStore.setIndexed(uri, { sourceFile, diagnostics: finalDiagnostics });
-                }
-                return;
-            }
-
-            // For now, we pass `this.graphManager` since validateSourceFile usages have been updated.
-            diagnostics.push(...(await validateSourceFile(sourceFile, doc, undefined, scopeMgr, this.resolveIncludePath, this.graphManager)));
+            const semanticDiags = await validateSourceFileForProjects(
+                sourceFile,
+                doc,
+                owners.length > 0 ? owners : [{
+                    id: targetScopeManager.projectId,
+                    name: targetScopeManager.projectId,
+                    kind: 'standalone',
+                    rootUris: new Set([uri]),
+                    includedUris: new Set([uri]),
+                    scopeManager: targetScopeManager
+                }],
+                this.resolveIncludePath,
+                this.graphManager
+            );
+            diagnostics.push(...semanticDiags);
 
             const finalDiagnostics = filterDiagnostics(diagnostics);
             this.diagnosticPublisher.publish(uri, finalDiagnostics);
             if (!isXml) {
-                this.stateStore.setIndexed(uri, { sourceFile, diagnostics: finalDiagnostics });
+                this.stateStore.setIndexed(uri, { sourceFile, diagnostics: finalDiagnostics, mtimeMs: stat.mtimeMs });
             }
         } catch (err) {
             logger.warn(`Error indexing file ${filePath}: ${err instanceof Error ? err.stack || err.message : String(err)}`);
@@ -518,25 +620,23 @@ export class WorkspaceScanner {
                 this.revalidateTimeout = null;
 
                 const t0 = Date.now();
-                if (!this.hasInitialScanStarted || this.scanningInProgress) {
+                if (this.disposed || !this.hasInitialScanStarted || this.scanningInProgress) {
                     resolve();
                     return;
                 }
-                this.stateStore.tdlScopeManager.isBulkRevalidating = true;
-                this.stateStore.xmlScopeManager.isBulkRevalidating = true;
-                
-                logger.trace(`[Perf] revalidateAll started for ${openDocs.length} open docs...`);
 
-                const allKnownUris = new Set<string>();
-                for (const uri of this.stateStore.getAllIndexedUris()) {
-                    allKnownUris.add(uri);
+                const allManagers = this.stateStore.getAllScopeManagers();
+                for (const mgr of allManagers) {
+                    mgr.isBulkRevalidating = true;
                 }
 
-                // 1. Revalidate all open documents first so the user gets diagnostics immediately
+                logger.trace(`[Perf] revalidateAll started for ${openDocs.length} open docs...`);
+
+                // 1. Revalidate all open documents first
                 const openPromises: Promise<void>[] = [];
                 for (const docInfo of openDocs) {
                     const openState = this.stateStore.getOpen(normalizeUri(docInfo.uri));
-                    if (openState && openState.document && this.documentLifecycle) {
+                    if (openState?.document && this.documentLifecycle) {
                         openPromises.push(this.documentLifecycle.rebuild(openState.document));
                     }
                 }
@@ -544,22 +644,33 @@ export class WorkspaceScanner {
                     await Promise.all(openPromises);
                 }
 
-                // 2. Validate closed project files in the background
-                const promises: Promise<void>[] = [];
-                for (const uriStr of allKnownUris) {
+                // 2. Validate closed active project files (each unique URI once across all owning projects)
+                const activeClosedUris = new Set<string>();
+                for (const uriStr of this.stateStore.getAllIndexedUris()) {
                     const normUri = normalizeUri(uriStr);
                     if (this.stateStore.getOpen(normUri)) continue;
+                    const owners = this.stateStore.projectRegistry.getOwningProjects(normUri);
+                    if (owners.some(o => o.kind === 'tpj') || this.graphManager.isUriActive(normUri)) {
+                        activeClosedUris.add(normUri);
+                    } else {
+                        this.diagnosticPublisher.publish(normUri, []);
+                    }
+                }
 
+                const promises: Promise<void>[] = [];
+                for (const normUri of activeClosedUris) {
+                    if (this.disposed) break;
                     const fsPath = URI.parse(normUri).fsPath;
-                    const isActive = this.graphManager.isUriActive(normUri);
-                    promises.push(this.indexFile(fsPath, new Set(), false, true, isActive).catch(err => {
-                        logger.error(`Error indexing file ${fsPath}: ${err instanceof Error ? err.stack || err.message : String(err)}`);
-                    }));
+                    promises.push(
+                        this.validateClosedUri(normUri, fsPath).catch(err => {
+                            logger.error(`Error validating closed file ${fsPath}: ${err instanceof Error ? err.stack || err.message : String(err)}`);
+                        })
+                    );
 
                     if (promises.length >= 50) {
                         await Promise.all(promises);
                         promises.length = 0;
-                        await new Promise(resolve => setImmediate(resolve));
+                        await new Promise(r => setImmediate(r));
                     }
                 }
                 if (promises.length > 0) {
@@ -567,39 +678,93 @@ export class WorkspaceScanner {
                 }
 
                 const elapsed = Date.now() - t0;
-                logger.trace(`[Perf] revalidateAll completed in ${elapsed}ms for ${openDocs.length} open docs and ${allKnownUris.size} project nodes.`);
-                
-                this.stateStore.tdlScopeManager.isBulkRevalidating = false;
-                this.stateStore.xmlScopeManager.isBulkRevalidating = false;
-                this.stateStore.tdlScopeManager.definitionsInScopeCache.clear();
-                this.stateStore.xmlScopeManager.definitionsInScopeCache.clear();
-                
+                logger.trace(`[Perf] revalidateAll completed in ${elapsed}ms for ${openDocs.length} open docs and ${activeClosedUris.size} active closed files.`);
+
+                for (const mgr of this.stateStore.getAllScopeManagers()) {
+                    mgr.isBulkRevalidating = false;
+                    mgr.definitionsInScopeCache.clear();
+                }
+
                 this.graphManager.notifyActiveUrisChanged();
                 resolve();
             }, 500);
         });
     }
 
+    public dispose(): void {
+        this.disposed = true;
+        this.scanQueue = [];
+        if (this.revalidateTimeout) {
+            clearTimeout(this.revalidateTimeout);
+            this.revalidateTimeout = null;
+        }
+    }
+
+    private async validateClosedUri(normUri: string, fsPath: string): Promise<void> {
+        const cached = this.stateStore.getIndexed(normUri);
+        if (!cached) {
+            await this.indexFile(fsPath, new Set(), false, true, true);
+            return;
+        }
+        const owners = this.stateStore.projectRegistry.getOwningProjects(normUri);
+        if (owners.length === 0) {
+            this.diagnosticPublisher.publish(normUri, []);
+            return;
+        }
+        const content = await this.fileAccess.readFile(fsPath, 'utf-8');
+        const ext = path.extname(fsPath).toLowerCase();
+        const isXml = ext === '.xml' || ext === '.tdlxml';
+        const doc = TextDocument.create(normUri, isXml ? 'xml' : 'tdl', 1, content);
+
+        const diagnostics: Diagnostic[] = cached.sourceFile.errors.map(error => ({
+            severity: DiagnosticSeverity.Error,
+            range: { start: doc.positionAt(error.start), end: doc.positionAt(error.end) },
+            message: error.message,
+            code: error.code,
+            source: 'tdl'
+        }));
+
+        const semanticDiags = await validateSourceFileForProjects(
+            cached.sourceFile,
+            doc,
+            owners,
+            this.resolveIncludePath,
+            this.graphManager
+        );
+        diagnostics.push(...semanticDiags);
+
+        const finalDiagnostics = filterDiagnostics(diagnostics);
+        this.diagnosticPublisher.publish(normUri, finalDiagnostics);
+        cached.diagnostics = finalDiagnostics;
+    }
+
     public clearFolderSymbols(folderPath: string): void {
         this.graphManager.invalidateCache();
-        const removeURIs: string[] = [];
-        for (const [uri] of this.stateStore.tdlScopeManager.fileMap) {
-            if (URI.parse(uri).fsPath.startsWith(folderPath)) removeURIs.push(uri);
-        }
-        for (const [uri] of this.stateStore.xmlScopeManager.fileMap) {
-            if (URI.parse(uri).fsPath.startsWith(folderPath)) removeURIs.push(uri);
-        }
-        for (const uri of removeURIs) {
-            this.stateStore.getScopeManager(uri).removeFileScope(uri);
-            this.stateStore.getScopeManager(uri).projectScope.referenceIndex.clearFile(uri);
+        const removedUris = this.stateStore.projectRegistry.removeFolder(folderPath);
+        const normFolder = path.resolve(folderPath).replace(/\\/g, '/').toLowerCase();
+        const isInsideFolder = (uri: string): boolean => {
+            try {
+                const p = path.resolve(URI.parse(uri).fsPath).replace(/\\/g, '/').toLowerCase();
+                return p === normFolder || p.startsWith(normFolder + '/');
+            } catch {
+                return false;
+            }
+        };
+
+        for (const uri of removedUris) {
+            this.stateStore.deleteIndexed(uri);
+            this.fileTimestamps.delete(uri);
+            if (uri.toLowerCase().endsWith('.tpj')) {
+                this.graphManager.removeTpjRoots(uri);
+            }
         }
 
         for (const [uri, children] of this.graphManager.includeGraph.entries()) {
-            if (URI.parse(uri).fsPath.startsWith(folderPath)) {
+            if (isInsideFolder(uri)) {
                 this.graphManager.includeGraph.delete(uri);
             } else {
-                for (const childUri of children) {
-                    if (URI.parse(childUri).fsPath.startsWith(folderPath)) {
+                for (const childUri of Array.from(children)) {
+                    if (isInsideFolder(childUri)) {
                         children.delete(childUri);
                     }
                 }
@@ -610,11 +775,11 @@ export class WorkspaceScanner {
         }
 
         for (const [uri, parents] of this.graphManager.parentGraph.entries()) {
-            if (URI.parse(uri).fsPath.startsWith(folderPath)) {
+            if (isInsideFolder(uri)) {
                 this.graphManager.parentGraph.delete(uri);
             } else {
-                for (const parentUri of parents) {
-                    if (URI.parse(parentUri).fsPath.startsWith(folderPath)) {
+                for (const parentUri of Array.from(parents)) {
+                    if (isInsideFolder(parentUri)) {
                         parents.delete(parentUri);
                     }
                 }
@@ -623,5 +788,7 @@ export class WorkspaceScanner {
                 }
             }
         }
+
+        this.graphManager.notifyActiveUrisChanged();
     }
 }

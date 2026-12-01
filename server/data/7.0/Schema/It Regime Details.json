@@ -1,10 +1,11 @@
 {
   "Properties": {
-    "Itclassificationdetails": {
-      "Name": "Itclassificationdetails",
+    "ITClassificationDetails": {
+      "Name": "ITClassificationDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Itclassificationdetails"
+        "Object Name": "ITClassificationDetails",
+        "Is Repeated": "Yes"
       }
     },
     "Tax Regime": {
@@ -16,11 +17,9 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Itclassificationdetails": "Itclassificationdetails"
+    "ITClassificationDetails": "ITClassificationDetails"
   },
-  "Name": "It Regime Details"
+  "Name": "IT Regime Details"
 }

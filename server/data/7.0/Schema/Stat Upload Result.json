@@ -1,78 +1,79 @@
 {
   "Properties": {
-    "Staterrorinfo": {
-      "Name": "Staterrorinfo",
+    "STATErrorInfo": {
+      "Name": "STATErrorInfo",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Staterrorinfo"
+        "Object Name": "STATErrorInfo",
+        "Is Repeated": "Yes"
       }
     },
-    "Statuploaderrordesc": {
-      "Name": "Statuploaderrordesc",
+    "STATUploadErrordesc": {
+      "Name": "STATUploadErrordesc",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Statuploadfilename": {
-      "Name": "Statuploadfilename",
+    "STATUploadFilename": {
+      "Name": "STATUploadFilename",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Statuploadfiletype": {
-      "Name": "Statuploadfiletype",
+    "STATUploadFiletype": {
+      "Name": "STATUploadFiletype",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Statuploadid": {
-      "Name": "Statuploadid",
+    "STATUploadId": {
+      "Name": "STATUploadId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Statuploadreportname": {
-      "Name": "Statuploadreportname",
+    "STATUploadReportname": {
+      "Name": "STATUploadReportname",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Statuploadstatus": {
-      "Name": "Statuploadstatus",
+    "STATUploadStatus": {
+      "Name": "STATUploadStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Statuploadtype": {
-      "Name": "Statuploadtype",
+    "STATUploadType": {
+      "Name": "STATUploadType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Statuploadurl": {
-      "Name": "Statuploadurl",
+    "STATUploadURL": {
+      "Name": "STATUploadURL",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Statuploderrorfilename": {
-      "Name": "Statuploderrorfilename",
+    "STATUplodErrorFilename": {
+      "Name": "STATUplodErrorFilename",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -84,7 +85,7 @@
     "Is Primary": "Yes"
   },
   "ComplexProperties": {
-    "Staterrorinfo": "Staterrorinfo"
+    "STATErrorInfo": "STATErrorInfo"
   },
-  "Name": "Stat Upload Result"
+  "Name": "STAT Upload Result"
 }

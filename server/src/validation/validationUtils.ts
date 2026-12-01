@@ -57,7 +57,7 @@ export function inferExpressionType(exprNode: Node, scopeManager: ScopeManager):
         const funcNode = exprNode as FunctionCallNode;
         const funcName = funcNode.functionName?.text;
         if (funcName) {
-            const func = scopeManager.globalScope.functions.get(normalizeTypeName(funcName));
+            const func = scopeManager.resolveFunction(funcName, scopeManager.projectScope);
             if (func && func.returnType) {
                 return func.returnType;
             }

@@ -1,0 +1,31 @@
+{
+  "Properties": {
+    "Original Depth": {
+      "Name": "Original Depth",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "Original Name": {
+      "Name": "Original Name",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "OriginalSortPosition": {
+      "Name": "OriginalSortPosition",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {},
+  "Name": "DUMMY"
+}

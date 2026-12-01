@@ -1,0 +1,74 @@
+{
+  "Properties": {
+    "Addon Category": {
+      "Name": "Addon Category",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Addon Currency": {
+      "Name": "Addon Currency",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Addon Desc": {
+      "Name": "Addon Desc",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Addon Guid": {
+      "Name": "Addon Guid",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Addon MRP Price": {
+      "Name": "Addon MRP Price",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Addon Name": {
+      "Name": "Addon Name",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Addon TVP Price": {
+      "Name": "Addon TVP Price",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Is Multiple Qty": {
+      "Name": "Is Multiple Qty",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    }
+  },
+  "Meta": {
+    "Aliases": "ShopAddons",
+    "Is Primary": "Yes"
+  },
+  "ComplexProperties": {},
+  "Name": "ShopAddon"
+}

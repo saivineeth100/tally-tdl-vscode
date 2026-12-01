@@ -34,7 +34,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify the Bank Name.",
+        "Description": "To specify the Current Company Name.",
         "Parameter Type": "Value",
         "Is Mandatory": "Yes",
         "Variable Argument": "No"
@@ -58,7 +58,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify the Bank Name.",
+        "Description": "To specify the Current Company Name.",
         "Parameter Type": "Value",
         "Is Mandatory": "Yes",
         "Variable Argument": "No"
@@ -74,7 +74,7 @@
     "Name": "ChequePrintable"
   },
   "CNoteAsInvoice": {
-    "Description": "This function is used to check whether the feature \u0027Use Invoice mode for Credit Notes\u0027 is set to Yes or No in F11 Feature ",
+    "Description": "This function is used to check whether the feature 'Use Invoice mode for Credit Notes' is set to Yes or No in F11 Feature ",
     "Parameters": [
       {
         "Description": "valid TDL expression",
@@ -131,7 +131,7 @@
     "Name": "DCNotesExist"
   },
   "DNoteAsInvoice": {
-    "Description": "This function is used to check if the option \u0027Use Invoice mode for Debit Notes\u0027  in F11 --\u003E Inventory Feature\u0027s  is set to Yes or No.",
+    "Description": "This function is used to check if the option 'Use Invoice mode for Debit Notes'  in F11 --> Inventory Feature's  is set to Yes or No.",
     "Parameters": [
       {
         "Description": "This can be any valid TDL expression.",
@@ -148,6 +148,25 @@
       "Return Type": "Logical"
     },
     "Name": "DNoteAsInvoice"
+  },
+  "GetCmpFlagValue": {
+    "Description": "This function returns the value of given flag from company in the context. However during migration (or while opening company) it return the value from Company being opened. This helps to get required Company Property Values from the Company being migrated even if it is not opened yet. Currently only Company Property flags are supported.",
+    "Parameters": [
+      {
+        "Description": "To specify name of company flag",
+        "Parameter Type": "Value",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Category": "Company Property",
+      "Execution Mode": "Server",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetCmpFlagValue"
   },
   "GodownsExist": {
     "Description": "This function is used to check whether there are any Godowns in the company.",
@@ -198,7 +217,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This can be any valid TDL expression.",
+        "Description": "To specify the Voucher Type Name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "No",
@@ -234,7 +253,7 @@
     "Name": "IsAccountingOn"
   },
   "IsAllBillWiseOn": {
-    "Description": "This function is used to check if the BillWise Feature for trading and non-trading a/c\u0027s has been configured in the F11 Accounting Features.",
+    "Description": "This function is used to check if the BillWise Feature for trading and non-trading a/c's has been configured in the F11 Accounting Features.",
     "Parameters": [
       {
         "Description": "This can be any valid TDL expression.",
@@ -324,6 +343,19 @@
     },
     "Name": "IsAnyEPaymentEnabled"
   },
+  "IsAnyIntentVTYPOn": {
+    "Description": "This function is used to check if Intent Vouchers is enabled in any of the loaded companies.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "Company Property",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsAnyIntentVTYPOn"
+  },
   "IsAnyInvUsedForPOS": {
     "Description": "This function is used to check if Invoice is used for POS in any of the loaded companies.",
     "Parameters": [],
@@ -408,6 +440,19 @@
     },
     "Name": "IsAnyMemoVTYPOn"
   },
+  "IsAnyMfgPlanVTYPOn": {
+    "Description": "This function is used to check if MfgPlan Vouchers is enabled in any of the loaded companies.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "Company Property",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsAnyMfgPlanVTYPOn"
+  },
   "IsAnyPaymentVTYPOn": {
     "Description": "This function checks whether the voucher type Payment has been enabled in any of the loaded companies.",
     "Parameters": [],
@@ -467,6 +512,19 @@
       "Return Type": "Logical"
     },
     "Name": "IsAnyPurcOrderVTYPOn"
+  },
+  "IsAnyPurcQuotationVTYPOn": {
+    "Description": "This function is used to check if PurcQuotation Vouchers is enabled in any of the loaded companies.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "Company Property",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsAnyPurcQuotationVTYPOn"
   },
   "IsAnyRcptNoteVTYPOn": {
     "Description": "This function checks whether the voucher type Receipt Note has been enabled in any of the loaded companies.",
@@ -540,6 +598,32 @@
     },
     "Name": "IsAnySalesOrderVTYPOn"
   },
+  "IsAnySalesPlanVTYPOn": {
+    "Description": "This function is used to check if SalesPlan Vouchers is enabled in any of the loaded companies.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "Company Property",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsAnySalesPlanVTYPOn"
+  },
+  "IsAnySalesQuotationVTYPOn": {
+    "Description": "This function is used to check if SalesQuotation Vouchers is enabled in any of the loaded companies.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "Company Property",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsAnySalesQuotationVTYPOn"
+  },
   "IsAnySalesVTYPOn": {
     "Description": "This function checks whether the voucher type Sales has been enabled in any of the loaded companies.",
     "Parameters": [],
@@ -603,7 +687,7 @@
     "Name": "IsBatchWiseOn"
   },
   "IsBillWiseOn": {
-    "Description": "This function is used to check if the BillWise Feature for trading a/c\u0027s has been configured in the F11 Accounting Features.",
+    "Description": "This function is used to check if the BillWise Feature for trading a/c's has been configured in the F11 Accounting Features.",
     "Parameters": [
       {
         "Description": "This can be any valid TDL expression.",
@@ -622,7 +706,7 @@
     "Name": "IsBillWiseOn"
   },
   "IsBudgetsOn": {
-    "Description": "This function is used to check if the \u0027Maintain Budgets and Controls\u0027 feature (Budgets \u0026 Scenario Management) has been configured in F11 Accounting Features.",
+    "Description": "This function is used to check if the 'Maintain Budgets and Controls' feature (Budgets & Scenario Management) has been configured in F11 Accounting Features.",
     "Parameters": [
       {
         "Description": "This can be any valid TDL expression.",
@@ -786,7 +870,7 @@
     "Name": "IsDataErrPresentInGrpCmp"
   },
   "IsDCNoteOn": {
-    "Description": "This function is used to check if \u0027Use Debit/Credit Note\u0027in F11 Inventory Features is set to Yes or No.",
+    "Description": "This function is used to check if 'Use Debit/Credit Note'in F11 Inventory Features is set to Yes or No.",
     "Parameters": [
       {
         "Description": "This can be any valid TDL expression.",
@@ -824,7 +908,7 @@
     "Name": "IsDelyNoteVTYPOn"
   },
   "IsDiscountsOn": {
-    "Description": "This function is used to check if the feature  \u0027Separate Discount Column on Invoices\u0027 is set to Yes or No in F11 Inventory Features.",
+    "Description": "This function is used to check if the feature  'Separate Discount Column on Invoices' is set to Yes or No in F11 Inventory Features.",
     "Parameters": [
       {
         "Description": "This can be any valid TDL expression.",
@@ -1144,7 +1228,7 @@
     "Name": "IsGlobalMultiGodownOn"
   },
   "IsGlobalPaymentRequestOn": {
-    "Description": "This function checks whether the F11 feature \u0027Enable Payment Request\u0027 has been enabled for any of the loaded companies.",
+    "Description": "This function checks whether the F11 feature 'Enable Payment Request' has been enabled for any of the loaded companies.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -1178,6 +1262,19 @@
       "Return Type": "Logical"
     },
     "Name": "IsGlobalPayrollStatOn"
+  },
+  "IsGlobalPerishableOn": {
+    "Description": "This function is used to check if the Expiry of batches  has been configured in the F11 Inventory Features in any of loaded companies.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "Company Property",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsGlobalPerishableOn"
   },
   "IsGlobalPurcOrdersOn": {
     "Description": "This function checks whether the option Allow Purchase Order Processing has been enabled for any of the loaded companies.",
@@ -1264,7 +1361,7 @@
     "Name": "IsGlobalTrackVouchersOn"
   },
   "IsGSTOn": {
-    "Description": "This function is used to check if Enable GST has been configured in F11 Statutory \u0026 Taxation Features.",
+    "Description": "This function is used to check if Enable GST has been configured in F11 Statutory & Taxation Features.",
     "Parameters": [
       {
         "Description": "This can be any valid TDL expression.",
@@ -1319,6 +1416,26 @@
       "Return Type": "Logical"
     },
     "Name": "IsIntegrated"
+  },
+  "IsInterestOn": {
+    "Description": "This function is used to check if Interest Calculation has been enabled for the current company.",
+    "Parameters": [
+      {
+        "Description": "This can be any valid TDL expression.",
+        "Parameter Type": "Value",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "0",
+      "Category": "Company Property",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsInterestOn"
   },
   "IsInventoryOn": {
     "Description": "This function is used to check if inventory  has been enabled or not.",
@@ -1568,7 +1685,7 @@
     "Name": "IsMultiCurrencyOn"
   },
   "IsMultiGodownOn": {
-    "Description": "This function is used to check if the Maintain Multiple Godowns feature (Storage \u0026 Classification) has been configured in F11 Inventory Features.",
+    "Description": "This function is used to check if the Maintain Multiple Godowns feature (Storage & Classification) has been configured in F11 Inventory Features.",
     "Parameters": [
       {
         "Description": "This can be any valid TDL expression.",
@@ -1739,7 +1856,7 @@
     "Name": "IsPurchaseVTYPOn"
   },
   "IsPurcOrdersOn": {
-    "Description": "This function is used to check if \u0027Allow Purchase Order Processing\u0027  in F11 Inventory Features is set to Yes or No.",
+    "Description": "This function is used to check if 'Allow Purchase Order Processing'  in F11 Inventory Features is set to Yes or No.",
     "Parameters": [
       {
         "Description": "This can be any valid TDL expression.",
@@ -1834,7 +1951,7 @@
     "Name": "IsRejectionInVTYPOn"
   },
   "IsRejectionOn": {
-    "Description": "This function is used to check if \u0027Use Rejection Inward/Outward Notes\u0027 in F11 Inventory Features is set to Yes or No.",
+    "Description": "This function is used to check if 'Use Rejection Inward/Outward Notes' in F11 Inventory Features is set to Yes or No.",
     "Parameters": [
       {
         "Description": "This can be any valid TDL expression.",
@@ -1986,7 +2103,7 @@
     "Name": "IsRevJournalVTYPOn"
   },
   "IsRevJrnlOn": {
-    "Description": "This function is used to check if the Use Reversing Journals \u0026 Optional Vouchers feature (Budgets \u0026 Scenario Management) has been configured in F11 Accounting Features.",
+    "Description": "This function is used to check if the Use Reversing Journals & Optional Vouchers feature (Budgets & Scenario Management) has been configured in F11 Accounting Features.",
     "Parameters": [
       {
         "Description": "This can be any valid TDL expression.",
@@ -2005,7 +2122,7 @@
     "Name": "IsRevJrnlOn"
   },
   "IsSalesOrdersOn": {
-    "Description": "This function is used to check if \u0027Allow Sales Order Processing\u0027 in F11 Features -\u003E Inventory Features is set to Yes or No.",
+    "Description": "This function is used to check if 'Allow Sales Order Processing' in F11 Features -> Inventory Features is set to Yes or No.",
     "Parameters": [
       {
         "Description": "This can be any valid TDL expression.",
@@ -2043,7 +2160,7 @@
     "Name": "IsSalesOrderVTYPOn"
   },
   "ISSalesTaxCessOn": {
-    "Description": "This function is used to check if Enable Sales Tax Cess has been configured in F11 Statutory \u0026 Taxation Features.",
+    "Description": "This function is used to check if Enable Sales Tax Cess has been configured in F11 Statutory & Taxation Features.",
     "Parameters": [
       {
         "Description": "This can be any valid TDL expression.",
@@ -2081,7 +2198,7 @@
     "Name": "IsSalesVTYPOn"
   },
   "IsServiceTaxOn": {
-    "Description": "This function is used to check if Enable Service Tax has been configured in F11 Statutory \u0026 Taxation Features.",
+    "Description": "This function is used to check if Enable Service Tax has been configured in F11 Statutory & Taxation Features.",
     "Parameters": [
       {
         "Description": "This can be any valid TDL expression.",
@@ -2100,7 +2217,7 @@
     "Name": "IsServiceTaxOn"
   },
   "IsStockCategoryOn": {
-    "Description": "This function is used to check if \u0027Maintain Stock Categories ?\u0027 is enabled in F11 features or not.",
+    "Description": "This function is used to check if 'Maintain Stock Categories ?' is enabled in F11 features or not.",
     "Parameters": [
       {
         "Description": "This can be any valid TDL expression.",
@@ -2138,7 +2255,7 @@
     "Name": "IsStockJournalVTYPOn"
   },
   "IsTCSOn": {
-    "Description": "This function is used to check if Enable Tax Collected at Source (TCS) has been configured in F11 Statutory \u0026 Taxation Features.",
+    "Description": "This function is used to check if Enable Tax Collected at Source (TCS) has been configured in F11 Statutory & Taxation Features.",
     "Parameters": [
       {
         "Description": "This can be any valid TDL expression.",
@@ -2157,7 +2274,7 @@
     "Name": "IsTCSOn"
   },
   "IsTDSOn": {
-    "Description": "This function is used to check if Enable Tax Deducted at Source (TDS) has been configured in F11 Statutory \u0026 Taxation Features.",
+    "Description": "This function is used to check if Enable Tax Deducted at Source (TDS) has been configured in F11 Statutory & Taxation Features.",
     "Parameters": [
       {
         "Description": "This can be any valid TDL expression.",
@@ -2176,7 +2293,7 @@
     "Name": "IsTDSOn"
   },
   "IsTrackingOn": {
-    "Description": "This function is used to check if \u0027Use Tracking Numbers (Delivery/Reciept Notes)in F11 Features -\u003E Inventory Features \u0027 is set to Yes or No.",
+    "Description": "This function is used to check if 'Use Tracking Numbers (Delivery/Reciept Notes)in F11 Features -> Inventory Features ' is set to Yes or No.",
     "Parameters": [
       {
         "Description": "This can be any valid TDL expression.",
@@ -2223,7 +2340,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify a valid TDL expression.",
+        "Description": "To specify the Stock Item Name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "No",
@@ -2240,7 +2357,7 @@
     "Name": "ItemBatchesExist"
   },
   "PurcAsInvoice": {
-    "Description": "This function is used to check if \u0027Enter Purchases in Invoice Format\u0027 in F11 Inventory Features  is set to Yes or No.",
+    "Description": "This function is used to check if 'Enter Purchases in Invoice Format' in F11 Inventory Features  is set to Yes or No.",
     "Parameters": [
       {
         "Description": "This can be any valid TDL expression.",

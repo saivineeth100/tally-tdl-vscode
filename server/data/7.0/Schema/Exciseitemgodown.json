@@ -1,130 +1,135 @@
 {
   "Properties": {
-    "Exciseabatementpercentage": {
-      "Name": "Exciseabatementpercentage",
+    "ExciseAbatementPercentage": {
+      "Name": "ExciseAbatementPercentage",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Exciseallocationtype": {
-      "Name": "Exciseallocationtype",
+    "ExciseAllocationType": {
+      "Name": "ExciseAllocationType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Excisealtrepunits": {
-      "Name": "Excisealtrepunits",
+    "ExciseAltRepUnits": {
+      "Name": "ExciseAltRepUnits",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Excisebaseqty": {
-      "Name": "Excisebaseqty",
+    "ExciseBaseQty": {
+      "Name": "ExciseBaseQty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Quantity"
       }
     },
-    "Excisebom": {
-      "Name": "Excisebom",
+    "ExciseBOM": {
+      "Name": "ExciseBOM",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Excisebom"
+        "Object Name": "ExciseBOM",
+        "Is Repeated": "Yes"
       }
     },
-    "Exciseconvunit": {
-      "Name": "Exciseconvunit",
+    "ExciseConvUnit": {
+      "Name": "ExciseConvUnit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Unit"
       }
     },
-    "Exciseduties": {
-      "Name": "Exciseduties",
+    "ExciseDuties": {
+      "Name": "ExciseDuties",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Exciseduties"
+        "Object Name": "ExciseDuties",
+        "Is Repeated": "Yes"
       }
     },
-    "Excisegodownname": {
-      "Name": "Excisegodownname",
+    "ExciseGodownName": {
+      "Name": "ExciseGodownName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Godown"
       }
     },
-    "Exciseitemmrp": {
-      "Name": "Exciseitemmrp",
+    "ExciseItemMRP": {
+      "Name": "ExciseItemMRP",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Rate"
       }
     },
-    "Excisemrprates": {
-      "Name": "Excisemrprates",
+    "ExciseMRPRates": {
+      "Name": "ExciseMRPRates",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Excisemrprates"
+        "Object Name": "ExciseMRPRates",
+        "Is Repeated": "Yes"
       }
     },
-    "Exciserepdenominator": {
-      "Name": "Exciserepdenominator",
+    "ExciseRepDenominator": {
+      "Name": "ExciseRepDenominator",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Exciserepunits": {
-      "Name": "Exciserepunits",
+    "ExciseRepUnits": {
+      "Name": "ExciseRepUnits",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Unit"
       }
     },
-    "Exciserepunitsstr": {
-      "Name": "Exciserepunitsstr",
+    "ExciseRepUnitsStr": {
+      "Name": "ExciseRepUnitsStr",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Stockitemtype": {
-      "Name": "Stockitemtype",
+    "StockItemType": {
+      "Name": "StockItemType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Taxunitname": {
-      "Name": "Taxunitname",
+    "TaxUnitName": {
+      "Name": "TaxUnitName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "TaxUnit"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Excisebom": "Excisebom",
-    "Exciseduties": "Exciseduties",
-    "Excisemrprates": "Excisemrprates"
+    "ExciseBOM": "ExciseBOM",
+    "ExciseDuties": "ExciseDuties",
+    "ExciseMRPRates": "ExciseMRPRates"
   },
-  "Name": "Exciseitemgodown"
+  "Name": "ExciseItemGodown"
 }

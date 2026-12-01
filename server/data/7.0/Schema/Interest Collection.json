@@ -64,16 +64,16 @@
         "Datatype": "Date"
       }
     },
-    "Roundlimit": {
-      "Name": "Roundlimit",
+    "RoundLimit": {
+      "Name": "RoundLimit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Roundtype": {
-      "Name": "Roundtype",
+    "RoundType": {
+      "Name": "RoundType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -81,9 +81,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
   "Name": "Interest Collection"
 }

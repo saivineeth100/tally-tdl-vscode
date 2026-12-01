@@ -1,37 +1,39 @@
 {
   "Properties": {
-    "Quotedamount": {
-      "Name": "Quotedamount",
+    "QuotedAmount": {
+      "Name": "QuotedAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Quotedmarketvalue": {
-      "Name": "Quotedmarketvalue",
+    "QuotedMarketValue": {
+      "Name": "QuotedMarketValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Schviinvestmentinfo": {
-      "Name": "Schviinvestmentinfo",
+    "SchVIInvestmentInfo": {
+      "Name": "SchVIInvestmentInfo",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Schviinvestmentinfo"
+        "Object Name": "SchVIInvestmentInfo",
+        "Is Repeated": "Yes"
       }
     },
-    "Schvipartnershipfirms": {
-      "Name": "Schvipartnershipfirms",
+    "SchVIPartnershipFirms": {
+      "Name": "SchVIPartnershipFirms",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Schvipartnershipfirms"
+        "Object Name": "SchVIPartnershipFirms",
+        "Is Repeated": "Yes"
       }
     },
-    "Unquotedamount": {
-      "Name": "Unquotedamount",
+    "UnquotedAmount": {
+      "Name": "UnquotedAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -39,12 +41,10 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Schviinvestmentinfo": "Schviinvestmentinfo",
-    "Schvipartnershipfirms": "Schvipartnershipfirms"
+    "SchVIInvestmentInfo": "SchVIInvestmentInfo",
+    "SchVIPartnershipFirms": "SchVIPartnershipFirms"
   },
-  "Name": "Schviinvestments"
+  "Name": "SchVIInvestments"
 }

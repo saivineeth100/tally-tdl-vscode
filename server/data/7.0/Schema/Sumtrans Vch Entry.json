@@ -1,38 +1,39 @@
 {
   "Properties": {
-    "Sumvch Vch Acc Not Applicable": {
-      "Name": "Sumvch Vch Acc Not Applicable",
+    "SumVch Vch Acc Not Applicable": {
+      "Name": "SumVch Vch Acc Not Applicable",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Sumvch Vch Created As Inv": {
-      "Name": "Sumvch Vch Created As Inv",
+    "SumVch Vch Created as Inv": {
+      "Name": "SumVch Vch Created as Inv",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Sumvch Vch Entry Infos": {
-      "Name": "Sumvch Vch Entry Infos",
+    "SumVch Vch Entry Infos": {
+      "Name": "SumVch Vch Entry Infos",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Sumtrans Vch Info"
+        "Object Name": "SumTrans Vch Info",
+        "Is Repeated": "Yes"
       }
     },
-    "Sumvch Vch Inv Not Applicable": {
-      "Name": "Sumvch Vch Inv Not Applicable",
+    "SumVch Vch Inv Not Applicable": {
+      "Name": "SumVch Vch Inv Not Applicable",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Sumvch Vch Neg Is Pos": {
-      "Name": "Sumvch Vch Neg Is Pos",
+    "SumVch Vch Neg Is Pos": {
+      "Name": "SumVch Vch Neg Is Pos",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -40,11 +41,9 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Sumvch Vch Entry Infos": "Sumtrans Vch Info"
+    "SumVch Vch Entry Infos": "SumTrans Vch Info"
   },
-  "Name": "Sumtrans Vch Entry"
+  "Name": "SumTrans Vch Entry"
 }

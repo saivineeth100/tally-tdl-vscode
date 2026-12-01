@@ -1,55 +1,55 @@
 {
   "Properties": {
-    "Sumvch Basic Order Date": {
-      "Name": "Sumvch Basic Order Date",
+    "SumVch Basic Order Date": {
+      "Name": "SumVch Basic Order Date",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Sumvch Basic Purchaseorderno": {
-      "Name": "Sumvch Basic Purchaseorderno",
+    "SumVch Basic PurchaseOrderNo": {
+      "Name": "SumVch Basic PurchaseOrderNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Certificatedate": {
-      "Name": "Sumvch Certificatedate",
+    "SumVch CertificateDate": {
+      "Name": "SumVch CertificateDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Sumvch Certificatenumber": {
-      "Name": "Sumvch Certificatenumber",
+    "SumVch CertificateNumber": {
+      "Name": "SumVch CertificateNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Certificatetype": {
-      "Name": "Sumvch Certificatetype",
+    "SumVch CertificateType": {
+      "Name": "SumVch CertificateType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Ordertype": {
-      "Name": "Sumvch Ordertype",
+    "SumVch OrderType": {
+      "Name": "SumVch OrderType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Sumvch Parentitem": {
-      "Name": "Sumvch Parentitem",
+    "SumVch ParentItem": {
+      "Name": "SumVch ParentItem",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -57,9 +57,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Sumtrans Invoice Orderlist"
+  "Name": "SumTrans Invoice OrderList"
 }

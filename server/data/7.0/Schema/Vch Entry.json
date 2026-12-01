@@ -8,8 +8,8 @@
         "Datatype": "Logical"
       }
     },
-    "Vch Created As Inv": {
-      "Name": "Vch Created As Inv",
+    "Vch Created as Inv": {
+      "Name": "Vch Created as Inv",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -20,7 +20,8 @@
       "Name": "Vch Entry Infos",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Vch Info"
+        "Object Name": "Vch Info",
+        "Is Repeated": "Yes"
       }
     },
     "Vch Inv Not Applicable": {
@@ -40,9 +41,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
     "Vch Entry Infos": "Vch Info"
   },

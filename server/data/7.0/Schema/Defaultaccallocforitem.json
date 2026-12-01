@@ -1,14 +1,15 @@
 {
   "Properties": {
-    "Defaultaccallocdtlsforitem": {
-      "Name": "Defaultaccallocdtlsforitem",
+    "DefaultAccAllocDtlsForItem": {
+      "Name": "DefaultAccAllocDtlsForItem",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Voucher Class Ledger List"
+        "Object Name": "Voucher Class Ledger List",
+        "Is Repeated": "Yes"
       }
     },
-    "Ledgerfromitem": {
-      "Name": "Ledgerfromitem",
+    "LedgerFromItem": {
+      "Name": "LedgerFromItem",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -20,23 +21,23 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Stock Item"
       }
     },
-    "Tariffclassificationname": {
-      "Name": "Tariffclassificationname",
+    "TariffClassificationName": {
+      "Name": "TariffClassificationName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Tariff Classification"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Defaultaccallocdtlsforitem": "Voucher Class Ledger List"
+    "DefaultAccAllocDtlsForItem": "Voucher Class Ledger List"
   },
-  "Name": "Defaultaccallocforitem"
+  "Name": "DefaultAccAllocForItem"
 }

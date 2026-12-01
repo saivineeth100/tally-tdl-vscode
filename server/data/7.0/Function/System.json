@@ -156,7 +156,7 @@
     "Name": "CurrentSimpleCompany"
   },
   "DebugLog": {
-    "Description": "This function is used to log all the parsing evaluation done when tally is run in DevMode. The expression evaluation results can be viewed in tally working directory with the excel filename starting with \u0027debug\u0027.",
+    "Description": "This function is used to log all the parsing evaluation done when tally is run in DevMode. The expression evaluation results can be viewed in tally working directory with the excel filename starting with 'debug'.",
     "Parameters": [
       {
         "Description": "This parameter specifies the expression whose parsing has to be logged.",
@@ -174,10 +174,10 @@
     "Name": "DebugLog"
   },
   "ExcelInfo": {
-    "Description": "This function is used to get the Excel \u0027version\u0027 and to check whether \u0027XLSX\u0027 format is supported.",
+    "Description": "This function is used to get the Excel 'version' and to check whether 'XLSX' format is supported.",
     "Parameters": [
       {
-        "Description": "It accepts any one of the keywords IsXLSXSupported or Version. The keyword IsXLSXSupported is used to check if the format \u0027xlsx\u0027 is supported and Version to get the Excel version number.",
+        "Description": "It accepts any one of the keywords IsXLSXSupported or Version. The keyword IsXLSXSupported is used to check if the format 'xlsx' is supported and Version to get the Excel version number.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -231,6 +231,27 @@
       "Return Type": "String"
     },
     "Name": "GetParentDirectory"
+  },
+  "GetSystemPath": {
+    "Description": "This function returns system path for the provided keyword.",
+    "Parameters": [
+      {
+        "Description": "Specify the keyword.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Category": "System",
+      "Execution Mode": "Client",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetSystemPath"
   },
   "IsAnyCmpOwner": {
     "Description": "This function checks whether the person is an administrator or not and has permission for company operations.",
@@ -326,6 +347,19 @@
     },
     "Name": "IsInternetActive"
   },
+  "IsNewReleaseAvailable": {
+    "Description": "This function returns true if a new release information is available at the client.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "System",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsNewReleaseAvailable"
+  },
   "IsPathNetworkShared": {
     "Description": "This function return True if the path provided is a Network shared.",
     "Parameters": [
@@ -344,6 +378,62 @@
       "Return Type": "Logical"
     },
     "Name": "IsPathNetworkShared"
+  },
+  "IsReleaseFilesAvailable": {
+    "Description": "This function returns true if all the files needed to apply a release are available.",
+    "Parameters": [
+      {
+        "Description": "Major version number of the release",
+        "Parameter Type": "Value",
+        "Datatype": "Long",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Minor version number of the release",
+        "Parameter Type": "Value",
+        "Datatype": "Long",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Major release number of the release",
+        "Parameter Type": "Value",
+        "Datatype": "Long",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Minor release number of the release",
+        "Parameter Type": "Value",
+        "Datatype": "Long",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Maintenance release number of the release",
+        "Parameter Type": "Value",
+        "Datatype": "Long",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Build number of the release",
+        "Parameter Type": "Value",
+        "Datatype": "Long",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "6",
+      "Total Mandatory Parameters": "6",
+      "Category": "System",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsReleaseFilesAvailable"
   },
   "IsSimpleCompany": {
     "Description": "This function is used to check whether the currently opened company is a Simple Company or not.",
@@ -365,6 +455,19 @@
     },
     "Name": "IsSimpleCompany"
   },
+  "IsTallyGO": {
+    "Description": "This function is used to check if the client is running on TallyGO environment or not. Returns TRUE if yes, otherwise FALSE.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "System",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsTallyGO"
+  },
   "MakeFTPName": {
     "Description": "The function $$MakeFTPName is used for creating the file transfer protocol based on the specifications. The parameters becomes FtpServer, FtpUser, FtpPassword, FtpPath.  FTPServer is used for  specifying the server , FTPUser is for specifying the user and so on.",
     "Parameters": [
@@ -383,7 +486,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify the FTP user name.",
+        "Description": "To specify the FTP password.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -407,7 +510,7 @@
     "Name": "MakeFTPName"
   },
   "MakeHTTPName": {
-    "Description": "The function $$MakeHTTPName is used for creating the Hyper Text Transfer Protocol for the specified security features.  The Syntax includes the string formula HttpUrl, HttpIsSecure, Http User Name, HttpPassword \u0026 CompanyName.",
+    "Description": "The function $$MakeHTTPName is used for creating the Hyper Text Transfer Protocol for the specified security features.  The Syntax includes the string formula HttpUrl, HttpIsSecure, Http User Name, HttpPassword & CompanyName.",
     "Parameters": [
       {
         "Description": "To specify HTTP URL can be of the form URL:8000/filename or URL/filename.",
@@ -424,7 +527,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify the HTTP is secure or not.",
+        "Description": "To specify the HTTP user name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -438,7 +541,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify the HTTP password.",
+        "Description": "To specify the Company name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "No",
@@ -465,7 +568,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Mail To field",
+        "Description": "Mail server name",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -479,7 +582,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Mail From field",
+        "Description": "Mail CC field",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -493,7 +596,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Mail subject field",
+        "Description": "Mail user name field",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -507,7 +610,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Mail password field",
+        "Description": "Mail use ssl field",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -521,7 +624,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Mail Use SSL on Standard SMTP Port",
+        "Description": "Mail BCC field",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "No",
@@ -560,6 +663,19 @@
       "Return Type": "Date"
     },
     "Name": "ParentPeriodFrom"
+  },
+  "QuitUnconditionally": {
+    "Description": "This function checks if the system's internal unconditional quit flag is set or not.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "System",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "QuitUnconditionally"
   },
   "SetWorkingDir": {
     "Description": "This function allows you to change the current working directory.",
@@ -644,10 +760,10 @@
     "Name": "ValidatePath"
   },
   "WordInfo": {
-    "Description": "This function is used to get the Word \u0027version\u0027 supported. This can also be used to find  if Word is installed",
+    "Description": "This function is used to get the Word 'version' supported. This can also be used to find  if Word is installed",
     "Parameters": [
       {
-        "Description": "It accepts any one of the keywords IsDOCXSupported or Version. The keyword IsDOCSupported is used to check if the format \u0027docx\u0027 is supported and Version to get the Word version number.",
+        "Description": "It accepts any one of the keywords IsDOCXSupported or Version. The keyword IsDOCSupported is used to check if the format 'docx' is supported and Version to get the Word version number.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",

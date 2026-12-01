@@ -1,23 +1,23 @@
 {
   "Properties": {
-    "Fromdate": {
-      "Name": "Fromdate",
+    "FromDate": {
+      "Name": "FromDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Lutnumber": {
-      "Name": "Lutnumber",
+    "LUT Number": {
+      "Name": "LUT Number",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Todate": {
-      "Name": "Todate",
+    "ToDate": {
+      "Name": "ToDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -25,9 +25,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Exciselutdetails"
+  "Name": "ExciseLUTDetails"
 }

@@ -1,0 +1,259 @@
+{
+  "Properties": {
+    "VchGSTStatusIsApplicable": {
+      "Name": "VchGSTStatusIsApplicable",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "VchGSTStatusIsBranchTransferOut": {
+      "Name": "VchGSTStatusIsBranchTransferOut",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "VchGSTStatusIsExcluded": {
+      "Name": "VchGSTStatusIsExcluded",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "VchGSTStatusIsGSTR2BInDiffPeriod": {
+      "Name": "VchGSTStatusIsGSTR2BInDiffPeriod",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "VchGSTStatusIsGSTR2BMismatch": {
+      "Name": "VchGSTStatusIsGSTR2BMismatch",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "VchGSTStatusIsGSTR2BonlyinBooks": {
+      "Name": "VchGSTStatusIsGSTR2BonlyinBooks",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "VchGSTStatusIsGSTR2BonlyinPortal": {
+      "Name": "VchGSTStatusIsGSTR2BonlyinPortal",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "VchGSTStatusIsGSTR2BReconciled": {
+      "Name": "VchGSTStatusIsGSTR2BReconciled",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "VchGSTStatusIsIncluded": {
+      "Name": "VchGSTStatusIsIncluded",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "VchGSTStatusIsOptionalUncertain": {
+      "Name": "VchGSTStatusIsOptionalUncertain",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "VchGSTStatusIsOverrdn": {
+      "Name": "VchGSTStatusIsOverrdn",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "VchGSTStatusIsReteffDateOverrdn": {
+      "Name": "VchGSTStatusIsReteffDateOverrdn",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "VchGSTStatusIsRetInDiffDate": {
+      "Name": "VchGSTStatusIsRetInDiffDate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "VchGSTStatusIsStatInDiffDate": {
+      "Name": "VchGSTStatusIsStatInDiffDate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "VchGSTStatusIsSystemSummary": {
+      "Name": "VchGSTStatusIsSystemSummary",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "VchGSTStatusIsUncertain": {
+      "Name": "VchGSTStatusIsUncertain",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "VchGSTStatusMainSectionExcluded": {
+      "Name": "VchGSTStatusMainSectionExcluded",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "VchStatusDate": {
+      "Name": "VchStatusDate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Date"
+      }
+    },
+    "VchStatusDummyLong": {
+      "Name": "VchStatusDummyLong",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "VchStatusIsCancelled": {
+      "Name": "VchStatusIsCancelled",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "VchStatusIsDeleted": {
+      "Name": "VchStatusIsDeleted",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "VchStatusIsFetchedOnly": {
+      "Name": "VchStatusIsFetchedOnly",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "VchStatusIsOpeningBalance": {
+      "Name": "VchStatusIsOpeningBalance",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "VchStatusIsOptional": {
+      "Name": "VchStatusIsOptional",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "VchStatusIsReaccepHSNSixOneDone": {
+      "Name": "VchStatusIsReaccepHSNSixOneDone",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "VchStatusIsReacceptForHSNDone": {
+      "Name": "VchStatusIsReacceptForHSNDone",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "VchStatusIsUnregisteredRCM": {
+      "Name": "VchStatusIsUnregisteredRCM",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "VchStatusIsVchNumUsed": {
+      "Name": "VchStatusIsVchNumUsed",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "VchStatusTaxAdjustment": {
+      "Name": "VchStatusTaxAdjustment",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "VchStatusTaxUnit": {
+      "Name": "VchStatusTaxUnit",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Master Reference)",
+        "Object Name": "TaxUnit"
+      }
+    },
+    "VchStatusVoucherType": {
+      "Name": "VchStatusVoucherType",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Voucher Type"
+      }
+    }
+  },
+  "Meta": {
+    "Is Primary": "Yes"
+  },
+  "ComplexProperties": {},
+  "Name": "VchStatus"
+}

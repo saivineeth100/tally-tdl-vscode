@@ -1,47 +1,48 @@
 {
   "Properties": {
-    "Dutyhead": {
-      "Name": "Dutyhead",
+    "DutyHead": {
+      "Name": "DutyHead",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "ExciseDutyClassification"
       }
     },
-    "Notification Number": {
-      "Name": "Notification Number",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "String"
-      }
-    },
-    "Notificationserial": {
-      "Name": "Notificationserial",
+    "NotificationNumber": {
+      "Name": "NotificationNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Rateofduty": {
-      "Name": "Rateofduty",
+    "NotificationSerial": {
+      "Name": "NotificationSerial",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "RateofDuty": {
+      "Name": "RateofDuty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Rateperunit": {
-      "Name": "Rateperunit",
+    "RatePerUnit": {
+      "Name": "RatePerUnit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Tarifftype": {
-      "Name": "Tarifftype",
+    "TariffType": {
+      "Name": "TariffType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -49,9 +50,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Dutyheaddetails"
+  "Name": "DutyHeadDetails"
 }

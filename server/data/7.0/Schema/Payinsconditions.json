@@ -1,15 +1,15 @@
 {
   "Properties": {
-    "Payinsconditiondescr": {
-      "Name": "Payinsconditiondescr",
+    "PayInsConditionDescr": {
+      "Name": "PayInsConditionDescr",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Payinsconditionid": {
-      "Name": "Payinsconditionid",
+    "PayInsConditionID": {
+      "Name": "PayInsConditionID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -17,9 +17,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Payinsconditions"
+  "Name": "PayInsConditions"
 }

@@ -1,207 +1,208 @@
 {
   "Properties": {
-    "Sumvch Abatementrate": {
-      "Name": "Sumvch Abatementrate",
+    "SumVch AbatementRate": {
+      "Name": "SumVch AbatementRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Sumvch Abtmtnotifno": {
-      "Name": "Sumvch Abtmtnotifno",
+    "SumVch AbtmtNotifNo": {
+      "Name": "SumVch AbtmtNotifNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Abtmtnotifslno": {
-      "Name": "Sumvch Abtmtnotifslno",
+    "SumVch AbtmtNotifSlNo": {
+      "Name": "SumVch AbtmtNotifSlNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Applicablefrom": {
-      "Name": "Sumvch Applicablefrom",
+    "SumVch ApplicableFrom": {
+      "Name": "SumVch ApplicableFrom",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Sumvch Category Code": {
-      "Name": "Sumvch Category Code",
+    "SumVch Category Code": {
+      "Name": "SumVch Category Code",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Categoryname": {
-      "Name": "Sumvch Categoryname",
+    "SumVch CategoryName": {
+      "Name": "SumVch CategoryName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Cessrate": {
-      "Name": "Sumvch Cessrate",
+    "SumVch CessRate": {
+      "Name": "SumVch CessRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Sumvch Exemptnotifno": {
-      "Name": "Sumvch Exemptnotifno",
+    "SumVch ExemptNotifNo": {
+      "Name": "SumVch ExemptNotifNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Exemptnotifslno": {
-      "Name": "Sumvch Exemptnotifslno",
+    "SumVch ExemptNotifSlNo": {
+      "Name": "SumVch ExemptNotifSlNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Expenseamount": {
-      "Name": "Sumvch Expenseamount",
+    "SumVch ExpenseAmount": {
+      "Name": "SumVch ExpenseAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sumvch Isnegativelistservice": {
-      "Name": "Sumvch Isnegativelistservice",
+    "SumVch IsNegativeListService": {
+      "Name": "SumVch IsNegativeListService",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Sumvch Isrecipientliab": {
-      "Name": "Sumvch Isrecipientliab",
+    "SumVch IsRecipientLiab": {
+      "Name": "SumVch IsRecipientLiab",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Sumvch Isreverseapplicable": {
-      "Name": "Sumvch Isreverseapplicable",
+    "SumVch IsReverseApplicable": {
+      "Name": "SumVch IsReverseApplicable",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Sumvch Krishikalyancess": {
-      "Name": "Sumvch Krishikalyancess",
+    "SumVch KrishiKalyanCess": {
+      "Name": "SumVch KrishiKalyanCess",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Sumvch Natureofservice": {
-      "Name": "Sumvch Natureofservice",
+    "SumVch NatureofService": {
+      "Name": "SumVch NatureofService",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Sumvch Reversechargenotifno": {
-      "Name": "Sumvch Reversechargenotifno",
+    "SumVch ReverseChargeNotifNo": {
+      "Name": "SumVch ReverseChargeNotifNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Reversechargenotifslno": {
-      "Name": "Sumvch Reversechargenotifslno",
+    "SumVch ReverseChargeNotifSlNo": {
+      "Name": "SumVch ReverseChargeNotifSlNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Reversechargerate": {
-      "Name": "Sumvch Reversechargerate",
+    "SumVch ReverseChargeRate": {
+      "Name": "SumVch ReverseChargeRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Sumvch Secondarycessrate": {
-      "Name": "Sumvch Secondarycessrate",
+    "SumVch SecondaryCessRate": {
+      "Name": "SumVch SecondaryCessRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Sumvch Service Tax Rate": {
-      "Name": "Sumvch Service Tax Rate",
+    "SumVch Service Tax Rate": {
+      "Name": "SumVch Service Tax Rate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Sumvch Serviceamount": {
-      "Name": "Sumvch Serviceamount",
+    "SumVch ServiceAmount": {
+      "Name": "SumVch ServiceAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sumvch Servicecategory": {
-      "Name": "Sumvch Servicecategory",
+    "SumVch ServiceCategory": {
+      "Name": "SumVch ServiceCategory",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "ST Category"
       }
     },
-    "Sumvch Servicepartyname": {
-      "Name": "Sumvch Servicepartyname",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "String"
-      }
-    },
-    "Sumvch Stsubclauseno": {
-      "Name": "Sumvch Stsubclauseno",
+    "SumVch ServicePartyName": {
+      "Name": "SumVch ServicePartyName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Swachbharatcess": {
-      "Name": "Sumvch Swachbharatcess",
+    "SumVch STSubClauseNo": {
+      "Name": "SumVch STSubClauseNo",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "SumVch SwachBharatCess": {
+      "Name": "SumVch SwachBharatCess",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Sumvch Useforisd": {
-      "Name": "Sumvch Useforisd",
+    "SumVch UseForISD": {
+      "Name": "SumVch UseForISD",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -209,9 +210,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Sumtrans Servicetaxdetails"
+  "Name": "SumTrans ServiceTaxDetails"
 }

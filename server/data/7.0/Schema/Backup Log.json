@@ -1,0 +1,39 @@
+{
+  "Properties": {
+    "TaskRunDate": {
+      "Name": "TaskRunDate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Date"
+      }
+    },
+    "TaskRunDateTime": {
+      "Name": "TaskRunDateTime",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "DateTime"
+      }
+    },
+    "TaskRunDetails": {
+      "Name": "TaskRunDetails",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "TaskRunStatus": {
+      "Name": "TaskRunStatus",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {},
+  "Name": "Backup Log"
+}

@@ -20,13 +20,12 @@
       "Name": "Transaction Type Details",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Transaction Type Details"
+        "Object Name": "Transaction Type Details",
+        "Is Repeated": "Yes"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
     "Transaction Type Details": "Transaction Type Details"
   },

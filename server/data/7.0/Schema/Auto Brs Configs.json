@@ -1,318 +1,319 @@
 {
   "Properties": {
-    "Abc Account Number": {
-      "Name": "Abc Account Number",
+    "ABC Account Number": {
+      "Name": "ABC Account Number",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Abc Amount": {
-      "Name": "Abc Amount",
+    "ABC Amount": {
+      "Name": "ABC Amount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Abc Bank Reference Id": {
-      "Name": "Abc Bank Reference Id",
+    "ABC Bank Reference Id": {
+      "Name": "ABC Bank Reference Id",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Abc Bankers Date": {
-      "Name": "Abc Bankers Date",
+    "ABC Bankers Date": {
+      "Name": "ABC Bankers Date",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Abc Closing Balance": {
-      "Name": "Abc Closing Balance",
+    "ABC Closing Balance": {
+      "Name": "ABC Closing Balance",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Abc Closing Balance Drcr": {
-      "Name": "Abc Closing Balance Drcr",
+    "ABC Closing Balance DrCr": {
+      "Name": "ABC Closing Balance DrCr",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Abc Cr Amount": {
-      "Name": "Abc Cr Amount",
+    "ABC Cr Amount": {
+      "Name": "ABC Cr Amount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Abc Customer Reference Id": {
-      "Name": "Abc Customer Reference Id",
+    "ABC Customer Reference Id": {
+      "Name": "ABC Customer Reference Id",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Abc Date": {
-      "Name": "Abc Date",
+    "ABC Date": {
+      "Name": "ABC Date",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Abc Delimiter": {
-      "Name": "Abc Delimiter",
+    "ABC Delimiter": {
+      "Name": "ABC Delimiter",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Abc Dr Amount": {
-      "Name": "Abc Dr Amount",
+    "ABC Dr Amount": {
+      "Name": "ABC Dr Amount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Abc Exploded Lines": {
-      "Name": "Abc Exploded Lines",
+    "ABC Exploded Lines": {
+      "Name": "ABC Exploded Lines",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Abc File Format": {
-      "Name": "Abc File Format",
+    "ABC File Format": {
+      "Name": "ABC File Format",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Abc Id": {
-      "Name": "Abc Id",
+    "ABC ID": {
+      "Name": "ABC ID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Abc Instrument Date": {
-      "Name": "Abc Instrument Date",
+    "ABC Instrument Date": {
+      "Name": "ABC Instrument Date",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Abc Instrument Number": {
-      "Name": "Abc Instrument Number",
+    "ABC Instrument Number": {
+      "Name": "ABC Instrument Number",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Abc Is Cr": {
-      "Name": "Abc Is Cr",
+    "ABC Is Cr": {
+      "Name": "ABC Is Cr",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Abc Is Dr": {
-      "Name": "Abc Is Dr",
+    "ABC Is Dr": {
+      "Name": "ABC Is Dr",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Abc Is Drcr In Amount Field": {
-      "Name": "Abc Is Drcr In Amount Field",
+    "ABC Is DrCr In Amount Field": {
+      "Name": "ABC Is DrCr In Amount Field",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Abc Is Drcr In Separate Field": {
-      "Name": "Abc Is Drcr In Separate Field",
+    "ABC Is DrCr In Separate Field": {
+      "Name": "ABC Is DrCr In Separate Field",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Abc Is Valid Format": {
-      "Name": "Abc Is Valid Format",
+    "ABC Is Valid Format": {
+      "Name": "ABC Is Valid Format",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Abc Name": {
-      "Name": "Abc Name",
+    "ABC Name": {
+      "Name": "ABC Name",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Abc Narration": {
-      "Name": "Abc Narration",
+    "ABC Narration": {
+      "Name": "ABC Narration",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Abc Opening Balance": {
-      "Name": "Abc Opening Balance",
+    "ABC Opening Balance": {
+      "Name": "ABC Opening Balance",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Abc Opening Balance Drcr": {
-      "Name": "Abc Opening Balance Drcr",
+    "ABC Opening Balance DRCr": {
+      "Name": "ABC Opening Balance DRCr",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Abc Running Balance": {
-      "Name": "Abc Running Balance",
+    "ABC Running Balance": {
+      "Name": "ABC Running Balance",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Abc Serial Number": {
-      "Name": "Abc Serial Number",
+    "ABC Serial Number": {
+      "Name": "ABC Serial Number",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Abc Start Reading Details": {
-      "Name": "Abc Start Reading Details",
+    "ABC Start Reading Details": {
+      "Name": "ABC Start Reading Details",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Abc Statement Date": {
-      "Name": "Abc Statement Date",
+    "ABC Statement Date": {
+      "Name": "ABC Statement Date",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Abc Statement Number": {
-      "Name": "Abc Statement Number",
+    "ABC Statement Number": {
+      "Name": "ABC Statement Number",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Abc Stop Reading Details": {
-      "Name": "Abc Stop Reading Details",
+    "ABC Stop Reading Details": {
+      "Name": "ABC Stop Reading Details",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Abc Stop Reading Exploded Lines": {
-      "Name": "Abc Stop Reading Exploded Lines",
+    "ABC Stop Reading Exploded Lines": {
+      "Name": "ABC Stop Reading Exploded Lines",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Abc Unique Id Creation": {
-      "Name": "Abc Unique Id Creation",
+    "ABC Unique ID Creation": {
+      "Name": "ABC Unique ID Creation",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Abc Version": {
-      "Name": "Abc Version",
+    "ABC Version": {
+      "Name": "ABC Version",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Abcisignorequotes": {
-      "Name": "Abcisignorequotes",
+    "ABCIsIgnoreQuotes": {
+      "Name": "ABCIsIgnoreQuotes",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Auto Brs Config Conditions": {
-      "Name": "Auto Brs Config Conditions",
+    "AutoBRSConfigConditions": {
+      "Name": "AutoBRSConfigConditions",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Auto Brs Config Conditions"
+        "Object Name": "Auto BRS Config Conditions",
+        "Is Repeated": "Yes"
       }
     },
-    "Ledconfigusedfor": {
-      "Name": "Ledconfigusedfor",
+    "LedConfigUsedFor": {
+      "Name": "LedConfigUsedFor",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Ledimfbankstatus": {
-      "Name": "Ledimfbankstatus",
+    "LedIMFBankStatus": {
+      "Name": "LedIMFBankStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Ledimfconfigusedfor": {
-      "Name": "Ledimfconfigusedfor",
+    "LedIMFConfigUsedFor": {
+      "Name": "LedIMFConfigUsedFor",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Ledimfrejectionreason": {
-      "Name": "Ledimfrejectionreason",
+    "LedIMFRejectionReason": {
+      "Name": "LedIMFRejectionReason",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -320,11 +321,9 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Auto Brs Config Conditions": "Auto Brs Config Conditions"
+    "AutoBRSConfigConditions": "Auto BRS Config Conditions"
   },
-  "Name": "Auto Brs Configs"
+  "Name": "Auto BRS Configs"
 }

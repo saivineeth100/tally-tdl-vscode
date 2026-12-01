@@ -1,0 +1,132 @@
+{
+  "Properties": {
+    "Active Sessions": {
+      "Name": "Active Sessions",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "DelegationInfo": {
+      "Name": "DelegationInfo",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "DelegationInfo",
+        "Is Repeated": "Yes"
+      }
+    },
+    "IsEmployee": {
+      "Name": "IsEmployee",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "IsPwdChangeReqd": {
+      "Name": "IsPwdChangeReqd",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "Last Login Duration": {
+      "Name": "Last Login Duration",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Last Login Time": {
+      "Name": "Last Login Time",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Login Time": {
+      "Name": "Login Time",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Mobile": {
+      "Name": "Mobile",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Name": {
+      "Name": "Name",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "PwdChangeReason": {
+      "Name": "PwdChangeReason",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "PwdPolicyGuideline": {
+      "Name": "PwdPolicyGuideline",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Salutation": {
+      "Name": "Salutation",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "User Internal Id": {
+      "Name": "User Internal Id",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "UserAccount": {
+      "Name": "UserAccount",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "UserAccount",
+        "Is Repeated": "Yes"
+      }
+    },
+    "UserName": {
+      "Name": "UserName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    }
+  },
+  "Meta": {
+    "Is Primary": "Yes"
+  },
+  "ComplexProperties": {
+    "DelegationInfo": "DelegationInfo",
+    "UserAccount": "UserAccount"
+  },
+  "Name": "Remote Users"
+}

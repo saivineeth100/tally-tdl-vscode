@@ -1,15 +1,15 @@
 {
   "Properties": {
-    "Applicablefrom": {
-      "Name": "Applicablefrom",
+    "Applicable From": {
+      "Name": "Applicable From",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Ewaybillapplicable": {
-      "Name": "Ewaybillapplicable",
+    "eWaybillApplicable": {
+      "Name": "eWaybillApplicable",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -17,9 +17,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Gstewaybilldetail"
+  "Name": "GSTeWayBillDetail"
 }

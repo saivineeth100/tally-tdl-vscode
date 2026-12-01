@@ -1,10 +1,11 @@
 {
   "Properties": {
-    "Taxrateperiod": {
-      "Name": "Taxrateperiod",
+    "TaxRatePeriod": {
+      "Name": "TaxRatePeriod",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Taxrateperiod"
+        "Object Name": "TaxRatePeriod",
+        "Is Repeated": "Yes"
       }
     },
     "Zone": {
@@ -12,11 +13,12 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "State"
       }
     },
-    "Zonename": {
-      "Name": "Zonename",
+    "ZoneName": {
+      "Name": "ZoneName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -24,11 +26,9 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Taxrateperiod": "Taxrateperiod"
+    "TaxRatePeriod": "TaxRatePeriod"
   },
-  "Name": "Taxclassificationzone"
+  "Name": "TaxClassificationZone"
 }

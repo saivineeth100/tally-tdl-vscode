@@ -1,47 +1,48 @@
 {
   "Properties": {
-    "Sumvch Actual Qty": {
-      "Name": "Sumvch Actual Qty",
+    "SumVch Actual Qty": {
+      "Name": "SumVch Actual Qty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Quantity"
       }
     },
-    "Sumvch Amount": {
-      "Name": "Sumvch Amount",
+    "SumVch Amount": {
+      "Name": "SumVch Amount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sumvch Billed Qty": {
-      "Name": "Sumvch Billed Qty",
+    "SumVch Billed Qty": {
+      "Name": "SumVch Billed Qty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Quantity"
       }
     },
-    "Sumvch Employee Sort Order": {
-      "Name": "Sumvch Employee Sort Order",
+    "SumVch Employee Sort Order": {
+      "Name": "SumVch Employee Sort Order",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Sumvch Name": {
-      "Name": "Sumvch Name",
+    "SumVch Name": {
+      "Name": "SumVch Name",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Cost Centre"
       }
     },
-    "Sumvch Payhead Sort Order": {
-      "Name": "Sumvch Payhead Sort Order",
+    "SumVch Payhead Sort Order": {
+      "Name": "SumVch Payhead Sort Order",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -49,9 +50,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Sumtrans Cost Center Allocations"
+  "Name": "SumTrans Cost Center Allocations"
 }

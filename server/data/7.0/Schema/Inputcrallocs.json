@@ -1,15 +1,15 @@
 {
   "Properties": {
-    "Incrorigvchdate": {
-      "Name": "Incrorigvchdate",
+    "IncrOrigVchDate": {
+      "Name": "IncrOrigVchDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Invoicenumber": {
-      "Name": "Invoicenumber",
+    "InvoiceNumber": {
+      "Name": "InvoiceNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -21,43 +21,45 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Link Master Reference)"
+        "Datatype": "String (Link Master Reference)",
+        "Object Name": "InputCrLinkMaster"
       }
     },
-    "Origassessablevalue": {
-      "Name": "Origassessablevalue",
+    "OrigAssessableValue": {
+      "Name": "OrigAssessableValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Party Name": {
-      "Name": "Party Name",
+    "PartyName": {
+      "Name": "PartyName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Ledger"
       }
     },
-    "Proddate": {
-      "Name": "Proddate",
+    "ProdDate": {
+      "Name": "ProdDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Rate Of Vat": {
-      "Name": "Rate Of Vat",
+    "RateOfSubTax": {
+      "Name": "RateOfSubTax",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Rateofsubtax": {
-      "Name": "Rateofsubtax",
+    "RateOfVAT": {
+      "Name": "RateOfVAT",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -72,72 +74,72 @@
         "Datatype": "String"
       }
     },
-    "Scheduleserialnumber": {
-      "Name": "Scheduleserialnumber",
+    "ScheduleSerialNumber": {
+      "Name": "ScheduleSerialNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Subtaxclaimableamt": {
-      "Name": "Subtaxclaimableamt",
+    "SubTaxClaimableAmt": {
+      "Name": "SubTaxClaimableAmt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Subtaxclaimedamt": {
-      "Name": "Subtaxclaimedamt",
+    "SubTaxClaimedAmt": {
+      "Name": "SubTaxClaimedAmt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Supplierinvoicedate": {
-      "Name": "Supplierinvoicedate",
+    "SupplierInvoiceDate": {
+      "Name": "SupplierInvoiceDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Supplierinvoicenumber": {
-      "Name": "Supplierinvoicenumber",
+    "SupplierInvoiceNumber": {
+      "Name": "SupplierInvoiceNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Taxclaimableamt": {
-      "Name": "Taxclaimableamt",
+    "TaxClaimableAmt": {
+      "Name": "TaxClaimableAmt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Taxclaimedamt": {
-      "Name": "Taxclaimedamt",
+    "TaxClaimedAmt": {
+      "Name": "TaxClaimedAmt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Vatcommoditycode": {
-      "Name": "Vatcommoditycode",
+    "VATCommodityCode": {
+      "Name": "VATCommodityCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Vatcommodityname": {
-      "Name": "Vatcommodityname",
+    "VATCommodityName": {
+      "Name": "VATCommodityName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -145,9 +147,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Inputcrallocs"
+  "Name": "InputCrAllocs"
 }

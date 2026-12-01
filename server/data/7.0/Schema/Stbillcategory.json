@@ -1,25 +1,24 @@
 {
   "Properties": {
-    "Stbillcatamount": {
-      "Name": "Stbillcatamount",
+    "STBillCatAmount": {
+      "Name": "STBillCatAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Stbillcatname": {
-      "Name": "Stbillcatname",
+    "STBillCatName": {
+      "Name": "STBillCatName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "ST Category"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Stbillcategory"
+  "Name": "StBillCategory"
 }

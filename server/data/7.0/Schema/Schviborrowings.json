@@ -1,7 +1,7 @@
 {
   "Properties": {
-    "Aggregateamount": {
-      "Name": "Aggregateamount",
+    "AggregateAmount": {
+      "Name": "AggregateAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -16,24 +16,24 @@
         "Datatype": "Amount"
       }
     },
-    "Defaultamount": {
-      "Name": "Defaultamount",
+    "DefaultAmount": {
+      "Name": "DefaultAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Defaultperiod": {
-      "Name": "Defaultperiod",
+    "DefaultPeriod": {
+      "Name": "DefaultPeriod",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Facevalue": {
-      "Name": "Facevalue",
+    "FaceValue": {
+      "Name": "FaceValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -48,8 +48,8 @@
         "Datatype": "String"
       }
     },
-    "Maturitydate": {
-      "Name": "Maturitydate",
+    "MaturityDate": {
+      "Name": "MaturityDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -64,16 +64,16 @@
         "Datatype": "String"
       }
     },
-    "Paymentterms": {
-      "Name": "Paymentterms",
+    "PaymentTerms": {
+      "Name": "PaymentTerms",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Redemptionvalue": {
-      "Name": "Redemptionvalue",
+    "RedemptionValue": {
+      "Name": "RedemptionValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -88,16 +88,16 @@
         "Datatype": "String"
       }
     },
-    "Securedby": {
-      "Name": "Securedby",
+    "SecuredBy": {
+      "Name": "SecuredBy",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Shareclass": {
-      "Name": "Shareclass",
+    "ShareClass": {
+      "Name": "ShareClass",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -105,9 +105,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Schviborrowings"
+  "Name": "SchVIBorrowings"
 }

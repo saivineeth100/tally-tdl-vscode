@@ -11,6 +11,27 @@
     },
     "Name": "HasTCPs"
   },
+  "IsCapsuleLoaded": {
+    "Description": "This function specifies if the particular addon is loaded or not.",
+    "Parameters": [
+      {
+        "Description": "This is an expression which evaluates to String.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Category": "Module",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsCapsuleLoaded"
+  },
   "MODMaterialReqt": {
     "Description": "This function tell whether material requirement module is enabled or not. In the current system this is always disabled.",
     "Parameters": [],

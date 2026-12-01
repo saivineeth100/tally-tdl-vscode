@@ -1,63 +1,63 @@
 {
   "Properties": {
-    "Applicablefrom": {
-      "Name": "Applicablefrom",
+    "Applicable From": {
+      "Name": "Applicable From",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Considerpurchaseforexport": {
-      "Name": "Considerpurchaseforexport",
+    "ConsiderPurchaseforExport": {
+      "Name": "ConsiderPurchaseforExport",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gstin": {
-      "Name": "Gstin",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "String"
-      }
-    },
-    "Gstregistrationtype": {
-      "Name": "Gstregistrationtype",
+    "GST Registration Type": {
+      "Name": "GST Registration Type",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Is Transporter": {
-      "Name": "Is Transporter",
+    "GSTIN": {
+      "Name": "GSTIN",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "IsCommonParty": {
+      "Name": "IsCommonParty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Iscommonparty": {
-      "Name": "Iscommonparty",
+    "IsOthTerritoryAssessee": {
+      "Name": "IsOthTerritoryAssessee",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isothterritoryassessee": {
-      "Name": "Isothterritoryassessee",
+    "IsTransporter": {
+      "Name": "IsTransporter",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Placeofsupply": {
-      "Name": "Placeofsupply",
+    "PlaceOfSupply": {
+      "Name": "PlaceOfSupply",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -81,9 +81,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Led Gst Registration Details"
+  "Name": "Led GST Registration Details"
 }

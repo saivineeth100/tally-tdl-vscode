@@ -8,24 +8,24 @@
         "Datatype": "Amount"
       }
     },
-    "Nil Value": {
-      "Name": "Nil Value",
+    "NIL Value": {
+      "Name": "NIL Value",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Non Gst Value": {
-      "Name": "Non Gst Value",
+    "Non GST Value": {
+      "Name": "Non GST Value",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Supplytype": {
-      "Name": "Supplytype",
+    "SupplyType": {
+      "Name": "SupplyType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -33,9 +33,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Gst Nil Entry"
+  "Name": "GST NIL Entry"
 }

@@ -1,95 +1,95 @@
 {
   "Properties": {
-    "Tallyplugin Authorname": {
-      "Name": "Tallyplugin Authorname",
+    "TallyPlugin AuthorName": {
+      "Name": "TallyPlugin AuthorName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Tallyplugin Description": {
-      "Name": "Tallyplugin Description",
+    "TallyPlugin Description": {
+      "Name": "TallyPlugin Description",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Tallyplugin Display Date": {
-      "Name": "Tallyplugin Display Date",
+    "TallyPlugin Display Date": {
+      "Name": "TallyPlugin Display Date",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Tallyplugin Error": {
-      "Name": "Tallyplugin Error",
+    "TallyPlugin Error": {
+      "Name": "TallyPlugin Error",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Tallyplugin Guid": {
-      "Name": "Tallyplugin Guid",
+    "TallyPlugin Guid": {
+      "Name": "TallyPlugin Guid",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Tallyplugin Has Errors": {
-      "Name": "Tallyplugin Has Errors",
+    "TallyPlugin Has Errors": {
+      "Name": "TallyPlugin Has Errors",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Tallyplugin Isloaded": {
-      "Name": "Tallyplugin Isloaded",
+    "TallyPlugin IsLoaded": {
+      "Name": "TallyPlugin IsLoaded",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Tallyplugin Key": {
-      "Name": "Tallyplugin Key",
+    "TallyPlugin Key": {
+      "Name": "TallyPlugin Key",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Tallyplugin Name": {
-      "Name": "Tallyplugin Name",
+    "TallyPlugin Name": {
+      "Name": "TallyPlugin Name",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Tallyplugin Url": {
-      "Name": "Tallyplugin Url",
+    "TallyPlugin URL": {
+      "Name": "TallyPlugin URL",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Tallyplugin Version": {
-      "Name": "Tallyplugin Version",
+    "TallyPlugin Version": {
+      "Name": "TallyPlugin Version",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Tallypluginerrorinsupportingfile": {
-      "Name": "Tallypluginerrorinsupportingfile",
+    "TallyPluginErrorInSupportingFile": {
+      "Name": "TallyPluginErrorInSupportingFile",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -102,5 +102,5 @@
     "Is Primary": "Yes"
   },
   "ComplexProperties": {},
-  "Name": "Tallyplugin"
+  "Name": "TallyPlugin"
 }

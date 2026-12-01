@@ -40,12 +40,18 @@ export const TallyPropertyRow: React.FC<TallyPropertyRowProps> = ({
 
     const availableOptions = schemaProps.map(p => {
         const cleanTag = p.name.replace(/\s+/g, '');
-        const isList = p.isComplex || p.isRepeated || !!p.objectName;
+        const isList = p.isComplex || p.isRepeated;
         const displayTag = isList ? (cleanTag.toUpperCase().endsWith('.LIST') ? cleanTag : `${cleanTag}.LIST`) : cleanTag;
         return {
             value: displayTag,
             label: `${displayTag} (${p.name})`,
-            description: p.isComplex ? `Complex: ${p.objectName || 'Object'}` : (p.isRepeated ? 'Repeated List' : (p.dataType || 'Field'))
+            description: p.isComplex
+                ? `Complex: ${p.objectName || 'Object'}`
+                : p.isRepeated
+                    ? 'Repeated List'
+                    : p.objectName
+                        ? `${p.dataType || 'Reference'} -> ${p.objectName}`
+                        : (p.dataType || 'Field')
         };
     });
 
@@ -54,7 +60,7 @@ export const TallyPropertyRow: React.FC<TallyPropertyRowProps> = ({
         const inputNorm = normalizePropKey(cleanName);
         const matchingProp = schemaProps.find(p => normalizePropKey(p.name) === inputNorm || normalizePropKey(p.name) === cleanName.toLowerCase());
 
-        const isComplex = matchingProp ? (matchingProp.isComplex || !!matchingProp.objectName) : (
+        const isComplex = matchingProp ? matchingProp.isComplex : (
             inputNorm.includes('entries') || 
             inputNorm.includes('allocations') || 
             inputNorm.includes('details')
@@ -68,7 +74,7 @@ export const TallyPropertyRow: React.FC<TallyPropertyRowProps> = ({
 
         const baseTag = (matchingProp ? matchingProp.name : cleanName).replace(/\s+/g, '').toUpperCase().replace(/\.LIST$/i, '');
         const containerTag = isList ? `${baseTag}.LIST` : baseTag;
-        const childSchemaType = matchingProp?.objectName || (isComplex ? baseTag : '');
+        const childSchemaType = isComplex ? (matchingProp?.objectName || baseTag) : '';
 
         return {
             matchingProp,

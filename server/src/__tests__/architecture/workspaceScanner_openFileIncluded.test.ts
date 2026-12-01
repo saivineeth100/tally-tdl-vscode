@@ -46,16 +46,16 @@ describe('WorkspaceScanner Open File Includes', () => {
         fileAccess.set('c:/project/B.txt', '[Report: ReportB]');
 
         // Simulate A.txt being open (as if updateAstAndScope ran)
-        const scopeMgr = stateStore.tdlScopeManager;
+        let scopeMgr = stateStore.getScopeManager(aUri);
         const parserA = new Parser('[Include: B.txt]\n[Report: ReportA]');
         const sourceFileA = parserA.parse();
 
         stateStore.setOpen(aUri, { sourceFile: sourceFileA, diagnostics: [], document: {} as any });
-        
-        // When A.txt was opened, it built file scope for A.txt in WorkspaceScope
+
+        // When A.txt was opened before scan, build its pre-scan file scope
         scopeMgr.buildFileScope(aUri, sourceFileA, true);
 
-        // Also it would have indexed B.txt in WorkspaceScope
+        // Also index B.txt before scan
         const parserB = new Parser('[Report: ReportB]');
         const sourceFileB = parserB.parse();
         scanner.fileTimestamps.set(bUri, 100);
@@ -72,15 +72,13 @@ describe('WorkspaceScanner Open File Includes', () => {
             scanner.scanWorkspaceFolders([URI.file('c:/project').toString()]);
         });
 
-        // Check if A.txt and B.txt are in ProjectScope now
+        // After .tpj scan, both A.txt and B.txt migrate into the .tpj ProjectScope
+        scopeMgr = stateStore.getScopeManager(aUri);
         expect(scopeMgr.isFileWorkspaceScope(aUri)).toBe(false);
         expect(scopeMgr.isFileWorkspaceScope(bUri)).toBe(false);
-        
-        // Check if B.txt's definitions are in ProjectScope
+
         const reportB = scopeMgr.findDefinitionScope('Report:ReportB');
         expect(reportB).toBeDefined();
-        
-        // Wait, where does B.txt get added to ProjectScope?
         expect(scopeMgr.isFileWorkspaceScope(bUri)).toBe(false);
     });
 });

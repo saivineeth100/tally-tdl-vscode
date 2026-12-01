@@ -1,31 +1,31 @@
 {
   "Properties": {
-    "Balanceamount": {
-      "Name": "Balanceamount",
+    "BalanceAmount": {
+      "Name": "BalanceAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Bank Name": {
-      "Name": "Bank Name",
+    "BankName": {
+      "Name": "BankName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Country Name": {
-      "Name": "Country Name",
+    "CountryName": {
+      "Name": "CountryName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Maxbalanceamount": {
-      "Name": "Maxbalanceamount",
+    "MaxBalanceAmount": {
+      "Name": "MaxBalanceAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -33,9 +33,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Xbrlforeignbankbaldet"
+  "Name": "XBRLForeignBankBalDet"
 }

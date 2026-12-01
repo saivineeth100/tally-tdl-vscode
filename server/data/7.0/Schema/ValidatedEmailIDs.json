@@ -1,0 +1,23 @@
+{
+  "Properties": {
+    "UserEmail": {
+      "Name": "UserEmail",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "ValidationStatus": {
+      "Name": "ValidationStatus",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {},
+  "Name": "ValidatedEmailIDs"
+}

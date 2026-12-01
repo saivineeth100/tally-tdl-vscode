@@ -1,63 +1,63 @@
 {
   "Properties": {
-    "Assblamount": {
-      "Name": "Assblamount",
+    "AssblAmount": {
+      "Name": "AssblAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Edcessrate": {
-      "Name": "Edcessrate",
+    "EdCessRate": {
+      "Name": "EdCessRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Fromdate": {
-      "Name": "Fromdate",
+    "FromDate": {
+      "Name": "FromDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Kkcrate": {
-      "Name": "Kkcrate",
+    "KKCRate": {
+      "Name": "KKCRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Sbcrate": {
-      "Name": "Sbcrate",
+    "SBCRate": {
+      "Name": "SBCRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Sedcessrate": {
-      "Name": "Sedcessrate",
+    "SedCessRate": {
+      "Name": "SedCessRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Strate": {
-      "Name": "Strate",
+    "STRate": {
+      "Name": "STRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Todate": {
-      "Name": "Todate",
+    "ToDate": {
+      "Name": "ToDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -65,9 +65,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
   "Name": "Service Tax Rate Details"
 }

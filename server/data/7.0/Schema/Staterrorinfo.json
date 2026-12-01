@@ -1,23 +1,23 @@
 {
   "Properties": {
-    "Statdocumentnumber": {
-      "Name": "Statdocumentnumber",
+    "STATDocumentNumber": {
+      "Name": "STATDocumentNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Staterrordesc": {
-      "Name": "Staterrordesc",
+    "STATErrordesc": {
+      "Name": "STATErrordesc",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Staterrorid": {
-      "Name": "Staterrorid",
+    "STATErrorId": {
+      "Name": "STATErrorId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -25,9 +25,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Staterrorinfo"
+  "Name": "STATErrorInfo"
 }

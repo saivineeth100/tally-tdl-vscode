@@ -1,0 +1,40 @@
+{
+  "Properties": {
+    "Applicable From": {
+      "Name": "Applicable From",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Date"
+      }
+    },
+    "ApplicableTo": {
+      "Name": "ApplicableTo",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Date"
+      }
+    },
+    "ApplicableVchType": {
+      "Name": "ApplicableVchType",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Voucher Type"
+      }
+    },
+    "IsOnlyVchMode": {
+      "Name": "IsOnlyVchMode",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {},
+  "Name": "AdjClassState Period"
+}

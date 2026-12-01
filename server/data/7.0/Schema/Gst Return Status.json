@@ -1,39 +1,39 @@
 {
   "Properties": {
-    "Fpdate": {
-      "Name": "Fpdate",
+    "FPDate": {
+      "Name": "FPDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Gstinferredstatus": {
-      "Name": "Gstinferredstatus",
+    "GSTInferredStatus": {
+      "Name": "GSTInferredStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Gstmanualstatus": {
-      "Name": "Gstmanualstatus",
+    "GSTManualStatus": {
+      "Name": "GSTManualStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Gstreturneffectivedate": {
-      "Name": "Gstreturneffectivedate",
+    "GSTReturnEffectiveDate": {
+      "Name": "GSTReturnEffectiveDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Gstreturnname": {
-      "Name": "Gstreturnname",
+    "GSTReturnName": {
+      "Name": "GSTReturnName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -48,6 +48,22 @@
         "Datatype": "Logical"
       }
     },
+    "Is Deleted": {
+      "Name": "Is Deleted",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "Is Fetched Only": {
+      "Name": "Is Fetched Only",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
     "Is To Be Deleted": {
       "Name": "Is To Be Deleted",
       "IsComplex": false,
@@ -55,27 +71,9 @@
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
-    },
-    "Isdeleted": {
-      "Name": "Isdeleted",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "Logical"
-      }
-    },
-    "Isfetchedonly": {
-      "Name": "Isfetchedonly",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "Logical"
-      }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Gst Return Status"
+  "Name": "GST Return Status"
 }

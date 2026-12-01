@@ -1,47 +1,47 @@
 {
   "Properties": {
-    "Assessable Amount": {
-      "Name": "Assessable Amount",
+    "AssessableAmount": {
+      "Name": "AssessableAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Billedquantity": {
-      "Name": "Billedquantity",
+    "BilledQuantity": {
+      "Name": "BilledQuantity",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Stock Item Name": {
-      "Name": "Stock Item Name",
+    "StockItemMstId": {
+      "Name": "StockItemMstId",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "StockItemName": {
+      "Name": "StockItemName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Stockitemmstid": {
-      "Name": "Stockitemmstid",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "Number (Integer)"
-      }
-    },
-    "Taxamount": {
-      "Name": "Taxamount",
+    "TaxAmount": {
+      "Name": "TaxAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Taxrate": {
-      "Name": "Taxrate",
+    "TaxRate": {
+      "Name": "TaxRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -49,9 +49,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Cenvatduty Itemallocations"
+  "Name": "CENVATDuty ItemAllocations"
 }

@@ -1,15 +1,15 @@
 {
   "Properties": {
-    "Exemptionlimit": {
-      "Name": "Exemptionlimit",
+    "Exemption Limit": {
+      "Name": "Exemption Limit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Rateoftax": {
-      "Name": "Rateoftax",
+    "RateOfTax": {
+      "Name": "RateOfTax",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -17,9 +17,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
   "Name": "Surcharge Exemption Details"
 }

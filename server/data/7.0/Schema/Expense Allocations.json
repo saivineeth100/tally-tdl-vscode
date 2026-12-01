@@ -1,23 +1,24 @@
 {
   "Properties": {
-    "Exciseassessable Amount": {
-      "Name": "Exciseassessable Amount",
+    "ExciseAssessable Amount": {
+      "Name": "ExciseAssessable Amount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Ledger Name": {
-      "Name": "Ledger Name",
+    "LedgerName": {
+      "Name": "LedgerName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Ledger"
       }
     },
-    "Vatassessable Amount": {
-      "Name": "Vatassessable Amount",
+    "VATAssessable Amount": {
+      "Name": "VATAssessable Amount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -25,9 +26,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
   "Name": "Expense Allocations"
 }

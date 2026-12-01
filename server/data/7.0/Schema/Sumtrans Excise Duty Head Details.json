@@ -1,63 +1,64 @@
 {
   "Properties": {
-    "Sumvch Cvdrate": {
-      "Name": "Sumvch Cvdrate",
+    "SumVch CVDRate": {
+      "Name": "SumVch CVDRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Sumvch Cvdrateperunit": {
-      "Name": "Sumvch Cvdrateperunit",
+    "SumVch CVDRateperUnit": {
+      "Name": "SumVch CVDRateperUnit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Sumvch Dutyhead": {
-      "Name": "Sumvch Dutyhead",
+    "SumVch DutyHead": {
+      "Name": "SumVch DutyHead",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "ExciseDutyClassification"
       }
     },
-    "Sumvch Exciserate": {
-      "Name": "Sumvch Exciserate",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "Number"
-      }
-    },
-    "Sumvch Exciserateperunit": {
-      "Name": "Sumvch Exciserateperunit",
+    "SumVch ExciseRate": {
+      "Name": "SumVch ExciseRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Sumvch Notificationnumber": {
-      "Name": "Sumvch Notificationnumber",
+    "SumVch ExciseRateperUnit": {
+      "Name": "SumVch ExciseRateperUnit",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "SumVch NotificationNumber": {
+      "Name": "SumVch NotificationNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Notificationserial": {
-      "Name": "Sumvch Notificationserial",
+    "SumVch NotificationSerial": {
+      "Name": "SumVch NotificationSerial",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Valuationtype": {
-      "Name": "Sumvch Valuationtype",
+    "SumVch ValuationType": {
+      "Name": "SumVch ValuationType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -65,9 +66,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Sumtrans Excise Duty Head Details"
+  "Name": "SumTrans Excise Duty Head Details"
 }

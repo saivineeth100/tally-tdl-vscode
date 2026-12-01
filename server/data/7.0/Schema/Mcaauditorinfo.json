@@ -1,23 +1,23 @@
 {
   "Properties": {
-    "Mcaaiid": {
-      "Name": "Mcaaiid",
+    "MCAAIId": {
+      "Name": "MCAAIId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Mcaaiinfo": {
-      "Name": "Mcaaiinfo",
+    "MCAAIInfo": {
+      "Name": "MCAAIInfo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Mcaaiopinion": {
-      "Name": "Mcaaiopinion",
+    "MCAAIOpinion": {
+      "Name": "MCAAIOpinion",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -25,9 +25,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Mcaauditorinfo"
+  "Name": "MCAAuditorInfo"
 }

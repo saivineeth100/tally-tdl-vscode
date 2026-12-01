@@ -8,16 +8,16 @@
         "Datatype": "String"
       }
     },
-    "Isapplicable": {
-      "Name": "Isapplicable",
+    "IsApplicable": {
+      "Name": "IsApplicable",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Iscomplied": {
-      "Name": "Iscomplied",
+    "IsComplied": {
+      "Name": "IsComplied",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -33,9 +33,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Aeaccauditstddetail"
+  "Name": "AEAccAuditStdDetail"
 }

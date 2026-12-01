@@ -8,48 +8,48 @@
         "Datatype": "Date"
       }
     },
-    "Basic Purchaseorderno": {
-      "Name": "Basic Purchaseorderno",
+    "Basic PurchaseOrderNo": {
+      "Name": "Basic PurchaseOrderNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Certificatedate": {
-      "Name": "Certificatedate",
+    "CertificateDate": {
+      "Name": "CertificateDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Certificatenumber": {
-      "Name": "Certificatenumber",
+    "CertificateNumber": {
+      "Name": "CertificateNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Certificatetype": {
-      "Name": "Certificatetype",
+    "CertificateType": {
+      "Name": "CertificateType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Ordertype": {
-      "Name": "Ordertype",
+    "OrderType": {
+      "Name": "OrderType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Parentitem": {
-      "Name": "Parentitem",
+    "ParentItem": {
+      "Name": "ParentItem",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -57,9 +57,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Invoice Orderlist"
+  "Name": "Invoice OrderList"
 }

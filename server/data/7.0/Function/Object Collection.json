@@ -7,18 +7,18 @@
         "Parameter Type": "Keyword",
         "Is Mandatory": "Yes",
         "Keyword Set": "Desc Type",
-        "Keywords": "Border, Button, Collection, Color, Colour, COM Interface, Field, Form, Function, Import File, Import Object, Include, Key, Key Value Map, Line, Menu, Name Set, Notification, Object, Object Map, Part, Progress Bar, QueryBox, Report, Resource, Rule Set, Style, System, Table, Variable",
+        "Keywords": "Aggregate Value, Border, Button, Collection, Color, Colour, COM Interface, Compute Logic, Error Handler, Exchange, Exchange Activity, Exchange API, Exchange File, Exchange Set, Export Map, Field, FileSet, Form, Function, Import File, Import Map, Import Object, Include, Index, IndexSet, Key, Key Value Map, Line, Menu, Name Set, Notification, Object, Object Map, ObjectField, Part, Platform, Platform Details, Platform Details Version, Platform Object, Platform Split, Platform Version, Progress Bar, Purpose Aggregate, QueryBox, Recon, Report, Request Map, Resource, Response Map, Return, Return Details, Rule Set, Schema, SchemaObject, Section, Section Details, Store, Style, System, Table, Theme, Third Party Schema Details, Variable, XSLT",
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify Definion Type; Can accept either Part or Line; these are only two which supports AccessName.",
+        "Description": "To specify the Formula which yields a Unique Access name / name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify Formula which needs to be evaluated in the Access Object\u0027s context.",
+        "Description": "To specify Formula which needs to be evaluated in the Access Object's context.",
         "Parameter Type": "Value",
         "Is Mandatory": "Yes",
         "Variable Argument": "No"
@@ -174,7 +174,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify Value Expression of Type Amount.",
+        "Description": "To specify name of the identity to keep track of object id's",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "No",
@@ -205,7 +205,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify Position/ Record Number.",
+        "Description": "To specify Name of the Collection.",
         "Parameter Type": "Identifier",
         "Is Mandatory": "Yes",
         "Refers To": "Collection ",
@@ -227,7 +227,7 @@
     "Name": "CollectionField"
   },
   "CollectionFieldByKey": {
-    "Description": "The function enables the TDL Programmer to create *in-memory indexed collections* based on some \u0027Search Key\u0027. This indexed collection will have significant performance improvement.",
+    "Description": "The function enables the TDL Programmer to create *in-memory indexed collections* based on some 'Search Key'. This indexed collection will have significant performance improvement.",
     "Parameters": [
       {
         "Description": "To specify Method name.",
@@ -242,7 +242,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify Key Formula.",
+        "Description": "To specify Name of the Collection.",
         "Parameter Type": "Identifier",
         "Is Mandatory": "Yes",
         "Refers To": "Collection ",
@@ -299,7 +299,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify Value Expression of Type Number.",
+        "Description": "To specify name of the identity to keep track of object id's",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "No",
@@ -356,7 +356,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify Value Expression of Type Quantity.",
+        "Description": "To specify name of the identity to keep track of object id's",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "No",
@@ -427,7 +427,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify System formula without prefixing @@ must evaluate to Logical Value.",
+        "Description": "To specify Value Expression of Return Type Amount.",
         "Parameter Type": "Value",
         "Is Mandatory": "Yes",
         "Variable Argument": "No"
@@ -459,13 +459,13 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify System formula without prefixing @@ must evaluate to Logical Value.",
+        "Description": "To specify Value Expression of Return Type Amount.",
         "Parameter Type": "Value",
         "Is Mandatory": "Yes",
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify name of the identity to keep track of object id\u0027s",
+        "Description": "To specify name of the identity to keep track of object id's",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "No",
@@ -525,7 +525,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify System formula without prefixing @@ must evaluate to Logical Value.",
+        "Description": "To specify name of the identity to hold the list of object id's, which is later used as filter in other collection",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "No",
@@ -559,7 +559,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify System formula without prefixing @@ must evaluate to Logical Value.",
+        "Description": "To specify Value Expression of Return Type Number.",
         "Parameter Type": "Value",
         "Is Mandatory": "Yes",
         "Variable Argument": "No"
@@ -591,13 +591,13 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify System formula without prefixing @@ must evaluate to Logical Value.",
+        "Description": "To specify Value Expression of Return Type Number.",
         "Parameter Type": "Value",
         "Is Mandatory": "Yes",
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify name of the identity to keep track of object id\u0027s",
+        "Description": "To specify name of the identity to keep track of object id's",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "No",
@@ -630,7 +630,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify System formula without prefixing @@ must evaluate to Logical Value.",
+        "Description": "To specify Value Expression of Return Type Quantity.",
         "Parameter Type": "Value",
         "Is Mandatory": "Yes",
         "Variable Argument": "No"
@@ -662,13 +662,13 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify System formula without prefixing @@ must evaluate to Logical Value.",
+        "Description": "To specify Value Expression of Return Type Quantity.",
         "Parameter Type": "Value",
         "Is Mandatory": "Yes",
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify name of the identity to keep track of object id\u0027s",
+        "Description": "To specify name of the identity to keep track of object id's",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "No",
@@ -700,7 +700,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify Name of the Collection.",
+        "Description": "To specify Position/ Record Number.",
         "Parameter Type": "Value",
         "Is Mandatory": "Yes",
         "Variable Argument": "No"
@@ -749,7 +749,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Specifies the rule identifier/expression that results in rule identifier for which the description is required.",
+        "Description": "Specifies the Flag Set value as an expression (Result of Rule Set evaluation).",
         "Parameter Type": "Value",
         "Datatype": "FlagSet",
         "Is Mandatory": "Yes",
@@ -769,13 +769,13 @@
     "Description": "This function returns the logical value of a flag in a Flag Set.",
     "Parameters": [
       {
-        "Description": "Specifies the rule identifier/expression that results in rule identifier in dotted notation. To access the master aggregate rule, specify \u0027*\u0027 as the rule identifier.",
+        "Description": "Specifies the rule identifier/expression that results in rule identifier in dotted notation. To access the master aggregate rule, specify '*' as the rule identifier.",
         "Parameter Type": "Identifier",
         "Is Mandatory": "Yes",
         "Variable Argument": "No"
       },
       {
-        "Description": "Specifies the rule identifier/expression that results in rule identifier in dotted notation. To access the master aggregate rule, specify \u0027*\u0027 as the rule identifier.",
+        "Description": "Specifies the Flag Set value as an expression (Result of Rule Set evaluation).",
         "Parameter Type": "Value",
         "Datatype": "FlagSet",
         "Is Mandatory": "Yes",
@@ -795,13 +795,13 @@
     "Description": "This function returns count of flags in a given level that match the value passed.",
     "Parameters": [
       {
-        "Description": "Specifies the rule identifier/expression that results in rule identifier of the parent rule. To perform this aggregation on the first level rules in the Rule Set, pass \u0027*\u0027 as the rule identifier.",
+        "Description": "Specifies the rule identifier/expression that results in rule identifier of the parent rule. To perform this aggregation on the first level rules in the Rule Set, pass '*' as the rule identifier.",
         "Parameter Type": "Identifier",
         "Is Mandatory": "Yes",
         "Variable Argument": "No"
       },
       {
-        "Description": "Specifies the rule identifier/expression that results in rule identifier of the parent rule. To perform this aggregation on the first level rules in the Rule Set, pass \u0027*\u0027 as the rule identifier.",
+        "Description": "Specifies the Flag Set value as an expression (Result of Rule Set evaluation).",
         "Parameter Type": "Value",
         "Datatype": "FlagSet",
         "Is Mandatory": "Yes",
@@ -815,7 +815,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Specifies the logical flag value to check for.",
+        "Description": "Specifies whether to only include the immediate children of the parent rule or to include all rules in the hierarchy of the parent rule. Default is No/False i.e., only consider immediate children.",
         "Parameter Type": "Value",
         "Datatype": "Logical",
         "Is Mandatory": "No",
@@ -841,7 +841,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Specifies the rule identifier/expression that results in rule identifier which indicates the level at which the aggregation is to be performed as well as the flag from which to start the aggregation. To perform aggregation on all rules at a certain level, the identifier of the first rule in that level must be specified.",
+        "Description": "Specifies the Flag Set value as an expression (Result of Rule Set evaluation).",
         "Parameter Type": "Value",
         "Datatype": "FlagSet",
         "Is Mandatory": "Yes",
@@ -855,7 +855,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Specifies the logical flag value to be matched.",
+        "Description": "Specifies the leaf rule identifier that must used for aggregation. Only the leaf identifier must be specified and not the full identifier. Only flags having a rule name with the specified leaf rule name will be considered for the agggregation. If '?' is passed as a leaf rule name, the leaf rules will be counted only once. If not specified, no leaf rule filter is applied.",
         "Parameter Type": "Identifier",
         "Is Mandatory": "No",
         "Variable Argument": "No"
@@ -881,7 +881,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Specifies the first flag set to perform the AND operation.",
+        "Description": "Specifies the second flag set to be used to perform an AND operation with the first flag set.",
         "Parameter Type": "Value",
         "Datatype": "FlagSet",
         "Is Mandatory": "Yes",
@@ -908,7 +908,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Specifies the first flag set to perform the OR operation.",
+        "Description": "Specifies the second flag set to be used to perform an OR operation with the first flag set.",
         "Parameter Type": "Value",
         "Datatype": "FlagSet",
         "Is Mandatory": "Yes",
@@ -928,20 +928,20 @@
     "Description": "This function returns True if all the child rules (rules of next dimension) of a given rule are True.",
     "Parameters": [
       {
-        "Description": "Specifies the rule identifier/expression that results in rule identifier of the parent rule. To perform this aggregation on the first level rules in the Rule Set, pass \u0027*\u0027 as the rule identifier.",
+        "Description": "Specifies the rule identifier/expression that results in rule identifier of the parent rule. To perform this aggregation on the first level rules in the Rule Set, pass '*' as the rule identifier.",
         "Parameter Type": "Identifier",
         "Is Mandatory": "Yes",
         "Variable Argument": "No"
       },
       {
-        "Description": "Specifies the rule identifier/expression that results in rule identifier of the parent rule. To perform this aggregation on the first level rules in the Rule Set, pass \u0027*\u0027 as the rule identifier.",
+        "Description": "Specifies the Flag Set as an expression (Result of the Rule Set evaluation).",
         "Parameter Type": "Value",
         "Datatype": "FlagSet",
         "Is Mandatory": "Yes",
         "Variable Argument": "No"
       },
       {
-        "Description": "Specifies whether to only include the immediate children of the parent rule or to include all rules in the hierarchy of the parent rule. Default is No/False i.e., only consider immediate children. To perform this aggregation on all rules in the Rule Set, pass \u0027*\u0027 as the rule identifier and specify this value as True.",
+        "Description": "Specifies whether to only include the immediate children of the parent rule or to include all rules in the hierarchy of the parent rule. Default is No/False i.e., only consider immediate children. To perform this aggregation on all rules in the Rule Set, pass '*' as the rule identifier and specify this value as True.",
         "Parameter Type": "Value",
         "Datatype": "Logical",
         "Is Mandatory": "No",
@@ -974,7 +974,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Specifies the Flag Set value as an expression (Result of Rule Set evaluation).",
+        "Description": "Specifies the leaf rule identifier that must used for aggregation. Only the leaf identifier must be specified and not the full identifier. Only flags having a rule name with the specified leaf rule name will be considered for the agggregation. If not specified, no leaf rule filter is applied.",
         "Parameter Type": "Identifier",
         "Is Mandatory": "No",
         "Variable Argument": "No"
@@ -993,13 +993,13 @@
     "Description": "This function returns True if any of the child rules (rules of next dimension) of a given rule are True.",
     "Parameters": [
       {
-        "Description": "Specifies the rule identifier/expression that results in rule identifier of the parent rule. To perform this aggregation on the first level rules in the Rule Set, pass \u0027*\u0027 as the rule identifier.",
+        "Description": "Specifies the rule identifier/expression that results in rule identifier of the parent rule. To perform this aggregation on the first level rules in the Rule Set, pass '*' as the rule identifier.",
         "Parameter Type": "Identifier",
         "Is Mandatory": "Yes",
         "Variable Argument": "No"
       },
       {
-        "Description": "Specifies the rule identifier/expression that results in rule identifier of the parent rule. To perform this aggregation on the first level rules in the Rule Set, pass \u0027*\u0027 as the rule identifier.",
+        "Description": "Specifies the Flag Set as an expression (Result of the Rule Set evaluation).",
         "Parameter Type": "Value",
         "Datatype": "FlagSet",
         "Is Mandatory": "Yes",
@@ -1039,7 +1039,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Specifies the Flag Set value as an expression (Result of Rule Set evaluation).",
+        "Description": "Specifies the leaf rule identifier that must used for aggregation. Only the leaf identifier must be specified and not the full identifier. Only flags having a rule name with the specified leaf rule name will be considered for the agggregation. If not specified, no leaf rule filter is applied.",
         "Parameter Type": "Identifier",
         "Is Mandatory": "No",
         "Variable Argument": "No"
@@ -1058,13 +1058,13 @@
     "Description": "This function returns a string that contains the descriptions of the immediate child rules for the parent rule identifier. The strings are separated by the separator character.",
     "Parameters": [
       {
-        "Description": "Specifies the parent rule identifier/expression that results in rule identifier. To perform this operation on the first level rules in the Rule Set, pass \u0027*\u0027 as the rule identifier.",
+        "Description": "Specifies the parent rule identifier/expression that results in rule identifier. To perform this operation on the first level rules in the Rule Set, pass '*' as the rule identifier.",
         "Parameter Type": "Identifier",
         "Is Mandatory": "Yes",
         "Variable Argument": "No"
       },
       {
-        "Description": "Specifies the parent rule identifier/expression that results in rule identifier. To perform this operation on the first level rules in the Rule Set, pass \u0027*\u0027 as the rule identifier.",
+        "Description": "Specifies the Flag Set value as an expression (Result of Rule Set evaluation).",
         "Parameter Type": "Value",
         "Datatype": "FlagSet",
         "Is Mandatory": "Yes",
@@ -1078,7 +1078,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Specifies flag value (True/False) for which the descriptions must be extracted (Default is Yes).",
+        "Description": "Specifies which separator character must be used. (Default is the standard SysName separator character).",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "No",
@@ -1104,7 +1104,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Specifies the rule identifier/expression that results in rule identifier to indicate the level and from where to start extracting the description list.",
+        "Description": "Specifies the Flag Set value as an expression (Result of the Rule Set evaluation).",
         "Parameter Type": "Value",
         "Datatype": "FlagSet",
         "Is Mandatory": "Yes",
@@ -1118,7 +1118,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Specifies the flag value (True/False) for which the descriptions must be extracted (Default is Yes).",
+        "Description": "Specifies which separator character must be used. (Defaults to standard SysName separator character).",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "No",
@@ -1157,7 +1157,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify Name of the Collection whose emptiness needs to get checked.",
+        "Description": "To specify Position/ Record Number.",
         "Parameter Type": "Value",
         "Is Mandatory": "No",
         "Variable Argument": "No"
@@ -1302,7 +1302,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Specifies the name identifier/expression that results in rule identifier.",
+        "Description": "Specifies the Name Set definition name.",
         "Parameter Type": "Identifier",
         "Is Mandatory": "Yes",
         "Refers To": "Name Set ",
@@ -1336,6 +1336,19 @@
     },
     "Name": "NextObj"
   },
+  "NumDUNs": {
+    "Description": "This function returns the number of dial up configuration.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "Object Collection",
+      "Execution Mode": "Client",
+      "Return Type": "Long",
+      "Is Internal": "Yes"
+    },
+    "Name": "NumDUNs"
+  },
   "NumFilledItems": {
     "Description": "This function is used to identify the number of non empty objects in a given collection. For example, if there are 5 Ledgers created in a company and entries are made for only 3 ledgers, $$NumFilledItems of Ledger Collection returns 3.",
     "Parameters": [
@@ -1347,7 +1360,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify Name of the Collection.",
+        "Description": "To specify Object Type and Name.",
         "Parameter Type": "Value",
         "Is Mandatory": "No",
         "Variable Argument": "No"
@@ -1372,7 +1385,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Specifies the rule identifier/expression that results in rule identifier.",
+        "Description": "Specifies the Num Set value as an expression (Num Set is derived from summation of multiple flag sets).",
         "Parameter Type": "Value",
         "Datatype": "NumSet",
         "Is Mandatory": "Yes",
@@ -1399,7 +1412,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify Name of the Collection.",
+        "Description": "To specify Object Type and Name.",
         "Parameter Type": "Value",
         "Is Mandatory": "No",
         "Variable Argument": "No"
@@ -1415,7 +1428,7 @@
     "Name": "NumItems"
   },
   "ObjBudget": {
-    "Description": "This function returns the \u0027Budget\u0027 Object Parameter in the current context.",
+    "Description": "This function returns the 'Budget' Object Parameter in the current context.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -1427,7 +1440,7 @@
     "Name": "ObjBudget"
   },
   "ObjCompany": {
-    "Description": "Returns the \u0027Company\u0027 Object Parameter in the current context",
+    "Description": "Returns the 'Company' Object Parameter in the current context",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -1446,18 +1459,18 @@
         "Parameter Type": "Keyword",
         "Is Mandatory": "Yes",
         "Keyword Set": "Desc Type",
-        "Keywords": "Border, Button, Collection, Color, Colour, COM Interface, Field, Form, Function, Import File, Import Object, Include, Key, Key Value Map, Line, Menu, Name Set, Notification, Object, Object Map, Part, Progress Bar, QueryBox, Report, Resource, Rule Set, Style, System, Table, Variable",
+        "Keywords": "Aggregate Value, Border, Button, Collection, Color, Colour, COM Interface, Compute Logic, Error Handler, Exchange, Exchange Activity, Exchange API, Exchange File, Exchange Set, Export Map, Field, FileSet, Form, Function, Import File, Import Map, Import Object, Include, Index, IndexSet, Key, Key Value Map, Line, Menu, Name Set, Notification, Object, Object Map, ObjectField, Part, Platform, Platform Details, Platform Details Version, Platform Object, Platform Split, Platform Version, Progress Bar, Purpose Aggregate, QueryBox, Recon, Report, Request Map, Resource, Response Map, Return, Return Details, Rule Set, Schema, SchemaObject, Section, Section Details, Store, Style, System, Table, Theme, Third Party Schema Details, Variable, XSLT",
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify Definion Type; Can accept either Part or Line; these are only two which supports AccessName.",
+        "Description": "To specify Formula which yields a Unique Access name / name.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify Formula which needs to be evaluated in the Access Object\u0027s context.",
+        "Description": "To specify Formula which needs to be evaluated in the Access Object's context.",
         "Parameter Type": "Value",
         "Is Mandatory": "Yes",
         "Variable Argument": "No"
@@ -1472,7 +1485,7 @@
     "Name": "ObjectOf"
   },
   "ObjFromDate": {
-    "Description": "This function returns the \u0027From date\u0027 Object Parameter in the current context.",
+    "Description": "This function returns the 'From date' Object Parameter in the current context.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -1484,7 +1497,7 @@
     "Name": "ObjFromDate"
   },
   "ObjScenario": {
-    "Description": "This function returns the \u0027Scenario\u0027 Object Parameter in the current context.",
+    "Description": "This function returns the 'Scenario' Object Parameter in the current context.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -1496,7 +1509,7 @@
     "Name": "ObjScenario"
   },
   "ObjToDate": {
-    "Description": "This function returns the \u0027To Date\u0027 Object Parameter in the current context.",
+    "Description": "This function returns the 'To Date' Object Parameter in the current context.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -1508,7 +1521,7 @@
     "Name": "ObjToDate"
   },
   "ObjValMethod": {
-    "Description": "This function returns the \u0027Valuation Method\u0027 Object Parameter in the current context.",
+    "Description": "This function returns the 'Valuation Method' Object Parameter in the current context.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -1602,7 +1615,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify Line Number.",
+        "Description": "To specify Object Type and Name.",
         "Parameter Type": "Value",
         "Is Mandatory": "No",
         "Variable Argument": "No"

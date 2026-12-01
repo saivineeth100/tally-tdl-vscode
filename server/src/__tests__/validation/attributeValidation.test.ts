@@ -500,20 +500,6 @@ describe('Attribute Validation', () => {
                 typeMap.set('mediumprompt', { name: 'Medium Prompt', kind: SymbolKind.Field, uri: 'global:metadata', start: 0, end: 10 } as any);
                 typeMap.set('shortprompt', { name: 'Short Prompt', kind: SymbolKind.Field, uri: 'global:metadata', start: 0, end: 10 } as any);
                 typeMap.set('finalledreportname', { name: 'Final Led ReportName', kind: SymbolKind.Field, uri: 'global:metadata', start: 0, end: 10 } as any);
-
-                testScopeManager.recordGraphContribution = (uri, type, key1, key2) => {
-                    let contribs = testScopeManager!.uriGraphContributions.get(uri);
-                    if (!contribs) {
-                        contribs = { parentDefs: new Set(), childDefs: new Set(), useInherit: new Set(), inUseInherit: new Set(), includes: new Set(), modifiers: new Set() };
-                        testScopeManager!.uriGraphContributions.set(uri, contribs);
-                    }
-                    if (type === 'parentDef' && key2) contribs.parentDefs.add(`${key1}::${key2}`);
-                    if (type === 'childDef' && key2) contribs.childDefs.add(`${key1}::${key2}`);
-                    if (type === 'useInherit' && key2) contribs.useInherit.add(`${key1}::${key2}`);
-                    if (type === 'inUseInherit' && key2) contribs.inUseInherit.add(`${key1}::${key2}`);
-                    if (type === 'include') contribs.includes.add(key1);
-                    if (type === 'modifier') contribs.modifiers.add(key1);
-                };
             }
         });
 

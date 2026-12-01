@@ -1,46 +1,47 @@
 {
   "Properties": {
-    "Cenvatbillname": {
-      "Name": "Cenvatbillname",
+    "CENVATBillName": {
+      "Name": "CENVATBillName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Cenvatduty Itemallocations": {
-      "Name": "Cenvatduty Itemallocations",
+    "CENVATDuty ItemAllocations": {
+      "Name": "CENVATDuty ItemAllocations",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Cenvatduty Itemallocations"
+        "Object Name": "CENVATDuty ItemAllocations",
+        "Is Repeated": "Yes"
       }
     },
-    "Party Ledger": {
-      "Name": "Party Ledger",
+    "PartyLedger": {
+      "Name": "PartyLedger",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Partyledgermstid": {
-      "Name": "Partyledgermstid",
+    "PartyLedgerMstId": {
+      "Name": "PartyLedgerMstId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Taxamount": {
-      "Name": "Taxamount",
+    "TaxAmount": {
+      "Name": "TaxAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Taxunitname": {
-      "Name": "Taxunitname",
+    "TaxUnitName": {
+      "Name": "TaxUnitName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -48,11 +49,9 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Cenvatduty Itemallocations": "Cenvatduty Itemallocations"
+    "CENVATDuty ItemAllocations": "CENVATDuty ItemAllocations"
   },
-  "Name": "Cenvatduty Allocations"
+  "Name": "CENVATDuty Allocations"
 }

@@ -2,8 +2,17 @@ import * as fsasync from 'fs/promises';
 import * as fs from 'fs';
 import * as path from 'path';
 import { logger } from '../logger';
-import * as v8 from 'v8';
-import { ScopeManager, ScopeKind, DefinitionScope } from './scopeManager/index';
+import { deserializeCacheBuffer, hydrateBaseTdlCache } from './cacheCodec';
+import {
+    ScopeManager,
+    GlobalScopeStore,
+    ExternalLibraryLayer,
+    Scope,
+    ScopeKind,
+    DefinitionScope,
+    FunctionScope,
+    definitionTypeToSymbolKind
+} from './scopeManager/index';
 import {
     SymbolKind,
     FunctionSymbol,
@@ -11,195 +20,327 @@ import {
     AttributeSymbol,
     SchemaSymbol,
     TDLParameter,
-    TDLSchemaProperty
+    TDLSchemaProperty,
+    DefinitionSymbol
 } from 'tally-tdl-shared';
 import { normalizeTypeName } from '../utils/normalizeUtils';
-import { ReferenceIndex } from './symbols/referenceIndex';
+
+type MetadataTarget = GlobalScopeStore | ScopeManager;
+
+interface CachedExternalLayer {
+    mtimeMs: number;
+    layer: ExternalLibraryLayer;
+}
+
+const externalLibraryCache = new Map<string, CachedExternalLayer>();
+
+export function clearExternalLibraryCache(): void {
+    externalLibraryCache.clear();
+}
+
+function getTargetStore(target: MetadataTarget): GlobalScopeStore {
+    return target instanceof GlobalScopeStore ? target : target.globalStore;
+}
+
+function createEmptyExternalLibraryLayer(id: string): ExternalLibraryLayer {
+    return {
+        id,
+        definitions: new Map(),
+        scopeIndex: new Map(),
+        nameIndex: new Map(),
+        variables: new Map(),
+        formulas: new Map(),
+        functions: new Map(),
+        udfs: new Map(),
+        systemItems: new Map(),
+        schemas: new Map(),
+        schemaAliases: new Map(),
+        objectExtensions: new Map(),
+        parentDefinitions: new Map(),
+        childDefinitions: new Map(),
+        useInheritance: new Map(),
+        inUseInheritance: new Map(),
+        modifierContributions: new Map(),
+        fileMap: new Map(),
+        definitionTypeLabels: new Map()
+    };
+}
 
 async function loadJsonSafe<T>(filePath: string): Promise<T | null> {
     return fs.existsSync(filePath) ? JSON.parse(await fsasync.readFile(filePath, 'utf-8')) : null;
 }
 
-export async function loadMetadata(basePath: string, version: string, manager: ScopeManager, forceRebuild = false, loadBaseTdl = true) {
+export async function loadMetadata(
+    basePath: string,
+    version: string,
+    target: MetadataTarget,
+    forceRebuild = false,
+    loadBaseTdl = true
+) {
+    const globalStore = getTargetStore(target);
     const versionPath = path.join(basePath, version);
     const metaBinPath = path.join(basePath, `${version}_metadata.bin`);
     const baseBinPath = path.join(basePath, `${version}_basetdl.bin`);
 
-    // We only skip rebuilding if BOTH files exist (or if it's the old single .bin)
     const oldBinPath = path.join(basePath, `${version}.bin`);
-    // If loadBaseTdl is false, we only need the metaBinPath to exist.
     const hasNewBins = fs.existsSync(metaBinPath) && (!loadBaseTdl || fs.existsSync(baseBinPath));
     const hasOldBin = fs.existsSync(oldBinPath);
 
-    // Check if binary cache exists
     if (!forceRebuild && (hasNewBins || hasOldBin)) {
         try {
             logger.info(`[Cache] Loading cache for version ${version}...`);
 
             if (hasNewBins) {
-                // Load Metadata Bin
                 logger.debug(`[Cache] Loading metadata from ${version}_metadata.bin...`);
                 const metaBuffer = await fsasync.readFile(metaBinPath);
-                const metaDeserialized = v8.deserialize(metaBuffer) as ScopeManager;
+                const metaDeserialized = deserializeCacheBuffer(metaBuffer) as any;
+                const metaGlobal = metaDeserialized.globalScope || metaDeserialized.globalStore?.globalScope;
 
-                manager.globalScope.functions = metaDeserialized.globalScope.functions;
-                manager.globalScope.actions = metaDeserialized.globalScope.actions;
-                manager.globalScope.schemas = metaDeserialized.globalScope.schemas;
-                manager.globalScope.attributes = metaDeserialized.globalScope.attributes;
-                manager.globalScope.interchangeableTypesMap = metaDeserialized.globalScope.interchangeableTypesMap;
-                manager.globalScope.interchangeableAttributesMap = metaDeserialized.globalScope.interchangeableAttributesMap;
-                manager.globalScope.interchangeableTypesAliasesMap = metaDeserialized.globalScope.interchangeableTypesAliasesMap;
-                manager.keywordSets = metaDeserialized.keywordSets;
-                manager.primarySchemaNames = metaDeserialized.primarySchemaNames;
-                manager.definitionTypeLabels = metaDeserialized.definitionTypeLabels;
+                if (metaGlobal) {
+                    globalStore.globalScope.functions = metaGlobal.functions || new Map();
+                    globalStore.globalScope.actions = metaGlobal.actions || new Map();
+                    globalStore.globalScope.schemas = metaGlobal.schemas || new Map();
+                    globalStore.globalScope.schemaAliases = metaGlobal.schemaAliases || new Map();
+                    globalStore.globalScope.attributes = metaGlobal.attributes || new Map();
+                    globalStore.globalScope.interchangeableTypesMap = metaGlobal.interchangeableTypesMap || new Map();
+                    globalStore.globalScope.interchangeableAttributesMap = metaGlobal.interchangeableAttributesMap || new Map();
+                    globalStore.globalScope.interchangeableTypesAliasesMap = metaGlobal.interchangeableTypesAliasesMap || new Map();
+                }
 
-                // Load Base TDL Bin
+                globalStore.keywordSets = metaDeserialized.keywordSets || metaDeserialized.globalStore?.keywordSets || new Map();
+                globalStore.primarySchemaNames = metaDeserialized.primarySchemaNames || metaDeserialized.globalStore?.primarySchemaNames || [];
+                globalStore.definitionTypeLabels = metaDeserialized.definitionTypeLabels || metaDeserialized.globalStore?.definitionTypeLabels || new Map();
+
                 if (loadBaseTdl) {
                     logger.debug(`[Cache] Loading base TDL structures from ${version}_basetdl.bin...`);
                     const baseBuffer = await fsasync.readFile(baseBinPath);
-                    const baseDeserialized = v8.deserialize(baseBuffer) as ScopeManager;
+                    const baseDeserialized = deserializeCacheBuffer(baseBuffer);
+                    const hydrated = hydrateBaseTdlCache(baseDeserialized);
 
-                    manager.globalScope.definitions = baseDeserialized.globalScope.definitions;
-                    manager.globalScope.variables = baseDeserialized.globalScope.variables;
-                    manager.globalScope.formulas = baseDeserialized.globalScope.formulas;
-                    if (baseDeserialized.globalScope.referenceIndex) {
-                        const newIndex = new ReferenceIndex();
-                        newIndex.identifierToUris = (baseDeserialized.globalScope.referenceIndex as any).identifierToUris;
-                        manager.globalScope.referenceIndex = newIndex;
+                    globalStore.globalScope.definitions = hydrated.definitions;
+                    globalStore.globalScope.variables = hydrated.variables;
+                    globalStore.globalScope.formulas = hydrated.formulas;
+                    globalStore.globalScope.udfs = hydrated.udfs;
+                    globalStore.globalScope.systemItems = hydrated.systemItems;
+
+                    for (const [fnKey, fnSym] of hydrated.functions.entries()) {
+                        if (!globalStore.globalScope.functions.has(fnKey)) {
+                            globalStore.globalScope.functions.set(fnKey, fnSym);
+                        }
                     }
 
-                    if (baseDeserialized.childDefinitions) manager.childDefinitions = baseDeserialized.childDefinitions;
-                    if (baseDeserialized.parentDefinitions) manager.parentDefinitions = baseDeserialized.parentDefinitions;
-                    if (baseDeserialized.useInheritance) manager.useInheritance = baseDeserialized.useInheritance;
-                    if (baseDeserialized.inUseInheritance) manager.inUseInheritance = baseDeserialized.inUseInheritance;
-                    if ((baseDeserialized as any).nameIndex) manager.nameIndex = (baseDeserialized as any).nameIndex;
-                    if (baseDeserialized.scopeIndex) manager.scopeIndex = baseDeserialized.scopeIndex;
-                    if (baseDeserialized.modifierContributions) manager.modifierContributions = baseDeserialized.modifierContributions;
-                    if (baseDeserialized.uriGraphContributions) manager.uriGraphContributions = baseDeserialized.uriGraphContributions;
+                    if (hydrated.referenceIndex) {
+                        globalStore.globalScope.referenceIndex = hydrated.referenceIndex;
+                    }
 
-                    logger.debug(`[Cache] base TDL structures loaded - ${manager.getSymbolCount()}`);
-                    
-                }
-            }
+                    globalStore.baseChildDefinitions = hydrated.baseChildDefinitions;
+                    globalStore.baseParentDefinitions = hydrated.baseParentDefinitions;
+                    globalStore.baseUseInheritance = hydrated.baseUseInheritance;
+                    globalStore.baseInUseInheritance = hydrated.baseInUseInheritance;
+                    globalStore.baseNameIndex = hydrated.baseNameIndex;
+                    globalStore.baseScopeIndex = hydrated.baseScopeIndex;
+                    globalStore.baseModifierContributions = hydrated.baseModifierContributions;
 
-            ensureHardcodedActions(manager);
-            logger.info(`[Cache] Cache data loaded successfully.`);
-            return;
-        } catch (error) {
-            logger.error(`Failed to load binary caches for version ${version}: ${error}`);
-            // Fall back to JSON parsing if binary cache fails
-        }
-    }
-
-    // Initialize global sets if they don't exist
-    if (!manager.keywordSets) manager.keywordSets = new Map();
-    if (!manager.primarySchemaNames) manager.primarySchemaNames = [];
-
-    await loadDefinitionAliases(versionPath, manager);
-
-    await loadFunctions(versionPath, manager);
-    await loadActions(versionPath, manager);
-    await loadDefinitionAttributes(versionPath, manager);
-    await loadSchemas(versionPath, manager);
-    await loadExistingDefinitions(versionPath, manager);
-    ensureHardcodedActions(manager);
-}
-
-export async function loadExternalLibraries(libraryPaths: string[], manager: ScopeManager) {
-    if (!libraryPaths || libraryPaths.length === 0) return;
-
-    for (const libPath of libraryPaths) {
-        if (fs.existsSync(libPath)) {
-            try {
-                const buffer = await fsasync.readFile(libPath);
-                const deserialized = v8.deserialize(buffer) as ScopeManager;
-
-                // Merge user definitions from projectScope into the current globalScope
-                if (deserialized.projectScope && deserialized.scopeIndex) {
-                    for (const [defType, defMap] of deserialized.scopeIndex.entries()) {
-                        let globalDefMap = manager.globalScope.definitions.get(defType);
-                        if (!globalDefMap) {
-                            globalDefMap = new Map();
-                            manager.globalScope.definitions.set(defType, globalDefMap);
-                        }
-                        for (const [name, syms] of defMap.entries()) {
-                            const scopes = Array.isArray(syms) ? syms : [syms as unknown as Scope];
-                            for (const sym of scopes) {
-                                if (sym.kind === ScopeKind.Definition) {
-                                    const ds = sym as DefinitionScope;
-                                    if (ds.definition) {
-                                        globalDefMap.set(name, ds.definition);
+                    // Extract Base TDL user functions ([Function: ...]) so expression/arity/completion find them in globalScopeStore
+                    const baseFunctionScopes = globalStore.baseScopeIndex.get('function');
+                    if (baseFunctionScopes) {
+                        for (const [fnKey, syms] of baseFunctionScopes.entries()) {
+                            for (const sym of syms) {
+                                if ((sym.kind === ScopeKind.Function || sym.kind === ScopeKind.Definition) && (sym as FunctionScope).definition) {
+                                    const fnDef = (sym as FunctionScope).definition as FunctionSymbol;
+                                    if (!globalStore.globalScope.functions.has(fnKey)) {
+                                        globalStore.globalScope.functions.set(fnKey, fnDef);
                                     }
                                 }
                             }
                         }
                     }
-                }
 
-                if (deserialized.projectScope && deserialized.projectScope.variables) {
-                    for (const [name, sym] of deserialized.projectScope.variables.entries()) {
-                        manager.globalScope.variables.set(name, sym);
+                    let baseCount = 0;
+                    for (const typeMap of globalStore.baseScopeIndex.values()) {
+                        baseCount += typeMap.size;
                     }
+                    logger.debug(`[Cache] base TDL structures loaded - ${baseCount} symbols`);
                 }
-
-                if (deserialized.projectScope && deserialized.projectScope.formulas) {
-                    for (const [name, sym] of deserialized.projectScope.formulas.entries()) {
-                        manager.globalScope.formulas.set(name, sym);
-                    }
-                }
-
-                // Merge structural graphs
-                const mergeSetMap = (src: Map<string, Set<string>>, dest: Map<string, Set<string>>) => {
-                    if (!src) return;
-                    for (const [key, set] of src.entries()) {
-                        let existing = dest.get(key);
-                        if (!existing) {
-                            existing = new Set();
-                            dest.set(key, existing);
-                        }
-                        for (const item of set) existing.add(item);
-                    }
-                };
-
-                mergeSetMap(deserialized.childDefinitions, manager.childDefinitions);
-                mergeSetMap(deserialized.parentDefinitions, manager.parentDefinitions);
-                mergeSetMap(deserialized.useInheritance, manager.useInheritance);
-                mergeSetMap(deserialized.inUseInheritance, manager.inUseInheritance);
-
-                // Merge file scopes to preserve AST-level details (variables, formulas, etc.)
-                if (deserialized.fileMap) {
-                    for (const [uri, fileScope] of deserialized.fileMap.entries()) {
-                        manager.fileMap.set(uri, fileScope);
-                        manager.indexScope(fileScope);
-                    }
-                }
-
-                if (deserialized.modifierContributions) {
-                    for (const [key, contributions] of deserialized.modifierContributions.entries()) {
-                        let existing = manager.modifierContributions.get(key);
-                        if (!existing) {
-                            existing = [];
-                            manager.modifierContributions.set(key, existing);
-                        }
-                        existing.push(...contributions);
-                    }
-                }
-
-                if (deserialized.uriGraphContributions) {
-                    for (const [key, val] of deserialized.uriGraphContributions.entries()) {
-                        manager.uriGraphContributions.set(key, val);
-                    }
-                }
-            } catch (error) {
-                logger.error(`Failed to load external library ${libPath}: ${error}`);
             }
-        } else {
-            logger.warn(`External library not found: ${libPath}`);
+
+            ensureHardcodedActions(globalStore);
+            logger.info(`[Cache] Cache data loaded successfully.`);
+            return;
+        } catch (error) {
+            logger.error(`Failed to load binary caches for version ${version}: ${error}`);
         }
+    }
+
+    if (!globalStore.keywordSets) globalStore.keywordSets = new Map();
+    if (!globalStore.primarySchemaNames) globalStore.primarySchemaNames = [];
+
+    await loadDefinitionAliases(versionPath, globalStore);
+    await loadFunctions(versionPath, globalStore);
+    await loadActions(versionPath, globalStore);
+    await loadDefinitionAttributes(versionPath, globalStore);
+    await loadSchemas(versionPath, globalStore);
+    await loadExistingDefinitions(versionPath, globalStore);
+    ensureHardcodedActions(globalStore);
+}
+
+function mergeSetMap(src: Map<string, Set<string>> | undefined, dest: Map<string, Set<string>>): void {
+    if (!src) return;
+    for (const [key, set] of src.entries()) {
+        let existing = dest.get(key);
+        if (!existing) {
+            existing = new Set();
+            dest.set(key, existing);
+        }
+        for (const item of set) existing.add(item);
     }
 }
 
-async function loadDefinitionAliases(versionPath: string, manager: ScopeManager) {
+function deserializeExternalLibraryLayer(id: string, deserialized: any): ExternalLibraryLayer {
+    const layer = createEmptyExternalLibraryLayer(id);
+
+    if (deserialized.definitionTypeLabels) {
+        for (const [k, v] of deserialized.definitionTypeLabels.entries()) {
+            layer.definitionTypeLabels.set(k, v);
+        }
+    }
+
+    const srcScopeIndex: Map<string, Map<string, Scope[]>> | undefined = deserialized.scopeIndex;
+    if (srcScopeIndex) {
+        for (const [defType, defMap] of srcScopeIndex.entries()) {
+            layer.scopeIndex.set(defType, defMap);
+            let layerDefMap = layer.definitions.get(defType);
+            if (!layerDefMap) {
+                layerDefMap = new Map();
+                layer.definitions.set(defType, layerDefMap);
+            }
+            for (const [name, syms] of defMap.entries()) {
+                const scopes = Array.isArray(syms) ? syms : [syms as unknown as Scope];
+                for (const sym of scopes) {
+                    if ((sym.kind === ScopeKind.Definition || sym.kind === ScopeKind.Function) && (sym as DefinitionScope).definition) {
+                        const def = (sym as DefinitionScope).definition as DefinitionSymbol;
+                        layerDefMap.set(name, def);
+                        const normName = normalizeTypeName(def.name);
+                        let nameList = layer.nameIndex.get(normName);
+                        if (!nameList) {
+                            nameList = [];
+                            layer.nameIndex.set(normName, nameList);
+                        }
+                        if (!nameList.some(d => d.uri === def.uri && d.start === def.start && d.definitionType === def.definitionType)) {
+                            nameList.push(def);
+                        }
+                        if (defType === 'function' && def.kind === SymbolKind.Function) {
+                            layer.functions.set(name, def as FunctionSymbol);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    if (deserialized.nameIndex) {
+        for (const [k, defs] of deserialized.nameIndex.entries()) {
+            layer.nameIndex.set(k, [...defs]);
+        }
+    }
+
+    const projScope = deserialized.projectScope;
+    const globScope = deserialized.globalScope;
+
+    if (projScope?.variables) {
+        for (const [k, v] of projScope.variables.entries()) layer.variables.set(k, v);
+    } else if (globScope?.variables) {
+        for (const [k, v] of globScope.variables.entries()) layer.variables.set(k, v);
+    }
+
+    if (projScope?.formulas) {
+        for (const [k, v] of projScope.formulas.entries()) layer.formulas.set(k, v);
+    } else if (globScope?.formulas) {
+        for (const [k, v] of globScope.formulas.entries()) layer.formulas.set(k, v);
+    }
+
+    if (projScope?.functions) {
+        for (const [k, v] of projScope.functions.entries()) layer.functions.set(k, v);
+    }
+    if (projScope?.udfs) {
+        for (const [k, v] of projScope.udfs.entries()) layer.udfs.set(k, v);
+    }
+    if (projScope?.systemItems) {
+        for (const [subType, items] of projScope.systemItems.entries()) {
+            layer.systemItems.set(subType, new Map(items));
+        }
+    }
+    if (projScope?.schemas) {
+        for (const [k, v] of projScope.schemas.entries()) layer.schemas.set(k, v);
+    }
+    if (projScope?.schemaAliases) {
+        for (const [k, v] of projScope.schemaAliases.entries()) layer.schemaAliases.set(k, v);
+    }
+    if (projScope?.objectExtensions) {
+        for (const [k, v] of projScope.objectExtensions.entries()) {
+            layer.objectExtensions.set(k, [...v]);
+        }
+    }
+
+    mergeSetMap(deserialized.childDefinitions, layer.childDefinitions);
+    mergeSetMap(deserialized.parentDefinitions, layer.parentDefinitions);
+    mergeSetMap(deserialized.useInheritance, layer.useInheritance);
+    mergeSetMap(deserialized.inUseInheritance, layer.inUseInheritance);
+
+    if (deserialized.modifierContributions) {
+        for (const [key, contributions] of deserialized.modifierContributions.entries()) {
+            layer.modifierContributions.set(key, [...contributions]);
+        }
+    }
+
+    if (deserialized.fileMap) {
+        for (const [uri, fileScope] of deserialized.fileMap.entries()) {
+            layer.fileMap.set(uri, fileScope);
+        }
+    }
+
+    return layer;
+}
+
+export async function buildExternalLibraryLayers(libraryPaths: string[]): Promise<ExternalLibraryLayer[]> {
+    if (!libraryPaths || libraryPaths.length === 0) return [];
+
+    const layers: ExternalLibraryLayer[] = [];
+    for (const libPath of libraryPaths) {
+        const resolved = path.resolve(libPath);
+        if (!fs.existsSync(resolved)) {
+            logger.warn(`External library not found: ${libPath}`);
+            continue;
+        }
+        try {
+            const stat = await fsasync.stat(resolved);
+            const cached = externalLibraryCache.get(resolved);
+            if (cached && cached.mtimeMs === stat.mtimeMs) {
+                layers.push(cached.layer);
+                continue;
+            }
+            const buffer = await fsasync.readFile(resolved);
+            const deserialized = deserializeCacheBuffer(buffer) as any;
+            const layer = deserializeExternalLibraryLayer(resolved, deserialized);
+            externalLibraryCache.set(resolved, { mtimeMs: stat.mtimeMs, layer });
+            layers.push(layer);
+        } catch (error) {
+            logger.error(`Failed to load external library ${libPath}: ${error}`);
+        }
+    }
+    return layers;
+}
+
+export async function loadExternalLibraries(libraryPaths: string[], target: MetadataTarget) {
+    const layers = await buildExternalLibraryLayers(libraryPaths || []);
+    if (target instanceof GlobalScopeStore) {
+        target.setExternalLibraryLayers(layers);
+    } else {
+        target.setProjectExternalLayers(layers);
+    }
+}
+
+async function loadDefinitionAliases(versionPath: string, manager: MetadataTarget) {
     if (!manager.globalScope.interchangeableTypesAliasesMap) {
         manager.globalScope.interchangeableTypesAliasesMap = new Map();
     }
@@ -254,7 +395,7 @@ async function loadDefinitionAliases(versionPath: string, manager: ScopeManager)
     if (!formAliases.includes('formulas')) formAliases.push('formulas');
 }
 
-async function loadFunctions(versionPath: string, manager: ScopeManager) {
+async function loadFunctions(versionPath: string, manager: MetadataTarget) {
     const functionsPath = path.join(versionPath, "Function");
     if (!fs.existsSync(functionsPath)) return;
 
@@ -290,7 +431,7 @@ async function loadFunctions(versionPath: string, manager: ScopeManager) {
     initializeListFunctions(manager);
 }
 
-function initializeListFunctions(manager: ScopeManager) {
+function initializeListFunctions(manager: MetadataTarget) {
     const listFuncs: any[] = [
         {
             name: '$$ListKey',
@@ -386,7 +527,7 @@ function initializeListFunctions(manager: ScopeManager) {
     }
 }
 
-async function loadActions(versionPath: string, manager: ScopeManager) {
+async function loadActions(versionPath: string, manager: MetadataTarget) {
     const actionsPath = path.join(versionPath, "Action");
     if (!fs.existsSync(actionsPath)) return;
 
@@ -428,7 +569,7 @@ async function loadActions(versionPath: string, manager: ScopeManager) {
     ensureHardcodedActions(manager);
 }
 
-function ensureHardcodedActions(manager: ScopeManager) {
+function ensureHardcodedActions(manager: MetadataTarget) {
     if (!manager.globalScope.actions) {
         manager.globalScope.actions = new Map();
     }
@@ -482,7 +623,7 @@ function ensureHardcodedActions(manager: ScopeManager) {
     }
 }
 
-async function loadDefinitionAttributes(versionPath: string, manager: ScopeManager) {
+async function loadDefinitionAttributes(versionPath: string, manager: MetadataTarget) {
     const definitionsPath = path.join(versionPath, "Definition");
     if (!fs.existsSync(definitionsPath)) return;
 
@@ -600,7 +741,7 @@ async function loadDefinitionAttributes(versionPath: string, manager: ScopeManag
     }
 }
 
-async function loadSchemas(versionPath: string, manager: ScopeManager) {
+async function loadSchemas(versionPath: string, manager: MetadataTarget) {
     const schemasPath = path.join(versionPath, "Schema");
     if (!fs.existsSync(schemasPath)) return;
 
@@ -644,9 +785,22 @@ async function loadSchemas(versionPath: string, manager: ScopeManager) {
                 complexProperties: complexProperties
             };
 
-            manager.globalScope.schemas.set(normalizeTypeName(schemaName), symbol);
+            const normalizedSchemaKey = normalizeTypeName(schemaName);
+            manager.globalScope.schemas.set(normalizedSchemaKey, symbol);
             if (isPrimary) {
                 manager.primarySchemaNames.push(schemaName);
+            }
+
+            if (json.Meta?.Aliases) {
+                if (!manager.globalScope.schemaAliases) {
+                    manager.globalScope.schemaAliases = new Map();
+                }
+                for (const alias of String(json.Meta.Aliases).split(',')) {
+                    const normalizedAlias = normalizeTypeName(alias);
+                    if (normalizedAlias && normalizedAlias !== normalizedSchemaKey && !manager.globalScope.schemaAliases.has(normalizedAlias)) {
+                        manager.globalScope.schemaAliases.set(normalizedAlias, normalizedSchemaKey);
+                    }
+                }
             }
         }
     }
@@ -668,9 +822,7 @@ function parseParameter(json: any): TDLParameter {
     };
 }
 
-import { Scope } from './scopeManager/types';
-
-async function loadExistingDefinitions(versionPath: string, manager: ScopeManager) {
+async function loadExistingDefinitions(versionPath: string, manager: MetadataTarget) {
     const existingPath = path.join(versionPath, "ExistingDefinitions");
     if (!fs.existsSync(existingPath)) return;
 
@@ -713,6 +865,4 @@ async function loadExistingDefinitions(versionPath: string, manager: ScopeManage
         }
     }
 }
-
-import { definitionTypeToSymbolKind } from '../semantics/scopeManager/types';
 

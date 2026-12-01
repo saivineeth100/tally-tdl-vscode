@@ -1,55 +1,58 @@
 {
   "Properties": {
-    "Sumvch Dynamiccstno": {
-      "Name": "Sumvch Dynamiccstno",
+    "SumVch DynamicCstNo": {
+      "Name": "SumVch DynamicCstNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Link Master Reference)"
+        "Datatype": "String (Link Master Reference)",
+        "Object Name": "ItemDynamicCst"
       }
     },
-    "Sumvch Dynamiccstparentitem": {
-      "Name": "Sumvch Dynamiccstparentitem",
+    "SumVch DynamicCstParentItem": {
+      "Name": "SumVch DynamicCstParentItem",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Stock Item"
       }
     },
-    "Sumvch Dynamiccstquantity": {
-      "Name": "Sumvch Dynamiccstquantity",
+    "SumVch DynamicCstQuantity": {
+      "Name": "SumVch DynamicCstQuantity",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Quantity"
       }
     },
-    "Sumvch Dynamiccstrate": {
-      "Name": "Sumvch Dynamiccstrate",
+    "SumVch DynamicCstRate": {
+      "Name": "SumVch DynamicCstRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Rate"
       }
     },
-    "Sumvch Dynamiccstvalue": {
-      "Name": "Sumvch Dynamiccstvalue",
+    "SumVch DynamicCstValue": {
+      "Name": "SumVch DynamicCstValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sumvch Stockitemname": {
-      "Name": "Sumvch Stockitemname",
+    "SumVch StockItemName": {
+      "Name": "SumVch StockItemName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Stock Item"
       }
     },
-    "Sumvch Sumdynamiccstno": {
-      "Name": "Sumvch Sumdynamiccstno",
+    "SumVch SumDynamicCstNo": {
+      "Name": "SumVch SumDynamicCstNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -57,9 +60,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Sumtrans Costtrackallocations"
+  "Name": "SumTrans CostTrackAllocations"
 }

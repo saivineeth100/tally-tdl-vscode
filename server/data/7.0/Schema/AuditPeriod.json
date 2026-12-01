@@ -1,0 +1,33 @@
+{
+  "Properties": {
+    "CMPAuditDetails": {
+      "Name": "CMPAuditDetails",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "CMPAudit Details",
+        "Is Repeated": "Yes"
+      }
+    },
+    "CMPAuditPeriodFrom": {
+      "Name": "CMPAuditPeriodFrom",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Date"
+      }
+    },
+    "CMPAuditPeriodTo": {
+      "Name": "CMPAuditPeriodTo",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Date"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {
+    "CMPAuditDetails": "CMPAudit Details"
+  },
+  "Name": "AuditPeriod"
+}

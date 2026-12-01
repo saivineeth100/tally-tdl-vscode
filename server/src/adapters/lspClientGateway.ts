@@ -24,7 +24,10 @@ export class LspClientGateway implements ClientGateway {
         this.connection.sendRequest('workspace/codeLens/refresh').catch(() => {});
     }
 
-    getConfiguration<T>(section: string): Promise<T | undefined> {
+    getConfiguration<T>(section: string, scopeUri?: string): Promise<T | undefined> {
+        if (scopeUri) {
+            return this.connection.workspace.getConfiguration({ scopeUri, section });
+        }
         return this.connection.workspace.getConfiguration(section);
     }
 

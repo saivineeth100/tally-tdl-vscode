@@ -1,23 +1,23 @@
 {
   "Properties": {
-    "Sumvch Originvoicebookname": {
-      "Name": "Sumvch Originvoicebookname",
+    "SumVch OrigInvoiceBookName": {
+      "Name": "SumVch OrigInvoiceBookName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Originvoicedate": {
-      "Name": "Sumvch Originvoicedate",
+    "SumVch OrigInvoiceDate": {
+      "Name": "SumVch OrigInvoiceDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Sumvch Originvoicenumber": {
-      "Name": "Sumvch Originvoicenumber",
+    "SumVch OrigInvoiceNumber": {
+      "Name": "SumVch OrigInvoiceNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -25,9 +25,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Sumtrans Originvoicedetails"
+  "Name": "SumTrans OrigInvoiceDetails"
 }

@@ -1,31 +1,31 @@
 {
   "Properties": {
-    "Payinsfieldformat": {
-      "Name": "Payinsfieldformat",
+    "PayInsFieldFormat": {
+      "Name": "PayInsFieldFormat",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Payinsfieldnum": {
-      "Name": "Payinsfieldnum",
+    "PayInsFieldNum": {
+      "Name": "PayInsFieldNum",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Payinsfieldtype": {
-      "Name": "Payinsfieldtype",
+    "PayInsFieldType": {
+      "Name": "PayInsFieldType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Payinsfieldvalue": {
-      "Name": "Payinsfieldvalue",
+    "PayInsFieldValue": {
+      "Name": "PayInsFieldValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -33,9 +33,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Payinsfielddescription"
+  "Name": "PayInsFieldDescription"
 }

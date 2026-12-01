@@ -1,39 +1,40 @@
 {
   "Properties": {
-    "Applicablefrom": {
-      "Name": "Applicablefrom",
+    "ApplicableFrom": {
+      "Name": "ApplicableFrom",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Hsn": {
-      "Name": "Hsn",
+    "HSN": {
+      "Name": "HSN",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Hsnclassificationname": {
-      "Name": "Hsnclassificationname",
+    "HSNClassificationName": {
+      "Name": "HSNClassificationName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "GSTClassification"
       }
     },
-    "Hsncode": {
-      "Name": "Hsncode",
+    "HSNCode": {
+      "Name": "HSNCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Src Of Hsn Details": {
-      "Name": "Src Of Hsn Details",
+    "Src of HSN Details": {
+      "Name": "Src of HSN Details",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -41,9 +42,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Hsn Details"
+  "Name": "HSN Details"
 }

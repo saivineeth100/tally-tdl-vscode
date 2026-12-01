@@ -1,31 +1,31 @@
 {
   "Properties": {
-    "Gstrate": {
-      "Name": "Gstrate",
+    "GSTRate": {
+      "Name": "GSTRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Gstratedutyhead": {
-      "Name": "Gstratedutyhead",
+    "GSTRateDutyHead": {
+      "Name": "GSTRateDutyHead",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Gstrateperunit": {
-      "Name": "Gstrateperunit",
+    "GSTRatePerUnit": {
+      "Name": "GSTRatePerUnit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Gstratevaluationtype": {
-      "Name": "Gstratevaluationtype",
+    "GSTRateValuationType": {
+      "Name": "GSTRateValuationType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -33,9 +33,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Gstratedetails"
+  "Name": "GSTRateDetails"
 }

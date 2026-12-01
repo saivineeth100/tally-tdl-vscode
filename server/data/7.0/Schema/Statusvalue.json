@@ -1,23 +1,23 @@
 {
   "Properties": {
-    "Statustype": {
-      "Name": "Statustype",
+    "StatusType": {
+      "Name": "StatusType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Statusvaluestr": {
-      "Name": "Statusvaluestr",
+    "StatusValueStr": {
+      "Name": "StatusValueStr",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Statusvaluesysid": {
-      "Name": "Statusvaluesysid",
+    "StatusValueSysId": {
+      "Name": "StatusValueSysId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -25,9 +25,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Statusvalue"
+  "Name": "StatusValue"
 }

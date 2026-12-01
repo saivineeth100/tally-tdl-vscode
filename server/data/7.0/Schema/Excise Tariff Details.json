@@ -1,86 +1,88 @@
 {
   "Properties": {
-    "Abatementpercentage": {
-      "Name": "Abatementpercentage",
+    "AbatementPercentage": {
+      "Name": "AbatementPercentage",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Applicablefrom": {
-      "Name": "Applicablefrom",
+    "ApplicableFrom": {
+      "Name": "ApplicableFrom",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Excise Duty Head Details": {
-      "Name": "Excise Duty Head Details",
+    "ExciseClassificationName": {
+      "Name": "ExciseClassificationName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Tariff Classification"
+      }
+    },
+    "ExciseDutyHeadDetails": {
+      "Name": "ExciseDutyHeadDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Excise Duty Head Details"
+        "Object Name": "Excise Duty Head Details",
+        "Is Repeated": "Yes"
       }
     },
-    "Exciseclassificationname": {
-      "Name": "Exciseclassificationname",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
-      }
-    },
-    "Hsncode": {
-      "Name": "Hsncode",
+    "HSNCode": {
+      "Name": "HSNCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Isexcisecalculateonmrp": {
-      "Name": "Isexcisecalculateonmrp",
+    "IsExciseCalculateonMRP": {
+      "Name": "IsExciseCalculateonMRP",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isnondutiable": {
-      "Name": "Isnondutiable",
+    "IsNonDutiable": {
+      "Name": "IsNonDutiable",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Reportinguom": {
-      "Name": "Reportinguom",
+    "ReportingUOM": {
+      "Name": "ReportingUOM",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Tariffname": {
-      "Name": "Tariffname",
+    "TariffName": {
+      "Name": "TariffName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Typeoftariff": {
-      "Name": "Typeoftariff",
+    "TypeOfTariff": {
+      "Name": "TypeOfTariff",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Valuationtype": {
-      "Name": "Valuationtype",
+    "ValuationType": {
+      "Name": "ValuationType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -88,11 +90,9 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Excise Duty Head Details": "Excise Duty Head Details"
+    "ExciseDutyHeadDetails": "Excise Duty Head Details"
   },
   "Name": "Excise Tariff Details"
 }

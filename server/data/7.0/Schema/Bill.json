@@ -1,15 +1,15 @@
 {
   "Properties": {
-    "Abatementamount": {
-      "Name": "Abatementamount",
+    "AbatementAmount": {
+      "Name": "AbatementAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Abatementnotificationno": {
-      "Name": "Abatementnotificationno",
+    "AbatementNotificationNo": {
+      "Name": "AbatementNotificationNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -32,8 +32,8 @@
         "Datatype": "Amount"
       }
     },
-    "Baseclosing": {
-      "Name": "Baseclosing",
+    "BaseClosing": {
+      "Name": "BaseClosing",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -80,40 +80,40 @@
         "Datatype": "Amount"
       }
     },
-    "Crinterest": {
-      "Name": "Crinterest",
+    "CrInterest": {
+      "Name": "CrInterest",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "Yes",
         "Datatype": "Amount"
       }
     },
-    "Drinterest": {
-      "Name": "Drinterest",
+    "DrInterest": {
+      "Name": "DrInterest",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "Yes",
         "Datatype": "Amount"
       }
     },
-    "Duebybillcreditdays": {
-      "Name": "Duebybillcreditdays",
+    "DueByBillCreditDays": {
+      "Name": "DueByBillCreditDays",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Duebymsmecreditdays": {
-      "Name": "Duebymsmecreditdays",
+    "DueByMSMECreditDays": {
+      "Name": "DueByMSMECreditDays",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Duebymsmedate": {
-      "Name": "Duebymsmedate",
+    "DueByMSMEDate": {
+      "Name": "DueByMSMEDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -128,16 +128,16 @@
         "Datatype": "Amount"
       }
     },
-    "Exp First Payable St Cessrate Amount": {
-      "Name": "Exp First Payable St Cessrate Amount",
+    "Exp First Payable ST CessRate Amount": {
+      "Name": "Exp First Payable ST CessRate Amount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Exp First Payable St Secondary Cessrate Amount": {
-      "Name": "Exp First Payable St Secondary Cessrate Amount",
+    "Exp First Payable ST Secondary CessRate Amount": {
+      "Name": "Exp First Payable ST Secondary CessRate Amount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -152,16 +152,16 @@
         "Datatype": "Amount"
       }
     },
-    "Exp First St Cessrate Amount": {
-      "Name": "Exp First St Cessrate Amount",
+    "Exp First ST CessRate Amount": {
+      "Name": "Exp First ST CessRate Amount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "Yes",
         "Datatype": "Amount"
       }
     },
-    "Exp First St Secondary Cessrate Amount": {
-      "Name": "Exp First St Secondary Cessrate Amount",
+    "Exp First ST Secondary CessRate Amount": {
+      "Name": "Exp First ST Secondary CessRate Amount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "Yes",
@@ -176,16 +176,16 @@
         "Datatype": "Amount"
       }
     },
-    "Exp Last Payable St Cessrate Amount": {
-      "Name": "Exp Last Payable St Cessrate Amount",
+    "Exp Last Payable ST CessRate Amount": {
+      "Name": "Exp Last Payable ST CessRate Amount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Exp Last Payable St Secondary Cessrate Amount": {
-      "Name": "Exp Last Payable St Secondary Cessrate Amount",
+    "Exp Last Payable ST Secondary CessRate Amount": {
+      "Name": "Exp Last Payable ST Secondary CessRate Amount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -200,16 +200,16 @@
         "Datatype": "Amount"
       }
     },
-    "Exp Last St Cessrate Amount": {
-      "Name": "Exp Last St Cessrate Amount",
+    "Exp Last ST CessRate Amount": {
+      "Name": "Exp Last ST CessRate Amount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "Yes",
         "Datatype": "Amount"
       }
     },
-    "Exp Last St Secondary Cessrate Amount": {
-      "Name": "Exp Last St Secondary Cessrate Amount",
+    "Exp Last ST Secondary CessRate Amount": {
+      "Name": "Exp Last ST Secondary CessRate Amount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "Yes",
@@ -256,40 +256,40 @@
         "Datatype": "Amount"
       }
     },
-    "Forexclosing": {
-      "Name": "Forexclosing",
+    "ForexClosing": {
+      "Name": "ForexClosing",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Gst Itcatrisk Tax Amt": {
-      "Name": "Gst Itcatrisk Tax Amt",
+    "GST ITCAtRisk Tax Amt": {
+      "Name": "GST ITCAtRisk Tax Amt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Gst Status For Os": {
-      "Name": "Gst Status For Os",
+    "GST Status for OS": {
+      "Name": "GST Status for OS",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Haspayment": {
-      "Name": "Haspayment",
+    "HasPayment": {
+      "Name": "HasPayment",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Haspurchase": {
-      "Name": "Haspurchase",
+    "HasPurchase": {
+      "Name": "HasPurchase",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -299,13 +299,17 @@
     "Interest Basis": {
       "Name": "Interest Basis",
       "IsComplex": false,
-      "Meta": {}
+      "Meta": {
+        "Is Repeated": "Yes",
+        "Datatype": "Aggregate"
+      }
     },
     "Interest Collection": {
       "Name": "Interest Collection",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Interest Collection"
+        "Object Name": "Interest Collection",
+        "Is Repeated": "Yes"
       }
     },
     "Is Advance": {
@@ -324,32 +328,32 @@
         "Datatype": "Logical"
       }
     },
-    "Is Tds Ref": {
-      "Name": "Is Tds Ref",
+    "Is TDS Ref": {
+      "Name": "Is TDS Ref",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Ispanvalid": {
-      "Name": "Ispanvalid",
+    "IsPANValid": {
+      "Name": "IsPANValid",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Ispureagentbill": {
-      "Name": "Ispureagentbill",
+    "IsPureAgentBill": {
+      "Name": "IsPureAgentBill",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Lastinterestdate": {
-      "Name": "Lastinterestdate",
+    "LastInterestDate": {
+      "Name": "LastInterestDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -361,11 +365,11 @@
       "IsComplex": true,
       "Meta": {
         "Object Name": "Voucher",
-        "Schema Missing": "Yes"
+        "Is Repeated": "Yes"
       }
     },
-    "Msmeduedate": {
-      "Name": "Msmeduedate",
+    "MSMEDueDate": {
+      "Name": "MSMEDueDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -380,16 +384,16 @@
         "Datatype": "Amount"
       }
     },
-    "Mth Paid St Cessrate Amount": {
-      "Name": "Mth Paid St Cessrate Amount",
+    "Mth Paid ST CessRate Amount": {
+      "Name": "Mth Paid ST CessRate Amount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Mth Paid St Secondary Cessrate Amount": {
-      "Name": "Mth Paid St Secondary Cessrate Amount",
+    "Mth Paid ST Secondary CessRate Amount": {
+      "Name": "Mth Paid ST Secondary CessRate Amount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -420,48 +424,48 @@
         "Datatype": "Amount"
       }
     },
-    "Paid St Cessrate Amount": {
-      "Name": "Paid St Cessrate Amount",
+    "Paid ST CessRate Amount": {
+      "Name": "Paid ST CessRate Amount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Paid St Secondary Cessrate Amount": {
-      "Name": "Paid St Secondary Cessrate Amount",
+    "Paid ST Secondary CessRate Amount": {
+      "Name": "Paid ST Secondary CessRate Amount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Paidbybillcreditdays": {
-      "Name": "Paidbybillcreditdays",
+    "PaidByBillCreditDays": {
+      "Name": "PaidByBillCreditDays",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Paidbymsmecreditdays": {
-      "Name": "Paidbymsmecreditdays",
+    "PaidByMSMECreditDays": {
+      "Name": "PaidByMSMECreditDays",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Paidbymsmedate": {
-      "Name": "Paidbymsmedate",
+    "PaidByMSMEDate": {
+      "Name": "PaidByMSMEDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Paidtilldate": {
-      "Name": "Paidtilldate",
+    "PaidTillDate": {
+      "Name": "PaidTillDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -476,16 +480,16 @@
         "Datatype": "Amount"
       }
     },
-    "Payable St Cessrate Amount": {
-      "Name": "Payable St Cessrate Amount",
+    "Payable ST CessRate Amount": {
+      "Name": "Payable ST CessRate Amount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Payable St Secondary Cessrate Amount": {
-      "Name": "Payable St Secondary Cessrate Amount",
+    "Payable ST Secondary CessRate Amount": {
+      "Name": "Payable ST Secondary CessRate Amount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -505,51 +509,53 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Ledger"
       }
     },
-    "St Cessrate Amount": {
-      "Name": "St Cessrate Amount",
+    "ST CessRate Amount": {
+      "Name": "ST CessRate Amount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "Yes",
         "Datatype": "Amount"
       }
     },
-    "St Party Bill": {
-      "Name": "St Party Bill",
+    "ST Party Bill": {
+      "Name": "ST Party Bill",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "St Party Ledger": {
-      "Name": "St Party Ledger",
+    "ST Party Ledger": {
+      "Name": "ST Party Ledger",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Ledger"
       }
     },
-    "St Secondary Cessrate Amount": {
-      "Name": "St Secondary Cessrate Amount",
+    "ST Secondary CessRate Amount": {
+      "Name": "ST Secondary CessRate Amount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "Yes",
         "Datatype": "Amount"
       }
     },
-    "Stsecondarycessamount": {
-      "Name": "Stsecondarycessamount",
+    "STSecondaryCessAmount": {
+      "Name": "STSecondaryCessAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Stsecondarycessrate": {
-      "Name": "Stsecondarycessrate",
+    "STSecondaryCessRate": {
+      "Name": "STSecondaryCessRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -588,8 +594,8 @@
         "Datatype": "String"
       }
     },
-    "Tax Challan Bsr Code": {
-      "Name": "Tax Challan Bsr Code",
+    "Tax Challan BSR Code": {
+      "Name": "Tax Challan BSR Code",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -604,8 +610,8 @@
         "Datatype": "Date"
       }
     },
-    "Tax Challan Vch Masterid": {
-      "Name": "Tax Challan Vch Masterid",
+    "Tax Challan Vch MasterId": {
+      "Name": "Tax Challan Vch MasterId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -620,88 +626,90 @@
         "Datatype": "String"
       }
     },
-    "Tds Addl Surcharge": {
-      "Name": "Tds Addl Surcharge",
+    "TDS Addl Surcharge": {
+      "Name": "TDS Addl Surcharge",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Tds Deductee Is Special Rate": {
-      "Name": "Tds Deductee Is Special Rate",
+    "TDS Deductee Is Special Rate": {
+      "Name": "TDS Deductee Is Special Rate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Tds Deductee Section Number": {
-      "Name": "Tds Deductee Section Number",
+    "TDS Deductee Section Number": {
+      "Name": "TDS Deductee Section Number",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Tds Deductee Special Rate": {
-      "Name": "Tds Deductee Special Rate",
+    "TDS Deductee Special Rate": {
+      "Name": "TDS Deductee Special Rate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Tds Ledger Nc": {
-      "Name": "Tds Ledger Nc",
+    "TDS Ledger NC": {
+      "Name": "TDS Ledger NC",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Ledger"
       }
     },
-    "Tds Party Bill Date": {
-      "Name": "Tds Party Bill Date",
+    "TDS Party Bill Date": {
+      "Name": "TDS Party Bill Date",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Tds Party Name": {
-      "Name": "Tds Party Name",
+    "TDS Party Name": {
+      "Name": "TDS Party Name",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Ledger"
       }
     },
-    "Tds Party Opening Bal": {
-      "Name": "Tds Party Opening Bal",
+    "TDS Party Opening Bal": {
+      "Name": "TDS Party Opening Bal",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Tds Surcharge": {
-      "Name": "Tds Surcharge",
+    "TDS Surcharge": {
+      "Name": "TDS Surcharge",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Tds Tax Rate": {
-      "Name": "Tds Tax Rate",
+    "TDS Tax Rate": {
+      "Name": "TDS Tax Rate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Transactionid": {
-      "Name": "Transactionid",
+    "TransactionID": {
+      "Name": "TransactionID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",

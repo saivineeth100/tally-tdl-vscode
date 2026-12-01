@@ -13,7 +13,8 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Link Master Reference)"
+        "Datatype": "String (Link Master Reference)",
+        "Object Name": "Batch"
       }
     },
     "Billed Qty": {
@@ -61,7 +62,8 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Godown"
       }
     },
     "Indent No": {
@@ -69,7 +71,8 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Link Master Reference)"
+        "Datatype": "String (Link Master Reference)",
+        "Object Name": "Indent"
       }
     },
     "Is Inward Track": {
@@ -85,7 +88,7 @@
       "IsComplex": true,
       "Meta": {
         "Object Name": "Voucher",
-        "Schema Missing": "Yes"
+        "Is Repeated": "Yes"
       }
     },
     "Name": {
@@ -128,32 +131,32 @@
         "Datatype": "Date"
       }
     },
-    "Orderclosurereason": {
-      "Name": "Orderclosurereason",
+    "OrderClosureReason": {
+      "Name": "OrderClosureReason",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Orderduedate": {
-      "Name": "Orderduedate",
+    "OrderDueDate": {
+      "Name": "OrderDueDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Due Date"
       }
     },
-    "Orderpreclosureqty": {
-      "Name": "Orderpreclosureqty",
+    "OrderPreclosureQty": {
+      "Name": "OrderPreclosureQty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Quantity"
       }
     },
-    "Ordertype": {
-      "Name": "Ordertype",
+    "OrderType": {
+      "Name": "OrderType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -165,15 +168,17 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Stock Item"
       }
     },
-    "Parentitem": {
-      "Name": "Parentitem",
+    "ParentItem": {
+      "Name": "ParentItem",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Stock Item"
       }
     },
     "Rate": {
@@ -184,12 +189,13 @@
         "Datatype": "Rate"
       }
     },
-    "Trackledger": {
-      "Name": "Trackledger",
+    "TrackLedger": {
+      "Name": "TrackLedger",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Ledger"
       }
     }
   },

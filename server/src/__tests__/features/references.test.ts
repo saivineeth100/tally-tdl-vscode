@@ -9,28 +9,29 @@ async function setupHarness(files: Record<string, string>) {
     let offset = -1;
     
     // Force all files into a single mock project so cross-file tests work without explicit Include statements
+    harness.runtime.services.documentStateStore.projectRegistry.registerTpjProject('file:///mock.tpj', Object.keys(files));
     harness.runtime.services.includeGraphManager.getProjectNodes = () => new Set(Object.keys(files));
 
-    // Mock schema definitions for attributes
-    const scopeManager = harness.runtime.services.documentStateStore.tdlScopeManager;
+    // Mock schema definitions for attributes on GlobalScopeStore
+    const globalScope = harness.runtime.services.documentStateStore.globalStore.globalScope;
     const reportAttrs = new Map<string, any>();
     reportAttrs.set('use', { name: 'Use', parameters: [{ RefersTo: 'Report' }] });
     reportAttrs.set('part', { name: 'Part', parameters: [{ RefersTo: 'Part' }] });
     reportAttrs.set('local', { name: 'Local', parameters: [] });
     reportAttrs.set('set', { name: 'Set', parameters: [{ RefersTo: 'Variable' }] });
     reportAttrs.set('set as', { name: 'Set as', parameters: [{ RefersTo: 'Variable' }] });
-    scopeManager.globalScope.attributes.set('report', reportAttrs);
+    globalScope.attributes.set('report', reportAttrs);
 
     const partAttrs = new Map<string, any>();
     partAttrs.set('line', { name: 'Line', parameters: [{ RefersTo: 'Line' }] });
-    scopeManager.globalScope.attributes.set('part', partAttrs);
+    globalScope.attributes.set('part', partAttrs);
 
     const fieldAttrs = new Map<string, any>();
     fieldAttrs.set('set as', { name: 'Set as', parameters: [{ RefersTo: 'Variable' }] });
-    scopeManager.globalScope.attributes.set('field', fieldAttrs);
+    globalScope.attributes.set('field', fieldAttrs);
     
     // Also mock variable definition attribute mapping
-    scopeManager.globalScope.attributes.set('variable', new Map());
+    globalScope.attributes.set('variable', new Map());
 
     for (const [uri, content] of Object.entries(files)) {
         let cleanContent = content;

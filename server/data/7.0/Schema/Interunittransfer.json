@@ -8,8 +8,8 @@
         "Datatype": "String"
       }
     },
-    "Cetshno": {
-      "Name": "Cetshno",
+    "CETSHNo": {
+      "Name": "CETSHNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -24,8 +24,8 @@
         "Datatype": "String"
       }
     },
-    "Exregistrationnumber": {
-      "Name": "Exregistrationnumber",
+    "ExRegistrationNumber": {
+      "Name": "ExRegistrationNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -40,8 +40,8 @@
         "Datatype": "Number"
       }
     },
-    "Reportinguom": {
-      "Name": "Reportinguom",
+    "ReportingUOM": {
+      "Name": "ReportingUOM",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -49,9 +49,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Interunittransfer"
+  "Name": "InterUnitTransfer"
 }

@@ -1,0 +1,55 @@
+{
+  "Properties": {
+    "TnetAccountNumber": {
+      "Name": "TnetAccountNumber",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "TnetAvailableStorage": {
+      "Name": "TnetAvailableStorage",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "TnetBranchId": {
+      "Name": "TnetBranchId",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "TnetProductType": {
+      "Name": "TnetProductType",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "TnetSerialNumber": {
+      "Name": "TnetSerialNumber",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "TnetTotalStorage": {
+      "Name": "TnetTotalStorage",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {},
+  "Name": "AssociatedTnetLicList"
+}

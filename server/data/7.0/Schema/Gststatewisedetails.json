@@ -1,21 +1,23 @@
 {
   "Properties": {
-    "Gstslabrates": {
-      "Name": "Gstslabrates",
+    "GSTSlabRates": {
+      "Name": "GSTSlabRates",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Gstslabrates"
+        "Object Name": "GSTSlabRates",
+        "Is Repeated": "Yes"
       }
     },
-    "Ratedetails": {
-      "Name": "Ratedetails",
+    "RateDetails": {
+      "Name": "RateDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Gstratedetails"
+        "Object Name": "GSTRateDetails",
+        "Is Repeated": "Yes"
       }
     },
-    "State Name": {
-      "Name": "State Name",
+    "StateName": {
+      "Name": "StateName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -23,12 +25,10 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Gstslabrates": "Gstslabrates",
-    "Ratedetails": "Gstratedetails"
+    "GSTSlabRates": "GSTSlabRates",
+    "RateDetails": "GSTRateDetails"
   },
-  "Name": "Gststatewisedetails"
+  "Name": "GSTStatewiseDetails"
 }

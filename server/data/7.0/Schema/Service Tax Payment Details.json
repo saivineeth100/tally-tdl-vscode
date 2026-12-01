@@ -24,24 +24,24 @@
         "Datatype": "Amount"
       }
     },
-    "Advancekkcpaid": {
-      "Name": "Advancekkcpaid",
+    "AdvanceKKCPaid": {
+      "Name": "AdvanceKKCPaid",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Advancesbcpaid": {
-      "Name": "Advancesbcpaid",
+    "AdvanceSBCPaid": {
+      "Name": "AdvanceSBCPaid",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Amount Paid 73a": {
-      "Name": "Amount Paid 73a",
+    "Amount Paid 73A": {
+      "Name": "Amount Paid 73A",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -56,24 +56,24 @@
         "Datatype": "Amount"
       }
     },
-    "Arrears Cenvat": {
-      "Name": "Arrears Cenvat",
+    "Arrears cenvat": {
+      "Name": "Arrears cenvat",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Cenvat Ed Cess Op Bal": {
-      "Name": "Cenvat Ed Cess Op Bal",
+    "Cenvat Ed Cess Op bal": {
+      "Name": "Cenvat Ed Cess Op bal",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Cenvat Kkc Op Bal": {
-      "Name": "Cenvat Kkc Op Bal",
+    "Cenvat KKC Op bal": {
+      "Name": "Cenvat KKC Op bal",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -88,40 +88,32 @@
         "Datatype": "Amount"
       }
     },
-    "Cenvat Paid": {
-      "Name": "Cenvat Paid",
+    "Cenvat paid": {
+      "Name": "Cenvat paid",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Cenvat Paid Cash": {
-      "Name": "Cenvat Paid Cash",
+    "Cenvat paid cash": {
+      "Name": "Cenvat paid cash",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Cenvat Sed Cess Opbal": {
-      "Name": "Cenvat Sed Cess Opbal",
+    "Cenvat SEd Cess Opbal": {
+      "Name": "Cenvat SEd Cess Opbal",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Cr Utilized  Ed Cess": {
-      "Name": "Cr Utilized  Ed Cess",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "Amount"
-      }
-    },
-    "Cr Utilized  St": {
-      "Name": "Cr Utilized  St",
+    "Cr Utilized Ed Cess": {
+      "Name": "Cr Utilized Ed Cess",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -136,24 +128,24 @@
         "Datatype": "Amount"
       }
     },
-    "Cr Utilized Input Goods": {
-      "Name": "Cr Utilized Input Goods",
+    "Cr Utilized input goods": {
+      "Name": "Cr Utilized input goods",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Cr Utilized Ltu": {
-      "Name": "Cr Utilized Ltu",
+    "Cr Utilized LTU": {
+      "Name": "Cr Utilized LTU",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Cr Utilized Others": {
-      "Name": "Cr Utilized Others",
+    "Cr Utilized others": {
+      "Name": "Cr Utilized others",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -168,176 +160,184 @@
         "Datatype": "Amount"
       }
     },
-    "Cr Utilized Sed Cess": {
-      "Name": "Cr Utilized Sed Cess",
+    "Cr Utilized SEd Cess": {
+      "Name": "Cr Utilized SEd Cess",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Credit Capital Goods": {
-      "Name": "Credit Capital Goods",
+    "Cr Utilized ST": {
+      "Name": "Cr Utilized ST",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Credit Inputs": {
-      "Name": "Credit Inputs",
+    "Credit capital goods": {
+      "Name": "Credit capital goods",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Credit Isd": {
-      "Name": "Credit Isd",
+    "Credit inputs": {
+      "Name": "Credit inputs",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Credit Ltu": {
-      "Name": "Credit Ltu",
+    "Credit ISD": {
+      "Name": "Credit ISD",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Credit Services": {
-      "Name": "Credit Services",
+    "Credit LTU": {
+      "Name": "Credit LTU",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Creditinputsfromexcisepurc": {
-      "Name": "Creditinputsfromexcisepurc",
+    "Credit services": {
+      "Name": "Credit services",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Ed Cess Arrears Cenvat": {
-      "Name": "Ed Cess Arrears Cenvat",
+    "CreditInputsFromExcisePurc": {
+      "Name": "CreditInputsFromExcisePurc",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Ed Cess Cr Capital Goods": {
-      "Name": "Ed Cess Cr Capital Goods",
+    "Ed Cess Arrears cenvat": {
+      "Name": "Ed Cess Arrears cenvat",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Ed Cess Cr Inputs": {
-      "Name": "Ed Cess Cr Inputs",
+    "Ed Cess Cr capital goods": {
+      "Name": "Ed Cess Cr capital goods",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Ed Cess Cr Isd": {
-      "Name": "Ed Cess Cr Isd",
+    "Ed Cess Cr inputs": {
+      "Name": "Ed Cess Cr inputs",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Ed Cess Cr Ltu": {
-      "Name": "Ed Cess Cr Ltu",
+    "Ed Cess Cr ISD": {
+      "Name": "Ed Cess Cr ISD",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Ed Cess Cr Services": {
-      "Name": "Ed Cess Cr Services",
+    "Ed Cess Cr LTU": {
+      "Name": "Ed Cess Cr LTU",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Ed Cess Cr Ut Goods and Services": {
-      "Name": "Ed Cess Cr Ut Goods and Services",
+    "Ed Cess Cr services": {
+      "Name": "Ed Cess Cr services",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Ed Cess Cr Ut Input Goods": {
-      "Name": "Ed Cess Cr Ut Input Goods",
+    "Ed Cess Cr UT Goods and Services": {
+      "Name": "Ed Cess Cr UT Goods and Services",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Ed Cess Cr Ut Ltu": {
-      "Name": "Ed Cess Cr Ut Ltu",
+    "Ed Cess Cr UT input goods": {
+      "Name": "Ed Cess Cr UT input goods",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Ed Cess Cr Ut Others": {
-      "Name": "Ed Cess Cr Ut Others",
+    "Ed Cess Cr UT LTU": {
+      "Name": "Ed Cess Cr UT LTU",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Ed Cess Op Bal": {
-      "Name": "Ed Cess Op Bal",
+    "Ed Cess Cr Ut others": {
+      "Name": "Ed Cess Cr Ut others",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Edcess Arrears Cash": {
-      "Name": "Edcess Arrears Cash",
+    "Ed Cess Op bal": {
+      "Name": "Ed Cess Op bal",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Edcesscenvatutilizedforedcesspay": {
-      "Name": "Edcesscenvatutilizedforedcesspay",
+    "EdCess Arrears cash": {
+      "Name": "EdCess Arrears cash",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Edcesscenvatutilizedforotherpay": {
-      "Name": "Edcesscenvatutilizedforotherpay",
+    "EdCessCenvatUtilizedForEdCessPay": {
+      "Name": "EdCessCenvatUtilizedForEdCessPay",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Edcesscrinputsfromexcisepurc": {
-      "Name": "Edcesscrinputsfromexcisepurc",
+    "EdCessCenvatUtilizedforOtherPay": {
+      "Name": "EdCessCenvatUtilizedforOtherPay",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "EdCessCrInputsFromExcisePurc": {
+      "Name": "EdCessCrInputsFromExcisePurc",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -360,8 +360,8 @@
         "Datatype": "Amount"
       }
     },
-    "Fromdate": {
-      "Name": "Fromdate",
+    "From Date": {
+      "Name": "From Date",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -376,256 +376,256 @@
         "Datatype": "Amount"
       }
     },
-    "Isd Cr Distributed": {
-      "Name": "Isd Cr Distributed",
+    "ISD Cr Distributed": {
+      "Name": "ISD Cr Distributed",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Isd Cr Input Services": {
-      "Name": "Isd Cr Input Services",
+    "ISD Cr input services": {
+      "Name": "ISD Cr input services",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Isd Cr Not Eligible": {
-      "Name": "Isd Cr Not Eligible",
+    "ISD Cr Not Eligible": {
+      "Name": "ISD Cr Not Eligible",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Isd Ed Cess Cr Distributed": {
-      "Name": "Isd Ed Cess Cr Distributed",
+    "ISD Ed Cess Cr Distributed": {
+      "Name": "ISD Ed Cess Cr Distributed",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Isd Ed Cess Cr Input Services": {
-      "Name": "Isd Ed Cess Cr Input Services",
+    "ISD Ed Cess Cr input services": {
+      "Name": "ISD Ed Cess Cr input services",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Isd Ed Cess Cr Not Eligible": {
-      "Name": "Isd Ed Cess Cr Not Eligible",
+    "ISD Ed Cess Cr Not Eligible": {
+      "Name": "ISD Ed Cess Cr Not Eligible",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Isd Kkc Cr Distributed": {
-      "Name": "Isd Kkc Cr Distributed",
+    "ISD KKC Cr Distributed": {
+      "Name": "ISD KKC Cr Distributed",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Isd Kkc Cr Input Services": {
-      "Name": "Isd Kkc Cr Input Services",
+    "ISD KKC Cr input services": {
+      "Name": "ISD KKC Cr input services",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Isd Kkc Cr Not Eligible": {
-      "Name": "Isd Kkc Cr Not Eligible",
+    "ISD KKC Cr Not Eligible": {
+      "Name": "ISD KKC Cr Not Eligible",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Isd Opbal Cenvat Cr": {
-      "Name": "Isd Opbal Cenvat Cr",
+    "ISD OpBal Cenvat Cr": {
+      "Name": "ISD OpBal Cenvat Cr",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Isd Opbal Cenvat Ed Cess Cr": {
-      "Name": "Isd Opbal Cenvat Ed Cess Cr",
+    "ISD OpBal Cenvat Ed Cess Cr": {
+      "Name": "ISD OpBal Cenvat Ed Cess Cr",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Isd Opbal Cenvat Kkc Cr": {
-      "Name": "Isd Opbal Cenvat Kkc Cr",
+    "ISD OpBal Cenvat KKC Cr": {
+      "Name": "ISD OpBal Cenvat KKC Cr",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Isd Opbal Cenvat Sec Ed Cess Cr": {
-      "Name": "Isd Opbal Cenvat Sec Ed Cess Cr",
+    "ISD OpBal Cenvat Sec Ed Cess Cr": {
+      "Name": "ISD OpBal Cenvat Sec Ed Cess Cr",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Isd Sed Cess Cr Distributed": {
-      "Name": "Isd Sed Cess Cr Distributed",
+    "ISD SEd Cess Cr Distributed": {
+      "Name": "ISD SEd Cess Cr Distributed",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Isd Sed Cess Cr Input Services": {
-      "Name": "Isd Sed Cess Cr Input Services",
+    "ISD SEd Cess Cr input services": {
+      "Name": "ISD SEd Cess Cr input services",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Isd Sed Cess Cr Not Eligible": {
-      "Name": "Isd Sed Cess Cr Not Eligible",
+    "ISD SEd Cess Cr Not Eligible": {
+      "Name": "ISD SEd Cess Cr Not Eligible",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Isdcrreceived": {
-      "Name": "Isdcrreceived",
+    "ISDCrReceived": {
+      "Name": "ISDCrReceived",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Isdedcesscrreceived": {
-      "Name": "Isdedcesscrreceived",
+    "ISDEdCessCrReceived": {
+      "Name": "ISDEdCessCrReceived",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Isdkkccrreceived": {
-      "Name": "Isdkkccrreceived",
+    "ISDKKCCrReceived": {
+      "Name": "ISDKKCCrReceived",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Isdsedcesscrreceived": {
-      "Name": "Isdsedcesscrreceived",
+    "ISDSEdCessCrReceived": {
+      "Name": "ISDSEdCessCrReceived",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Kkc Arrears Cenvat": {
-      "Name": "Kkc Arrears Cenvat",
+    "KKC Arrears cenvat": {
+      "Name": "KKC Arrears cenvat",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Kkc Cr Capital Goods": {
-      "Name": "Kkc Cr Capital Goods",
+    "KKC Cr capital goods": {
+      "Name": "KKC Cr capital goods",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Kkc Cr Inputs": {
-      "Name": "Kkc Cr Inputs",
+    "KKC Cr inputs": {
+      "Name": "KKC Cr inputs",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Kkc Cr Ltu": {
-      "Name": "Kkc Cr Ltu",
+    "KKC Cr LTU": {
+      "Name": "KKC Cr LTU",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Kkc Cr Services": {
-      "Name": "Kkc Cr Services",
+    "KKC Cr services": {
+      "Name": "KKC Cr services",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Kkc Cr Ut Input Goods": {
-      "Name": "Kkc Cr Ut Input Goods",
+    "KKC Cr UT input goods": {
+      "Name": "KKC Cr UT input goods",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Kkc Op Bal": {
-      "Name": "Kkc Op Bal",
+    "KKC Op bal": {
+      "Name": "KKC Op bal",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Kkccenvatutilizedforkkcpay": {
-      "Name": "Kkccenvatutilizedforkkcpay",
+    "KKCCenvatUtilizedForKKCPay": {
+      "Name": "KKCCenvatUtilizedForKKCPay",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Kkccenvatutilizedforotherpay": {
-      "Name": "Kkccenvatutilizedforotherpay",
+    "KKCCenvatUtilizedforOtherPay": {
+      "Name": "KKCCenvatUtilizedforOtherPay",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Kkccr Utilized Excise": {
-      "Name": "Kkccr Utilized Excise",
+    "KKCCr Utilized Excise": {
+      "Name": "KKCCr Utilized Excise",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Kkccrinputsfromexcisepurc": {
-      "Name": "Kkccrinputsfromexcisepurc",
+    "KKCCrInputsFromExcisePurc": {
+      "Name": "KKCCrInputsFromExcisePurc",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Late Fee": {
-      "Name": "Late Fee",
+    "Late fee": {
+      "Name": "Late fee",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -656,8 +656,8 @@
         "Datatype": "Amount"
       }
     },
-    "Other Sed Cess Cr": {
-      "Name": "Other Sed Cess Cr",
+    "Other SEd Cess Cr": {
+      "Name": "Other SEd Cess Cr",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -672,312 +672,312 @@
         "Datatype": "Amount"
       }
     },
-    "Paided Bookadjustments": {
-      "Name": "Paided Bookadjustments",
+    "PaidEd bookadjustments": {
+      "Name": "PaidEd bookadjustments",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Paided Cash": {
-      "Name": "Paided Cash",
+    "PaidEd cash": {
+      "Name": "PaidEd cash",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Paided Cenvat": {
-      "Name": "Paided Cenvat",
+    "PaidEd cenvat": {
+      "Name": "PaidEd cenvat",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Paided Rule61": {
-      "Name": "Paided Rule61",
+    "PaidEd Rule61": {
+      "Name": "PaidEd Rule61",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Paided Rule63": {
-      "Name": "Paided Rule63",
+    "PaidEd Rule63": {
+      "Name": "PaidEd Rule63",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Paided Rule64a": {
-      "Name": "Paided Rule64a",
+    "PaidEd Rule64A": {
+      "Name": "PaidEd Rule64A",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Paided Rule64c": {
-      "Name": "Paided Rule64c",
+    "PaidEd Rule64C": {
+      "Name": "PaidEd Rule64C",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Paidkkc Cenvat": {
-      "Name": "Paidkkc Cenvat",
+    "PaidKKC cenvat": {
+      "Name": "PaidKKC cenvat",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Paidkkc Rule61": {
-      "Name": "Paidkkc Rule61",
+    "PaidKKC Rule61": {
+      "Name": "PaidKKC Rule61",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Paidkkc Rule63": {
-      "Name": "Paidkkc Rule63",
+    "PaidKKC Rule63": {
+      "Name": "PaidKKC Rule63",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Paidkkc Rule64a": {
-      "Name": "Paidkkc Rule64a",
+    "PaidKKC Rule64A": {
+      "Name": "PaidKKC Rule64A",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Paidkkc Rule64c": {
-      "Name": "Paidkkc Rule64c",
+    "PaidKKC Rule64C": {
+      "Name": "PaidKKC Rule64C",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Paidkkcarrearscash": {
-      "Name": "Paidkkcarrearscash",
+    "PaidKKCArrearsCash": {
+      "Name": "PaidKKCArrearsCash",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Paidkkcbookadjustments": {
-      "Name": "Paidkkcbookadjustments",
+    "PaidKKCBookAdjustments": {
+      "Name": "PaidKKCBookAdjustments",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Paidkkccash": {
-      "Name": "Paidkkccash",
+    "PaidKKCCash": {
+      "Name": "PaidKKCCash",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Paidkkcinterestcash": {
-      "Name": "Paidkkcinterestcash",
+    "PaidKKCInterestCash": {
+      "Name": "PaidKKCInterestCash",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Paidkkcpenaltycash": {
-      "Name": "Paidkkcpenaltycash",
+    "PaidKKCPenaltyCash": {
+      "Name": "PaidKKCPenaltyCash",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Paidsbcarrearscash": {
-      "Name": "Paidsbcarrearscash",
+    "PaidSBCArrearsCash": {
+      "Name": "PaidSBCArrearsCash",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Paidsbcbookadjustments": {
-      "Name": "Paidsbcbookadjustments",
+    "PaidSBCBookAdjustments": {
+      "Name": "PaidSBCBookAdjustments",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Paidsbccash": {
-      "Name": "Paidsbccash",
+    "PaidSBCCash": {
+      "Name": "PaidSBCCash",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Paidsbcinterestcash": {
-      "Name": "Paidsbcinterestcash",
+    "PaidSBCInterestCash": {
+      "Name": "PaidSBCInterestCash",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Paidsbcpenaltycash": {
-      "Name": "Paidsbcpenaltycash",
+    "PaidSBCPenaltyCash": {
+      "Name": "PaidSBCPenaltyCash",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Paidsbcrule61": {
-      "Name": "Paidsbcrule61",
+    "PaidSBCRule61": {
+      "Name": "PaidSBCRule61",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Paidsbcrule63": {
-      "Name": "Paidsbcrule63",
+    "PaidSBCRule63": {
+      "Name": "PaidSBCRule63",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Paidsbcrule64a": {
-      "Name": "Paidsbcrule64a",
+    "PaidSBCRule64A": {
+      "Name": "PaidSBCRule64A",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Paidsbcrule64c": {
-      "Name": "Paidsbcrule64c",
+    "PaidSBCRule64C": {
+      "Name": "PaidSBCRule64C",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Paidsed Bookadjustments": {
-      "Name": "Paidsed Bookadjustments",
+    "PaidSEd bookadjustments": {
+      "Name": "PaidSEd bookadjustments",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Paidsed Cash": {
-      "Name": "Paidsed Cash",
+    "PaidSEd cash": {
+      "Name": "PaidSEd cash",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Paidsed Cenvat": {
-      "Name": "Paidsed Cenvat",
+    "PaidSEd cenvat": {
+      "Name": "PaidSEd cenvat",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Paidsed Rule61": {
-      "Name": "Paidsed Rule61",
+    "PaidSEd Rule61": {
+      "Name": "PaidSEd Rule61",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Paidsed Rule63": {
-      "Name": "Paidsed Rule63",
+    "PaidSEd Rule63": {
+      "Name": "PaidSEd Rule63",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Paidsed Rule64a": {
-      "Name": "Paidsed Rule64a",
+    "PaidSEd Rule64A": {
+      "Name": "PaidSEd Rule64A",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Paidsed Rule64c": {
-      "Name": "Paidsed Rule64c",
+    "PaidSEd Rule64C": {
+      "Name": "PaidSEd Rule64C",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Paidstbookadjustments": {
-      "Name": "Paidstbookadjustments",
+    "PaidSTbookadjustments": {
+      "Name": "PaidSTbookadjustments",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Paidstcenvat": {
-      "Name": "Paidstcenvat",
+    "PaidSTcenvat": {
+      "Name": "PaidSTcenvat",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Paidstrule61": {
-      "Name": "Paidstrule61",
+    "PaidSTRule61": {
+      "Name": "PaidSTRule61",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Paidstrule63": {
-      "Name": "Paidstrule63",
+    "PaidSTRule63": {
+      "Name": "PaidSTRule63",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Paidstrule64a": {
-      "Name": "Paidstrule64a",
+    "PaidSTRule64A": {
+      "Name": "PaidSTRule64A",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Paidstrule64c": {
-      "Name": "Paidstrule64c",
+    "PaidSTRule64C": {
+      "Name": "PaidSTRule64C",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -992,192 +992,192 @@
         "Datatype": "Amount"
       }
     },
-    "Sed Cess Arrears Cash": {
-      "Name": "Sed Cess Arrears Cash",
+    "SEd Cess Arrears cash": {
+      "Name": "SEd Cess Arrears cash",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sed Cess Arrears Cenvat": {
-      "Name": "Sed Cess Arrears Cenvat",
+    "SEd Cess Arrears cenvat": {
+      "Name": "SEd Cess Arrears cenvat",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sed Cess Cr Capital Goods": {
-      "Name": "Sed Cess Cr Capital Goods",
+    "SEd Cess Cr capital goods": {
+      "Name": "SEd Cess Cr capital goods",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sed Cess Cr Inputs": {
-      "Name": "Sed Cess Cr Inputs",
+    "SEd Cess Cr inputs": {
+      "Name": "SEd Cess Cr inputs",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sed Cess Cr Isd": {
-      "Name": "Sed Cess Cr Isd",
+    "SEd Cess Cr ISD": {
+      "Name": "SEd Cess Cr ISD",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sed Cess Cr Ltu": {
-      "Name": "Sed Cess Cr Ltu",
+    "SEd Cess Cr LTU": {
+      "Name": "SEd Cess Cr LTU",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sed Cess Cr Services": {
-      "Name": "Sed Cess Cr Services",
+    "SEd Cess Cr services": {
+      "Name": "SEd Cess Cr services",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sed Cess Cr Ut Goods and Services": {
-      "Name": "Sed Cess Cr Ut Goods and Services",
+    "SEd Cess Cr Ut Goods and Services": {
+      "Name": "SEd Cess Cr Ut Goods and Services",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sed Cess Cr Ut Input Goods": {
-      "Name": "Sed Cess Cr Ut Input Goods",
+    "SEd Cess Cr Ut input goods": {
+      "Name": "SEd Cess Cr Ut input goods",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sed Cess Cr Ut Ltu": {
-      "Name": "Sed Cess Cr Ut Ltu",
+    "SEd Cess Cr Ut LTU": {
+      "Name": "SEd Cess Cr Ut LTU",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sed Cess Cr Ut Others": {
-      "Name": "Sed Cess Cr Ut Others",
+    "SEd Cess Cr Ut others": {
+      "Name": "SEd Cess Cr Ut others",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sed Cess Op Bal": {
-      "Name": "Sed Cess Op Bal",
+    "SEd Cess Op bal": {
+      "Name": "SEd Cess Op bal",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sedcesscenvatutilizedforotherpay": {
-      "Name": "Sedcesscenvatutilizedforotherpay",
+    "SEdCessCenvatUtilizedforOtherPay": {
+      "Name": "SEdCessCenvatUtilizedforOtherPay",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sedcesscenvatutilizedforsedcesspay": {
-      "Name": "Sedcesscenvatutilizedforsedcesspay",
+    "SEdCessCenvatUtilizedforSEdCessPay": {
+      "Name": "SEdCessCenvatUtilizedforSEdCessPay",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sedcesscrinputsfromexcisepurc": {
-      "Name": "Sedcesscrinputsfromexcisepurc",
+    "SedCessCrInputsFromExcisePurc": {
+      "Name": "SedCessCrInputsFromExcisePurc",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "St Op Bal": {
-      "Name": "St Op Bal",
+    "ST Op bal": {
+      "Name": "ST Op bal",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Stcenvatutilizedforedcesspay": {
-      "Name": "Stcenvatutilizedforedcesspay",
+    "STCenvatUtilizedforEdCessPay": {
+      "Name": "STCenvatUtilizedforEdCessPay",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Stcenvatutilizedforkkcpay": {
-      "Name": "Stcenvatutilizedforkkcpay",
+    "STCenvatUtilizedforKKCPay": {
+      "Name": "STCenvatUtilizedforKKCPay",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Stcenvatutilizedforotherpay": {
-      "Name": "Stcenvatutilizedforotherpay",
+    "STCenvatUtilizedforOtherPay": {
+      "Name": "STCenvatUtilizedforOtherPay",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Stcenvatutilizedforrule63pay": {
-      "Name": "Stcenvatutilizedforrule63pay",
+    "STCenvatUtilizedforRule63Pay": {
+      "Name": "STCenvatUtilizedforRule63Pay",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Stcenvatutilizedforsedcesspay": {
-      "Name": "Stcenvatutilizedforsedcesspay",
+    "STCenvatUtilizedforSEdCessPay": {
+      "Name": "STCenvatUtilizedforSEdCessPay",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Stcenvatutilizedforservtaxpay": {
-      "Name": "Stcenvatutilizedforservtaxpay",
+    "STCenvatUtilizedforServTaxPay": {
+      "Name": "STCenvatUtilizedforServTaxPay",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Stkkccenvatutilizedforrule63pay": {
-      "Name": "Stkkccenvatutilizedforrule63pay",
+    "STKKCCenvatUtilizedforRule63Pay": {
+      "Name": "STKKCCenvatUtilizedforRule63Pay",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Todate": {
-      "Name": "Todate",
+    "To Date": {
+      "Name": "To Date",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -1185,9 +1185,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
   "Name": "Service Tax Payment Details"
 }

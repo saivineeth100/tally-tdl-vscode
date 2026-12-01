@@ -8,56 +8,56 @@
         "Datatype": "Date"
       }
     },
-    "Advanceamount": {
-      "Name": "Advanceamount",
+    "AdvanceAmount": {
+      "Name": "AdvanceAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Assessablevalue": {
-      "Name": "Assessablevalue",
+    "AssessableValue": {
+      "Name": "AssessableValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Cessamt": {
-      "Name": "Cessamt",
+    "CessAmt": {
+      "Name": "CessAmt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Cgstamt": {
-      "Name": "Cgstamt",
+    "CGSTAmt": {
+      "Name": "CGSTAmt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Gstrate": {
-      "Name": "Gstrate",
+    "GSTRate": {
+      "Name": "GSTRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Igstamt": {
-      "Name": "Igstamt",
+    "IGSTAmt": {
+      "Name": "IGSTAmt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sgstamt": {
-      "Name": "Sgstamt",
+    "SGSTAmt": {
+      "Name": "SGSTAmt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -73,9 +73,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Gst B2cs Attxpd Entry"
+  "Name": "GST B2CS ATTXPD Entry"
 }

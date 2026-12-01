@@ -1,34 +1,34 @@
 {
   "Properties": {
-    "Addlqualifiers": {
-      "Name": "Addlqualifiers",
+    "AddlQualifiers": {
+      "Name": "AddlQualifiers",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Content Qualifier"
+        "Object Name": "Content Qualifier",
+        "Is Repeated": "Yes"
       }
     },
-    "Sectionname": {
-      "Name": "Sectionname",
+    "SectionName": {
+      "Name": "SectionName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Statusvalue": {
-      "Name": "Statusvalue",
+    "StatusValue": {
+      "Name": "StatusValue",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Statusvalue"
+        "Object Name": "StatusValue",
+        "Is Repeated": "Yes"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Addlqualifiers": "Content Qualifier",
-    "Statusvalue": "Statusvalue"
+    "AddlQualifiers": "Content Qualifier",
+    "StatusValue": "StatusValue"
   },
-  "Name": "Statusupdatesectioninfo"
+  "Name": "StatusUpdateSectionInfo"
 }

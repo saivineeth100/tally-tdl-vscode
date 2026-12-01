@@ -1,15 +1,15 @@
 {
   "Properties": {
-    "Ispayments": {
-      "Name": "Ispayments",
+    "IsPayments": {
+      "Name": "IsPayments",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Isreceipts": {
-      "Name": "Isreceipts",
+    "IsReceipts": {
+      "Name": "IsReceipts",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -25,9 +25,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
   "Name": "Default Transaction Type"
 }

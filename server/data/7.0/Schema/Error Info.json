@@ -1,94 +1,95 @@
 {
   "Properties": {
-    "Erroractivitytype": {
-      "Name": "Erroractivitytype",
+    "ErrorActivityType": {
+      "Name": "ErrorActivityType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Errorconflictingmaster": {
-      "Name": "Errorconflictingmaster",
+    "ErrorConflictingMaster": {
+      "Name": "ErrorConflictingMaster",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Errorconflictingwith": {
-      "Name": "Errorconflictingwith",
+    "ErrorConflictingWith": {
+      "Name": "ErrorConflictingWith",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Errorlangname": {
-      "Name": "Errorlangname",
+    "ErrorLangName": {
+      "Name": "ErrorLangName",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Language Name"
+        "Object Name": "LanguageName",
+        "Is Repeated": "Yes"
       }
     },
-    "Errormissingfieldname": {
-      "Name": "Errormissingfieldname",
+    "ErrorMissingFieldName": {
+      "Name": "ErrorMissingFieldName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Errormissingfieldsubtype": {
-      "Name": "Errormissingfieldsubtype",
+    "ErrorMissingFieldSubType": {
+      "Name": "ErrorMissingFieldSubType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Errormissingfieldtype": {
-      "Name": "Errormissingfieldtype",
+    "ErrorMissingFieldType": {
+      "Name": "ErrorMissingFieldType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Errormissingmstid": {
-      "Name": "Errormissingmstid",
+    "ErrorMissingMstId": {
+      "Name": "ErrorMissingMstId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Errorpartno": {
-      "Name": "Errorpartno",
+    "ErrorPartNo": {
+      "Name": "ErrorPartNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "Yes",
         "Datatype": "String"
       }
     },
-    "Errorsubtype": {
-      "Name": "Errorsubtype",
+    "ErrorSubType": {
+      "Name": "ErrorSubType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Errortype": {
-      "Name": "Errortype",
+    "ErrorType": {
+      "Name": "ErrorType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Errorunder": {
-      "Name": "Errorunder",
+    "ErrorUnder": {
+      "Name": "ErrorUnder",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -96,11 +97,9 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Errorlangname": "Language Name"
+    "ErrorLangName": "LanguageName"
   },
   "Name": "Error Info"
 }

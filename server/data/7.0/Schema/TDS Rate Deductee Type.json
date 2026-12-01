@@ -1,0 +1,26 @@
+{
+  "Properties": {
+    "TDS Deductee Type": {
+      "Name": "TDS Deductee Type",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Deductee Type"
+      }
+    },
+    "TDS Rate Period": {
+      "Name": "TDS Rate Period",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "TDS Rate Period",
+        "Is Repeated": "Yes"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {
+    "TDS Rate Period": "TDS Rate Period"
+  },
+  "Name": "TDS Rate Deductee Type"
+}

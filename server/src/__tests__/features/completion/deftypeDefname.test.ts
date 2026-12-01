@@ -19,8 +19,8 @@ describe('Completion Provider - [deftype:defname]', () => {
         const harness = new ServerTestHarness();
         // Bind global scope from global setup
         if (testScopeManager) {
-            harness.runtime.services.documentStateStore.tdlScopeManager.globalScope = testScopeManager.globalScope;
-            harness.runtime.services.documentStateStore.tdlScopeManager.definitionTypeLabels = testScopeManager.definitionTypeLabels;
+            harness.runtime.services.documentStateStore.globalStore.globalScope.attributes = testScopeManager.globalScope.attributes;
+            harness.runtime.services.documentStateStore.globalStore.definitionTypeLabels = testScopeManager.definitionTypeLabels;
         }
         
         // Add some mock definitions for definition name suggestions

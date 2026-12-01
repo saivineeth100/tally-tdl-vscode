@@ -1,0 +1,23 @@
+{
+  "Properties": {
+    "Site Id": {
+      "Name": "Site Id",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Site Internal Id": {
+      "Name": "Site Internal Id",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {},
+  "Name": "AdminSite"
+}

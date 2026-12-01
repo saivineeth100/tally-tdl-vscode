@@ -8,40 +8,40 @@
         "Datatype": "Amount"
       }
     },
-    "Basecurrencyrate": {
-      "Name": "Basecurrencyrate",
+    "BaseCurrencyRate": {
+      "Name": "BaseCurrencyRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Rate of Exchange"
       }
     },
-    "Contractnumber": {
-      "Name": "Contractnumber",
+    "ContractNumber": {
+      "Name": "ContractNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Dealername": {
-      "Name": "Dealername",
+    "DealerName": {
+      "Name": "DealerName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Exchangerate": {
-      "Name": "Exchangerate",
+    "ExchangeRate": {
+      "Name": "ExchangeRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Maturitydate": {
-      "Name": "Maturitydate",
+    "MaturityDate": {
+      "Name": "MaturityDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -49,9 +49,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Contractdetails"
+  "Name": "ContractDetails"
 }

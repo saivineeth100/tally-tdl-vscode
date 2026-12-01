@@ -1,23 +1,23 @@
 {
   "Properties": {
-    "Errorid": {
-      "Name": "Errorid",
+    "ErrorId": {
+      "Name": "ErrorId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Exchangeerrorcode": {
-      "Name": "Exchangeerrorcode",
+    "ExchangeErrorCode": {
+      "Name": "ExchangeErrorCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Exchangeerrormessage": {
-      "Name": "Exchangeerrormessage",
+    "ExchangeErrorMessage": {
+      "Name": "ExchangeErrorMessage",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -25,9 +25,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Excherrinfo"
+  "Name": "ExchErrInfo"
 }

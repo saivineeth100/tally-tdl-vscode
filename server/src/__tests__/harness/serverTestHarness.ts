@@ -45,8 +45,6 @@ export class ServerTestHarness {
         };
 
         this.runtime = createServerRuntime(dependencies);
-        this.runtime.services.documentStateStore.tdlScopeManager.initializeGlobalScope();
-        this.runtime.services.documentStateStore.xmlScopeManager.initializeGlobalScope();
     }
 
     /**

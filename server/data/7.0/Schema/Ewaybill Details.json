@@ -40,8 +40,8 @@
         "Datatype": "String"
       }
     },
-    "Canceldate": {
-      "Name": "Canceldate",
+    "CancelDate": {
+      "Name": "CancelDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -80,8 +80,8 @@
         "Datatype": "String"
       }
     },
-    "Consigneegstin": {
-      "Name": "Consigneegstin",
+    "ConsigneeGSTIN": {
+      "Name": "ConsigneeGSTIN",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -96,8 +96,8 @@
         "Datatype": "String"
       }
     },
-    "Consigneestatename": {
-      "Name": "Consigneestatename",
+    "ConsigneestateName": {
+      "Name": "ConsigneestateName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -120,8 +120,8 @@
         "Datatype": "String"
       }
     },
-    "Consignor Gstin": {
-      "Name": "Consignor Gstin",
+    "Consignor GSTIN": {
+      "Name": "Consignor GSTIN",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -176,8 +176,8 @@
         "Datatype": "String"
       }
     },
-    "Documenttype": {
-      "Name": "Documenttype",
+    "Document Type": {
+      "Name": "Document Type",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -188,11 +188,12 @@
       "Name": "Extension Details",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Eway Extension Details"
+        "Object Name": "eWay Extension Details",
+        "Is Repeated": "Yes"
       }
     },
-    "Generatedon": {
-      "Name": "Generatedon",
+    "GeneratedOn": {
+      "Name": "GeneratedOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -207,24 +208,24 @@
         "Datatype": "Logical"
       }
     },
-    "Ignoregstinvalidation": {
-      "Name": "Ignoregstinvalidation",
+    "IgnoreGSTINValidation": {
+      "Name": "IgnoreGSTINValidation",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Intrastate Applicability": {
-      "Name": "Intrastate Applicability",
+    "IntraState Applicability": {
+      "Name": "IntraState Applicability",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Irpsource": {
-      "Name": "Irpsource",
+    "IRPSOURCE": {
+      "Name": "IRPSOURCE",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -239,39 +240,40 @@
         "Datatype": "Logical"
       }
     },
-    "Is Exported For Generation": {
-      "Name": "Is Exported For Generation",
+    "Is Exported for Generation": {
+      "Name": "Is Exported for Generation",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Iscancelpending": {
-      "Name": "Iscancelpending",
+    "IsCancelPending": {
+      "Name": "IsCancelPending",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Multivehicle Details": {
-      "Name": "Multivehicle Details",
+    "MultivehicleDetails": {
+      "Name": "MultivehicleDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Multivehicle Details"
+        "Object Name": "Multivehicle Details",
+        "Is Repeated": "Yes"
       }
     },
-    "Shippedfromstate": {
-      "Name": "Shippedfromstate",
+    "ShippedFromState": {
+      "Name": "ShippedFromState",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Shippedtostate": {
-      "Name": "Shippedtostate",
+    "ShippedToState": {
+      "Name": "ShippedToState",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -282,11 +284,12 @@
       "Name": "State Wise Threshold",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "State Wise Threshold"
+        "Object Name": "State Wise Threshold",
+        "Is Repeated": "Yes"
       }
     },
-    "Subtype": {
-      "Name": "Subtype",
+    "SubType": {
+      "Name": "SubType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -313,11 +316,12 @@
       "Name": "Transport Details",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Transporter Details"
+        "Object Name": "Transporter Details",
+        "Is Repeated": "Yes"
       }
     },
-    "Updateddate": {
-      "Name": "Updateddate",
+    "UpdatedDate": {
+      "Name": "UpdatedDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -332,8 +336,8 @@
         "Datatype": "String"
       }
     },
-    "Validupto": {
-      "Name": "Validupto",
+    "ValidUpTo": {
+      "Name": "ValidUpTo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -341,14 +345,12 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Extension Details": "Eway Extension Details",
-    "Multivehicle Details": "Multivehicle Details",
+    "Extension Details": "eWay Extension Details",
+    "MultivehicleDetails": "Multivehicle Details",
     "State Wise Threshold": "State Wise Threshold",
     "Transport Details": "Transporter Details"
   },
-  "Name": "Ewaybill Details"
+  "Name": "eWayBill Details"
 }

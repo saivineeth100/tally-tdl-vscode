@@ -121,15 +121,15 @@ export class ScopeViewerService {
         }
 
         // 4. Parents & Uses & Modifiers
-        const parentIds = this.manager.parentDefinitions.get(idLower) || this.manager.parentDefinitions.get(nameLower);
+        const parentIds = this.manager.getParentDefinitions(idLower) || this.manager.getParentDefinitions(nameLower);
         const structuralParents = parentIds ? Array.from(parentIds) : undefined;
 
-        const useIds = this.manager.useInheritance.get(idLower) 
-            || this.manager.useInheritance.get(nameLower) 
+        const useIds = this.manager.getUseInheritance(idLower)
+            || this.manager.getUseInheritance(nameLower)
             || ((target as any).uses ? (target as any).uses : undefined);
         const usedDefinitions: string[] = useIds ? (Array.from(useIds) as string[]) : [];
 
-        const mods = this.manager.modifierContributions.get(nameLower) || this.manager.modifierContributions.get(idLower);
+        const mods = this.manager.getModifierContributions(idLower);
         const modifiersCount = mods ? mods.length : 0;
 
         // 5. Structural Children Grouped by Type
@@ -141,7 +141,7 @@ export class ScopeViewerService {
                 childrenByType[normalizedChildType] = [];
             }
             if (!childrenByType[normalizedChildType].some(c => c.id.toLowerCase() === childId.toLowerCase() || c.name.toLowerCase() === childName.toLowerCase())) {
-                const childChildIds = this.manager.childDefinitions.get(childId.toLowerCase()) || this.manager.childDefinitions.get(childName.toLowerCase());
+                const childChildIds = this.manager.getChildDefinitions(childId.toLowerCase()) || this.manager.getChildDefinitions(childName.toLowerCase());
                 const childCount = childChildIds ? childChildIds.size : undefined;
 
                 childrenByType[normalizedChildType].push({
@@ -157,8 +157,8 @@ export class ScopeViewerService {
             }
         };
 
-        // Source A: childDefinitions map from manager
-        const managerChildIds = this.manager.childDefinitions.get(idLower) || this.manager.childDefinitions.get(nameLower);
+        // Source A: childDefinitions map from manager (Base + Project + Modifiers)
+        const managerChildIds = this.manager.getChildDefinitions(idLower) || this.manager.getChildDefinitions(nameLower);
         if (managerChildIds) {
             for (const childId of managerChildIds) {
                 const childScope = this.manager.getScopeById(childId);
@@ -247,7 +247,7 @@ export class ScopeViewerService {
 
         let children: ScopeNodeDTO[] = [];
 
-        const childIds = this.manager.childDefinitions.get(node.id.toLowerCase());
+        const childIds = this.manager.getChildDefinitions(node.id.toLowerCase());
         const structuralChildren = childIds ? Array.from(childIds) : undefined;
         const hasStructuralChildrenNode = structuralChildren && structuralChildren.length > 0;
 
@@ -270,6 +270,7 @@ export class ScopeViewerService {
                 if (structuralChildNodes.length > 0) {
                     children.push({
                         id: `${node.id}_Structural`,
+                        name: 'Structural Hierarchy',
                         kind: `Structural Hierarchy`,
                         range: undefined,
                         children: structuralChildNodes.map(c => this.serializeNode(c, currentDepth + 1, maxDepth)),
@@ -297,10 +298,10 @@ export class ScopeViewerService {
             }
         }
 
-        const parentIds = this.manager.parentDefinitions.get(node.id.toLowerCase());
+        const parentIds = this.manager.getParentDefinitions(node.id.toLowerCase());
         const structuralParents = parentIds ? Array.from(parentIds) : undefined;
 
-        const useIds = this.manager.useInheritance.get(node.id.toLowerCase());
+        const useIds = this.manager.getUseInheritance(node.id.toLowerCase());
         const usedDefinitions = useIds ? Array.from(useIds) : undefined;
 
         let objectScope: string | undefined;
@@ -311,8 +312,14 @@ export class ScopeViewerService {
             collectionScope = defNode.collectionScope;
         }
 
+        const displayName =
+            node.kind === ScopeKind.Global ? 'Global Scope' :
+            node.kind === ScopeKind.Project ? `Project (${this.manager.projectId})` :
+            node.id;
+
         return {
             id: node.id,
+            name: displayName,
             kind: node.kind,
             range: node.range,
             structuralParents,
@@ -329,9 +336,14 @@ export class ScopeViewerService {
     private addBasicGroups(node: Scope, symbolGroups: { kind: string, count: number }[]) {
         if (node.variables.size > 0) symbolGroups.push({ kind: 'Variables', count: node.variables.size });
         if (node.formulas.size > 0) symbolGroups.push({ kind: 'Formulas', count: node.formulas.size });
-        if (hasFunctionsAndActions(node)) {
-            if (node.functions.size > 0) symbolGroups.push({ kind: 'Functions', count: node.functions.size });
-            if (node.actions.size > 0) symbolGroups.push({ kind: 'Actions', count: node.actions.size });
+        if ('functions' in node && (node as any).functions?.size > 0) {
+            symbolGroups.push({ kind: 'Functions', count: (node as any).functions.size });
+        }
+        if ('actions' in node && (node as any).actions?.size > 0) {
+            symbolGroups.push({ kind: 'Actions', count: (node as any).actions.size });
+        }
+        if ('udfs' in node && (node as any).udfs?.size > 0) {
+            symbolGroups.push({ kind: 'UDFs', count: (node as any).udfs.size });
         }
     }
 
@@ -524,8 +536,10 @@ export class ScopeViewerService {
                     symbols.push({ name: field, kind: SymbolKind.Field, uri: scope.uri || '', start: 0, end: 0, definitionType: 'Field' });
                 }
             }
-        } else if (lowerKind === 'functions' && hasFunctionsAndActions(scope)) {
-            symbols.push(...Array.from(scope.functions.values()));
+        } else if (lowerKind === 'functions' && 'functions' in scope && (scope as any).functions) {
+            symbols.push(...Array.from((scope as any).functions.values()) as SymbolInfo[]);
+        } else if (lowerKind === 'udfs' && 'udfs' in scope && (scope as any).udfs) {
+            symbols.push(...Array.from((scope as any).udfs.values()) as SymbolInfo[]);
         } else if (lowerKind === 'actions' && hasFunctionsAndActions(scope)) {
             symbols.push(...Array.from(scope.actions.values()));
         } else if ((lowerKind === 'attributes' || lowerKind === 'attributescategory') && hasAttributes(scope)) {
@@ -547,7 +561,8 @@ export class ScopeViewerService {
             symbols.push(...Array.from(scope.schemas.values()));
         } else if (lowerKind.startsWith('schema_') && hasSchemas(scope)) {
             const schemaName = kind.substring(7).trim();
-            const schema = Array.from(scope.schemas.values()).find(s => s.name.toLowerCase().trim() === schemaName.toLowerCase());
+            const schema = this.manager.getEffectiveSchema(schemaName)
+                || Array.from(scope.schemas.values()).find(s => s.name.toLowerCase().trim() === schemaName.toLowerCase());
             if (schema) {
                 symbols.push({
                     ...schema,
@@ -562,7 +577,6 @@ export class ScopeViewerService {
                 }
             }
         } else if (scope.kind === ScopeKind.Project) {
-            // Project definitions are now in scopeIndex
             for (const [defType, defMap] of this.manager.scopeIndex.entries()) {
                 if (defType.toLowerCase() === lowerKind || defType === kind) {
                     for (const defScopes of defMap.values()) {
@@ -606,11 +620,14 @@ export class ScopeViewerService {
     private enrichSymbols(symbols: SymbolInfo[]): SymbolInfo[] {
         return symbols.map(s => {
             if (!s || !s.name) return s;
+            const idKey = s.definitionType
+                ? this.manager.normalizeScopeId(`${s.definitionType}:${s.name}`)
+                : s.name.toLowerCase();
             const nameLower = s.name.toLowerCase();
-            const children = this.manager.childDefinitions.get(nameLower);
-            const parents = this.manager.parentDefinitions.get(nameLower);
-            const uses = this.manager.useInheritance.get(nameLower);
-            const mods = this.manager.modifierContributions.get(nameLower);
+            const children = this.manager.getChildDefinitions(idKey) || this.manager.getChildDefinitions(nameLower);
+            const parents = this.manager.getParentDefinitions(idKey) || this.manager.getParentDefinitions(nameLower);
+            const uses = this.manager.getUseInheritance(idKey) || this.manager.getUseInheritance(nameLower);
+            const mods = this.manager.getModifierContributions(idKey);
             
             return {
                 ...s,

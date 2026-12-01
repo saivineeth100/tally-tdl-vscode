@@ -1,0 +1,57 @@
+{
+  "Properties": {
+    "CmpData": {
+      "Name": "CmpData",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Company on Disk",
+        "Is Repeated": "Yes"
+      }
+    },
+    "End Point": {
+      "Name": "End Point",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Is Educational": {
+      "Name": "Is Educational",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "License Expiry Date": {
+      "Name": "License Expiry Date",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Date"
+      }
+    },
+    "Name": {
+      "Name": "Name",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Server Name": {
+      "Name": "Server Name",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {
+    "CmpData": "Company on Disk"
+  },
+  "Name": "TS Endpoints With Cmp List"
+}

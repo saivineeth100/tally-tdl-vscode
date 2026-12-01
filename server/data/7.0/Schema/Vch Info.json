@@ -1,42 +1,44 @@
 {
   "Properties": {
-    "Vch Cctree Infos": {
-      "Name": "Vch Cctree Infos",
+    "Vch CCTree Infos": {
+      "Name": "Vch CCTree Infos",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Category Allocations"
+        "Object Name": "Category Allocations",
+        "Is Repeated": "Yes"
       }
     },
     "Vch Inv Infos": {
       "Name": "Vch Inv Infos",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Inventory Entry"
+        "Object Name": "Inventory Entry",
+        "Is Repeated": "Yes"
       }
     },
     "Vch Led Infos": {
       "Name": "Vch Led Infos",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Ledger Entry"
+        "Object Name": "Ledger Entry",
+        "Is Repeated": "Yes"
       }
     },
-    "Vchcosttrackallocations": {
-      "Name": "Vchcosttrackallocations",
+    "VchCostTrackAllocations": {
+      "Name": "VchCostTrackAllocations",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Costtrackallocations"
+        "Object Name": "CostTrackAllocations",
+        "Is Repeated": "Yes"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Vch Cctree Infos": "Category Allocations",
+    "Vch CCTree Infos": "Category Allocations",
     "Vch Inv Infos": "Inventory Entry",
     "Vch Led Infos": "Ledger Entry",
-    "Vchcosttrackallocations": "Costtrackallocations"
+    "VchCostTrackAllocations": "CostTrackAllocations"
   },
   "Name": "Vch Info"
 }

@@ -1,165 +1,167 @@
 {
   "Properties": {
-    "Ispayinsshownegbillsep": {
-      "Name": "Ispayinsshownegbillsep",
+    "IsPayInsShowNegBillSep": {
+      "Name": "IsPayInsShowNegBillSep",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Ispayinsshowtotformulbill": {
-      "Name": "Ispayinsshowtotformulbill",
+    "IsPayInsShowTotForMulBill": {
+      "Name": "IsPayInsShowTotForMulBill",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Payinsbaserepeated": {
-      "Name": "Payinsbaserepeated",
+    "PayInsBaseRepeated": {
+      "Name": "PayInsBaseRepeated",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Payinsbillseparator": {
-      "Name": "Payinsbillseparator",
+    "PayInsBillSeparator": {
+      "Name": "PayInsBillSeparator",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Payinsconditions": {
-      "Name": "Payinsconditions",
+    "PayInsConditions": {
+      "Name": "PayInsConditions",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Payinsconditions"
+        "Object Name": "PayInsConditions",
+        "Is Repeated": "Yes"
       }
     },
-    "Payinsconfigsrno": {
-      "Name": "Payinsconfigsrno",
+    "PayInsConfigSrNo": {
+      "Name": "PayInsConfigSrNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Payinsconfigusedfor": {
-      "Name": "Payinsconfigusedfor",
+    "PayInsConfigUsedFor": {
+      "Name": "PayInsConfigUsedFor",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Payinsconfigversion": {
-      "Name": "Payinsconfigversion",
+    "PayInsConfigVersion": {
+      "Name": "PayInsConfigVersion",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Payinscontent": {
-      "Name": "Payinscontent",
+    "PayInsContent": {
+      "Name": "PayInsContent",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Payinsdelimeter": {
-      "Name": "Payinsdelimeter",
+    "PayInsDelimeter": {
+      "Name": "PayInsDelimeter",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Payinsexplodecontent": {
-      "Name": "Payinsexplodecontent",
+    "PayInsExplodeContent": {
+      "Name": "PayInsExplodeContent",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Payinsexploderepeat": {
-      "Name": "Payinsexploderepeat",
+    "PayInsExplodeRepeat": {
+      "Name": "PayInsExplodeRepeat",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Payinsexploderepeatcontract": {
-      "Name": "Payinsexploderepeatcontract",
+    "PayInsExplodeRepeatContract": {
+      "Name": "PayInsExplodeRepeatContract",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Payinsfileextension": {
-      "Name": "Payinsfileextension",
+    "PayInsFileExtension": {
+      "Name": "PayInsFileExtension",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Payinsfileformat": {
-      "Name": "Payinsfileformat",
+    "PayInsFileFormat": {
+      "Name": "PayInsFileFormat",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Payinsfilename": {
-      "Name": "Payinsfilename",
+    "PayInsFileName": {
+      "Name": "PayInsFileName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Payinslinedescription": {
-      "Name": "Payinslinedescription",
+    "PayInsLineDescription": {
+      "Name": "PayInsLineDescription",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Payinslinedescription"
+        "Object Name": "PayInsLineDescription",
+        "Is Repeated": "Yes"
       }
     },
-    "Payinspresuf": {
-      "Name": "Payinspresuf",
+    "PayInsPreSuf": {
+      "Name": "PayInsPreSuf",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Payinspresufstr": {
-      "Name": "Payinspresufstr",
+    "PayInsPreSufStr": {
+      "Name": "PayInsPreSufStr",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Payinsremspace": {
-      "Name": "Payinsremspace",
+    "PayInsRemSpace": {
+      "Name": "PayInsRemSpace",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Payinssplcharslist": {
-      "Name": "Payinssplcharslist",
+    "PayInsSplCharsList": {
+      "Name": "PayInsSplCharsList",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -167,12 +169,10 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Payinsconditions": "Payinsconditions",
-    "Payinslinedescription": "Payinslinedescription"
+    "PayInsConditions": "PayInsConditions",
+    "PayInsLineDescription": "PayInsLineDescription"
   },
-  "Name": "Led Payinsconfigs"
+  "Name": "Led PayInsConfigs"
 }

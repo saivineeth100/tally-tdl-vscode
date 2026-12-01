@@ -5,11 +5,12 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Voucher Type"
       }
     },
-    "Sysname": {
-      "Name": "Sysname",
+    "SysName": {
+      "Name": "SysName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -17,9 +18,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Syncaftersave"
+  "Name": "SyncAfterSave"
 }

@@ -1,4 +1,48 @@
 {
+  "AddCurrentTimezoneOffset": {
+    "Description": "This function accepts the DateTime and adds the current timezone offset and returns the same.",
+    "Parameters": [
+      {
+        "Description": "Specifies DateTime which is to be added with current timezone offset.",
+        "Parameter Type": "Value",
+        "Datatype": "DateTime",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Execution Mode": "Client",
+      "Return Type": "DateTime",
+      "Is Internal": "Yes"
+    },
+    "Name": "AddCurrentTimezoneOffset"
+  },
+  "AllAllowedCmpConnectedForBrowser": {
+    "Description": "This function returns whether all allowed companies are connected for browser access or not.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "AllAllowedCmpConnectedForBrowser"
+  },
+  "AllAllowedCmpConnectedForRemote": {
+    "Description": "This function returns whether all allowed companies are connected for remote access or not.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "AllAllowedCmpConnectedForRemote"
+  },
   "BillExists": {
     "Description": "This function returns a logical value, to check if there is any specified bills are present for the associated party in the list of bills or not.",
     "Parameters": [
@@ -41,6 +85,26 @@
       "Execution Mode": "Hybrid"
     },
     "Name": "BillObject"
+  },
+  "BrowserUserCount": {
+    "Description": "This function returns whether any remote users are present or not",
+    "Parameters": [
+      {
+        "Description": "Name of the company",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "0",
+      "Execution Mode": "Client",
+      "Return Type": "Number",
+      "Is Internal": "Yes"
+    },
+    "Name": "BrowserUserCount"
   },
   "BudgetValue": {
     "Description": "This function gives the Budgeted Value of the specified Object.",
@@ -91,6 +155,50 @@
       "Return Type": "Rate of Exchange"
     },
     "Name": "BuyTransRate"
+  },
+  "CanConnectAnyCompany": {
+    "Description": "This function returns whether any loaded company can be connected by the current user. This applies to partially connected companies as well.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "CanConnectAnyCompany"
+  },
+  "CanConnectCompany": {
+    "Description": "This function checks if the specified company can be connected based on the user, the connect configurations and current connected state.",
+    "Parameters": [
+      {
+        "Description": "Name of the company",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "0",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "CanConnectCompany"
+  },
+  "CanUserConnect": {
+    "Description": "This function returns whether the current user can connect the company.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "CanUserConnect"
   },
   "CashAccountName": {
     "Description": "This function provides the name of the first Cash Ledger from the current company or the specified company. It returns the first Cash Ledger when in the context of Ledger Object.",
@@ -164,6 +272,58 @@
     },
     "Name": "ClientServerString"
   },
+  "CloseClientSession": {
+    "Description": "This function closes Client Session if already established.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Execution Mode": "Client",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "CloseClientSession"
+  },
+  "CmpForBrowserConnName": {
+    "Description": "It returns the first company which matches the given connect name for browser.",
+    "Parameters": [
+      {
+        "Description": "It gives connect name for which the company name has to be returned.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Execution Mode": "Client",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "CmpForBrowserConnName"
+  },
+  "CmpForConnName": {
+    "Description": "It returns the first company which matches the given connect name for remote.",
+    "Parameters": [
+      {
+        "Description": "It gives connect name for which the company name has to be returned.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Execution Mode": "Client",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "CmpForConnName"
+  },
   "CompanyRemUserName": {
     "Description": "It returns the name of Remote user logged in for accessing remote company.",
     "Parameters": [],
@@ -198,6 +358,132 @@
       "Execution Mode": "Client"
     },
     "Name": "CompanyValue"
+  },
+  "ComputeDigest": {
+    "Description": "This function returns a digest computed on data contained in the report. The format of the data, on which the digest is computed, is the same as that of data exported from the report.",
+    "Parameters": [
+      {
+        "Description": "Specifies the name of the report, which contains data, on which the digest should be computed.",
+        "Parameter Type": "Identifier",
+        "Is Mandatory": "Yes",
+        "Refers To": "Report ",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Algorithm used to compute the digest.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Size of the digest in bits.",
+        "Parameter Type": "Value",
+        "Datatype": "Number",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "3",
+      "Total Mandatory Parameters": "3",
+      "Execution Mode": "Client",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "ComputeDigest"
+  },
+  "ConnectedTRBUrl": {
+    "Description": "It returns the url of TRB to which the tally is currently connected.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Execution Mode": "Server",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "ConnectedTRBUrl"
+  },
+  "ConnOnLoadCmpForConnName": {
+    "Description": "It returns the first company which matches the given connect name and connect on load is enabled.",
+    "Parameters": [
+      {
+        "Description": "To specify  Connect name for which the connect on load company name has to be returned.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Execution Mode": "Client",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "ConnOnLoadCmpForConnName"
+  },
+  "CountOfAllUsers": {
+    "Description": "Returns count of all users in the given company",
+    "Parameters": [
+      {
+        "Description": "To specify name of the company",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Execution Mode": "Client",
+      "Return Type": "Long",
+      "Is Internal": "Yes"
+    },
+    "Name": "CountOfAllUsers"
+  },
+  "CountOfValidUsers": {
+    "Description": "Returns count of valid Tally.NET users in the given company",
+    "Parameters": [
+      {
+        "Description": "To specify name of the company",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Execution Mode": "Client",
+      "Return Type": "Long",
+      "Is Internal": "Yes"
+    },
+    "Name": "CountOfValidUsers"
+  },
+  "CreateTallyNETUsers": {
+    "Description": "It returns the number of new Tally.NET users who are created successfully",
+    "Parameters": [
+      {
+        "Description": "Name of the company",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Execution Mode": "Client",
+      "Return Type": "Long",
+      "Is Internal": "Yes"
+    },
+    "Name": "CreateTallyNETUsers"
   },
   "CurrentValue": {
     "Description": "This function provides the amount as per the value stated for the current date.",
@@ -282,6 +568,18 @@
       "Return Type": "String"
     },
     "Name": "DecryptStr"
+  },
+  "DynamicServerPort": {
+    "Description": "This function returns the current dynamic server port number.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Execution Mode": "Client",
+      "Return Type": "Long",
+      "Is Internal": "Yes"
+    },
+    "Name": "DynamicServerPort"
   },
   "EncodeFileToBase64": {
     "Description": "This function encodes file to base64 string",
@@ -372,6 +670,45 @@
     },
     "Name": "EncryptURLStr"
   },
+  "ErrorId": {
+    "Description": "This function returns the current context error Id",
+    "Parameters": [
+      {
+        "Description": "error name for which the code has to be returned.",
+        "Parameter Type": "Value",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "0",
+      "Execution Mode": "Client",
+      "Return Type": "Long",
+      "Is Internal": "Yes"
+    },
+    "Name": "ErrorId"
+  },
+  "ErrorString": {
+    "Description": "This function returns the error string based on error code",
+    "Parameters": [
+      {
+        "Description": "It specifies error code",
+        "Parameter Type": "Value",
+        "Datatype": "Long",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Execution Mode": "Client",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "ErrorString"
+  },
   "EvalParamExp": {
     "Description": "This function evaluates the system-formula for the parameter that is specified using the function Param. This helps to avoid creating multiple formulas for the similar purpose.",
     "Parameters": [
@@ -431,7 +768,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify  the PartyLedgerName.",
+        "Description": "To specify the StockItemName.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -597,7 +934,7 @@
     "Name": "FileIsEOF"
   },
   "FileRead": {
-    "Description": "This function reads the specified number of characters from the current file position. If number of parameters is not specified, file is read till end-of-line or end-of-file. While reading line special characters like, Quote, Line continuation (\u002B) etc. are considered. Also the leading and lagging line spaces are removed",
+    "Description": "This function reads the specified number of characters from the current file position. If number of parameters is not specified, file is read till end-of-line or end-of-file. While reading line special characters like, Quote, Line continuation (+) etc. are considered. Also the leading and lagging line spaces are removed",
     "Parameters": [
       {
         "Description": "Number of characters to read from the source file relative from the current file position",
@@ -678,6 +1015,46 @@
     },
     "Name": "FileSize"
   },
+  "FindExportSummary": {
+    "Description": "This function return Id of fisrt Export Summary if found for given parameters. Returns 0 if not found",
+    "Parameters": [
+      {
+        "Description": "This parameter is used to specify the Tax Unit Name",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify return type as sysname",
+        "Parameter Type": "Value",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "This parameter is used to specify the Start Date of Export Summary",
+        "Parameter Type": "Value",
+        "Datatype": "Date",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "This parameter is used to specify the End Date of Export Summary",
+        "Parameter Type": "Value",
+        "Datatype": "Date",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "4",
+      "Total Mandatory Parameters": "4",
+      "Execution Mode": "Server",
+      "Return Type": "Number",
+      "Is Internal": "Yes"
+    },
+    "Name": "FindExportSummary"
+  },
   "FindGSTVoucher": {
     "Description": "This function used to find if any matching Inward /Outward Vouchers for given GSTIN and Number. The function returns comma separated list of matching Voucher IDs.",
     "Parameters": [
@@ -696,7 +1073,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "Specify Party GSTIN using this parameter.",
+        "Description": "Specify document number using this paameter",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -735,6 +1112,179 @@
     },
     "Name": "FromValue"
   },
+  "GenerateIdentifierHash": {
+    "Description": "Generates Hash string for a given input string.",
+    "Parameters": [
+      {
+        "Description": "Input String/expression for that hash needs to be generated.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Execution Mode": "Client",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "GenerateIdentifierHash"
+  },
+  "GetBankErrorCode": {
+    "Description": "This function gets the last error code due to which any operation during Uploading of bank inst could have failed.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Execution Mode": "Client",
+      "Return Type": "Long",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetBankErrorCode"
+  },
+  "GetBankID": {
+    "Description": "This function returns comma separated IDs based on the number of IDs required.",
+    "Parameters": [
+      {
+        "Description": "Number of characters to be generated for an ID",
+        "Parameter Type": "Value",
+        "Datatype": "Long",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Base type required for an ID",
+        "Parameter Type": "Value",
+        "Datatype": "Long",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Number of IDs required to be generated.",
+        "Parameter Type": "Value",
+        "Datatype": "Long",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "3",
+      "Total Mandatory Parameters": "2",
+      "Execution Mode": "Client",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetBankID"
+  },
+  "GetBankUploadError": {
+    "Description": "This function gets the last error due to which any operations during Uploading of bank inst could have failed. The errors can be invalid schema, invalid client session or invalid request.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Execution Mode": "Client",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetBankUploadError"
+  },
+  "GetBIDPwdType": {
+    "Description": "This function returns what type of Pwd does the BID has. Sets Result to \\n 0 - If internet is not available, \\n 1 - If BID is invalid (not present), \\n 2 - If BID has pwd as optional, \\n 3 - If BID has mandatory password, \\n 4 - If user (session used) doesn't have access, \\n 5 - If geo-fencing error, \\n 6 - Any other API error.",
+    "Parameters": [
+      {
+        "Description": "Backup Identity (BID) whose Pwd type is to be checked.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Execution Mode": "Client",
+      "Return Type": "Long",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetBIDPwdType"
+  },
+  "GetClientSessionID": {
+    "Description": "This function begins a client session with Tally.NET Server and maintains the session internally.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Execution Mode": "Client",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetClientSessionID"
+  },
+  "GetConfigReportKey": {
+    "Description": "This function forms the key for retrieving config report object using the argument provided.",
+    "Parameters": [
+      {
+        "Description": "To specify the type of configuration for eg. Report, Exports, Prints. Input expected is sysname",
+        "Parameter Type": "Value",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": " To specify name of reports for eg Balance sheet,Day Book",
+        "Parameter Type": "Value",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the  user provided name for the configuration",
+        "Parameter Type": "Value",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "3",
+      "Total Mandatory Parameters": "3",
+      "Execution Mode": "Client",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetConfigReportKey"
+  },
+  "GetConnectedCmpName": {
+    "Description": "This function returns name of first company connected for either remote or browser.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Execution Mode": "Client",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetConnectedCmpName"
+  },
+  "GetCSVQuotedString": {
+    "Description": "Generates quoted string for a given input string.",
+    "Parameters": [
+      {
+        "Description": "Input String/expression for quoted string to be generated.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Execution Mode": "Client",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetCSVQuotedString"
+  },
   "GetEnvVar": {
     "Description": "This function is used to get the value of the environment variable.",
     "Parameters": [
@@ -772,6 +1322,166 @@
       "Return Type": "String"
     },
     "Name": "GetFileFullPath"
+  },
+  "GetFlagResult": {
+    "Description": "This function takes flagset(array of logical flags) and index position as input and returns the flag value present at the given index position of input flagset.",
+    "Parameters": [
+      {
+        "Description": "Specifies the Flag Set value as an expression.",
+        "Parameter Type": "Value",
+        "Datatype": "FlagSet",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Specifies index number of Flag Set",
+        "Parameter Type": "Value",
+        "Datatype": "Number",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "2",
+      "Total Mandatory Parameters": "2",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetFlagResult"
+  },
+  "GetGSTTaxUnitNameForMig": {
+    "Description": "This function returns the Gst TaxUnit Name for the migration.",
+    "Parameters": [
+      {
+        "Description": "This parameter specifies the Company Mail Name.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Execution Mode": "Client",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetGSTTaxUnitNameForMig"
+  },
+  "GetLastVATUploadError": {
+    "Description": "This function gets the last error due to which any operations during Uploading of Returns could have failed. The errors can be from Start VAT Session, Upload VAT Returns or End VAT Session",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Execution Mode": "Client",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetLastVATUploadError"
+  },
+  "GetLastVATUploadErrorId": {
+    "Description": "This function gets the last error id due to which any operations during Uploading of Returns could have failed. The errors can be from Start VAT Session, Upload VAT Returns or End VAT Session",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Execution Mode": "Client",
+      "Return Type": "Number",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetLastVATUploadErrorId"
+  },
+  "GetLastVATUploadStatus": {
+    "Description": "This function gets the status during Uploading of Returns is successful.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Execution Mode": "Client",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetLastVATUploadStatus"
+  },
+  "GetLatestAPIVersion": {
+    "Description": "This function returns the latest api version from the api version list for a given api name and for a give purpose of exchange.",
+    "Parameters": [
+      {
+        "Description": "Purpose of Exchange.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Name of the API for which version has to be returned.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "2",
+      "Total Mandatory Parameters": "1",
+      "Execution Mode": "Client",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetLatestAPIVersion"
+  },
+  "GetLoadedViewInfo": {
+    "Description": "This Function gets the information about loaded view based on the method specified as parameter.",
+    "Parameters": [
+      {
+        "Description": "This expression corresponds to method of view object.",
+        "Parameter Type": "Value",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Execution Mode": "Client",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetLoadedViewInfo"
+  },
+  "GetMigrationStatusMessage": {
+    "Description": "This function returns the migration status message to be shown on migration summary report.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Execution Mode": "Client",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetMigrationStatusMessage"
+  },
+  "GetMstNameByID": {
+    "Description": "Return Master Name for the given ID",
+    "Parameters": [
+      {
+        "Description": "Specify Master ID For which MasterName will be returned.",
+        "Parameter Type": "Value",
+        "Datatype": "Number",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Execution Mode": "Hybrid",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetMstNameByID"
   },
   "GetMsWordData": {
     "Description": "This function Gives the text of microsoft word",
@@ -840,6 +1550,196 @@
     },
     "Name": "GetNoOfDisabledUserTDLs"
   },
+  "GetOnlineContentPathFromKey": {
+    "Description": "This function returns the path of the capsule file.",
+    "Parameters": [
+      {
+        "Description": "Specify the key using which the path will be identified.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Specify if in case of capsule not available and no connectivity to download, error should be shown to user or not. By default error will be shown",
+        "Parameter Type": "Value",
+        "Datatype": "Logical",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "2",
+      "Total Mandatory Parameters": "1",
+      "Execution Mode": "Client",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetOnlineContentPathFromKey"
+  },
+  "GetRetTransKey": {
+    "Description": "This function forms the key for retrieving return trans object using the argument provided.",
+    "Parameters": [
+      {
+        "Description": "This parameter specifies the return transaction purpose",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "This parameter specifies the tax unit",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": " This parameter specifies return type",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "This parameter specifies return from date.",
+        "Parameter Type": "Value",
+        "Datatype": "Date",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "This parameter specifies return to date.",
+        "Parameter Type": "Value",
+        "Datatype": "Date",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "5",
+      "Total Mandatory Parameters": "5",
+      "Execution Mode": "Client",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetRetTransKey"
+  },
+  "GetStatStatusCount": {
+    "Description": "Returns the count of stat objects that satisfy the given status expression, expression will be evaluated on the stats falling in specified range, if dates are not provided will be taken from requestor and having specified purpose Id. Purpose applicability check is done only if purposeid is provided.",
+    "Parameters": [
+      {
+        "Description": "To specify System formula with status expression",
+        "Parameter Type": "Identifier",
+        "Is Mandatory": "No",
+        "Refers To": "System Formulae",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the purpose ID",
+        "Parameter Type": "Value",
+        "Datatype": "Long",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the From date.",
+        "Parameter Type": "Value",
+        "Datatype": "Date",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the To date.",
+        "Parameter Type": "Value",
+        "Datatype": "Date",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "4",
+      "Total Mandatory Parameters": "0",
+      "Execution Mode": "Server",
+      "Return Type": "Number",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetStatStatusCount"
+  },
+  "GetTransactionDigest": {
+    "Description": "This function returns Transaction Digest for a particular transaction.",
+    "Parameters": [
+      {
+        "Description": "Payment Amount.",
+        "Parameter Type": "Value",
+        "Datatype": "Amount",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Instrument Date.",
+        "Parameter Type": "Value",
+        "Datatype": "Date",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Unique Number which is mapped to different Transaction Types",
+        "Parameter Type": "Value",
+        "Datatype": "Number",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Account Number of Source Account.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Source Bank's Code. First four characters of IFSC Code",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Account Number of Destination Account. Optional in case of cheque payment",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Destination Bank's Code. First four characters of IFSC Code",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "7",
+      "Total Mandatory Parameters": "4",
+      "Execution Mode": "Client",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetTransactionDigest"
+  },
+  "GetURLForTNetService": {
+    "Description": "This function gets a TallyNET URL for client session based requests.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Execution Mode": "Client",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetURLForTNetService"
+  },
   "GetUserTallyDriveInfo": {
     "Description": "This function retrieves detailed information about TallyDrive usage associated with a specific license and user.",
     "Parameters": [
@@ -889,6 +1789,66 @@
     },
     "Name": "GetValueFromKeyValueMap"
   },
+  "GetVATSessionID": {
+    "Description": "This function gets VAT Session Id if present, otherwise returns Empty string",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Execution Mode": "Client",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetVATSessionID"
+  },
+  "GetVchStatusCount": {
+    "Description": "Returns the count of the voucher objects which satisfy the given status expression, expression will be evaluated on the vouchers falling in specified range, if dates are not provided will be taken from requestor.",
+    "Parameters": [
+      {
+        "Description": "To specify System formula with status expression",
+        "Parameter Type": "Identifier",
+        "Is Mandatory": "No",
+        "Refers To": "System Formulae",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the purpose ID",
+        "Parameter Type": "Value",
+        "Datatype": "Long",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the From date.",
+        "Parameter Type": "Value",
+        "Datatype": "Date",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the To date.",
+        "Parameter Type": "Value",
+        "Datatype": "Date",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify if include deleted vouchers.",
+        "Parameter Type": "Value",
+        "Datatype": "Logical",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "5",
+      "Total Mandatory Parameters": "0",
+      "Execution Mode": "Server",
+      "Return Type": "Number",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetVchStatusCount"
+  },
   "HelpModuleMapID": {
     "Description": "This function is used to retrieve Help Map Id of the nearest UI element in context e.g. Field, Report, Menu.",
     "Parameters": [],
@@ -899,6 +1859,18 @@
       "Return Type": "Number"
     },
     "Name": "HelpModuleMapID"
+  },
+  "HelpModuleMapInfo": {
+    "Description": "This function is used to retrieve Help Map Information of the nearest UI element in context, Name of the UI element, Corresponding system formula and Help Map ID.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Execution Mode": "Client",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "HelpModuleMapInfo"
   },
   "HTTPInfo": {
     "Description": "This function is used to retrieve details of URL and other information available due to SOAP request.",
@@ -1030,7 +2002,7 @@
     "Name": "InMigrationMode"
   },
   "InWords": {
-    "Description": "This function converts the supplied Amount to Words. i.e., it gives the word equivalent of the supplied value. Format can be \u0027Forex\u0027, \u0027NoSymbol\u0027.",
+    "Description": "This function converts the supplied Amount to Words. i.e., it gives the word equivalent of the supplied value. Format can be 'Forex', 'NoSymbol'.",
     "Parameters": [
       {
         "Description": "To specify the Amount value.",
@@ -1053,8 +2025,107 @@
     },
     "Name": "InWords"
   },
+  "InWordsGCC": {
+    "Description": "This function converts the supplied Amount/Number to Words as per GCC needs. i.e., it gives the word equivalent of the supplied value. Format can be 'Forex', 'NoSymbol'.",
+    "Parameters": [
+      {
+        "Description": "To specify the Amount value. / Number",
+        "Parameter Type": "Value",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Expression to specify the currency iso name / formal name to be used as configured by user",
+        "Parameter Type": "Value",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Expression to specify the currency decimal name to be used.",
+        "Parameter Type": "Value",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the format which is a string expression ex. forex, no symbol,only.",
+        "Parameter Type": "Value",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "4",
+      "Total Mandatory Parameters": "1",
+      "Execution Mode": "Client",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "InWordsGCC"
+  },
+  "IsAccountNumberMatching": {
+    "Description": "This function returns True when the masked number is matching with the unmasked number.",
+    "Parameters": [
+      {
+        "Description": "Specifies the Unmasked String to be compared with Masked String.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Specifies the Masked String.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Specifies the Number Masking method name. Default Value is None.",
+        "Parameter Type": "Identifier",
+        "Is Mandatory": "No",
+        "Keyword Set": "Masking Type",
+        "Keywords": "Full Length, None, Partial Length Ending, Partial Length Starting",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Specifies the character used for masking. Default Value is '*'.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "4",
+      "Total Mandatory Parameters": "2",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsAccountNumberMatching"
+  },
+  "IsAddonSelected": {
+    "Description": "This function is used to check if the Tally Value Pack is selected or not.",
+    "Parameters": [
+      {
+        "Description": "This is the string which specifies the Guid.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsAddonSelected"
+  },
   "IsAnyUserLoggedInForCB": {
-    "Description": "This function checks whether any Tally.Net ID is currently logged in for Connected Backup \u0026 Restore services.",
+    "Description": "This function checks whether any Tally.Net ID is currently logged in for Connected Backup & Restore services.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -1063,6 +2134,26 @@
       "Return Type": "Logical"
     },
     "Name": "IsAnyUserLoggedInForCB"
+  },
+  "IsAnyViewFound": {
+    "Description": "This function indicates whether there is any view present at Application/Company or not. Returns TRUE if any view is present, else FALSE. If the parameter is specified, then it will check whether a view for the report is present or not.",
+    "Parameters": [
+      {
+        "Description": "This expression corresponds to a Report Description Name.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "0",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsAnyViewFound"
   },
   "IsAutoReport": {
     "Description": "This function returns TRUE if the report is run as Auto Report.",
@@ -1113,6 +2204,18 @@
     },
     "Name": "IsBelongsToCategory"
   },
+  "IsBetaRelease": {
+    "Description": "This function is used to check the currently used version is beta release or not. If it is Beta Release it will return True otherwise false.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsBetaRelease"
+  },
   "IsCashLedger": {
     "Description": "This function is used to check if the ledger belongs to group Cash-In-hand/Bank Accounts  or not.",
     "Parameters": [
@@ -1149,7 +2252,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This parameter is used to specify the cheque range start number.",
+        "Description": "This parameter is used to specify the cheque range end number.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -1163,7 +2266,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This parameter is used to specify the length of cheque number.",
+        "Description": "This parameter is used to specify - whether to check all cheques in the range are used. If not provided will be tretaed as No/False",
         "Parameter Type": "Value",
         "Datatype": "Logical",
         "Is Mandatory": "No",
@@ -1243,7 +2346,7 @@
     "Name": "IsClassOf"
   },
   "IsCmpBaseCurrency": {
-    "Description": "This function is used to check whether the currency specified is the current company\u0027s base currency or not.",
+    "Description": "This function is used to check whether the currency specified is the current company's base currency or not.",
     "Parameters": [
       {
         "Description": "To specify the Company name.",
@@ -1267,6 +2370,26 @@
       "Return Type": "Logical"
     },
     "Name": "IsCmpBaseCurrency"
+  },
+  "IsCmpOwnerEx": {
+    "Description": "This function returns if the user is owner of the company whose name was passed as argument.",
+    "Parameters": [
+      {
+        "Description": "To specify name of the company",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsCmpOwnerEx"
   },
   "IsCOMInterfaceInvokable": {
     "Description": "This function checks whether a COM interface with the Name exists, and has been registered",
@@ -1308,6 +2431,46 @@
       "Return Type": "Logical"
     },
     "Name": "IsCompanyConnected"
+  },
+  "IsCompanyConnectedForBrowserAccess": {
+    "Description": "This function returns whether the company is connected for Browser access.",
+    "Parameters": [
+      {
+        "Description": "Name of the company",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "0",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsCompanyConnectedForBrowserAccess"
+  },
+  "IsCompanyConnectedForRemoteAccess": {
+    "Description": "This function returns whether the company is connected for remote access.",
+    "Parameters": [
+      {
+        "Description": "Name of the company",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "0",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsCompanyConnectedForRemoteAccess"
   },
   "IsDebuggerOn": {
     "Description": "This function is used to check if the Debugger is On Or OFF. Returns TRUE if Debugger is ON.",
@@ -1357,7 +2520,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify the master Id of the object.",
+        "Description": "It specifies the Type of object.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "No",
@@ -1390,7 +2553,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify the master Id of the object.",
+        "Description": "It specifies the Type of object.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "No",
@@ -1522,8 +2685,44 @@
     },
     "Name": "IsLedOfGrp"
   },
+  "IsLinkSrvrConnected": {
+    "Description": "This function is used to check the Link server is connected or not, for the purpose of synchronization.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsLinkSrvrConnected"
+  },
+  "IsMCASubscriptionValid": {
+    "Description": "This function returns TRUE if the MCA Subscription is valid.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsMCASubscriptionValid"
+  },
+  "IsMigrationDone": {
+    "Description": "This function determines if the Migration is done for the current company.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsMigrationDone"
+  },
   "IsMstNameDuplicate": {
-    "Description": "This function checks the duplicate value for the master\u0027s Name Field. It works only with default Master fields and Master Alias Field.",
+    "Description": "This function checks the duplicate value for the master's Name Field. It works only with default Master fields and Master Alias Field.",
     "Parameters": [
       {
         "Description": "To specify the Value which has to be checked for duplicate.",
@@ -1558,7 +2757,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify the name of the object.",
+        "Description": "To specify the BelongsToName.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -1642,6 +2841,26 @@
     },
     "Name": "IsProfilerOn"
   },
+  "IsRemoteUserDefined": {
+    "Description": "This function returns whether any remote users are present or not",
+    "Parameters": [
+      {
+        "Description": "Name of the company",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "0",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsRemoteUserDefined"
+  },
   "IsRepeatVar": {
     "Description": "The function is used to check whether the variable is repeated at report level or not.",
     "Parameters": [
@@ -1660,6 +2879,93 @@
       "Return Type": "Logical"
     },
     "Name": "IsRepeatVar"
+  },
+  "IsReportStandalone": {
+    "Description": "This function returns TRUE if the report is standalone report i.e. can be directly accessed from GoTo/SwitchTo instead of opening only from drill-down.",
+    "Parameters": [
+      {
+        "Description": "Name of the report.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "0",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsReportStandalone"
+  },
+  "IsReportViewLoaded": {
+    "Description": "This function informs whether report displayed is loaded using a saved report view. Returns TRUE if saved report view is used for loading the report, else FALSE in case report is loaded without any view.",
+    "Parameters": [
+      {
+        "Description": "This expression returns logical value which decides whether the if topmost report to be skipped. If the value is specified as YES, then the parent report is considered. If NO, current report itself is considered.",
+        "Parameter Type": "Value",
+        "Datatype": "Logical",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "0",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsReportViewLoaded"
+  },
+  "IsReportViewNameUnique": {
+    "Description": "This function returns TRUE if the viewname is unique across views saved at given location for the current report.",
+    "Parameters": [
+      {
+        "Description": "View name entered by the user for saving the current view of the report.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Indicates location. Yes - Application, No - Company.",
+        "Parameter Type": "Value",
+        "Datatype": "Logical",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "2",
+      "Total Mandatory Parameters": "2",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsReportViewNameUnique"
+  },
+  "IsRuleDirty": {
+    "Description": "This function is used to check whether the specified client rule is in dirty state or not.",
+    "Parameters": [
+      {
+        "Description": "To specify the Client rule name for which dirty information has to be returned.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsRuleDirty"
   },
   "IsServiceInstalled": {
     "Description": "This function is used to check if the specified service is installed on the system or not. It returns true if the service is installed.",
@@ -1742,6 +3048,25 @@
     },
     "Name": "IsSubReport"
   },
+  "IsTaskAccessibleFromSch": {
+    "Description": "This function returns Exception is coming from Scheduler while getting task.",
+    "Parameters": [
+      {
+        "Description": "TaskCmpRefId as Text contains company Info",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Execution Mode": "Client",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsTaskAccessibleFromSch"
+  },
   "IsTDLLoaded": {
     "Description": "Returns whether given TDL is Loaded or Not",
     "Parameters": [
@@ -1761,8 +3086,20 @@
     },
     "Name": "IsTDLLoaded"
   },
+  "IsTNSValid": {
+    "Description": "This function returns TRUE if TSS is valid otherwise FALSE.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsTNSValid"
+  },
   "IsUnicode": {
-    "Description": "This function returns \u0027Yes\u0027 if Unicode is supported else returns \u0027No\u0027. It will return \u0027No\u0027 for Tally 7.2 and \u0027Yes\u0027 for all higher versions. This is used to check the multi-lingual facility provided.",
+    "Description": "This function returns 'Yes' if Unicode is supported else returns 'No'. It will return 'No' for Tally 7.2 and 'Yes' for all higher versions. This is used to check the multi-lingual facility provided.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -1840,6 +3177,26 @@
     },
     "Name": "IsValidGSTINFormatEx"
   },
+  "IsValidTallyNetID": {
+    "Description": "It returns whether given Tally Net ID is valid or not.",
+    "Parameters": [
+      {
+        "Description": "It gives Tally Net ID for which validity has to be checked.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Execution Mode": "Client",
+      "Return Type": "Long",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsValidTallyNetID"
+  },
   "IsVchTypeOfFamily": {
     "Description": "To check if the voucher belongs to a particular voucher-joint family or not.",
     "Parameters": [
@@ -1865,6 +3222,30 @@
       "Return Type": "Logical"
     },
     "Name": "IsVchTypeOfFamily"
+  },
+  "IsVersionInfoAvailable": {
+    "Description": "To check whether the  Major version information is available or not.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsVersionInfoAvailable"
+  },
+  "LastCapsuleError": {
+    "Description": "This function gets the last error id due to which any operations during download of capsule content which could have failed.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Execution Mode": "Client",
+      "Return Type": "Long",
+      "Is Internal": "Yes"
+    },
+    "Name": "LastCapsuleError"
   },
   "LastError": {
     "Description": "It returns the last error string of action executed in a function.",
@@ -1900,7 +3281,7 @@
     "Name": "LastResult"
   },
   "LedgerProfit": {
-    "Description": "It gives the reserved Ledger Name Profit \u0026 Loss Account.",
+    "Description": "It gives the reserved Ledger Name Profit & Loss Account.",
     "Parameters": [
       {
         "Description": "To specify the Name of the Company.",
@@ -2032,7 +3413,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify the Unique Key String for accessing the values later.",
+        "Description": "Optional member specification if the list element is a compound variable.",
         "Parameter Type": "Value",
         "Is Mandatory": "No",
         "Variable Argument": "No"
@@ -2063,7 +3444,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify the Element variable present at this index would be returned.",
+        "Description": "Optional member specification. This specification is required only if the value needs to be extracted from a specific member of a Compound List Variable.",
         "Parameter Type": "Value",
         "Is Mandatory": "No",
         "Variable Argument": "No"
@@ -2077,7 +3458,7 @@
     "Name": "ListValueEx"
   },
   "ListValueFind": {
-    "Description": "This function is used to check if a given value exists in the list. If a given list has more than one same value, index can be used to retrieve the n\u0027th matching value.",
+    "Description": "This function is used to check if a given value exists in the list. If a given list has more than one same value, index can be used to retrieve the n'th matching value.",
     "Parameters": [
       {
         "Description": "It specifies the Name of List Variable.",
@@ -2094,7 +3475,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To find nth matching value in the list.",
+        "Description": "To specify the value to be found in the list.",
         "Parameter Type": "Value",
         "Is Mandatory": "Yes",
         "Variable Argument": "No"
@@ -2181,6 +3562,26 @@
     },
     "Name": "MakeUniqueID"
   },
+  "MessageToken": {
+    "Description": "This function returns the next message token to be used for sending a message to Tally.NET Server.",
+    "Parameters": [
+      {
+        "Description": "To specify the Type of session for which the message token has to be returned (i.e Server, Client, Remote).",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Execution Mode": "Client",
+      "Return Type": "Long",
+      "Is Internal": "Yes"
+    },
+    "Name": "MessageToken"
+  },
   "NumChildren": {
     "Description": "It returns the number of children for the current object.",
     "Parameters": [
@@ -2223,6 +3624,18 @@
       "Return Type": "Long"
     },
     "Name": "NumLinesInScope"
+  },
+  "NumOfConnectedCmps": {
+    "Description": "This function returns count of whether company is connected to either of browser access or remote access",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Execution Mode": "Client",
+      "Return Type": "Long",
+      "Is Internal": "Yes"
+    },
+    "Name": "NumOfConnectedCmps"
   },
   "ODBCName": {
     "Description": "This function returns the ODBC Name of the currently used Object or Method.",
@@ -2285,7 +3698,7 @@
     "Name": "PeriodDateTo"
   },
   "PrimaryCostCategory": {
-    "Description": "This function gives the default Cost Category Name. Name of the first \u0027Cost Category\u0027 of the Current Company.  The name of the Primary Cost Category of the Company.",
+    "Description": "This function gives the default Cost Category Name. Name of the first 'Cost Category' of the Current Company.  The name of the Primary Cost Category of the Company.",
     "Parameters": [
       {
         "Description": "To specify the Name of the company.",
@@ -2301,6 +3714,18 @@
       "Return Type": "String"
     },
     "Name": "PrimaryCostCategory"
+  },
+  "ReAcceptVNSVchCount": {
+    "Description": "Returns the count of vouchers that are reaccepted due to VNS alteration.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Execution Mode": "Server",
+      "Return Type": "Number",
+      "Is Internal": "Yes"
+    },
+    "Name": "ReAcceptVNSVchCount"
   },
   "ReadINI": {
     "Description": "The function is used to read the INI file and get value of any parameter in the INI.",
@@ -2320,7 +3745,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "It accepts section name in the INI file.",
+        "Description": "It accepts Parameter whose value is to be fetched from the INI.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -2343,7 +3768,7 @@
     "Name": "ReadINI"
   },
   "RecorderStatus": {
-    "Description": "This function returns the status of the Recorder. i.e. \u0027Started\u0027 , \u0027Stopped\u0027 , \u0027Paused\u0027.",
+    "Description": "This function returns the status of the Recorder. i.e. 'Started' , 'Stopped' , 'Paused'.",
     "Parameters": [],
     "Meta": {
       "Total Parameters": "0",
@@ -2352,6 +3777,38 @@
       "Return Type": "String"
     },
     "Name": "RecorderStatus"
+  },
+  "RegenNotAllowed": {
+    "Description": "This Function tells that whether the windows system is not allowed to regenerate.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "RegenNotAllowed"
+  },
+  "RemoteUserCount": {
+    "Description": "This function returns whether any remote users are present or not",
+    "Parameters": [
+      {
+        "Description": "Name of the company",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "0",
+      "Execution Mode": "Client",
+      "Return Type": "Number",
+      "Is Internal": "Yes"
+    },
+    "Name": "RemoteUserCount"
   },
   "RemoteUserID": {
     "Description": "This function returns the current remote user for whom request is being processed.",
@@ -2363,6 +3820,26 @@
       "Return Type": "String"
     },
     "Name": "RemoteUserID"
+  },
+  "RemoteUserSessionID": {
+    "Description": "This function returns the session id of given remote user.",
+    "Parameters": [
+      {
+        "Description": "To specify the Name of the remote user (who has logged in).",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Execution Mode": "Client",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "RemoteUserSessionID"
   },
   "ScenarioValue": {
     "Description": "The function is used to fetch the scenario value  for the particular group such as Actuals. .",
@@ -2469,6 +3946,135 @@
     },
     "Name": "ServerPort"
   },
+  "SessionID": {
+    "Description": "This function returns the session id based on the session type parameter.",
+    "Parameters": [
+      {
+        "Description": "To specify the Type of session for which the sessionID has to be returned (i.e Server, Client, Remote).",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Execution Mode": "Client",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "SessionID"
+  },
+  "SetRemoteUserLicense": {
+    "Description": "This function updates license credentials for a given remote user.",
+    "Parameters": [
+      {
+        "Description": "To specify the Logged in Remote User Name.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "SetRemoteUserLicense"
+  },
+  "SpaceRequiredForBackup": {
+    "Description": "Returns the space required for the Backup operation of a company",
+    "Parameters": [
+      {
+        "Description": "To specify the Company path.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the Company No.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify backup required or not (TRUE/FALSE).",
+        "Parameter Type": "Value",
+        "Datatype": "Logical",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the Company Backup path.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify Repair scenario (TRUE/FALSE). Default value will be FALSE - Migration",
+        "Parameter Type": "Value",
+        "Datatype": "Logical",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "5",
+      "Total Mandatory Parameters": "4",
+      "Execution Mode": "Hybrid",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "SpaceRequiredForBackup"
+  },
+  "SpaceRequiredForMigration": {
+    "Description": "Returns the space required for the migration operation of a 5 digit company to 6 digit company",
+    "Parameters": [
+      {
+        "Description": "To specify the Company path.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the Company No.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify backup required or not (TRUE/FALSE).",
+        "Parameter Type": "Value",
+        "Datatype": "Logical",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the Company Backup path.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "4",
+      "Total Mandatory Parameters": "4",
+      "Execution Mode": "Hybrid",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "SpaceRequiredForMigration"
+  },
   "SQLValue": {
     "Description": "This function gives the SQL value for a column, used in Natural Language Interface. i.e., selected statement in direct commands. When we pass SQL command in Calculator panel it will fetch the data for the table we passed in SQL command.",
     "Parameters": [
@@ -2486,6 +4092,60 @@
       "Execution Mode": "Client"
     },
     "Name": "SQLValue"
+  },
+  "StatObjAll": {
+    "Description": "Returns TRUE if the given expression evaluation results in TRUE for all stat objects of the given voucher id (voucher in context) ",
+    "Parameters": [
+      {
+        "Description": "To specify System formula with status expression",
+        "Parameter Type": "Identifier",
+        "Is Mandatory": "Yes",
+        "Refers To": "System Formulae",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the purpose type of the stat objects, if not specified then stats of all purposes will be considered.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "2",
+      "Total Mandatory Parameters": "1",
+      "Execution Mode": "Server",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "StatObjAll"
+  },
+  "StatObjAny": {
+    "Description": "Returns TRUE if the given expression evaluation results in TRUE for atleast one stat object of the given voucher id (voucher in context) ",
+    "Parameters": [
+      {
+        "Description": "To specify System formula with status expression",
+        "Parameter Type": "Identifier",
+        "Is Mandatory": "Yes",
+        "Refers To": "System Formulae",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the purpose type of the stat objects, if not specified then stats of all purposes will be considered.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "2",
+      "Total Mandatory Parameters": "1",
+      "Execution Mode": "Server",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "StatObjAny"
   },
   "StdSpecRate": {
     "Description": "This function is used to give the standard specified rate of the foreign currency.",
@@ -2538,6 +4198,109 @@
       "Return Type": "Rate of Exchange"
     },
     "Name": "StdXchgRate"
+  },
+  "SummaryVoucherID": {
+    "Description": "Searches the system summary with the given values for key members. If found returns corresponding master id else 0. eCommerceGSTIN is optional key member.",
+    "Parameters": [
+      {
+        "Description": "To specify the Purpose Type",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the TaxUnit Name",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the Place of Supply",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the Return From date.",
+        "Parameter Type": "Value",
+        "Datatype": "Date",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the Return To date.",
+        "Parameter Type": "Value",
+        "Datatype": "Date",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the Return Name.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the Section Name.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify eCommerce Supply (TRUE/FALSE).",
+        "Parameter Type": "Value",
+        "Datatype": "Logical",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify the eCommerce GSTIN.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "9",
+      "Total Mandatory Parameters": "8",
+      "Execution Mode": "Server",
+      "Return Type": "Number",
+      "Is Internal": "Yes"
+    },
+    "Name": "SummaryVoucherID"
+  },
+  "SyncSessionID": {
+    "Description": "This function returns the session ID given by the server to client. When client sends start sync session then on success server returns sync session ID.",
+    "Parameters": [
+      {
+        "Description": "The Company name for which the Session ID is to be returned.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "The Client Rule name for which the Session ID is to be returned.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "2",
+      "Total Mandatory Parameters": "2",
+      "Execution Mode": "Client",
+      "Return Type": "Long",
+      "Is Internal": "Yes"
+    },
+    "Name": "SyncSessionID"
   },
   "TargetSyncCmpName": {
     "Description": "This function returns the name of the target company to which the sync has to happen .",
@@ -2618,18 +4381,45 @@
     },
     "Name": "TgtObject"
   },
+  "ThirdPartyDateTime": {
+    "Description": "This function parses DateTime obtained in response from ThirdParty and returns Tally DateTime.",
+    "Parameters": [
+      {
+        "Description": "The timestamp that is to be processed.",
+        "Parameter Type": "Value",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "To specify third party name, to process the timestamp string accordingly.",
+        "Parameter Type": "Keyword",
+        "Is Mandatory": "Yes",
+        "Keyword Set": "Exchange Provider",
+        "Keywords": "EInvoice, EWayBill, GST, Paytm, PayU, RazorPay, TallyConnect, TallyConnectBanking, UAE-MP, WhatsApp",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "2",
+      "Total Mandatory Parameters": "2",
+      "Execution Mode": "Client",
+      "Return Type": "DateTime",
+      "Is Internal": "Yes"
+    },
+    "Name": "ThirdPartyDateTime"
+  },
   "ToValue": {
     "Description": "This function is used to get the value of a method in between a given date range($$FromValue:Date and $$ToValue:Date).This function is always used along with $$FromValue.",
     "Parameters": [
       {
-        "Description": "To specify the date \u0027From date\u0027.",
+        "Description": "To specify the date 'From date'.",
         "Parameter Type": "Value",
         "Datatype": "Date",
         "Is Mandatory": "Yes",
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify the date \u0027To date\u0027",
+        "Description": "To specify the date 'To date'",
         "Parameter Type": "Value",
         "Is Mandatory": "Yes",
         "Variable Argument": "No"
@@ -2641,6 +4431,89 @@
       "Execution Mode": "Client"
     },
     "Name": "ToValue"
+  },
+  "ValidateBIDPwd": {
+    "Description": "This function returns whether the Pwd is correct or not for the input BID. Sets Result to \\n 0 - If internet is not available, \\n 1 - If BID is invalid (not present), \\n 2 - If BID has pwd as optional, \\n 3 - If BID password is incorrect, \\n 4 - If BIDs pwd is correct, \\n 5 - If user (session used) doesn't have access, \\n 6 - If geo-fencing error, \\n 7 - Any other API error.",
+    "Parameters": [
+      {
+        "Description": "Backup Identity (BID) whose Pwd type is to be checked.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Backup Identity (BID) Password. This can be pwd or alternate pwd (sent on email).",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "2",
+      "Total Mandatory Parameters": "2",
+      "Execution Mode": "Client",
+      "Return Type": "Long",
+      "Is Internal": "Yes"
+    },
+    "Name": "ValidateBIDPwd"
+  },
+  "ValidatePasswordAgainstPolicy": {
+    "Description": "This function validates user password against policy. Returns TRUE if its valid. To get error message call this function from function context.",
+    "Parameters": [
+      {
+        "Description": "Input Password to be validated.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Specifies the Password Validate Context keyword.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Keyword Set": "Password Validate Context",
+        "Keywords": "Backup User, Banking User, Remote User",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "User Name for which password needs to be validated. Its optional, based on validate context it will be used.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "3",
+      "Total Mandatory Parameters": "2",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "ValidatePasswordAgainstPolicy"
+  },
+  "ValidTallyNetIdCount": {
+    "Description": "It validates users in the given company and returns number of valid Tally.NET user count",
+    "Parameters": [
+      {
+        "Description": "Name of the company",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Execution Mode": "Client",
+      "Return Type": "Long",
+      "Is Internal": "Yes"
+    },
+    "Name": "ValidTallyNetIdCount"
   },
   "ValType": {
     "Description": "This function return the data type of the paramete passed.  This parameter can be a Variable name or Field name and this function returns its data type. If the parameter is the name of a field, then the type of that field is returned.",

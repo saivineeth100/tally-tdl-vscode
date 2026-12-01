@@ -1,0 +1,2631 @@
+{
+  "Properties": {
+    "AddlValCount": {
+      "Name": "AddlValCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "AdjCess": {
+      "Name": "AdjCess",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "AdjCGST": {
+      "Name": "AdjCGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "AdjCount": {
+      "Name": "AdjCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "AdjIGST": {
+      "Name": "AdjIGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "AdjIMPGCount": {
+      "Name": "AdjIMPGCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "AdjIMPSCount": {
+      "Name": "AdjIMPSCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "AdjIMPSRCMCess": {
+      "Name": "AdjIMPSRCMCess",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "AdjIMPSRCMCGST": {
+      "Name": "AdjIMPSRCMCGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "AdjIMPSRCMCount": {
+      "Name": "AdjIMPSRCMCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "AdjIMPSRCMIGST": {
+      "Name": "AdjIMPSRCMIGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "AdjIMPSRCMSGST": {
+      "Name": "AdjIMPSRCMSGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "AdjIMPSRCMTaxableValue": {
+      "Name": "AdjIMPSRCMTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "AdjLiabCount": {
+      "Name": "AdjLiabCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "AdjLiabIMPSCount": {
+      "Name": "AdjLiabIMPSCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "AdjLiabRegCount": {
+      "Name": "AdjLiabRegCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "AdjLiabUnRegCount": {
+      "Name": "AdjLiabUnRegCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "AdjRegCount": {
+      "Name": "AdjRegCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "AdjRegRCMCess": {
+      "Name": "AdjRegRCMCess",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "AdjRegRCMCGST": {
+      "Name": "AdjRegRCMCGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "AdjRegRCMCount": {
+      "Name": "AdjRegRCMCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "AdjRegRCMIGST": {
+      "Name": "AdjRegRCMIGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "AdjRegRCMSGST": {
+      "Name": "AdjRegRCMSGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "AdjRegRCMTaxableValue": {
+      "Name": "AdjRegRCMTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "AdjSGST": {
+      "Name": "AdjSGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "AdjTaxableValue": {
+      "Name": "AdjTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "AdjUnRegCount": {
+      "Name": "AdjUnRegCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "AdjUnRegRCMCess": {
+      "Name": "AdjUnRegRCMCess",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "AdjUnRegRCMCGST": {
+      "Name": "AdjUnRegRCMCGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "AdjUnRegRCMCount": {
+      "Name": "AdjUnRegRCMCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "AdjUnRegRCMIGST": {
+      "Name": "AdjUnRegRCMIGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "AdjUnRegRCMSGST": {
+      "Name": "AdjUnRegRCMSGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "AdjUnRegRCMTaxableValue": {
+      "Name": "AdjUnRegRCMTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "AdvInvAdjAdvanceValue": {
+      "Name": "AdvInvAdjAdvanceValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "AdvInvAdjCess": {
+      "Name": "AdvInvAdjCess",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "AdvInvAdjCGST": {
+      "Name": "AdvInvAdjCGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "AdvInvAdjExemptTaxableValue": {
+      "Name": "AdvInvAdjExemptTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "AdvInvAdjIGST": {
+      "Name": "AdvInvAdjIGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "AdvInvAdjNilTaxableValue": {
+      "Name": "AdvInvAdjNilTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "AdvInvAdjNonGSTTaxableValue": {
+      "Name": "AdvInvAdjNonGSTTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "AdvInvAdjSGST": {
+      "Name": "AdvInvAdjSGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "AdvInvAdjTaxableValue": {
+      "Name": "AdvInvAdjTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "AdvJvAdjCess": {
+      "Name": "AdvJvAdjCess",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "AdvJvAdjCGST": {
+      "Name": "AdvJvAdjCGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "AdvJvAdjIGST": {
+      "Name": "AdvJvAdjIGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "AdvJvAdjNonGSTTaxableValue": {
+      "Name": "AdvJvAdjNonGSTTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "AdvJvAdjSGST": {
+      "Name": "AdvJvAdjSGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "AdvJvAdjTaxableValue": {
+      "Name": "AdvJvAdjTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "AdvOpBalAdvanceValue": {
+      "Name": "AdvOpBalAdvanceValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "AdvOpBalCess": {
+      "Name": "AdvOpBalCess",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "AdvOpBalCGST": {
+      "Name": "AdvOpBalCGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "AdvOpBalCount": {
+      "Name": "AdvOpBalCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "AdvOpBalIGST": {
+      "Name": "AdvOpBalIGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "AdvOpBalSGST": {
+      "Name": "AdvOpBalSGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "AdvOpBalTaxableValue": {
+      "Name": "AdvOpBalTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "AdvRcptPymtAdvanceValue": {
+      "Name": "AdvRcptPymtAdvanceValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "AdvRcptPymtCess": {
+      "Name": "AdvRcptPymtCess",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "AdvRcptPymtCGST": {
+      "Name": "AdvRcptPymtCGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "AdvRcptPymtExemptTaxableValue": {
+      "Name": "AdvRcptPymtExemptTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "AdvRcptPymtIGST": {
+      "Name": "AdvRcptPymtIGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "AdvRcptPymtNilTaxableValue": {
+      "Name": "AdvRcptPymtNilTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "AdvRcptPymtNonGSTTaxableValue": {
+      "Name": "AdvRcptPymtNonGSTTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "AdvRcptPymtSGST": {
+      "Name": "AdvRcptPymtSGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "AdvRcptPymtTaxableValue": {
+      "Name": "AdvRcptPymtTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "AdvSetoffVchCount": {
+      "Name": "AdvSetoffVchCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "AdvValueCount": {
+      "Name": "AdvValueCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "AdvVchCount": {
+      "Name": "AdvVchCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "AmendCount": {
+      "Name": "AmendCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "AmendVchCount": {
+      "Name": "AmendVchCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "CESS": {
+      "Name": "CESS",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "CessLiab": {
+      "Name": "CessLiab",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "CGST": {
+      "Name": "CGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "CGSTLiab": {
+      "Name": "CGSTLiab",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "CompSchTaxableValue": {
+      "Name": "CompSchTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "DeclaredCess": {
+      "Name": "DeclaredCess",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "DeclaredCGST": {
+      "Name": "DeclaredCGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "DeclaredIGST": {
+      "Name": "DeclaredIGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "DeclaredITCCess": {
+      "Name": "DeclaredITCCess",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "DeclaredITCCGST": {
+      "Name": "DeclaredITCCGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "DeclaredITCIGST": {
+      "Name": "DeclaredITCIGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "DeclaredITCSGST": {
+      "Name": "DeclaredITCSGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "DeclaredSGST": {
+      "Name": "DeclaredSGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "DelAdjCount": {
+      "Name": "DelAdjCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "DelAdjIMPGCount": {
+      "Name": "DelAdjIMPGCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "DelAdjIMPSCount": {
+      "Name": "DelAdjIMPSCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "DelAdjLiabCount": {
+      "Name": "DelAdjLiabCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "DelAdjLiabIMPSCount": {
+      "Name": "DelAdjLiabIMPSCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "DelAdjLiabRegCount": {
+      "Name": "DelAdjLiabRegCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "DelAdjLiabUnregCount": {
+      "Name": "DelAdjLiabUnregCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "DelAdjRegCount": {
+      "Name": "DelAdjRegCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "DelAdjUnRegCount": {
+      "Name": "DelAdjUnRegCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "DelCount": {
+      "Name": "DelCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "DelPurcIMPGCount": {
+      "Name": "DelPurcIMPGCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "DelPurcIMPSCount": {
+      "Name": "DelPurcIMPSCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "DelPurcRegCount": {
+      "Name": "DelPurcRegCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "DelPurcUnRegCount": {
+      "Name": "DelPurcUnRegCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "EligCess": {
+      "Name": "EligCess",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "EligCGST": {
+      "Name": "EligCGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "EligCount": {
+      "Name": "EligCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "EligIGST": {
+      "Name": "EligIGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "EligPurchaseRetTaxableValue": {
+      "Name": "EligPurchaseRetTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "EligPurchaseTaxableValue": {
+      "Name": "EligPurchaseTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "EligSGST": {
+      "Name": "EligSGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "EligTaxableValue": {
+      "Name": "EligTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "ExemptTaxableValue": {
+      "Name": "ExemptTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "IGST": {
+      "Name": "IGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "IGSTLiab": {
+      "Name": "IGSTLiab",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "ImpgEligCess": {
+      "Name": "ImpgEligCess",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "ImpgEligCGST": {
+      "Name": "ImpgEligCGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "ImpgEligIGST": {
+      "Name": "ImpgEligIGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "ImpgEligPurchaseRetTaxableValue": {
+      "Name": "ImpgEligPurchaseRetTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "ImpgEligPurchaseTaxableValue": {
+      "Name": "ImpgEligPurchaseTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "ImpgEligSGST": {
+      "Name": "ImpgEligSGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "ImpgEligTaxableValue": {
+      "Name": "ImpgEligTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "ImpgInEligCess": {
+      "Name": "ImpgInEligCess",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "ImpgInEligCGST": {
+      "Name": "ImpgInEligCGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "ImpgInEligIGST": {
+      "Name": "ImpgInEligIGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "ImpgInEligPurchaseRetTaxableValue": {
+      "Name": "ImpgInEligPurchaseRetTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "ImpgInEligPurchaseTaxableValue": {
+      "Name": "ImpgInEligPurchaseTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "ImpgInEligSGST": {
+      "Name": "ImpgInEligSGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "ImpgInEligTaxableValue": {
+      "Name": "ImpgInEligTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "ImpgPurcCess": {
+      "Name": "ImpgPurcCess",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "ImpgPurcCount": {
+      "Name": "ImpgPurcCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "ImpgPurcIGST": {
+      "Name": "ImpgPurcIGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "ImpgPurcTaxableValue": {
+      "Name": "ImpgPurcTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "IMPGRCMCess": {
+      "Name": "IMPGRCMCess",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "IMPGRCMCGST": {
+      "Name": "IMPGRCMCGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "IMPGRCMCount": {
+      "Name": "IMPGRCMCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "IMPGRCMIGST": {
+      "Name": "IMPGRCMIGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "IMPGRCMSGST": {
+      "Name": "IMPGRCMSGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "IMPGRCMTaxableValue": {
+      "Name": "IMPGRCMTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "ImpsEligCess": {
+      "Name": "ImpsEligCess",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "ImpsEligCGST": {
+      "Name": "ImpsEligCGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "ImpsEligIGST": {
+      "Name": "ImpsEligIGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "ImpsEligPurchaseRetTaxableValue": {
+      "Name": "ImpsEligPurchaseRetTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "ImpsEligPurchaseTaxableValue": {
+      "Name": "ImpsEligPurchaseTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "ImpsEligSGST": {
+      "Name": "ImpsEligSGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "ImpsEligTaxableValue": {
+      "Name": "ImpsEligTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "ImpsInEligCess": {
+      "Name": "ImpsInEligCess",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "ImpsInEligCGST": {
+      "Name": "ImpsInEligCGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "ImpsInEligIGST": {
+      "Name": "ImpsInEligIGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "ImpsInEligPurchaseRetTaxableValue": {
+      "Name": "ImpsInEligPurchaseRetTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "ImpsInEligPurchaseTaxableValue": {
+      "Name": "ImpsInEligPurchaseTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "ImpsInEligSGST": {
+      "Name": "ImpsInEligSGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "ImpsInEligTaxableValue": {
+      "Name": "ImpsInEligTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "IMPSRCMCess": {
+      "Name": "IMPSRCMCess",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "IMPSRCMCGST": {
+      "Name": "IMPSRCMCGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "IMPSRCMCount": {
+      "Name": "IMPSRCMCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "IMPSRCMIGST": {
+      "Name": "IMPSRCMIGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "IMPSRCMSGST": {
+      "Name": "IMPSRCMSGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "IMPSRCMTaxableValue": {
+      "Name": "IMPSRCMTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "InEligCess": {
+      "Name": "InEligCess",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "InEligCGST": {
+      "Name": "InEligCGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "InEligCount": {
+      "Name": "InEligCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "InEligIGST": {
+      "Name": "InEligIGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "InEligPurchaseRetTaxableValue": {
+      "Name": "InEligPurchaseRetTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "InEligPurchaseTaxableValue": {
+      "Name": "InEligPurchaseTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "InEligSGST": {
+      "Name": "InEligSGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "InEligTaxableValue": {
+      "Name": "InEligTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "InvoiceValue": {
+      "Name": "InvoiceValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "InwCount": {
+      "Name": "InwCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "KFCCount": {
+      "Name": "KFCCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "NilTaxableValue": {
+      "Name": "NilTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "NonAccAdjCount": {
+      "Name": "NonAccAdjCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "NonAccAdjIMPGCount": {
+      "Name": "NonAccAdjIMPGCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "NonAccAdjIMPSCount": {
+      "Name": "NonAccAdjIMPSCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "NonAccAdjLiabCount": {
+      "Name": "NonAccAdjLiabCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "NonAccAdjLiabIMPSCount": {
+      "Name": "NonAccAdjLiabIMPSCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "NonAccAdjLiabRegCount": {
+      "Name": "NonAccAdjLiabRegCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "NonAccAdjLiabUnregCount": {
+      "Name": "NonAccAdjLiabUnregCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "NonAccAdjRegCount": {
+      "Name": "NonAccAdjRegCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "NonAccAdjUnRegCount": {
+      "Name": "NonAccAdjUnRegCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "NonAccCount": {
+      "Name": "NonAccCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "NonAccPurcIMPGCount": {
+      "Name": "NonAccPurcIMPGCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "NonAccPurcIMPSCount": {
+      "Name": "NonAccPurcIMPSCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "NonAccPurcRegCount": {
+      "Name": "NonAccPurcRegCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "NonAccPurcUnRegCount": {
+      "Name": "NonAccPurcUnRegCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "NonGSTTaxableValue": {
+      "Name": "NonGSTTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "NotSigned": {
+      "Name": "NotSigned",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "OptAdjCount": {
+      "Name": "OptAdjCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "OptInwCount": {
+      "Name": "OptInwCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "OptOrigVchCount": {
+      "Name": "OptOrigVchCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "OptOutwCount": {
+      "Name": "OptOutwCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "OptRcptPymtCount": {
+      "Name": "OptRcptPymtCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "OptVchCount": {
+      "Name": "OptVchCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "OrigNonAccCount": {
+      "Name": "OrigNonAccCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "OrigNonAccValDocRejDataCount": {
+      "Name": "OrigNonAccValDocRejDataCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "OrigUnReconCount": {
+      "Name": "OrigUnReconCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "OrigUnreconDeclaredCount": {
+      "Name": "OrigUnreconDeclaredCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "OrigValCount": {
+      "Name": "OrigValCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "OrigValDeclaredCount": {
+      "Name": "OrigValDeclaredCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "OrigValDocRejDataCount": {
+      "Name": "OrigValDocRejDataCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "OrigValUplRejMismatCount": {
+      "Name": "OrigValUplRejMismatCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "OrigValUplRejReconCount": {
+      "Name": "OrigValUplRejReconCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "OrigVchCount": {
+      "Name": "OrigVchCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "OthersCount": {
+      "Name": "OthersCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "OutwCount": {
+      "Name": "OutwCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "POSConflictCount": {
+      "Name": "POSConflictCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "PurchaseRetTaxableValue": {
+      "Name": "PurchaseRetTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "PurchaseTaxableValue": {
+      "Name": "PurchaseTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "PurcIMPGCount": {
+      "Name": "PurcIMPGCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "PurcIMPSCount": {
+      "Name": "PurcIMPSCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "PurcRegCount": {
+      "Name": "PurcRegCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "PurcUnRegCount": {
+      "Name": "PurcUnRegCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "RcptPymtCount": {
+      "Name": "RcptPymtCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "RegEligCess": {
+      "Name": "RegEligCess",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "RegEligCGST": {
+      "Name": "RegEligCGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "RegEligIGST": {
+      "Name": "RegEligIGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "RegEligPurchaseRetTaxableValue": {
+      "Name": "RegEligPurchaseRetTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "RegEligPurchaseTaxableValue": {
+      "Name": "RegEligPurchaseTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "RegEligSGST": {
+      "Name": "RegEligSGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "RegEligTaxableValue": {
+      "Name": "RegEligTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "RegInEligCess": {
+      "Name": "RegInEligCess",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "RegInEligCGST": {
+      "Name": "RegInEligCGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "RegInEligIGST": {
+      "Name": "RegInEligIGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "RegInEligPurchaseRetTaxableValue": {
+      "Name": "RegInEligPurchaseRetTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "RegInEligPurchaseTaxableValue": {
+      "Name": "RegInEligPurchaseTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "RegInEligSGST": {
+      "Name": "RegInEligSGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "RegInEligTaxableValue": {
+      "Name": "RegInEligTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "RegRCMCess": {
+      "Name": "RegRCMCess",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "RegRCMCGST": {
+      "Name": "RegRCMCGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "RegRCMCount": {
+      "Name": "RegRCMCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "RegRCMIGST": {
+      "Name": "RegRCMIGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "RegRCMSGST": {
+      "Name": "RegRCMSGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "RegRCMTaxableValue": {
+      "Name": "RegRCMTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "RetTransCancelledVch": {
+      "Name": "RetTransCancelledVch",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "RetTransCESS": {
+      "Name": "RetTransCESS",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "RetTransCGST": {
+      "Name": "RetTransCGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "RetTransExemptValue": {
+      "Name": "RetTransExemptValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "RetTransGSTInterTaxableValue": {
+      "Name": "RetTransGSTInterTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "RetTransGSTTaxableValue": {
+      "Name": "RetTransGSTTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "RetTransIGST": {
+      "Name": "RetTransIGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "RetTransNetVch": {
+      "Name": "RetTransNetVch",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "RetTransNilValue": {
+      "Name": "RetTransNilValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "RetTransNonGSTInterTaxableValue": {
+      "Name": "RetTransNonGSTInterTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "RetTransNonGSTTaxableValue": {
+      "Name": "RetTransNonGSTTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "RetTransNonGSTValue": {
+      "Name": "RetTransNonGSTValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "RetTransSGST": {
+      "Name": "RetTransSGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "RetTransTaxableValue": {
+      "Name": "RetTransTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "RetTransTotalRec": {
+      "Name": "RetTransTotalRec",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "RetTransTotalVch": {
+      "Name": "RetTransTotalVch",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "RevchrgTaxableValue": {
+      "Name": "RevchrgTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "RevCount": {
+      "Name": "RevCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "SalesKFCCess": {
+      "Name": "SalesKFCCess",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "SalesRetKFCCess": {
+      "Name": "SalesRetKFCCess",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "SalesRetTaxableValue": {
+      "Name": "SalesRetTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "SalesTaxableValue": {
+      "Name": "SalesTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "SEZRCMCess": {
+      "Name": "SEZRCMCess",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "SEZRCMCGST": {
+      "Name": "SEZRCMCGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "SEZRCMCount": {
+      "Name": "SEZRCMCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "SEZRCMIGST": {
+      "Name": "SEZRCMIGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "SEZRCMSGST": {
+      "Name": "SEZRCMSGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "SEZRCMTaxableValue": {
+      "Name": "SEZRCMTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "SGST": {
+      "Name": "SGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "SGSTLiab": {
+      "Name": "SGSTLiab",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "SysAdjCess": {
+      "Name": "SysAdjCess",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "SysAdjCGST": {
+      "Name": "SysAdjCGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "SysAdjIGST": {
+      "Name": "SysAdjIGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "SysAdjSGST": {
+      "Name": "SysAdjSGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "SysAdjTaxableValue": {
+      "Name": "SysAdjTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "SysCancelledVch": {
+      "Name": "SysCancelledVch",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "SysCess": {
+      "Name": "SysCess",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "SysCGST": {
+      "Name": "SysCGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "SysContriValCount": {
+      "Name": "SysContriValCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "SysContriValueCount": {
+      "Name": "SysContriValueCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "SysDelCount": {
+      "Name": "SysDelCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "SysExcludeCount": {
+      "Name": "SysExcludeCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "SYSExemptValue": {
+      "Name": "SYSExemptValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "SysIGST": {
+      "Name": "SysIGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "SYSInvoiceVal": {
+      "Name": "SYSInvoiceVal",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "SysNetVch": {
+      "Name": "SysNetVch",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "SYSNilValue": {
+      "Name": "SYSNilValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "SYSNonGSTValue": {
+      "Name": "SYSNonGSTValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "SysOrigUnReconCount": {
+      "Name": "SysOrigUnReconCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "SysOrigValCount": {
+      "Name": "SysOrigValCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "SysOrigValueCount": {
+      "Name": "SysOrigValueCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "SysOvrdnCount": {
+      "Name": "SysOvrdnCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "SysRcptCess": {
+      "Name": "SysRcptCess",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "SysRcptCGST": {
+      "Name": "SysRcptCGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "SysRcptIGST": {
+      "Name": "SysRcptIGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "SysRcptSGST": {
+      "Name": "SysRcptSGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "SysRcptTaxableValue": {
+      "Name": "SysRcptTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "SysSGST": {
+      "Name": "SysSGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "SysStatusCount": {
+      "Name": "SysStatusCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "SysTaxableAmount": {
+      "Name": "SysTaxableAmount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "SYSTaxableValue": {
+      "Name": "SYSTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "SysTotalVch": {
+      "Name": "SysTotalVch",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "SysUnReconCount": {
+      "Name": "SysUnReconCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "SysUQCQty": {
+      "Name": "SysUQCQty",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "SysValCount": {
+      "Name": "SysValCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "SysValueCount": {
+      "Name": "SysValueCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "SysVchCount": {
+      "Name": "SysVchCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "TaxableAmount": {
+      "Name": "TaxableAmount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "TaxableValue": {
+      "Name": "TaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "TotalVchOptExcpCount": {
+      "Name": "TotalVchOptExcpCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "TXPDVchCount": {
+      "Name": "TXPDVchCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "UnReconCount": {
+      "Name": "UnReconCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "UnreconDeclaredCount": {
+      "Name": "UnreconDeclaredCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "UnRegEligCess": {
+      "Name": "UnRegEligCess",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "UnRegEligCGST": {
+      "Name": "UnRegEligCGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "UnRegEligIGST": {
+      "Name": "UnRegEligIGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "UnRegEligPurchaseRetTaxableValue": {
+      "Name": "UnRegEligPurchaseRetTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "UnRegEligPurchaseTaxableValue": {
+      "Name": "UnRegEligPurchaseTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "UnRegEligSGST": {
+      "Name": "UnRegEligSGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "UnRegEligTaxableValue": {
+      "Name": "UnRegEligTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "UnRegInEligCess": {
+      "Name": "UnRegInEligCess",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "UnRegInEligCGST": {
+      "Name": "UnRegInEligCGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "UnRegInEligIGST": {
+      "Name": "UnRegInEligIGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "UnRegInEligPurchaseRetTaxableValue": {
+      "Name": "UnRegInEligPurchaseRetTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "UnRegInEligPurchaseTaxableValue": {
+      "Name": "UnRegInEligPurchaseTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "UnRegInEligSGST": {
+      "Name": "UnRegInEligSGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "UnRegInEligTaxableValue": {
+      "Name": "UnRegInEligTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "UnRegRCMCess": {
+      "Name": "UnRegRCMCess",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "UnRegRCMCGST": {
+      "Name": "UnRegRCMCGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "UnRegRCMCount": {
+      "Name": "UnRegRCMCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "UnRegRCMIGST": {
+      "Name": "UnRegRCMIGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "UnRegRCMSGST": {
+      "Name": "UnRegRCMSGST",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "UnRegRCMTaxableValue": {
+      "Name": "UnRegRCMTaxableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "UQCQty": {
+      "Name": "UQCQty",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "ValCount": {
+      "Name": "ValCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "ValDeclaredCount": {
+      "Name": "ValDeclaredCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "ValDocRejDataCount": {
+      "Name": "ValDocRejDataCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "ValueCount": {
+      "Name": "ValueCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "ValUplRejMismatCount": {
+      "Name": "ValUplRejMismatCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "ValUplRejReconCount": {
+      "Name": "ValUplRejReconCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "VchCount": {
+      "Name": "VchCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "VchExcpCount": {
+      "Name": "VchExcpCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    },
+    "VchOptExcpCount": {
+      "Name": "VchOptExcpCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (64 bit)"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {},
+  "Name": "Aggr Value Names"
+}

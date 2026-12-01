@@ -1,18 +1,17 @@
 {
   "Properties": {
-    "Allusers": {
-      "Name": "Allusers",
+    "AllUsers": {
+      "Name": "AllUsers",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "User List"
+        "Object Name": "User List",
+        "Is Repeated": "Yes"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Allusers": "User List"
+    "AllUsers": "User List"
   },
-  "Name": "Cmploaddetails"
+  "Name": "CmpLoadDetails"
 }

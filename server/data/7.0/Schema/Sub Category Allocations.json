@@ -8,8 +8,8 @@
         "Datatype": "Amount"
       }
     },
-    "Billedquantity": {
-      "Name": "Billedquantity",
+    "BilledQuantity": {
+      "Name": "BilledQuantity",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -21,75 +21,77 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Ledger"
       }
     },
-    "Excisecreditamount": {
-      "Name": "Excisecreditamount",
+    "ExciseCreditAmount": {
+      "Name": "ExciseCreditAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Exciseunitname": {
-      "Name": "Exciseunitname",
+    "ExciseUnitName": {
+      "Name": "ExciseUnitName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Godown"
       }
     },
-    "Inputcredit": {
-      "Name": "Inputcredit",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "Amount"
-      }
-    },
-    "Oldassessableamount": {
-      "Name": "Oldassessableamount",
+    "InputCredit": {
+      "Name": "InputCredit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Oldtaxrate": {
-      "Name": "Oldtaxrate",
+    "OldAssessableAmount": {
+      "Name": "OldAssessableAmount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "OldTaxRate": {
+      "Name": "OldTaxRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Origassessableamount": {
-      "Name": "Origassessableamount",
+    "OrigAssessableAmount": {
+      "Name": "OrigAssessableAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Origtaxamount": {
-      "Name": "Origtaxamount",
+    "OrigTaxAmount": {
+      "Name": "OrigTaxAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Origtaxdate": {
-      "Name": "Origtaxdate",
+    "OrigTaxDate": {
+      "Name": "OrigTaxDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Paidamount": {
-      "Name": "Paidamount",
+    "Paid Amount": {
+      "Name": "Paid Amount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -104,8 +106,8 @@
         "Datatype": "Amount"
       }
     },
-    "Returnedqty": {
-      "Name": "Returnedqty",
+    "ReturnedQty": {
+      "Name": "ReturnedQty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -117,7 +119,8 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Stock Item"
       }
     },
     "Sub Cat Exempted": {
@@ -160,16 +163,16 @@
         "Datatype": "Amount"
       }
     },
-    "Taxrate": {
-      "Name": "Taxrate",
+    "Tax Rate": {
+      "Name": "Tax Rate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Utilizedcreditamount": {
-      "Name": "Utilizedcreditamount",
+    "UtilizedCreditAmount": {
+      "Name": "UtilizedCreditAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -177,9 +180,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
   "Name": "Sub Category Allocations"
 }

@@ -7,16 +7,17 @@ import { Parser } from '../core/parser/parser';
 import { parseXmlToAst } from '../core/xml/xmlAdapter';
 import { normalizeUri } from '../utils/uri';
 import { logger } from '../logger';
-import { validateSourceFile } from '../validation';
+import { validateSourceFileForProjects } from '../validation';
 import { DocumentStateStore } from './documentStateStore';
 import { IncludeGraphManager } from './includeGraphManager';
 import { WorkspaceScanner } from './workspaceScanner';
 import { DiagnosticPublisher } from '../ports/diagnosticPublisher';
 import { Scheduler } from '../ports/scheduler';
 import { filterDiagnostics } from '../utils/settingsManager';
+import { ProjectContext } from './projectRegistry';
 
 /**
- * Manages the lifecycle of documents (open, close, change) and triggers rebuilds.
+ * Manages the lifecycle of documents (open, close, change) and triggers single-AST / multi-project rebuilds.
  */
 export class DocumentLifecycleService {
     private rebuildTimers = new Map<string, unknown>();
@@ -54,12 +55,11 @@ export class DocumentLifecycleService {
             return;
         }
 
-        // Immediately parse and update AST/Scope so that coordinates are always in sync for other LSP requests
         this.updateAstAndScope(document);
 
         const existing = this.rebuildTimers.get(uri);
         if (existing) this.scheduler.clearTimeout(existing);
-        
+
         this.rebuildTimers.set(uri, this.scheduler.setTimeout(() => {
             this.rebuildTimers.delete(uri);
             this.rebuild(document);
@@ -67,7 +67,7 @@ export class DocumentLifecycleService {
     }
 
     public processPendingDocuments(): void {
-        for (const [uri, document] of this.pendingOpenDocuments.entries()) {
+        for (const [, document] of this.pendingOpenDocuments.entries()) {
             this.rebuild(document);
         }
         this.pendingOpenDocuments.clear();
@@ -75,22 +75,49 @@ export class DocumentLifecycleService {
 
     public onDidClose(document: TextDocument): void {
         const uriStr = document.uri;
+        const normUri = normalizeUri(uriStr);
+
+        const existingTimer = this.rebuildTimers.get(uriStr);
+        if (existingTimer) {
+            this.scheduler.clearTimeout(existingTimer);
+            this.rebuildTimers.delete(uriStr);
+        }
+
         this.pendingOpenDocuments.delete(uriStr);
-        this.stateStore.deleteOpen(uriStr);
-        
-        const fsPath = URI.parse(uriStr).fsPath;
-        this.stateStore.getScopeManager(uriStr, document.languageId).projectScope.referenceIndex.clearFile(uriStr);
-        
-        // Invalidate active cache on open/close changes
+        this.stateStore.deleteOpen(normUri);
+
+        const owners = this.stateStore.projectRegistry.getOwningProjects(normUri, document.languageId);
+        for (const owner of owners) {
+            owner.scopeManager.projectScope.referenceIndex.clearFile(normUri);
+        }
+
         this.graphManager.invalidateCache();
-        
-        const isActive = this.graphManager.isUriActive(uriStr);
-        this.scanner.indexFile(fsPath, new Set(), false, false, isActive).catch(err => {
-            logger.warn(`Failed to re-index closed file: ${err instanceof Error ? err.stack || err.message : String(err)}`);
-        });
-        
-        this.stateStore.getScopeManager(uriStr, document.languageId).removeFileScope(uriStr);
-        this.diagnosticPublisher.publish(uriStr, []);
+
+        const fsPath = URI.parse(normUri).fsPath;
+        const hasTpjOwner = owners.some(o => o.kind === 'tpj');
+        const stillActive = hasTpjOwner || this.graphManager.isUriActive(normUri);
+
+        if (!stillActive) {
+            // Standalone or no-tpj closed unreferenced file should no longer pollute active ProjectScopes
+            for (const owner of owners) {
+                if (owner.kind === 'standalone' || owner.kind === 'untitled') {
+                    this.stateStore.projectRegistry.removeProject(owner.id);
+                } else {
+                    owner.scopeManager.removeFileScope(normUri);
+                }
+            }
+        }
+
+        if (!normUri.startsWith('untitled:')) {
+            this.scanner.indexFile(fsPath, new Set(), false, false, stillActive).catch(err => {
+                logger.warn(`Failed to re-index closed file: ${err instanceof Error ? err.stack || err.message : String(err)}`);
+            });
+        }
+
+        if (!stillActive) {
+            this.diagnosticPublisher.publish(uriStr, []);
+        }
+        this.graphManager.notifyActiveUrisChanged();
     }
 
     public async rebuild(doc: TextDocument): Promise<void> {
@@ -98,38 +125,152 @@ export class DocumentLifecycleService {
         await this.validateAndPublish(doc);
     }
 
+    private isXmlDoc(doc: TextDocument): boolean {
+        const lower = doc.uri.toLowerCase();
+        return doc.languageId === 'xml' || doc.languageId === 'tdlxml' || lower.endsWith('.xml') || lower.endsWith('.tdlxml');
+    }
+
     public updateAstAndScope(doc: TextDocument): void {
         const t0 = Date.now();
         let sourceFile: SourceFile;
         const text = doc.getText();
-        const isXml = doc.languageId === 'xml';
+        const isXml = this.isXmlDoc(doc);
 
         const normUri = normalizeUri(doc.uri);
-        const scopeMgr = this.stateStore.getScopeManager(normUri, doc.languageId);
-        
+        const primaryScopeMgr = this.stateStore.getScopeManager(normUri, doc.languageId);
+
         const oldDocState = this.stateStore.getOpen(normUri);
         const oldSourceFile = oldDocState?.sourceFile;
 
         if (isXml) {
-            sourceFile = parseXmlToAst(text, scopeMgr);
+            sourceFile = parseXmlToAst(text, primaryScopeMgr);
         } else {
-            const parser = new Parser(text, oldSourceFile, scopeMgr.getFunctionArity.bind(scopeMgr));
+            const parser = new Parser(text, oldSourceFile, primaryScopeMgr.getFunctionArity.bind(primaryScopeMgr));
             sourceFile = parser.parse();
         }
         const t1 = Date.now();
 
-        // Ensure it is in docs before we check isUriActive so it correctly identifies as an open document
         this.stateStore.setOpen(normUri, { sourceFile, diagnostics: oldDocState?.diagnostics || [], document: doc });
+        this.graphManager.updateIncludeGraph(normUri, sourceFile);
 
+        const owners = this.stateStore.getAllProjectsForUri(normUri, doc.languageId);
         const isActive = this.graphManager.isUriActive(normUri);
-        scopeMgr.buildFileScope(normUri, sourceFile, !isActive);
-        
-        scopeMgr.projectScope.referenceIndex.clearFile(normUri);
+
         if (!isXml) {
-            scopeMgr.projectScope.referenceIndex.indexFile(normUri, sourceFile);
+            // Remove from nonIncluded workspace pool when open as active editor document
+            this.stateStore.projectRegistry.removeUriFromNonIncluded(normUri);
+
+            for (const owner of owners) {
+                const ownerActive =
+                    owner.kind === 'tpj' ||
+                    owner.kind === 'standalone' ||
+                    owner.kind === 'untitled' ||
+                    isActive;
+                owner.scopeManager.buildFileScope(normUri, sourceFile, !ownerActive);
+                owner.scopeManager.projectScope.referenceIndex.clearFile(normUri);
+                owner.scopeManager.projectScope.referenceIndex.indexFile(normUri, sourceFile);
+            }
+        } else if (owners.length > 0 && (owners[0].kind === 'standalone' || owners[0].kind === 'untitled')) {
+            owners[0].scopeManager.buildFileScope(normUri, sourceFile, !isActive);
         }
+
         const t2 = Date.now();
-        logger.trace(`[Perf] updateAstAndScope ${path.basename(doc.uri)}: Total=${t2-t0}ms (Parse=${t1-t0}ms, Sym/Scope=${t2-t1}ms)`);
+        logger.trace(`[Perf] updateAstAndScope ${path.basename(doc.uri)}: Total=${t2 - t0}ms (Parse=${t1 - t0}ms, Sym/Scope=${t2 - t1}ms)`);
+    }
+
+    private async syncProjectMembership(normUri: string, sourceFile: SourceFile, owners: ProjectContext[], isXml: boolean): Promise<void> {
+        const includes = this.graphManager.updateIncludeGraph(normUri, sourceFile);
+
+        for (const owner of owners) {
+            if (owner.kind === 'tpj') {
+                const reachable = this.graphManager.getProjectNodes(normUri, owner.id);
+                const { added, removed } = this.stateStore.projectRegistry.setProjectIncludedUris(owner.id, reachable);
+                await this.hydrateProjectMembers(owner, added, removed);
+            } else {
+                const reachable = this.graphManager.getProjectNodes(normUri, owner.id);
+                for (const incUri of includes) {
+                    const normInc = normalizeUri(incUri);
+                    reachable.add(normInc);
+                    this.stateStore.projectRegistry.addUriToProject(normInc, owner.id);
+                }
+                for (const memberUri of reachable) {
+                    if (memberUri === normUri) continue;
+                    const openMember = this.stateStore.getOpen(memberUri);
+                    if (openMember) {
+                        if (!isXml && !owner.scopeManager.fileMap.has(memberUri)) {
+                            owner.scopeManager.buildFileScope(memberUri, openMember.sourceFile, false);
+                            owner.scopeManager.projectScope.referenceIndex.indexFile(memberUri, openMember.sourceFile);
+                        }
+                        continue;
+                    }
+                    const cachedMember = this.stateStore.getIndexed(memberUri);
+                    if (cachedMember) {
+                        this.stateStore.projectRegistry.removeUriFromNonIncluded(memberUri);
+                        if (!owner.scopeManager.fileMap.has(memberUri) || owner.scopeManager.isFileWorkspaceScope(memberUri)) {
+                            owner.scopeManager.buildFileScope(memberUri, cachedMember.sourceFile, false);
+                            owner.scopeManager.projectScope.referenceIndex.clearFile(memberUri);
+                            owner.scopeManager.projectScope.referenceIndex.indexFile(memberUri, cachedMember.sourceFile);
+                        }
+                    } else if (!memberUri.startsWith('untitled:')) {
+                        await this.scanner.indexFileIntoScope(
+                            URI.parse(memberUri).fsPath,
+                            owner.scopeManager,
+                            new Set([normUri]),
+                            true,
+                            false,
+                            true
+                        );
+                    }
+                }
+            }
+        }
+    }
+
+    private async hydrateProjectMembers(owner: ProjectContext, added: string[], removed: string[]): Promise<void> {
+        for (const addedUri of added) {
+            this.stateStore.projectRegistry.removeUriFromNonIncluded(addedUri);
+            const openState = this.stateStore.getOpen(addedUri);
+            if (openState) {
+                owner.scopeManager.buildFileScope(addedUri, openState.sourceFile, false);
+                owner.scopeManager.projectScope.referenceIndex.clearFile(addedUri);
+                owner.scopeManager.projectScope.referenceIndex.indexFile(addedUri, openState.sourceFile);
+                continue;
+            }
+            const cachedState = this.stateStore.getIndexed(addedUri);
+            if (cachedState) {
+                owner.scopeManager.buildFileScope(addedUri, cachedState.sourceFile, false);
+                owner.scopeManager.projectScope.referenceIndex.clearFile(addedUri);
+                owner.scopeManager.projectScope.referenceIndex.indexFile(addedUri, cachedState.sourceFile);
+                continue;
+            }
+            if (!addedUri.startsWith('untitled:')) {
+                await this.scanner.indexFileIntoScope(
+                    URI.parse(addedUri).fsPath,
+                    owner.scopeManager,
+                    new Set(),
+                    false,
+                    false,
+                    true
+                );
+            }
+        }
+
+        // Demote orphaned closed files back to workspace folder's non-included pool for Auto-Include
+        for (const remUri of removed) {
+            if (this.stateStore.getOpen(remUri)) continue;
+            const remainingOwners = this.stateStore.projectRegistry.getOwningProjects(remUri);
+            if (remainingOwners.length === 0) {
+                const cachedState = this.stateStore.getIndexed(remUri);
+                const folder = this.stateStore.projectRegistry.findContainingWorkspaceFolder(remUri);
+                if (cachedState && folder) {
+                    const nonIncMgr = this.stateStore.projectRegistry.getNonIncludedScopeManager(folder.uri);
+                    nonIncMgr.buildFileScope(remUri, cachedState.sourceFile, true);
+                }
+                if (!this.graphManager.isUriActive(remUri)) {
+                    this.diagnosticPublisher.publish(remUri, []);
+                }
+            }
+        }
     }
 
     public async validateAndPublish(doc: TextDocument, validateDependents: boolean = true): Promise<void> {
@@ -139,61 +280,64 @@ export class DocumentLifecycleService {
         if (!docState) return;
 
         const sourceFile = docState.sourceFile;
-        const scopeMgr = this.stateStore.getScopeManager(normUri, doc.languageId);
-        const isXml = doc.languageId === 'xml';
-        const isActive = this.graphManager.isUriActive(normUri);
+        const isStale = (): boolean => {
+            const latest = this.stateStore.getOpen(normUri);
+            return !latest || (latest.document !== undefined && latest.document !== doc) || latest.sourceFile !== sourceFile;
+        };
 
-        const oldIncludes = this.graphManager.includeGraph.get(normUri) || new Set<string>();
-        const includes = this.graphManager.updateIncludeGraph(normUri, sourceFile);
-        
-        const visited = new Set<string>([doc.uri]);
-        for (const incUri of includes) {
-            if (!oldIncludes.has(incUri) && !this.stateStore.getOpen(incUri)) {
-                this.scanner.indexFile(URI.parse(incUri).fsPath, visited, false, false, isActive).catch(err => {
-                    logger.warn(`Failed to index new include ${incUri}: ${err instanceof Error ? err.stack || err.message : String(err)}`);
-                });
-            }
-        }
+        const isXml = this.isXmlDoc(doc);
+        const owners = this.stateStore.getAllProjectsForUri(normUri, doc.languageId);
+
+        await this.syncProjectMembership(normUri, sourceFile, owners, isXml);
+        if (isStale()) return;
 
         const t3 = Date.now();
-        
-        const diagnostics: Diagnostic[] = sourceFile.errors.map(error => {
-            const startPos = doc.positionAt(error.start);
-            const endPos = doc.positionAt(error.end);
-            return {
-                severity: DiagnosticSeverity.Error,
-                range: { start: startPos, end: endPos },
-                message: error.message,
-                code: error.code,
-                source: 'tdl'
-            };
-        });
+
+        const syntaxDiagnostics: Diagnostic[] = sourceFile.errors.map(error => ({
+            severity: DiagnosticSeverity.Error,
+            range: { start: doc.positionAt(error.start), end: doc.positionAt(error.end) },
+            message: error.message,
+            code: error.code,
+            source: 'tdl'
+        }));
+
+        const diagnostics: Diagnostic[] = [...syntaxDiagnostics];
 
         if (!this.scanner.scanningInProgress && this.stateStore.isMetadataLoaded && this.scanner.hasInitialScanStarted) {
-            diagnostics.push(...(await validateSourceFile(sourceFile, doc, diagnostics, scopeMgr, this.resolveIncludePath, this.graphManager)));
+            const semanticDiagnostics = await validateSourceFileForProjects(
+                sourceFile,
+                doc,
+                owners,
+                this.resolveIncludePath,
+                this.graphManager
+            );
+            diagnostics.push(...semanticDiagnostics);
         }
+        if (isStale()) return;
         const t4 = Date.now();
 
         this.stateStore.setOpen(normUri, { sourceFile, diagnostics, document: doc });
-        
-        // Ensure parent scope pointers are up-to-date across all files if the include graph changed
         this.graphManager.notifyActiveUrisChanged();
 
         const finalDiagnostics = filterDiagnostics(diagnostics);
-
         this.diagnosticPublisher.publish(doc.uri, finalDiagnostics);
-        
-        // Refresh semantic tokens and code lens now that the rebuilt AST is fully resolved and stored
+
         this.client.refreshSemanticTokens();
         this.client.refreshCodeLens();
-        
-        logger.trace(`[Perf] validateAndPublish ${path.basename(doc.uri)}: Total=${t4-t2}ms (Includes=${t3-t2}ms, Validate=${t4-t3}ms)`);
+
+        logger.trace(`[Perf] validateAndPublish ${path.basename(doc.uri)}: Total=${t4 - t2}ms (Includes=${t3 - t2}ms, Validate=${t4 - t3}ms)`);
 
         if (validateDependents) {
-            const projectNodes = this.graphManager.getProjectNodes(normUri);
+            const dependentUris = new Set<string>();
+            for (const owner of owners) {
+                for (const u of this.graphManager.getProjectNodes(normUri, owner.id)) {
+                    dependentUris.add(u);
+                }
+            }
+
             for (const [openUri, openState] of this.stateStore.getAllDocs()) {
                 const normOpenUri = normalizeUri(openUri);
-                if (normOpenUri !== normUri && openState.document && projectNodes.has(normOpenUri)) {
+                if (normOpenUri !== normUri && openState.document && dependentUris.has(normOpenUri)) {
                     this.validateAndPublish(openState.document, false).catch(err => {
                         logger.error(`Failed to validate dependent doc ${normOpenUri}: ${err}`);
                     });

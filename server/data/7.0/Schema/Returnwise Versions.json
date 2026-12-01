@@ -1,10 +1,11 @@
 {
   "Properties": {
-    "Addlqualifiers": {
-      "Name": "Addlqualifiers",
+    "AddlQualifiers": {
+      "Name": "AddlQualifiers",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Content Qualifier"
+        "Object Name": "Content Qualifier",
+        "Is Repeated": "Yes"
       }
     },
     "Consider User Ovrdn Status": {
@@ -23,16 +24,16 @@
         "Datatype": "String (Sysname)"
       }
     },
-    "Contenttype": {
-      "Name": "Contenttype",
+    "ContentType": {
+      "Name": "ContentType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Counterpartystatus": {
-      "Name": "Counterpartystatus",
+    "CounterPartyStatus": {
+      "Name": "CounterPartyStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -47,276 +48,280 @@
         "Datatype": "Amount"
       }
     },
-    "Declared Cgst": {
-      "Name": "Declared Cgst",
+    "Declared CGST": {
+      "Name": "Declared CGST",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Declared Igst": {
-      "Name": "Declared Igst",
+    "Declared IGST": {
+      "Name": "Declared IGST",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Declared Sgst": {
-      "Name": "Declared Sgst",
+    "Declared SGST": {
+      "Name": "Declared SGST",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Derived Content": {
-      "Name": "Derived Content",
+    "DerivedContent": {
+      "Name": "DerivedContent",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Derived Content"
+        "Object Name": "Derived content",
+        "Is Repeated": "Yes"
       }
     },
-    "Exchange Status": {
-      "Name": "Exchange Status",
+    "ExchangeStatus": {
+      "Name": "ExchangeStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Fetchedcontent": {
-      "Name": "Fetchedcontent",
+    "FetchedContent": {
+      "Name": "FetchedContent",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Derived Content"
+        "Object Name": "Derived content",
+        "Is Repeated": "Yes"
       }
     },
-    "Fetchedcontentversion": {
-      "Name": "Fetchedcontentversion",
+    "FetchedContentVersion": {
+      "Name": "FetchedContentVersion",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Fetchedlinkinfo": {
-      "Name": "Fetchedlinkinfo",
+    "FetchedLinkInfo": {
+      "Name": "FetchedLinkInfo",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Reconlinkdet"
+        "Object Name": "ReconLinkDet",
+        "Is Repeated": "Yes"
       }
     },
-    "Fetchedreconstoredcrc": {
-      "Name": "Fetchedreconstoredcrc",
+    "FetchedReconStoredCrc": {
+      "Name": "FetchedReconStoredCrc",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Fetchedreconstoredcrcnoamt": {
-      "Name": "Fetchedreconstoredcrcnoamt",
+    "FetchedReconStoredCrcNoAmt": {
+      "Name": "FetchedReconStoredCrcNoAmt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Fetchedreconstoredcrcnoamtsumm": {
-      "Name": "Fetchedreconstoredcrcnoamtsumm",
+    "FetchedReconStoredCrcNoAmtSumm": {
+      "Name": "FetchedReconStoredCrcNoAmtSumm",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Fpdate": {
-      "Name": "Fpdate",
+    "FPDate": {
+      "Name": "FPDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Gatewayid\u00A0": {
-      "Name": "Gatewayid\u00A0",
+    "GatewayId": {
+      "Name": "GatewayId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Gstcurrentactionstatus": {
-      "Name": "Gstcurrentactionstatus",
+    "GSTCurrentActionStatus": {
+      "Name": "GSTCurrentActionStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Gstderivedstatus": {
-      "Name": "Gstderivedstatus",
+    "GSTDerivedStatus": {
+      "Name": "GSTDerivedStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Gstimsdeclaredcess": {
-      "Name": "Gstimsdeclaredcess",
+    "GSTIMSDeclaredCess": {
+      "Name": "GSTIMSDeclaredCess",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Gstimsdeclaredcgst": {
-      "Name": "Gstimsdeclaredcgst",
+    "GSTIMSDeclaredCGST": {
+      "Name": "GSTIMSDeclaredCGST",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Gstimsdeclaredigst": {
-      "Name": "Gstimsdeclaredigst",
+    "GSTIMSDeclaredIGST": {
+      "Name": "GSTIMSDeclaredIGST",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Gstimsdeclaredsgst": {
-      "Name": "Gstimsdeclaredsgst",
+    "GSTIMSDeclaredSGST": {
+      "Name": "GSTIMSDeclaredSGST",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Gstimsderivedexchangestatus": {
-      "Name": "Gstimsderivedexchangestatus",
+    "GSTIMSDerivedExchangeStatus": {
+      "Name": "GSTIMSDerivedExchangeStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Gstimsexchangestatus": {
-      "Name": "Gstimsexchangestatus",
+    "GSTIMSExchangeStatus": {
+      "Name": "GSTIMSExchangeStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Gstimsisitcredrequired": {
-      "Name": "Gstimsisitcredrequired",
+    "GSTIMSIsITCRedRequired": {
+      "Name": "GSTIMSIsITCRedRequired",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gstimsremarks": {
-      "Name": "Gstimsremarks",
+    "GSTIMSRemarks": {
+      "Name": "GSTIMSRemarks",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Gstindirectexchstatus": {
-      "Name": "Gstindirectexchstatus",
+    "GSTIndirectExchStatus": {
+      "Name": "GSTIndirectExchStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Gstmanualactionstatus": {
-      "Name": "Gstmanualactionstatus",
+    "GSTManualActionStatus": {
+      "Name": "GSTManualActionStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Gstmanualreconstatus": {
-      "Name": "Gstmanualreconstatus",
+    "GSTManualReconStatus": {
+      "Name": "GSTManualReconStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Gstmanualstatus": {
-      "Name": "Gstmanualstatus",
+    "GstManualStatus": {
+      "Name": "GstManualStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Gstnactionstatus": {
-      "Name": "Gstnactionstatus",
+    "GSTNActionStatus": {
+      "Name": "GSTNActionStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Gstnrejectdetails": {
-      "Name": "Gstnrejectdetails",
+    "GSTNRejectDetails": {
+      "Name": "GSTNRejectDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Excherrinfo"
+        "Object Name": "ExchErrInfo",
+        "Is Repeated": "Yes"
       }
     },
-    "Gstnrejectreason": {
-      "Name": "Gstnrejectreason",
+    "GSTNRejectReason": {
+      "Name": "GSTNRejectReason",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Gstnstatus": {
-      "Name": "Gstnstatus",
+    "GSTNStatus": {
+      "Name": "GSTNStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Gstntransid": {
-      "Name": "Gstntransid",
+    "GSTNTransId": {
+      "Name": "GSTNTransId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Gstnuploadstatus": {
-      "Name": "Gstnuploadstatus",
+    "GSTNUploadStatus": {
+      "Name": "GSTNUploadStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Gstnuploadtransid": {
-      "Name": "Gstnuploadtransid",
+    "GSTNUploadTransId": {
+      "Name": "GSTNUploadTransId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Gstpreviousactionstatus": {
-      "Name": "Gstpreviousactionstatus",
+    "GSTPreviousActionStatus": {
+      "Name": "GSTPreviousActionStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -331,16 +336,16 @@
         "Datatype": "Logical"
       }
     },
-    "Ignoreforrecon": {
-      "Name": "Ignoreforrecon",
+    "IgnoreforRecon": {
+      "Name": "IgnoreforRecon",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Is Amend As Zero": {
-      "Name": "Is Amend As Zero",
+    "Is Amend as Zero": {
+      "Name": "Is Amend as Zero",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -353,6 +358,22 @@
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
+      }
+    },
+    "Is Deleted": {
+      "Name": "Is Deleted",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "Is Fetched Only": {
+      "Name": "Is Fetched Only",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
       }
     },
     "Is Reversed": {
@@ -371,158 +392,144 @@
         "Datatype": "Logical"
       }
     },
-    "Isauthenticated": {
-      "Name": "Isauthenticated",
+    "IsAuthenticated": {
+      "Name": "IsAuthenticated",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isdeleted": {
-      "Name": "Isdeleted",
+    "IsForceUpload": {
+      "Name": "IsForceUpload",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isfetchedonly": {
-      "Name": "Isfetchedonly",
+    "IsITCDeclared": {
+      "Name": "IsITCDeclared",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isforceupload": {
-      "Name": "Isforceupload",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "Logical"
-      }
-    },
-    "Isitcdeclared": {
-      "Name": "Isitcdeclared",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "Logical"
-      }
-    },
-    "Isitcredrequired": {
-      "Name": "Isitcredrequired",
+    "IsITCRedRequired": {
+      "Name": "IsITCRedRequired",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Isreconciled": {
-      "Name": "Isreconciled",
+    "IsReconciled": {
+      "Name": "IsReconciled",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isremarksprovided": {
-      "Name": "Isremarksprovided",
+    "IsRemarksProvided": {
+      "Name": "IsRemarksProvided",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isreturnsigned": {
-      "Name": "Isreturnsigned",
+    "IsReturnSigned": {
+      "Name": "IsReturnSigned",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isreturnversionfiled": {
-      "Name": "Isreturnversionfiled",
+    "IsReturnVersionFiled": {
+      "Name": "IsReturnVersionFiled",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isreturnversionfilinginprogress": {
-      "Name": "Isreturnversionfilinginprogress",
+    "IsReturnVersionFilingInProgress": {
+      "Name": "IsReturnVersionFilingInProgress",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isreturnversioninexchange": {
-      "Name": "Isreturnversioninexchange",
+    "IsReturnVersionInExchange": {
+      "Name": "IsReturnVersionInExchange",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isreturnversionsigned": {
-      "Name": "Isreturnversionsigned",
+    "IsReturnVersionSigned": {
+      "Name": "IsReturnVersionSigned",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Issectionreversed": {
-      "Name": "Issectionreversed",
+    "IsSectionReversed": {
+      "Name": "IsSectionReversed",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Issigned": {
-      "Name": "Issigned",
+    "IsSigned": {
+      "Name": "IsSigned",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isstatuncertain": {
-      "Name": "Isstatuncertain",
+    "IsStatUncertain": {
+      "Name": "IsStatUncertain",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Lastsignedtallycontent": {
-      "Name": "Lastsignedtallycontent",
+    "LastSignedTallyContent": {
+      "Name": "LastSignedTallyContent",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Content"
+        "Object Name": "Content",
+        "Is Repeated": "Yes"
       }
     },
-    "Lastsignedtccrosssection": {
-      "Name": "Lastsignedtccrosssection",
+    "LastSignedTCCrossSection": {
+      "Name": "LastSignedTCCrossSection",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Content"
+        "Object Name": "Content",
+        "Is Repeated": "Yes"
       }
     },
-    "Manual Gstn Status": {
-      "Name": "Manual Gstn Status",
+    "Manual GSTN Status": {
+      "Name": "Manual GSTN Status",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Packetid": {
-      "Name": "Packetid",
+    "PacketId": {
+      "Name": "PacketId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -537,40 +544,40 @@
         "Datatype": "Date"
       }
     },
-    "Platformappldate": {
-      "Name": "Platformappldate",
+    "PlatformApplDate": {
+      "Name": "PlatformApplDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Platformdetailsversion": {
-      "Name": "Platformdetailsversion",
+    "PlatformDetailsVersion": {
+      "Name": "PlatformDetailsVersion",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Platformversion": {
-      "Name": "Platformversion",
+    "PlatformVersion": {
+      "Name": "PlatformVersion",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Reconcpstatus": {
-      "Name": "Reconcpstatus",
+    "ReconCPStatus": {
+      "Name": "ReconCPStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Reconstatus": {
-      "Name": "Reconstatus",
+    "ReconStatus": {
+      "Name": "ReconStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -585,118 +592,120 @@
         "Datatype": "String"
       }
     },
-    "Returnextdatainfoid": {
-      "Name": "Returnextdatainfoid",
+    "ReturnExtDataInfoId": {
+      "Name": "ReturnExtDataInfoId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Returnname": {
-      "Name": "Returnname",
+    "ReturnName": {
+      "Name": "ReturnName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Returnperiodicity": {
-      "Name": "Returnperiodicity",
+    "ReturnPeriodicity": {
+      "Name": "ReturnPeriodicity",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Sectionqualifier": {
-      "Name": "Sectionqualifier",
+    "SectionQualifier": {
+      "Name": "SectionQualifier",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Sectionreturnversion": {
-      "Name": "Sectionreturnversion",
+    "SectionReturnVersion": {
+      "Name": "SectionReturnVersion",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Tallycontent": {
-      "Name": "Tallycontent",
+    "TallyContent": {
+      "Name": "TallyContent",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Content"
+        "Object Name": "Content",
+        "Is Repeated": "Yes"
       }
     },
-    "Tc Version": {
-      "Name": "Tc Version",
+    "TC Version": {
+      "Name": "TC Version",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Tcsid": {
-      "Name": "Tcsid",
+    "TCSId": {
+      "Name": "TCSId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Usercontentversion": {
-      "Name": "Usercontentversion",
+    "UserContentVersion": {
+      "Name": "UserContentVersion",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Userlinkinfo": {
-      "Name": "Userlinkinfo",
+    "UserLinkInfo": {
+      "Name": "UserLinkInfo",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Reconlinkdet"
+        "Object Name": "ReconLinkDet",
+        "Is Repeated": "Yes"
       }
     },
-    "Userreconcomputedcrc": {
-      "Name": "Userreconcomputedcrc",
+    "UserReconComputedCRC": {
+      "Name": "UserReconComputedCRC",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Userreconstoredcrc": {
-      "Name": "Userreconstoredcrc",
+    "UserReconStoredCrc": {
+      "Name": "UserReconStoredCrc",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Userreconstoredcrcnoamt": {
-      "Name": "Userreconstoredcrcnoamt",
+    "UserReconStoredCrcNoAmt": {
+      "Name": "UserReconStoredCrcNoAmt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Userreconstoredcrcnoamtsumm": {
-      "Name": "Userreconstoredcrcnoamtsumm",
+    "UserReconStoredCrcNoAmtSumm": {
+      "Name": "UserReconStoredCrcNoAmtSumm",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Vchchecksum": {
-      "Name": "Vchchecksum",
+    "VchCheckSum": {
+      "Name": "VchCheckSum",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -711,8 +720,8 @@
         "Datatype": "Number (Integer)"
       }
     },
-    "Xtuploadstatus": {
-      "Name": "Xtuploadstatus",
+    "XtUploadStatus": {
+      "Name": "XtUploadStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -720,19 +729,17 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Addlqualifiers": "Content Qualifier",
-    "Derived Content": "Derived Content",
-    "Fetchedcontent": "Derived Content",
-    "Fetchedlinkinfo": "Reconlinkdet",
-    "Gstnrejectdetails": "Excherrinfo",
-    "Lastsignedtallycontent": "Content",
-    "Lastsignedtccrosssection": "Content",
-    "Tallycontent": "Content",
-    "Userlinkinfo": "Reconlinkdet"
+    "AddlQualifiers": "Content Qualifier",
+    "DerivedContent": "Derived content",
+    "FetchedContent": "Derived content",
+    "FetchedLinkInfo": "ReconLinkDet",
+    "GSTNRejectDetails": "ExchErrInfo",
+    "LastSignedTallyContent": "Content",
+    "LastSignedTCCrossSection": "Content",
+    "TallyContent": "Content",
+    "UserLinkInfo": "ReconLinkDet"
   },
   "Name": "Returnwise Versions"
 }

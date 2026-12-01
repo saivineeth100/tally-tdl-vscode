@@ -1,63 +1,63 @@
 {
   "Properties": {
-    "Assessablevalue": {
-      "Name": "Assessablevalue",
+    "AssessableValue": {
+      "Name": "AssessableValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Cessamt": {
-      "Name": "Cessamt",
+    "CessAmt": {
+      "Name": "CessAmt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Cgstamt": {
-      "Name": "Cgstamt",
+    "CGSTAmt": {
+      "Name": "CGSTAmt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Computedhsncode": {
-      "Name": "Computedhsncode",
+    "ComputedHSNCode": {
+      "Name": "ComputedHSNCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Gstrate": {
-      "Name": "Gstrate",
+    "GSTRate": {
+      "Name": "GSTRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Hsn": {
-      "Name": "Hsn",
+    "HSN": {
+      "Name": "HSN",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Hsncode": {
-      "Name": "Hsncode",
+    "HSNCode": {
+      "Name": "HSNCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Igstamt": {
-      "Name": "Igstamt",
+    "IGSTAmt": {
+      "Name": "IGSTAmt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -80,24 +80,24 @@
         "Datatype": "Number"
       }
     },
-    "Sectionname": {
-      "Name": "Sectionname",
+    "SectionName": {
+      "Name": "SectionName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Sgstamt": {
-      "Name": "Sgstamt",
+    "SGSTAmt": {
+      "Name": "SGSTAmt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Uqc": {
-      "Name": "Uqc",
+    "UQC": {
+      "Name": "UQC",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -105,9 +105,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Gst Hsn Entry"
+  "Name": "GST HSN Entry"
 }

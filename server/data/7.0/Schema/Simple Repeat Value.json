@@ -1,0 +1,49 @@
+{
+  "Properties": {
+    "HasDifference": {
+      "Name": "HasDifference",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "IsEmpty": {
+      "Name": "IsEmpty",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "Label": {
+      "Name": "Label",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "PreviousIsEmpty": {
+      "Name": "PreviousIsEmpty",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "RepeatValue": {
+      "Name": "RepeatValue",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Simple Value",
+        "Is Repeated": "Yes"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {
+    "RepeatValue": "Simple Value"
+  },
+  "Name": "Simple Repeat Value"
+}

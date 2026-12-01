@@ -1,26 +1,25 @@
 {
   "Properties": {
-    "Ledger Name": {
-      "Name": "Ledger Name",
+    "LedgerName": {
+      "Name": "LedgerName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Reconcilvchdetail": {
-      "Name": "Reconcilvchdetail",
+    "ReconcilVchDetail": {
+      "Name": "ReconcilVchDetail",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Reconcilvchdetail"
+        "Object Name": "ReconcilVchDetail",
+        "Is Repeated": "Yes"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Reconcilvchdetail": "Reconcilvchdetail"
+    "ReconcilVchDetail": "ReconcilVchDetail"
   },
-  "Name": "Aeaccreconcildetail"
+  "Name": "AEAccReconcilDetail"
 }

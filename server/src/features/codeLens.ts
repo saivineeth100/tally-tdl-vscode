@@ -15,7 +15,7 @@ export function provideCodeLens(sourceFile: SourceFile, doc: TextDocument, scope
         if (isSystem) {
             // For System definitions, show references for the individual items instead of the system group
             const sysType = def.name?.text?.toLowerCase();
-            if (sysType === 'formula' || sysType === 'formulae' || sysType === 'variable' || sysType === 'variables') {
+            if (sysType === 'formula' || sysType === 'formulae' || sysType === 'variable' || sysType === 'variables' || sysType === 'udf') {
                 for (const attr of def.attributes) {
                     if (attr.name) {
                         lenses.push({
@@ -40,9 +40,9 @@ export function provideCodeLens(sourceFile: SourceFile, doc: TextDocument, scope
                 });
 
                 let modCount = 0;
-                if (scopeManager && 'modifierContributions' in scopeManager) {
+                if (scopeManager) {
                     const defId = scopeManager.normalizeScopeId(defTypeLower + ':' + def.name.text);
-                    const mods = (scopeManager as any).modifierContributions.get(defId);
+                    const mods = scopeManager.getModifierContributions(defId);
                     if (mods) modCount = mods.length;
                 }
 

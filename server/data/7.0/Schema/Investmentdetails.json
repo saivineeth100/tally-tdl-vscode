@@ -1,39 +1,39 @@
 {
   "Properties": {
-    "Associatedecription": {
-      "Name": "Associatedecription",
+    "AssociateDecription": {
+      "Name": "AssociateDecription",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Associndiffrepdate": {
-      "Name": "Associndiffrepdate",
+    "AssoCINDiffRepDate": {
+      "Name": "AssoCINDiffRepDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Assonamediffrepdate": {
-      "Name": "Assonamediffrepdate",
+    "AssoNameDiffRepDate": {
+      "Name": "AssoNameDiffRepDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Cin": {
-      "Name": "Cin",
+    "CIN": {
+      "Name": "CIN",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Contingentliabilities": {
-      "Name": "Contingentliabilities",
+    "ContingentLiabilities": {
+      "Name": "ContingentLiabilities",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -48,72 +48,72 @@
         "Datatype": "String"
       }
     },
-    "Diffinaccpolicyfoll": {
-      "Name": "Diffinaccpolicyfoll",
+    "DiffinAccPolicyFoll": {
+      "Name": "DiffinAccPolicyFoll",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Invinassociates": {
-      "Name": "Invinassociates",
+    "InvInAssociates": {
+      "Name": "InvInAssociates",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Nonadopofuniaccpol": {
-      "Name": "Nonadopofuniaccpol",
+    "NonAdopofUniAccPol": {
+      "Name": "NonAdopofUniAccPol",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Propofownershipint": {
-      "Name": "Propofownershipint",
+    "PropofOwnershipInt": {
+      "Name": "PropofOwnershipInt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Proportionofvotingpower": {
-      "Name": "Proportionofvotingpower",
+    "ProportionofVotingPower": {
+      "Name": "ProportionofVotingPower",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Reasonfornotaccinvest": {
-      "Name": "Reasonfornotaccinvest",
+    "ReasonforNotAccInvest": {
+      "Name": "ReasonforNotAccInvest",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Repdatedifference": {
-      "Name": "Repdatedifference",
+    "RepDateDifference": {
+      "Name": "RepDateDifference",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Shareofcl": {
-      "Name": "Shareofcl",
+    "ShareofCL": {
+      "Name": "ShareofCL",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Shareofcomm": {
-      "Name": "Shareofcomm",
+    "ShareofComm": {
+      "Name": "ShareofComm",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -121,9 +121,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Investmentdetails"
+  "Name": "InvestmentDetails"
 }

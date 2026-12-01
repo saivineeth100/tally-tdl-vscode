@@ -1,0 +1,23 @@
+{
+  "Properties": {
+    "CustomFieldCount": {
+      "Name": "CustomFieldCount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "CustomFieldSectionName": {
+      "Name": "CustomFieldSectionName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {},
+  "Name": "Template Sections"
+}

@@ -8,48 +8,48 @@
         "Datatype": "String"
       }
     },
-    "Firstname": {
-      "Name": "Firstname",
+    "FirstName": {
+      "Name": "FirstName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Idnumber": {
-      "Name": "Idnumber",
+    "IDNumber": {
+      "Name": "IDNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Lastname": {
-      "Name": "Lastname",
+    "LastName": {
+      "Name": "LastName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Middlename": {
-      "Name": "Middlename",
+    "MiddleName": {
+      "Name": "MiddleName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Pan": {
-      "Name": "Pan",
+    "PAN": {
+      "Name": "PAN",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Signdate": {
-      "Name": "Signdate",
+    "SignDate": {
+      "Name": "SignDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -57,9 +57,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Directordetail"
+  "Name": "DirectorDetail"
 }

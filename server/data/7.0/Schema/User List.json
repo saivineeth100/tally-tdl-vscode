@@ -1,90 +1,91 @@
 {
   "Properties": {
-    "Allowasktally": {
-      "Name": "Allowasktally",
+    "AllowAskTally": {
+      "Name": "AllowAskTally",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Allowbrowseraccess": {
-      "Name": "Allowbrowseraccess",
+    "AllowBrowserAccess": {
+      "Name": "AllowBrowserAccess",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Allowlocaltdl": {
-      "Name": "Allowlocaltdl",
+    "AllowLocalTdl": {
+      "Name": "AllowLocalTdl",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Allowremoteaccess": {
-      "Name": "Allowremoteaccess",
+    "AllowRemoteAccess": {
+      "Name": "AllowRemoteAccess",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Allowsmsaccess": {
-      "Name": "Allowsmsaccess",
+    "AllowSMSAccess": {
+      "Name": "AllowSMSAccess",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Cmpuserprevpwds": {
-      "Name": "Cmpuserprevpwds",
+    "CmpUserPrevPwds": {
+      "Name": "CmpUserPrevPwds",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "Yes",
         "Datatype": "String"
       }
     },
-    "Disallowwhatsapp": {
-      "Name": "Disallowwhatsapp",
+    "DisallowWhatsApp": {
+      "Name": "DisallowWhatsApp",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Disallowwhatsappnums": {
-      "Name": "Disallowwhatsappnums",
+    "DisallowWhatsAppNums": {
+      "Name": "DisallowWhatsAppNums",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "Yes",
         "Datatype": "String"
       }
     },
-    "Ispwdexpired": {
-      "Name": "Ispwdexpired",
+    "IsPwdExpired": {
+      "Name": "IsPwdExpired",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isuserinactive": {
-      "Name": "Isuserinactive",
+    "IsUserInactive": {
+      "Name": "IsUserInactive",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Mobilenumbers": {
-      "Name": "Mobilenumbers",
+    "MobileNumbers": {
+      "Name": "MobileNumbers",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Mobilenumbers"
+        "Object Name": "MobileNumbers",
+        "Is Repeated": "Yes"
       }
     },
     "Name": {
@@ -95,16 +96,24 @@
         "Datatype": "String"
       }
     },
-    "Overridepwdpolicy": {
-      "Name": "Overridepwdpolicy",
+    "OverridePwdPolicy": {
+      "Name": "OverridePwdPolicy",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Pwddate": {
-      "Name": "Pwddate",
+    "Password": {
+      "Name": "Password",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "PwdDate": {
+      "Name": "PwdDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -119,8 +128,8 @@
         "Datatype": "String"
       }
     },
-    "Usermobilenumber": {
-      "Name": "Usermobilenumber",
+    "UserMobileNumber": {
+      "Name": "UserMobileNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -128,11 +137,9 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Mobilenumbers": "Mobilenumbers"
+    "MobileNumbers": "MobileNumbers"
   },
   "Name": "User List"
 }

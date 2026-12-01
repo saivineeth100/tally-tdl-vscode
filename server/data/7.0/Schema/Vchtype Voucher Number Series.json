@@ -8,8 +8,8 @@
         "Datatype": "Number (Integer)"
       }
     },
-    "Duplicatecontrol": {
-      "Name": "Duplicatecontrol",
+    "DuplicateControl": {
+      "Name": "DuplicateControl",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -40,8 +40,8 @@
         "Datatype": "String (Sysname)"
       }
     },
-    "Numbering Submethod": {
-      "Name": "Numbering Submethod",
+    "Numbering SubMethod": {
+      "Name": "Numbering SubMethod",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -60,7 +60,8 @@
       "Name": "Prefix List",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Prefix Suffix List"
+        "Object Name": "Prefix Suffix List",
+        "Is Repeated": "Yes"
       }
     },
     "Prevent Duplicates": {
@@ -71,8 +72,8 @@
         "Datatype": "Logical"
       }
     },
-    "Prevmasterid": {
-      "Name": "Prevmasterid",
+    "PrevMasterId": {
+      "Name": "PrevMasterId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -83,26 +84,28 @@
       "Name": "Restart From List",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Restart From List"
+        "Object Name": "Restart From List",
+        "Is Repeated": "Yes"
       }
     },
     "Suffix List": {
       "Name": "Suffix List",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Prefix Suffix List"
+        "Object Name": "Prefix Suffix List",
+        "Is Repeated": "Yes"
       }
     },
-    "Use Deleted Vchnum": {
-      "Name": "Use Deleted Vchnum",
+    "Use Deleted VchNum": {
+      "Name": "Use Deleted VchNum",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Width Of Number": {
-      "Name": "Width Of Number",
+    "Width of Number": {
+      "Name": "Width of Number",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -110,13 +113,11 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
     "Prefix List": "Prefix Suffix List",
     "Restart From List": "Restart From List",
     "Suffix List": "Prefix Suffix List"
   },
-  "Name": "Vchtype Voucher Number Series"
+  "Name": "VchType Voucher Number Series"
 }

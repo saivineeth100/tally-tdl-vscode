@@ -13,11 +13,12 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Link Master Reference)"
+        "Datatype": "String (Link Master Reference)",
+        "Object Name": "Bill"
       }
     },
-    "Sumname": {
-      "Name": "Sumname",
+    "SumName": {
+      "Name": "SumName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -33,9 +34,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
   "Name": "Vch Interest Collection"
 }

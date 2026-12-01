@@ -1,55 +1,56 @@
 {
   "Properties": {
-    "Exemptionamount": {
-      "Name": "Exemptionamount",
+    "ExemptionAmount": {
+      "Name": "ExemptionAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Incomeamount": {
-      "Name": "Incomeamount",
+    "IncomeAmount": {
+      "Name": "IncomeAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Ledger Name": {
-      "Name": "Ledger Name",
+    "LedgerName": {
+      "Name": "LedgerName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Ledger"
       }
     },
-    "Overridefor": {
-      "Name": "Overridefor",
+    "OverrideFor": {
+      "Name": "OverrideFor",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Period From": {
-      "Name": "Period From",
+    "PeriodFrom": {
+      "Name": "PeriodFrom",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Period To": {
-      "Name": "Period To",
+    "PeriodTo": {
+      "Name": "PeriodTo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Taxableamount": {
-      "Name": "Taxableamount",
+    "TaxableAmount": {
+      "Name": "TaxableAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -57,9 +58,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Itoverrideperiod"
+  "Name": "ITOverridePeriod"
 }

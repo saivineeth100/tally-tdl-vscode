@@ -20,8 +20,8 @@ export function getFunctionSuggestions(
 
     const added = new Set<string>();
 
-    // Get matching functions
-    for (const [key, func] of scopeManager.globalScope.functions) {
+    // Get matching functions (project [Function: ...], external libraries, and global/base functions)
+    for (const func of scopeManager.getAllFunctions()) {
         if (added.has(func.name)) continue;
 
         // Filter by partial match
@@ -57,7 +57,7 @@ export function provideFunctionCompletions(scopeManager: ScopeManager, partial: 
     const items: CompletionItem[] = [];
     const added = new Set<string>();
 
-    for (const [key, func] of scopeManager.globalScope.functions) {
+    for (const func of scopeManager.getAllFunctions()) {
         if (added.has(func.name)) continue;
 
         if (func.name.toLowerCase().includes(partial.toLowerCase())) {

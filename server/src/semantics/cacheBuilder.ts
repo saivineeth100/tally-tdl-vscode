@@ -1,12 +1,12 @@
 import * as fs from 'fs';
 import * as path from 'path';
-import * as v8 from 'v8';
 import { ScopeManager } from './scopeManager/index';
 import { Parser } from '../core/parser/parser';
 import { buildFileScope } from './scopeManager/scopeBuilder';
 import { normalizeTypeName } from '../utils/normalizeUtils';
 import { execSync } from 'child_process';
 import * as os from 'os';
+import { serializeCacheBuffer } from './cacheCodec';
 
 /**
  * Scans a folder for TDL files, parses them, constructs a ScopeManager containing 
@@ -22,7 +22,19 @@ export async function buildCustomLibraryCache(folderPath: string): Promise<strin
     await scanAndParse(folderPath, scopeManager, folderPath);
 
     const cacheFile = path.join(folderPath, 'library.bin');
-    const buffer = v8.serialize(scopeManager);
+    const snapshot = {
+        projectScope: scopeManager.projectScope,
+        scopeIndex: scopeManager.scopeIndex,
+        nameIndex: scopeManager.nameIndex,
+        childDefinitions: scopeManager.childDefinitions,
+        parentDefinitions: scopeManager.parentDefinitions,
+        useInheritance: scopeManager.useInheritance,
+        inUseInheritance: scopeManager.inUseInheritance,
+        modifierContributions: scopeManager.modifierContributions,
+        fileMap: scopeManager.fileMap,
+        definitionTypeLabels: scopeManager.definitionTypeLabels
+    };
+    const buffer = serializeCacheBuffer(snapshot);
     await fs.promises.writeFile(cacheFile, buffer);
     return cacheFile;
 }
@@ -49,7 +61,7 @@ async function scanAndParse(dirPath: string, scopeManager: ScopeManager, basePat
             try {
                 const content = await fs.promises.readFile(fullPath, 'utf-8');
                 
-                const getFunctionArity = (name: string): number | null => null;
+                const getFunctionArity = (name: string): number | null => scopeManager.getFunctionArity(name);
 
                 const parser = new Parser(content, undefined, getFunctionArity);
                 const sourceFile = parser.parse();
@@ -106,7 +118,7 @@ export async function zipVersionCache(version: string, dataPath: string): Promis
 
     if (os.platform() === 'win32') {
         const pathsStr = filesToZip.map(f => `'${path.resolve(f)}'`).join(', ');
-        execSync(`powershell -Command "Compress-Archive -Path ${pathsStr} -DestinationPath '${path.resolve(destZipPath)}' -Force"`, { stdio: 'inherit' });
+        execSync(`powershell -Command "$ProgressPreference = 'SilentlyContinue'; Compress-Archive -Path ${pathsStr} -DestinationPath '${path.resolve(destZipPath)}' -Force"`, { stdio: 'inherit' });
     } else {
         const relativeNames = filesToZip.map(f => path.basename(f)).join(' ');
         execSync(`zip -q -r "${path.resolve(destZipPath)}" ${relativeNames}`, { cwd: dataPath, stdio: 'inherit' });
@@ -145,7 +157,7 @@ export async function zipSamplesFolder(version: string, baseTdlDir: string, data
     }
 
     if (os.platform() === 'win32') {
-        execSync(`powershell -Command "Compress-Archive -Path '${targetSamplesDir}' -DestinationPath '${path.resolve(destZipPath)}' -Force"`, { stdio: 'inherit' });
+        execSync(`powershell -Command "$ProgressPreference = 'SilentlyContinue'; Compress-Archive -Path '${targetSamplesDir}' -DestinationPath '${path.resolve(destZipPath)}' -Force"`, { stdio: 'inherit' });
     } else {
         const parentDir = path.dirname(targetSamplesDir);
         const dirName = path.basename(targetSamplesDir);

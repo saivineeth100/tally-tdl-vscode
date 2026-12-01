@@ -1,0 +1,15 @@
+{
+  "Properties": {
+    "EmailIdList": {
+      "Name": "EmailIdList",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {},
+  "Name": "EmailIdsList"
+}

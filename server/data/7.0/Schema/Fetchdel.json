@@ -1,47 +1,47 @@
 {
   "Properties": {
-    "Fetchfromdate": {
-      "Name": "Fetchfromdate",
+    "FetchFromDate": {
+      "Name": "FetchFromDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Fetchgstinnum": {
-      "Name": "Fetchgstinnum",
+    "FetchGSTINNum": {
+      "Name": "FetchGSTINNum",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Fetchtodate": {
-      "Name": "Fetchtodate",
+    "FetchToDate": {
+      "Name": "FetchToDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Purposetype": {
-      "Name": "Purposetype",
+    "PurposeType": {
+      "Name": "PurposeType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Reset Gstr1 Return Data": {
-      "Name": "Reset Gstr1 Return Data",
+    "Reset GSTR1 Return Data": {
+      "Name": "Reset GSTR1 Return Data",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Returntype": {
-      "Name": "Returntype",
+    "ReturnType": {
+      "Name": "ReturnType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -49,9 +49,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Fetchdel"
+  "Name": "FetchDel"
 }

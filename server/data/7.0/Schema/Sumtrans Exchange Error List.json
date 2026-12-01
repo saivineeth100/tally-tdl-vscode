@@ -1,15 +1,15 @@
 {
   "Properties": {
-    "Sumvch Excherrorcode": {
-      "Name": "Sumvch Excherrorcode",
+    "SumVch ExchErrorCode": {
+      "Name": "SumVch ExchErrorCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Excherrormsg": {
-      "Name": "Sumvch Excherrormsg",
+    "SumVch ExchErrorMsg": {
+      "Name": "SumVch ExchErrorMsg",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -17,9 +17,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Sumtrans Exchange Error List"
+  "Name": "SumTrans Exchange Error List"
 }

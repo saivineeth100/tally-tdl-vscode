@@ -1,0 +1,23 @@
+{
+  "Properties": {
+    "CmpNumber": {
+      "Name": "CmpNumber",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Path": {
+      "Name": "Path",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {},
+  "Name": "Valid Cmp Path"
+}

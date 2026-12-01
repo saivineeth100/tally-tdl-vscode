@@ -1,10 +1,11 @@
 {
   "Properties": {
-    "Aggregatetransactions": {
-      "Name": "Aggregatetransactions",
+    "AggregateTransactions": {
+      "Name": "AggregateTransactions",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Transactions"
+        "Object Name": "Transactions",
+        "Is Repeated": "Yes"
       }
     },
     "Date": {
@@ -15,55 +16,57 @@
         "Datatype": "Date"
       }
     },
-    "Documenttype": {
-      "Name": "Documenttype",
+    "DocumentType": {
+      "Name": "DocumentType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Voucher Type"
       }
     },
-    "Dynamiccstiscleared": {
-      "Name": "Dynamiccstiscleared",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "Logical"
-      }
-    },
-    "Isbatchmultiple": {
-      "Name": "Isbatchmultiple",
+    "DynamicCstIsCleared": {
+      "Name": "DynamicCstIsCleared",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isgodownmultiple": {
-      "Name": "Isgodownmultiple",
+    "IsBatchMultiple": {
+      "Name": "IsBatchMultiple",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Ispartymultiple": {
-      "Name": "Ispartymultiple",
+    "IsGodownMultiple": {
+      "Name": "IsGodownMultiple",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Itemcostallocations": {
-      "Name": "Itemcostallocations",
+    "IsPartyMultiple": {
+      "Name": "IsPartyMultiple",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "Item Cost Allocations": {
+      "Name": "Item Cost Allocations",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Itemcostallocations"
+        "Object Name": "ItemCostAllocations",
+        "Is Repeated": "Yes"
       }
     },
-    "Itemdynamiccst Id": {
-      "Name": "Itemdynamiccst Id",
+    "ItemDynamicCst Id": {
+      "Name": "ItemDynamicCst Id",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -75,14 +78,15 @@
       "IsComplex": true,
       "Meta": {
         "Object Name": "Voucher",
-        "Schema Missing": "Yes"
+        "Is Repeated": "Yes"
       }
     },
-    "Ledgercostallocations": {
-      "Name": "Ledgercostallocations",
+    "LedgerCostAllocations": {
+      "Name": "LedgerCostAllocations",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Ledgercostallocations"
+        "Object Name": "LedgerCostAllocations",
+        "Is Repeated": "Yes"
       }
     },
     "Name": {
@@ -93,16 +97,16 @@
         "Datatype": "String"
       }
     },
-    "Originalqty": {
-      "Name": "Originalqty",
+    "OriginalQty": {
+      "Name": "OriginalQty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Quantity"
       }
     },
-    "Originalvalue": {
-      "Name": "Originalvalue",
+    "OriginalValue": {
+      "Name": "OriginalValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -114,7 +118,8 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Stock Item"
       }
     },
     "Party Name": {
@@ -129,7 +134,8 @@
       "Name": "Transactions",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Transactions"
+        "Object Name": "Transactions",
+        "Is Repeated": "Yes"
       }
     }
   },
@@ -137,11 +143,11 @@
     "Is Primary": "Yes"
   },
   "ComplexProperties": {
-    "Aggregatetransactions": "Transactions",
-    "Itemcostallocations": "Itemcostallocations",
+    "AggregateTransactions": "Transactions",
+    "Item Cost Allocations": "ItemCostAllocations",
     "Ledger Entries": "Voucher",
-    "Ledgercostallocations": "Ledgercostallocations",
+    "LedgerCostAllocations": "LedgerCostAllocations",
     "Transactions": "Transactions"
   },
-  "Name": "Itemdynamiccst"
+  "Name": "ItemDynamicCst"
 }

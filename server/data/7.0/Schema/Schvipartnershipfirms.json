@@ -1,22 +1,23 @@
 {
   "Properties": {
-    "Firmname": {
-      "Name": "Firmname",
+    "FirmName": {
+      "Name": "FirmName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Schvipartnerlist": {
-      "Name": "Schvipartnerlist",
+    "SchVIPartnerList": {
+      "Name": "SchVIPartnerList",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Schvipartnerlist"
+        "Object Name": "SchVIPartnerList",
+        "Is Repeated": "Yes"
       }
     },
-    "Totalcapital": {
-      "Name": "Totalcapital",
+    "TotalCapital": {
+      "Name": "TotalCapital",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -24,11 +25,9 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Schvipartnerlist": "Schvipartnerlist"
+    "SchVIPartnerList": "SchVIPartnerList"
   },
-  "Name": "Schvipartnershipfirms"
+  "Name": "SchVIPartnershipFirms"
 }

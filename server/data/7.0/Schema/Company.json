@@ -1,14 +1,15 @@
 {
   "Properties": {
-    "Accountauditworkingpaper": {
-      "Name": "Accountauditworkingpaper",
+    "AccountAuditWorkingPaper": {
+      "Name": "AccountAuditWorkingPaper",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Accountauditworkingpaper"
+        "Object Name": "AccountAuditWorkingPaper",
+        "Is Repeated": "Yes"
       }
     },
-    "Accountid": {
-      "Name": "Accountid",
+    "AccountId": {
+      "Name": "AccountId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -31,8 +32,8 @@
         "Datatype": "String"
       }
     },
-    "Adminemailid": {
-      "Name": "Adminemailid",
+    "AdminEmailID": {
+      "Name": "AdminEmailID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -43,129 +44,140 @@
       "Name": "Ageing Analysis",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Ageing Analysis"
+        "Object Name": "Ageing Analysis",
+        "Is Repeated": "Yes"
       }
     },
-    "Allow In Mobile": {
-      "Name": "Allow In Mobile",
+    "Allow in Mobile": {
+      "Name": "Allow in Mobile",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Allowpwdreset": {
-      "Name": "Allowpwdreset",
+    "AllowPwdReset": {
+      "Name": "AllowPwdReset",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Altmstid": {
-      "Name": "Altmstid",
+    "AltMstId": {
+      "Name": "AltMstId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Altsumid": {
-      "Name": "Altsumid",
+    "AltSumId": {
+      "Name": "AltSumId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Altvchid": {
-      "Name": "Altvchid",
+    "AltVchId": {
+      "Name": "AltVchId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Auditedupto": {
-      "Name": "Auditedupto",
+    "AuditedUpto": {
+      "Name": "AuditedUpto",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Auditworkingpaper": {
-      "Name": "Auditworkingpaper",
+    "AuditPeriod": {
+      "Name": "AuditPeriod",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Accountauditworkingpaper"
+        "Object Name": "AuditPeriod",
+        "Is Repeated": "Yes"
       }
     },
-    "Authorisedpersondesignation": {
-      "Name": "Authorisedpersondesignation",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "String"
-      }
-    },
-    "Authorisedpersonname": {
-      "Name": "Authorisedpersonname",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "String"
-      }
-    },
-    "Authorisedplace": {
-      "Name": "Authorisedplace",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "String"
-      }
-    },
-    "Autocostlist": {
-      "Name": "Autocostlist",
+    "AuditWorkingPaper": {
+      "Name": "AuditWorkingPaper",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Autocostlist"
+        "Object Name": "AccountAuditWorkingPaper",
+        "Is Repeated": "Yes"
       }
     },
-    "Autosetoffadvrcptpymt": {
-      "Name": "Autosetoffadvrcptpymt",
+    "AuthorisedPersonDesignation": {
+      "Name": "AuthorisedPersonDesignation",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "AuthorisedPersonName": {
+      "Name": "AuthorisedPersonName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "AuthorisedPlace": {
+      "Name": "AuthorisedPlace",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "AutoCostList": {
+      "Name": "AutoCostList",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "AutoCostList",
+        "Is Repeated": "Yes"
+      }
+    },
+    "AutoSetOffAdvRcptPymt": {
+      "Name": "AutoSetOffAdvRcptPymt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Autosetoffadvrcptpymtfrom": {
-      "Name": "Autosetoffadvrcptpymtfrom",
+    "AutoSetOffAdvRcptPymtFrom": {
+      "Name": "AutoSetOffAdvRcptPymtFrom",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Autosetoffadvrcptpymtfromprev": {
-      "Name": "Autosetoffadvrcptpymtfromprev",
+    "AutoSetOffAdvRcptPymtFromPrev": {
+      "Name": "AutoSetOffAdvRcptPymtFromPrev",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Autosetoffadvrcptpymtprev": {
-      "Name": "Autosetoffadvrcptpymtprev",
+    "AutoSetOffAdvRcptPymtPrev": {
+      "Name": "AutoSetOffAdvRcptPymtPrev",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Basic  Company Formal Name": {
-      "Name": "Basic  Company Formal Name",
+    "Basic Company Formal Name": {
+      "Name": "Basic Company Formal Name",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -180,35 +192,36 @@
         "Datatype": "Date"
       }
     },
-    "Branchcrnumber": {
-      "Name": "Branchcrnumber",
+    "BranchCRNumber": {
+      "Name": "BranchCRNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Branchname": {
-      "Name": "Branchname",
+    "BranchName": {
+      "Name": "BranchName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Branchname2": {
-      "Name": "Branchname2",
+    "BranchName2": {
+      "Name": "BranchName2",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Btoclthresholddetails": {
-      "Name": "Btoclthresholddetails",
+    "BTOCLThresholdDetails": {
+      "Name": "BTOCLThresholdDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Btocl Threshold Info"
+        "Object Name": "BTOCL Threshold Info",
+        "Is Repeated": "Yes"
       }
     },
     "Cash Inflow": {
@@ -227,31 +240,32 @@
         "Datatype": "Amount"
       }
     },
-    "Cashpaymentrange": {
-      "Name": "Cashpaymentrange",
+    "CashPaymentRange": {
+      "Name": "CashPaymentRange",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Cashpaymentrange"
+        "Object Name": "CashPaymentRange",
+        "Is Repeated": "Yes"
       }
     },
-    "Circledivision": {
-      "Name": "Circledivision",
+    "CircleDivision": {
+      "Name": "CircleDivision",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Circlesector": {
-      "Name": "Circlesector",
+    "CircleSector": {
+      "Name": "CircleSector",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Circleward": {
-      "Name": "Circleward",
+    "CircleWard": {
+      "Name": "CircleWard",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -322,469 +336,472 @@
         "Datatype": "Amount"
       }
     },
-    "Cmp Retstatid": {
-      "Name": "Cmp Retstatid",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "Number (Integer)"
-      }
-    },
-    "Cmp Sumtransstatid": {
-      "Name": "Cmp Sumtransstatid",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "Number (Integer)"
-      }
-    },
-    "Cmp Vchstatid": {
-      "Name": "Cmp Vchstatid",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "Number (Integer)"
-      }
-    },
-    "Cmpactivitylog": {
-      "Name": "Cmpactivitylog",
+    "Cmp Gst Details": {
+      "Name": "Cmp Gst Details",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Cmpactivitylog"
+        "Object Name": "CmpGSTDetails",
+        "Is Repeated": "Yes"
       }
     },
-    "Cmpallowedexemptionamt": {
-      "Name": "Cmpallowedexemptionamt",
+    "Cmp RetStatId": {
+      "Name": "Cmp RetStatId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "Amount"
+        "Datatype": "Number (Integer)"
       }
     },
-    "Cmpassessingauthority": {
-      "Name": "Cmpassessingauthority",
+    "Cmp SumTransStatId": {
+      "Name": "Cmp SumTransStatId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String"
+        "Datatype": "Number (Integer)"
       }
     },
-    "Cmpauthorisedplace": {
-      "Name": "Cmpauthorisedplace",
+    "Cmp VchStatId": {
+      "Name": "Cmp VchStatId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String"
+        "Datatype": "Number (Integer)"
       }
     },
-    "Cmpauthpersndesgnation": {
-      "Name": "Cmpauthpersndesgnation",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "String"
-      }
-    },
-    "Cmpauthpersnname": {
-      "Name": "Cmpauthpersnname",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "String"
-      }
-    },
-    "Cmpcircledivision": {
-      "Name": "Cmpcircledivision",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "String"
-      }
-    },
-    "Cmpcirclesector": {
-      "Name": "Cmpcirclesector",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "String"
-      }
-    },
-    "Cmpcircleward": {
-      "Name": "Cmpcircleward",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "String"
-      }
-    },
-    "Cmpcomptaxslno": {
-      "Name": "Cmpcomptaxslno",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "String"
-      }
-    },
-    "Cmpdealerstatus": {
-      "Name": "Cmpdealerstatus",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "String"
-      }
-    },
-    "Cmpecoactivitycode": {
-      "Name": "Cmpecoactivitycode",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "String"
-      }
-    },
-    "Cmpemployerid": {
-      "Name": "Cmpemployerid",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "String"
-      }
-    },
-    "Cmpentitlementcertificateno": {
-      "Name": "Cmpentitlementcertificateno",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "String"
-      }
-    },
-    "Cmpentitlementdate": {
-      "Name": "Cmpentitlementdate",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "Date"
-      }
-    },
-    "Cmpesibranchoffice": {
-      "Name": "Cmpesibranchoffice",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "String"
-      }
-    },
-    "Cmpesicode": {
-      "Name": "Cmpesicode",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "String"
-      }
-    },
-    "Cmpesieligibleamount": {
-      "Name": "Cmpesieligibleamount",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "Amount"
-      }
-    },
-    "Cmpesiworkingdays": {
-      "Name": "Cmpesiworkingdays",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "String"
-      }
-    },
-    "Cmpexemptcertificateno": {
-      "Name": "Cmpexemptcertificateno",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "String"
-      }
-    },
-    "Cmpexemptionexpirydate": {
-      "Name": "Cmpexemptionexpirydate",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "Date"
-      }
-    },
-    "Cmpexemptionextentamt": {
-      "Name": "Cmpexemptionextentamt",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "Amount"
-      }
-    },
-    "Cmpexemptionextentfrom": {
-      "Name": "Cmpexemptionextentfrom",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "Date"
-      }
-    },
-    "Cmpexemptionextentto": {
-      "Name": "Cmpexemptionextentto",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "Date"
-      }
-    },
-    "Cmpexemptionname": {
-      "Name": "Cmpexemptionname",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "String"
-      }
-    },
-    "Cmpfaxnumber": {
-      "Name": "Cmpfaxnumber",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "String"
-      }
-    },
-    "Cmpgstdetails": {
-      "Name": "Cmpgstdetails",
+    "CMPActivityLog": {
+      "Name": "CMPActivityLog",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Cmpgstdetails"
+        "Object Name": "CMPActivityLog",
+        "Is Repeated": "Yes"
       }
     },
-    "Cmpieccode": {
-      "Name": "Cmpieccode",
+    "CMPAllowedExemptionAmt": {
+      "Name": "CMPAllowedExemptionAmt",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "CMPAssessingauthority": {
+      "Name": "CMPAssessingauthority",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Cmpimportexportcode": {
-      "Name": "Cmpimportexportcode",
+    "CMPAuthorisedPlace": {
+      "Name": "CMPAuthorisedPlace",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Cmpisundernpvscheme": {
-      "Name": "Cmpisundernpvscheme",
+    "CMPAuthPersnDesgnation": {
+      "Name": "CMPAuthPersnDesgnation",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "CMPAuthPersnName": {
+      "Name": "CMPAuthPersnName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "CMPCircleDivision": {
+      "Name": "CMPCircleDivision",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "CMPCircleSector": {
+      "Name": "CMPCircleSector",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "CMPCircleWard": {
+      "Name": "CMPCircleWard",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "CMPCompTaxSlNo": {
+      "Name": "CMPCompTaxSlNo",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "CMPDealerStatus": {
+      "Name": "CMPDealerStatus",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "CMPEcoActivityCode": {
+      "Name": "CMPEcoActivityCode",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "CMPEmployerId": {
+      "Name": "CMPEmployerId",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "CMPEntitlementCertificateNo": {
+      "Name": "CMPEntitlementCertificateNo",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "CMPEntitlementDate": {
+      "Name": "CMPEntitlementDate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Date"
+      }
+    },
+    "CMPESIBranchOffice": {
+      "Name": "CMPESIBranchOffice",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "CMPESICode": {
+      "Name": "CMPESICode",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "CMPESIEligibleAmount": {
+      "Name": "CMPESIEligibleAmount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "CMPESIWorkingDays": {
+      "Name": "CMPESIWorkingDays",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "CMPExemptCertificateNo": {
+      "Name": "CMPExemptCertificateNo",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "CMPExemptionExpiryDate": {
+      "Name": "CMPExemptionExpiryDate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Date"
+      }
+    },
+    "CMPExemptionExtentAmt": {
+      "Name": "CMPExemptionExtentAmt",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "CMPExemptionExtentFrom": {
+      "Name": "CMPExemptionExtentFrom",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Date"
+      }
+    },
+    "CMPExemptionExtentTo": {
+      "Name": "CMPExemptionExtentTo",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Date"
+      }
+    },
+    "CMPExemptionName": {
+      "Name": "CMPExemptionName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "CMPFaxNumber": {
+      "Name": "CMPFaxNumber",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "CMPIECCode": {
+      "Name": "CMPIECCode",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "CMPImportExportCode": {
+      "Name": "CMPImportExportCode",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "CMPIsUnderNPVScheme": {
+      "Name": "CMPIsUnderNPVScheme",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Cmpload_details": {
-      "Name": "Cmpload_details",
+    "CmpLoad_Details": {
+      "Name": "CmpLoad_Details",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Cmploaddetails"
+        "Object Name": "CmpLoadDetails",
+        "Is Repeated": "Yes"
       }
     },
-    "Cmplumpsumpermissionno": {
-      "Name": "Cmplumpsumpermissionno",
+    "CMPLumpSumPermissionNo": {
+      "Name": "CMPLumpSumPermissionNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Cmpnumstr": {
-      "Name": "Cmpnumstr",
+    "CmpNumStr": {
+      "Name": "CmpNumStr",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Cmppfaccountgroupcode": {
-      "Name": "Cmppfaccountgroupcode",
+    "CMPPFAccountGroupCode": {
+      "Name": "CMPPFAccountGroupCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Cmppfcode": {
-      "Name": "Cmppfcode",
+    "CMPPFCode": {
+      "Name": "CMPPFCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Cmppfsecuritycode": {
-      "Name": "Cmppfsecuritycode",
+    "CMPPFSecurityCode": {
+      "Name": "CMPPFSecurityCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Cmpproftaxenrolno": {
-      "Name": "Cmpproftaxenrolno",
+    "CMPProfTaxEnrolNo": {
+      "Name": "CMPProfTaxEnrolNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Cmpproftaxregnno": {
-      "Name": "Cmpproftaxregnno",
+    "CMPProfTaxRegnNo": {
+      "Name": "CMPProfTaxRegnNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Cmpsondaughter": {
-      "Name": "Cmpsondaughter",
+    "CMPSONDaughter": {
+      "Name": "CMPSONDaughter",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Cmpstatus": {
-      "Name": "Cmpstatus",
+    "CmpStatus": {
+      "Name": "CmpStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Cmpsumid": {
-      "Name": "Cmpsumid",
+    "CmpSumId": {
+      "Name": "CmpSumId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Cmptadsname": {
-      "Name": "Cmptadsname",
+    "CmpTADSName": {
+      "Name": "CmpTADSName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Cmptaxamounttolerence": {
-      "Name": "Cmptaxamounttolerence",
+    "CmpTaxAmountTolerence": {
+      "Name": "CmpTaxAmountTolerence",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Cmptaxauthdesignation": {
-      "Name": "Cmptaxauthdesignation",
+    "CMPTaxAuthDesignation": {
+      "Name": "CMPTaxAuthDesignation",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Cmptaxauthperson": {
-      "Name": "Cmptaxauthperson",
+    "CMPTaxAuthPerson": {
+      "Name": "CMPTaxAuthPerson",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Cmptaxissueddesignation": {
-      "Name": "Cmptaxissueddesignation",
+    "CMPTaxissuedDesignation": {
+      "Name": "CMPTaxissuedDesignation",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Cmptaxissuedperson": {
-      "Name": "Cmptaxissuedperson",
+    "CMPTaxissuedPerson": {
+      "Name": "CMPTaxissuedPerson",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Cmptradename": {
-      "Name": "Cmptradename",
+    "CMPTradeName": {
+      "Name": "CMPTradeName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Cmptypeofsupply": {
-      "Name": "Cmptypeofsupply",
+    "CmpTypeOfSupply": {
+      "Name": "CmpTypeOfSupply",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Cmpvatbuilding": {
-      "Name": "Cmpvatbuilding",
+    "CMPVATBuilding": {
+      "Name": "CMPVATBuilding",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Cmpvatpostboxno": {
-      "Name": "Cmpvatpostboxno",
+    "CMPVATPostBoXNo": {
+      "Name": "CMPVATPostBoXNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Cmpvatstreet": {
-      "Name": "Cmpvatstreet",
+    "CMPVATStreet": {
+      "Name": "CMPVATStreet",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Cmpvattinvalidtill": {
-      "Name": "Cmpvattinvalidtill",
+    "CMPVATTINValidTill": {
+      "Name": "CMPVATTINValidTill",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Cmpvattown": {
-      "Name": "Cmpvattown",
+    "CMPVATTown": {
+      "Name": "CMPVATTown",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Cmpvchid": {
-      "Name": "Cmpvchid",
+    "CmpVchId": {
+      "Name": "CmpVchId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Cnoteasinvoice": {
-      "Name": "Cnoteasinvoice",
+    "CNoteAsInvoice": {
+      "Name": "CNoteAsInvoice",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -795,19 +812,20 @@
       "Name": "Company Columns",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Company Columns"
+        "Object Name": "Company Columns",
+        "Is Repeated": "Yes"
       }
     },
-    "Company Fbt Assessee Category": {
-      "Name": "Company Fbt Assessee Category",
+    "Company FBT Assessee Category": {
+      "Name": "Company FBT Assessee Category",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Company Fbt Assessee Type": {
-      "Name": "Company Fbt Assessee Type",
+    "Company FBT Assessee Type": {
+      "Name": "Company FBT Assessee Type",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -822,71 +840,72 @@
         "Datatype": "Number"
       }
     },
-    "Companyaddressnative": {
-      "Name": "Companyaddressnative",
+    "CompanyAddressNative": {
+      "Name": "CompanyAddressNative",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "Yes",
         "Datatype": "String"
       }
     },
-    "Companychequebanks": {
-      "Name": "Companychequebanks",
+    "CompanyChequeBanks": {
+      "Name": "CompanyChequeBanks",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Companychequebanks"
+        "Object Name": "CompanyChequeBanks",
+        "Is Repeated": "Yes"
       }
     },
-    "Companychequename": {
-      "Name": "Companychequename",
+    "CompanyChequeName": {
+      "Name": "CompanyChequeName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Companycontactnumber": {
-      "Name": "Companycontactnumber",
+    "CompanyContactNumber": {
+      "Name": "CompanyContactNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Companycontactperson": {
-      "Name": "Companycontactperson",
+    "CompanyContactPerson": {
+      "Name": "CompanyContactPerson",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Companycountrynative": {
-      "Name": "Companycountrynative",
+    "CompanyCountryNative": {
+      "Name": "CompanyCountryNative",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Companyemiratenative": {
-      "Name": "Companyemiratenative",
+    "CompanyEmirateNative": {
+      "Name": "CompanyEmirateNative",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Companynamenative": {
-      "Name": "Companynamenative",
+    "CompanyNameNative": {
+      "Name": "CompanyNameNative",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Companysmsname": {
-      "Name": "Companysmsname",
+    "CompanySMSName": {
+      "Name": "CompanySMSName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -901,40 +920,40 @@
         "Datatype": "Date"
       }
     },
-    "Composite Tin": {
-      "Name": "Composite Tin",
+    "Composite TIN": {
+      "Name": "Composite TIN",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Connectcompany": {
-      "Name": "Connectcompany",
+    "ConnectCompany": {
+      "Name": "ConnectCompany",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Connectcompanyonload": {
-      "Name": "Connectcompanyonload",
+    "ConnectCompanyOnLoad": {
+      "Name": "ConnectCompanyOnLoad",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Connectname": {
-      "Name": "Connectname",
+    "ConnectName": {
+      "Name": "ConnectName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Corporateidentityno": {
-      "Name": "Corporateidentityno",
+    "CorporateIdentityNo": {
+      "Name": "CorporateIdentityNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -949,8 +968,8 @@
         "Datatype": "String"
       }
     },
-    "Countryisdcode": {
-      "Name": "Countryisdcode",
+    "CountryISDCode": {
+      "Name": "CountryISDCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -981,47 +1000,48 @@
         "Datatype": "Amount"
       }
     },
-    "Crnumber": {
-      "Name": "Crnumber",
+    "CRNumber": {
+      "Name": "CRNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Cst Rate Details": {
-      "Name": "Cst Rate Details",
-      "IsComplex": true,
-      "Meta": {
-        "Object Name": "Cst Rate Details"
-      }
-    },
-    "Cstappldate": {
-      "Name": "Cstappldate",
+    "CSTApplDate": {
+      "Name": "CSTApplDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Cstpymtduedate": {
-      "Name": "Cstpymtduedate",
+    "CSTPymtDueDate": {
+      "Name": "CSTPymtDueDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Cstpymtperiod": {
-      "Name": "Cstpymtperiod",
+    "CSTPymtPeriod": {
+      "Name": "CSTPymtPeriod",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Cstregistrationdate": {
-      "Name": "Cstregistrationdate",
+    "CSTRateDetails": {
+      "Name": "CSTRateDetails",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "CST Rate Details",
+        "Is Repeated": "Yes"
+      }
+    },
+    "CSTRegistrationDate": {
+      "Name": "CSTRegistrationDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -1036,24 +1056,24 @@
         "Datatype": "String"
       }
     },
-    "Deactivateexcisefrom": {
-      "Name": "Deactivateexcisefrom",
+    "DeactivateExciseFrom": {
+      "Name": "DeactivateExciseFrom",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Deactivateservicetaxfrom": {
-      "Name": "Deactivateservicetaxfrom",
+    "DeactivateServiceTaxFrom": {
+      "Name": "DeactivateServiceTaxFrom",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Deactivatevatfrom": {
-      "Name": "Deactivatevatfrom",
+    "DeactivateVATFrom": {
+      "Name": "DeactivateVATFrom",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -1100,32 +1120,32 @@
         "Datatype": "String"
       }
     },
-    "Deductor Responsible Altemail": {
-      "Name": "Deductor Responsible Altemail",
+    "Deductor Responsible AltEMail": {
+      "Name": "Deductor Responsible AltEMail",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Deductor Responsible Altmobile": {
-      "Name": "Deductor Responsible Altmobile",
+    "Deductor Responsible AltMobile": {
+      "Name": "Deductor Responsible AltMobile",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Deductor Responsible Altphone": {
-      "Name": "Deductor Responsible Altphone",
+    "Deductor Responsible AltPhone": {
+      "Name": "Deductor Responsible AltPhone",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Deductor Responsible Altstdcode": {
-      "Name": "Deductor Responsible Altstdcode",
+    "Deductor Responsible AltSTDCode": {
+      "Name": "Deductor Responsible AltSTDCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -1156,16 +1176,16 @@
         "Datatype": "String"
       }
     },
-    "Deductorbranch": {
-      "Name": "Deductorbranch",
+    "DeductorBranch": {
+      "Name": "DeductorBranch",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Deductorresppersonfather Name": {
-      "Name": "Deductorresppersonfather Name",
+    "DeductorRespPersonFather Name": {
+      "Name": "DeductorRespPersonFather Name",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -1176,11 +1196,12 @@
       "Name": "Default Transaction Type",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Default Transaction Type"
+        "Object Name": "Default Transaction Type",
+        "Is Repeated": "Yes"
       }
     },
-    "Denyconnectcompanytobps": {
-      "Name": "Denyconnectcompanytobps",
+    "DenyConnectCompanyToBPS": {
+      "Name": "DenyConnectCompanyToBPS",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -1195,11 +1216,12 @@
         "Datatype": "String"
       }
     },
-    "Devicedetails": {
-      "Name": "Devicedetails",
+    "DeviceDetails": {
+      "Name": "DeviceDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Devicedetails"
+        "Object Name": "DeviceDetails",
+        "Is Repeated": "Yes"
       }
     },
     "Diff Actual Qty": {
@@ -1210,158 +1232,160 @@
         "Datatype": "Logical"
       }
     },
-    "Disableasktally": {
-      "Name": "Disableasktally",
+    "DisableAskTally": {
+      "Name": "DisableAskTally",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Dnoteasinvoice": {
-      "Name": "Dnoteasinvoice",
+    "DNoteAsInvoice": {
+      "Name": "DNoteAsInvoice",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Documentkey": {
-      "Name": "Documentkey",
+    "DocumentKey": {
+      "Name": "DocumentKey",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Economicactivitycode": {
-      "Name": "Economicactivitycode",
+    "EconomicActivityCode": {
+      "Name": "EconomicActivityCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Eec Creditors": {
-      "Name": "Eec Creditors",
+    "EEC Creditors": {
+      "Name": "EEC Creditors",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Eec Debtors": {
-      "Name": "Eec Debtors",
+    "EEC Debtors": {
+      "Name": "EEC Debtors",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Email": {
-      "Name": "Email",
+    "EMail": {
+      "Name": "EMail",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Enablepwdpolicy": {
-      "Name": "Enablepwdpolicy",
+    "EnablePwdPolicy": {
+      "Name": "EnablePwdPolicy",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Enablesmsaccess": {
-      "Name": "Enablesmsaccess",
+    "EnableSMSAccess": {
+      "Name": "EnableSMSAccess",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Enablevatonitemrate": {
-      "Name": "Enablevatonitemrate",
+    "EnableVATOnItemRate": {
+      "Name": "EnableVATOnItemRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Enablevatonquantity": {
-      "Name": "Enablevatonquantity",
+    "EnableVATOnQuantity": {
+      "Name": "EnableVATOnQuantity",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Ending at": {
-      "Name": "Ending at",
+    "Ending At": {
+      "Name": "Ending At",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Esipymtduedate": {
-      "Name": "Esipymtduedate",
+    "ESIPymtDueDate": {
+      "Name": "ESIPymtDueDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Esipymtperiod": {
-      "Name": "Esipymtperiod",
+    "ESIPymtPeriod": {
+      "Name": "ESIPymtPeriod",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Ewaybill Applicable Type": {
-      "Name": "Ewaybill Applicable Type",
+    "eWayBill Applicable Type": {
+      "Name": "eWayBill Applicable Type",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Ewaybill Details": {
-      "Name": "Ewaybill Details",
+    "eWayBill Details": {
+      "Name": "eWayBill Details",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Ewaybill Details"
+        "Object Name": "eWayBill Details",
+        "Is Repeated": "Yes"
       }
     },
-    "Ewaybill Interstatethreshold": {
-      "Name": "Ewaybill Interstatethreshold",
+    "eWayBill InterStateThreshold": {
+      "Name": "eWayBill InterStateThreshold",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Ewaybill Intrastatedetails": {
-      "Name": "Ewaybill Intrastatedetails",
+    "eWayBill IntraStateDetails": {
+      "Name": "eWayBill IntraStateDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Ewaybill Intrastatedetails"
+        "Object Name": "eWayBill IntraStateDetails",
+        "Is Repeated": "Yes"
       }
     },
-    "Exchangeactivityalterid": {
-      "Name": "Exchangeactivityalterid",
+    "ExchangeActivityAlterId": {
+      "Name": "ExchangeActivityAlterId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Exchangeactivitymasterid": {
-      "Name": "Exchangeactivitymasterid",
+    "ExchangeActivityMasterId": {
+      "Name": "ExchangeActivityMasterId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -1424,64 +1448,64 @@
         "Datatype": "String"
       }
     },
-    "Excisedivision": {
-      "Name": "Excisedivision",
+    "ExciseDivision": {
+      "Name": "ExciseDivision",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Excisedivisionaddress": {
-      "Name": "Excisedivisionaddress",
+    "ExciseDivisionAddress": {
+      "Name": "ExciseDivisionAddress",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Exciserange": {
-      "Name": "Exciserange",
+    "ExciseRange": {
+      "Name": "ExciseRange",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Exciserangeaddress": {
-      "Name": "Exciserangeaddress",
+    "ExciseRangeAddress": {
+      "Name": "ExciseRangeAddress",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Exciseregn": {
-      "Name": "Exciseregn",
+    "ExciseRegn": {
+      "Name": "ExciseRegn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Expirynotifperiod": {
-      "Name": "Expirynotifperiod",
+    "ExpiryNotifPeriod": {
+      "Name": "ExpiryNotifPeriod",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Exportimportcode": {
-      "Name": "Exportimportcode",
+    "ExportImportCode": {
+      "Name": "ExportImportCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Externfiles": {
-      "Name": "Externfiles",
+    "ExternFiles": {
+      "Name": "ExternFiles",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "Yes",
@@ -1496,186 +1520,194 @@
         "Datatype": "String"
       }
     },
-    "Fbtpymtduedate": {
-      "Name": "Fbtpymtduedate",
+    "FBTPymtDueDate": {
+      "Name": "FBTPymtDueDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Fbtpymtperiod": {
-      "Name": "Fbtpymtperiod",
+    "FBTPymtPeriod": {
+      "Name": "FBTPymtPeriod",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Fbtyearendpymtduedate": {
-      "Name": "Fbtyearendpymtduedate",
+    "FBTYearEndPymtDueDate": {
+      "Name": "FBTYearEndPymtDueDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Fbtyearendpymtperiod": {
-      "Name": "Fbtyearendpymtperiod",
+    "FBTYearEndPymtPeriod": {
+      "Name": "FBTYearEndPymtPeriod",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Fetchdel": {
-      "Name": "Fetchdel",
+    "FetchDel": {
+      "Name": "FetchDel",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Fetchdel"
+        "Object Name": "FetchDel",
+        "Is Repeated": "Yes"
       }
     },
-    "Fifoapplicablefrom": {
-      "Name": "Fifoapplicablefrom",
+    "FIFOApplicableFrom": {
+      "Name": "FIFOApplicableFrom",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Forexclosingcr": {
-      "Name": "Forexclosingcr",
+    "ForexClosingCr": {
+      "Name": "ForexClosingCr",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Forexclosingdr": {
-      "Name": "Forexclosingdr",
+    "ForexClosingDr": {
+      "Name": "ForexClosingDr",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Forexopeningcr": {
-      "Name": "Forexopeningcr",
+    "ForexOpeningCr": {
+      "Name": "ForexOpeningCr",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Forexopeningdr": {
-      "Name": "Forexopeningdr",
+    "ForexOpeningDr": {
+      "Name": "ForexOpeningDr",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Generatebatcheson": {
-      "Name": "Generatebatcheson",
+    "GenerateBatchesOn": {
+      "Name": "GenerateBatchesOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Gst Download Appl For": {
-      "Name": "Gst Download Appl For",
+    "GST Advance Details": {
+      "Name": "GST Advance Details",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "GST Advance Detail",
+        "Is Repeated": "Yes"
+      }
+    },
+    "GST Download Appl For": {
+      "Name": "GST Download Appl For",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Gst Download Appl Reg": {
-      "Name": "Gst Download Appl Reg",
+    "GST Download Appl Reg": {
+      "Name": "GST Download Appl Reg",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "Yes",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "TaxUnit"
       }
     },
-    "Gst Download Not Appl Reg": {
-      "Name": "Gst Download Not Appl Reg",
+    "GST Download Not Appl Reg": {
+      "Name": "GST Download Not Appl Reg",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "Yes",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "TaxUnit"
       }
     },
-    "Gst Source Details": {
-      "Name": "Gst Source Details",
-      "IsComplex": true,
-      "Meta": {
-        "Object Name": "Gst Source Details"
-      }
-    },
-    "Gst Turnover Rate Details": {
-      "Name": "Gst Turnover Rate Details",
-      "IsComplex": true,
-      "Meta": {
-        "Object Name": "Gst Turnover Rate Details"
-      }
-    },
-    "Gstadvancedetails": {
-      "Name": "Gstadvancedetails",
-      "IsComplex": true,
-      "Meta": {
-        "Object Name": "Gst Advance Detail"
-      }
-    },
-    "Gstapplicability": {
-      "Name": "Gstapplicability",
+    "GSTApplicability": {
+      "Name": "GSTApplicability",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Gstapplicabledate": {
-      "Name": "Gstapplicabledate",
+    "GSTApplicableDate": {
+      "Name": "GSTApplicableDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Gstdetails": {
-      "Name": "Gstdetails",
+    "GSTDetails": {
+      "Name": "GSTDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Gstdetails"
+        "Object Name": "GSTDetails",
+        "Is Repeated": "Yes"
       }
     },
-    "Gstratedetails": {
-      "Name": "Gstratedetails",
+    "GSTRateDetails": {
+      "Name": "GSTRateDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Gstratedetails"
+        "Object Name": "GSTRateDetails",
+        "Is Repeated": "Yes"
       }
     },
-    "Gstregistrationnumber": {
-      "Name": "Gstregistrationnumber",
+    "GSTRegistrationNumber": {
+      "Name": "GSTRegistrationNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Gstregistrationtype": {
-      "Name": "Gstregistrationtype",
+    "GSTRegistrationType": {
+      "Name": "GSTRegistrationType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Guid": {
-      "Name": "Guid",
+    "GSTSourceDetails": {
+      "Name": "GSTSourceDetails",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "GST Source Details",
+        "Is Repeated": "Yes"
+      }
+    },
+    "GSTTurnOverRateDetails": {
+      "Name": "GSTTurnOverRateDetails",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "GST Turnover Rate Details",
+        "Is Repeated": "Yes"
+      }
+    },
+    "GUID": {
+      "Name": "GUID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -1690,46 +1722,48 @@
         "Datatype": "Logical"
       }
     },
-    "Headofficetanumber": {
-      "Name": "Headofficetanumber",
+    "HeadOfficeTANumber": {
+      "Name": "HeadOfficeTANumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Hsn Details": {
-      "Name": "Hsn Details",
-      "IsComplex": true,
-      "Meta": {
-        "Object Name": "Hsn Details"
-      }
-    },
-    "Hsnapplicability": {
-      "Name": "Hsnapplicability",
+    "HSNApplicability": {
+      "Name": "HSNApplicability",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Hsnsummarydetails": {
-      "Name": "Hsnsummarydetails",
+    "HSNDetails": {
+      "Name": "HSNDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Hsnsummarydetails"
+        "Object Name": "HSN Details",
+        "Is Repeated": "Yes"
       }
     },
-    "Ignoreitexemption": {
-      "Name": "Ignoreitexemption",
+    "HSNSummaryDetails": {
+      "Name": "HSNSummaryDetails",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "HSNSummaryDetails",
+        "Is Repeated": "Yes"
+      }
+    },
+    "IgnoreITExemption": {
+      "Name": "IgnoreITExemption",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Ignoretcsitexemption": {
-      "Name": "Ignoretcsitexemption",
+    "IgnoreTCSITExemption": {
+      "Name": "IgnoreTCSITExemption",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -1744,24 +1778,24 @@
         "Datatype": "String"
       }
     },
-    "Indianvat": {
-      "Name": "Indianvat",
+    "IndianVat": {
+      "Name": "IndianVat",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Interstate Stnumber": {
-      "Name": "Interstate Stnumber",
+    "InterState STNumber": {
+      "Name": "InterState STNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Interstateoldstnumber": {
-      "Name": "Interstateoldstnumber",
+    "InterstateOldSTNumber": {
+      "Name": "InterstateOldSTNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -1792,8 +1826,8 @@
         "Datatype": "Logical"
       }
     },
-    "Is Cst with Addltax": {
-      "Name": "Is Cst with Addltax",
+    "Is CST With AddlTax": {
+      "Name": "Is CST With AddlTax",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -1808,16 +1842,16 @@
         "Datatype": "Logical"
       }
     },
-    "Is Excisereports On": {
-      "Name": "Is Excisereports On",
+    "Is ExciseReports On": {
+      "Name": "Is ExciseReports On",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Is Fbt Surcharge Applicable": {
-      "Name": "Is Fbt Surcharge Applicable",
+    "Is FBT Surcharge Applicable": {
+      "Name": "Is FBT Surcharge Applicable",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -1840,8 +1874,8 @@
         "Datatype": "Logical"
       }
     },
-    "Is Roundoff Exce On": {
-      "Name": "Is Roundoff Exce On",
+    "Is RoundOff Exce On": {
+      "Name": "Is RoundOff Exce On",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -1856,8 +1890,8 @@
         "Datatype": "Logical"
       }
     },
-    "Is Servicetax On": {
-      "Name": "Is Servicetax On",
+    "Is ServiceTax On": {
+      "Name": "Is ServiceTax On",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -1872,16 +1906,16 @@
         "Datatype": "Logical"
       }
     },
-    "Is Vat Composite Dealer": {
-      "Name": "Is Vat Composite Dealer",
+    "Is VAT Composite Dealer": {
+      "Name": "Is VAT Composite Dealer",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Is Vat Regd Dealer": {
-      "Name": "Is Vat Regd Dealer",
+    "Is VAT Regd Dealer": {
+      "Name": "Is VAT Regd Dealer",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -1896,984 +1930,984 @@
         "Datatype": "Logical"
       }
     },
-    "Isaccountingon": {
-      "Name": "Isaccountingon",
+    "IsAccountingOn": {
+      "Name": "IsAccountingOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isallbillwiseon": {
-      "Name": "Isallbillwiseon",
+    "IsAllBillWiseOn": {
+      "Name": "IsAllBillWiseOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isapprovalon": {
-      "Name": "Isapprovalon",
+    "IsApprovalOn": {
+      "Name": "IsApprovalOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isattendanceon": {
-      "Name": "Isattendanceon",
+    "IsAttendanceOn": {
+      "Name": "IsAttendanceOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isauditcategoryon": {
-      "Name": "Isauditcategoryon",
+    "IsAuditCategoryOn": {
+      "Name": "IsAuditCategoryOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isauditworkingpaperon": {
-      "Name": "Isauditworkingpaperon",
+    "IsAuditWorkingPaperOn": {
+      "Name": "IsAuditWorkingPaperOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isbankingforccon": {
-      "Name": "Isbankingforccon",
+    "IsBankingforCCOn": {
+      "Name": "IsBankingforCCOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isbankingvchmigrated": {
-      "Name": "Isbankingvchmigrated",
+    "IsBankingVchMigrated": {
+      "Name": "IsBankingVchMigrated",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isbatchwiseon": {
-      "Name": "Isbatchwiseon",
+    "IsBatchWiseOn": {
+      "Name": "IsBatchWiseOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isbeneficiarycodeon": {
-      "Name": "Isbeneficiarycodeon",
+    "IsBeneficiaryCodeOn": {
+      "Name": "IsBeneficiaryCodeOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isbillwiseon": {
-      "Name": "Isbillwiseon",
+    "IsBillWiseOn": {
+      "Name": "IsBillWiseOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isbomon": {
-      "Name": "Isbomon",
+    "IsBOMOn": {
+      "Name": "IsBOMOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isbrowserdesktopview": {
-      "Name": "Isbrowserdesktopview",
+    "IsBrowserDesktopView": {
+      "Name": "IsBrowserDesktopView",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isbudgetson": {
-      "Name": "Isbudgetson",
+    "IsBudgetsOn": {
+      "Name": "IsBudgetsOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Ischqprintingon": {
-      "Name": "Ischqprintingon",
+    "IsChqPrintingOn": {
+      "Name": "IsChqPrintingOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Iscmpltuon": {
-      "Name": "Iscmpltuon",
+    "IsCmpLTUOn": {
+      "Name": "IsCmpLTUOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isconnectonloaddisabled": {
-      "Name": "Isconnectonloaddisabled",
+    "IsConnectOnLoadDisabled": {
+      "Name": "IsConnectOnLoadDisabled",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Iscontraon": {
-      "Name": "Iscontraon",
+    "IsContraOn": {
+      "Name": "IsContraOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Iscostcategoryon": {
-      "Name": "Iscostcategoryon",
+    "IsCostCategoryOn": {
+      "Name": "IsCostCategoryOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Iscostcentreson": {
-      "Name": "Iscostcentreson",
+    "IsCostCentresOn": {
+      "Name": "IsCostCentresOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Iscosttrackingon": {
-      "Name": "Iscosttrackingon",
+    "IsCostTrackingOn": {
+      "Name": "IsCostTrackingOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Iscreditnoteon": {
-      "Name": "Iscreditnoteon",
+    "IsCreditNoteOn": {
+      "Name": "IsCreditNoteOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isdaywisecashaggregate": {
-      "Name": "Isdaywisecashaggregate",
+    "IsDaywiseCashAggregate": {
+      "Name": "IsDaywiseCashAggregate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isdcnoteon": {
-      "Name": "Isdcnoteon",
+    "IsDCNoteOn": {
+      "Name": "IsDCNoteOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isdebitnoteon": {
-      "Name": "Isdebitnoteon",
+    "IsDebitNoteOn": {
+      "Name": "IsDebitNoteOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isdefpwdpolicyaltered": {
-      "Name": "Isdefpwdpolicyaltered",
+    "IsDefPwdPolicyAltered": {
+      "Name": "IsDefPwdPolicyAltered",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isdelnoteon": {
-      "Name": "Isdelnoteon",
+    "IsDelNoteOn": {
+      "Name": "IsDelNoteOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isdemoenvenabled": {
-      "Name": "Isdemoenvenabled",
+    "IsDemoEnvEnabled": {
+      "Name": "IsDemoEnvEnabled",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isdesignatedzone": {
-      "Name": "Isdesignatedzone",
+    "IsDesignatedZone": {
+      "Name": "IsDesignatedZone",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isdevicedetailsreq": {
-      "Name": "Isdevicedetailsreq",
+    "IsDeviceDetailsReq": {
+      "Name": "IsDeviceDetailsReq",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isdisallowinedumode": {
-      "Name": "Isdisallowinedumode",
+    "IsDisallowInEduMode": {
+      "Name": "IsDisallowInEduMode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isdiscountson": {
-      "Name": "Isdiscountson",
+    "IsDiscountsOn": {
+      "Name": "IsDiscountsOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Iseditlogon": {
-      "Name": "Iseditlogon",
+    "IsEditLogOn": {
+      "Name": "IsEditLogOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isentrytaxapplicable": {
-      "Name": "Isentrytaxapplicable",
+    "IsEntryTaxApplicable": {
+      "Name": "IsEntryTaxApplicable",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isepaymentenabled": {
-      "Name": "Isepaymentenabled",
+    "IsePaymentEnabled": {
+      "Name": "IsePaymentEnabled",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isexciseclassificationon": {
-      "Name": "Isexciseclassificationon",
+    "IsExciseClassificationOn": {
+      "Name": "IsExciseClassificationOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isexcisemfgrtraderon": {
-      "Name": "Isexcisemfgrtraderon",
+    "IsExciseMfgrTraderOn": {
+      "Name": "IsExciseMfgrTraderOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isexciseon": {
-      "Name": "Isexciseon",
+    "IsExciseOn": {
+      "Name": "IsExciseOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isexportonvchcreate": {
-      "Name": "Isexportonvchcreate",
+    "IsExportOnVchCreate": {
+      "Name": "IsExportOnVchCreate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isexportwitherrors": {
-      "Name": "Isexportwitherrors",
+    "IsExportWithErrors": {
+      "Name": "IsExportWithErrors",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isfbton": {
-      "Name": "Isfbton",
+    "IsFBTOn": {
+      "Name": "IsFBTOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isfifoapplied": {
-      "Name": "Isfifoapplied",
+    "IsFIFOApplied": {
+      "Name": "IsFIFOApplied",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isgstclassifon": {
-      "Name": "Isgstclassifon",
+    "IsGSTClassifOn": {
+      "Name": "IsGSTClassifOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isgsteinvinclewaybill": {
-      "Name": "Isgsteinvinclewaybill",
+    "IsGSTeInvInclEWayBill": {
+      "Name": "IsGSTeInvInclEWayBill",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isgston": {
-      "Name": "Isgston",
+    "IsGSTOn": {
+      "Name": "IsGSTOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isgstr1downloadexcluded": {
-      "Name": "Isgstr1downloadexcluded",
+    "IsGSTR1DownloadExcluded": {
+      "Name": "IsGSTR1DownloadExcluded",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isgstr2adownloadexcluded": {
-      "Name": "Isgstr2adownloadexcluded",
+    "IsGSTR2ADownloadExcluded": {
+      "Name": "IsGSTR2ADownloadExcluded",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isgstr2bdownloadexcluded": {
-      "Name": "Isgstr2bdownloadexcluded",
+    "IsGSTR2BDownloadExcluded": {
+      "Name": "IsGSTR2BDownloadExcluded",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isgstr3bdownloadexcluded": {
-      "Name": "Isgstr3bdownloadexcluded",
+    "IsGSTR3BDownloadExcluded": {
+      "Name": "IsGSTR3BDownloadExcluded",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isgstrecompqryinrpt": {
-      "Name": "Isgstrecompqryinrpt",
+    "IsGSTRecompQryInRpt": {
+      "Name": "IsGSTRecompQryInRpt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isignorewithwarnings": {
-      "Name": "Isignorewithwarnings",
+    "IsIgnoreWithWarnings": {
+      "Name": "IsIgnoreWithWarnings",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isimpbankdetailson": {
-      "Name": "Isimpbankdetailson",
+    "IsImpBankDetailsOn": {
+      "Name": "IsImpBankDetailsOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isindenton": {
-      "Name": "Isindenton",
+    "IsIndentOn": {
+      "Name": "IsIndentOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isintegrated": {
-      "Name": "Isintegrated",
+    "IsIntegrated": {
+      "Name": "IsIntegrated",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isinventoryon": {
-      "Name": "Isinventoryon",
+    "IsInventoryOn": {
+      "Name": "IsInventoryOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isinvoicingon": {
-      "Name": "Isinvoicingon",
+    "IsInvoicingOn": {
+      "Name": "IsInvoicingOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isinvusedforpos": {
-      "Name": "Isinvusedforpos",
+    "IsInvUsedForPoS": {
+      "Name": "IsInvUsedForPoS",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isinzrbasicservices": {
-      "Name": "Isinzrbasicservices",
+    "IsInZRBasicServices": {
+      "Name": "IsInZRBasicServices",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isisocurrencyapplicable": {
-      "Name": "Isisocurrencyapplicable",
+    "IsISOCurrencyApplicable": {
+      "Name": "IsISOCurrencyApplicable",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isjobworkinon": {
-      "Name": "Isjobworkinon",
+    "IsJobWorkInOn": {
+      "Name": "IsJobWorkInOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isjobworkon": {
-      "Name": "Isjobworkon",
+    "IsJobWorkOn": {
+      "Name": "IsJobWorkOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isjobworkouton": {
-      "Name": "Isjobworkouton",
+    "IsJobWorkOutOn": {
+      "Name": "IsJobWorkOutOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isjrnlon": {
-      "Name": "Isjrnlon",
+    "IsJrnlOn": {
+      "Name": "IsJrnlOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Islbton": {
-      "Name": "Islbton",
+    "IsLBTOn": {
+      "Name": "IsLBTOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Islogoenabled": {
-      "Name": "Islogoenabled",
+    "IsLogoEnabled": {
+      "Name": "IsLogoEnabled",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Ismaterialtransferon": {
-      "Name": "Ismaterialtransferon",
+    "IsMaterialTransferOn": {
+      "Name": "IsMaterialTransferOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Ismaterialtransferonctr": {
-      "Name": "Ismaterialtransferonctr",
+    "IsMaterialTransferOnCtr": {
+      "Name": "IsMaterialTransferOnCtr",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Ismatinon": {
-      "Name": "Ismatinon",
+    "IsMatInOn": {
+      "Name": "IsMatInOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Ismatouton": {
-      "Name": "Ismatouton",
+    "IsMatOutOn": {
+      "Name": "IsMatOutOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Ismemoon": {
-      "Name": "Ismemoon",
+    "IsMemoOn": {
+      "Name": "IsMemoOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Ismrpon": {
-      "Name": "Ismrpon",
+    "IsMRPOn": {
+      "Name": "IsMRPOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Ismultiaddresson": {
-      "Name": "Ismultiaddresson",
+    "IsMultiAddressOn": {
+      "Name": "IsMultiAddressOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Ismulticurrencyon": {
-      "Name": "Ismulticurrencyon",
+    "IsMultiCurrencyOn": {
+      "Name": "IsMultiCurrencyOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Ismultigodownon": {
-      "Name": "Ismultigodownon",
+    "IsMultiGodownOn": {
+      "Name": "IsMultiGodownOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Ispaymenton": {
-      "Name": "Ispaymenton",
+    "IsPaymentOn": {
+      "Name": "IsPaymentOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Ispaymentrequeston": {
-      "Name": "Ispaymentrequeston",
+    "IsPaymentRequestOn": {
+      "Name": "IsPaymentRequestOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Ispayrollon": {
-      "Name": "Ispayrollon",
+    "IsPayrollOn": {
+      "Name": "IsPayrollOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Ispayrollstaton": {
-      "Name": "Ispayrollstaton",
+    "IsPayrollStatOn": {
+      "Name": "IsPayrollStatOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isperishableon": {
-      "Name": "Isperishableon",
+    "IsPerishableOn": {
+      "Name": "IsPerishableOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isphystkon": {
-      "Name": "Isphystkon",
+    "IsPhyStkOn": {
+      "Name": "IsPhyStkOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isproprietorship": {
-      "Name": "Isproprietorship",
+    "IsProprietorship": {
+      "Name": "IsProprietorship",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Ispurchaseon": {
-      "Name": "Ispurchaseon",
+    "IsPurchaseOn": {
+      "Name": "IsPurchaseOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Ispurchaseorderonctr": {
-      "Name": "Ispurchaseorderonctr",
+    "IsPurchaseOrderOnCtr": {
+      "Name": "IsPurchaseOrderOnCtr",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Ispurcorderson": {
-      "Name": "Ispurcorderson",
+    "IsPurcOrdersOn": {
+      "Name": "IsPurcOrdersOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isrcptnoteon": {
-      "Name": "Isrcptnoteon",
+    "IsRcptNoteOn": {
+      "Name": "IsRcptNoteOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isrcptspymtson": {
-      "Name": "Isrcptspymtson",
+    "IsRcptsPymtsOn": {
+      "Name": "IsRcptsPymtsOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isreceipton": {
-      "Name": "Isreceipton",
+    "IsReceiptOn": {
+      "Name": "IsReceiptOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isrejectionon": {
-      "Name": "Isrejectionon",
+    "IsRejectionOn": {
+      "Name": "IsRejectionOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isrejinon": {
-      "Name": "Isrejinon",
+    "IsRejInOn": {
+      "Name": "IsRejInOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isrejouton": {
-      "Name": "Isrejouton",
+    "IsRejOutOn": {
+      "Name": "IsRejOutOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isreminderson": {
-      "Name": "Isreminderson",
+    "IsRemindersOn": {
+      "Name": "IsRemindersOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isresetbankstatus": {
-      "Name": "Isresetbankstatus",
+    "IsResetBankStatus": {
+      "Name": "IsResetBankStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isreverseapplicable": {
-      "Name": "Isreverseapplicable",
+    "IsReverseApplicable": {
+      "Name": "IsReverseApplicable",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isrevisedannexureon": {
-      "Name": "Isrevisedannexureon",
+    "IsRevisedAnnexureOn": {
+      "Name": "IsRevisedAnnexureOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isrevjrnlon": {
-      "Name": "Isrevjrnlon",
+    "IsRevJrnlOn": {
+      "Name": "IsRevJrnlOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isrevjrnlonctr": {
-      "Name": "Isrevjrnlonctr",
+    "IsRevJrnlOnCtr": {
+      "Name": "IsRevJrnlOnCtr",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Issaleson": {
-      "Name": "Issaleson",
+    "IsSalesOn": {
+      "Name": "IsSalesOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Issalesorderonctr": {
-      "Name": "Issalesorderonctr",
+    "IsSalesOrderOnCtr": {
+      "Name": "IsSalesOrderOnCtr",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Issalesorderson": {
-      "Name": "Issalesorderson",
+    "IsSalesOrdersOn": {
+      "Name": "IsSalesOrdersOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Issalestaxcesson": {
-      "Name": "Issalestaxcesson",
+    "IsSalesTaxCessOn": {
+      "Name": "IsSalesTaxCessOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Issalestaxon": {
-      "Name": "Issalestaxon",
+    "IsSalesTaxOn": {
+      "Name": "IsSalesTaxOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Issearchdisabled": {
-      "Name": "Issearchdisabled",
+    "IsSearchDisabled": {
+      "Name": "IsSearchDisabled",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isstktranson": {
-      "Name": "Isstktranson",
+    "IsStkTransOn": {
+      "Name": "IsStkTransOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isstockcategoryon": {
-      "Name": "Isstockcategoryon",
+    "IsStockCategoryOn": {
+      "Name": "IsStockCategoryOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isststockitemon": {
-      "Name": "Isststockitemon",
+    "IsSTStockItemOn": {
+      "Name": "IsSTStockItemOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Istadscompany": {
-      "Name": "Istadscompany",
+    "IsTADSCompany": {
+      "Name": "IsTADSCompany",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Istallyauditon": {
-      "Name": "Istallyauditon",
+    "IsTallyAuditOn": {
+      "Name": "IsTallyAuditOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Istaskcreationpossible": {
-      "Name": "Istaskcreationpossible",
+    "IsTaskCreationPossible": {
+      "Name": "IsTaskCreationPossible",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Istdson": {
-      "Name": "Istdson",
+    "IsTDSOn": {
+      "Name": "IsTDSOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Istdsstockitemon": {
-      "Name": "Istdsstockitemon",
+    "IsTDSStockItemOn": {
+      "Name": "IsTDSStockItemOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Istrackingon": {
-      "Name": "Istrackingon",
+    "IsTrackingOn": {
+      "Name": "IsTrackingOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Istrackingonctr": {
-      "Name": "Istrackingonctr",
+    "IsTrackingOnCtr": {
+      "Name": "IsTrackingOnCtr",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Istrackvoucherson": {
-      "Name": "Istrackvoucherson",
+    "IsTrackVouchersOn": {
+      "Name": "IsTrackVouchersOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Istransfermodeon": {
-      "Name": "Istransfermodeon",
+    "IsTransferModeOn": {
+      "Name": "IsTransferModeOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isvatclasson": {
-      "Name": "Isvatclasson",
+    "IsVATClassOn": {
+      "Name": "IsVATClassOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isxbrlon": {
-      "Name": "Isxbrlon",
+    "IsXBRLOn": {
+      "Name": "IsXBRLOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Itdeductorbranch": {
-      "Name": "Itdeductorbranch",
+    "ITDeductorBranch": {
+      "Name": "ITDeductorBranch",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Itdeductorresppersondesig": {
-      "Name": "Itdeductorresppersondesig",
+    "ITDeductorRespPersonDesig": {
+      "Name": "ITDeductorRespPersonDesig",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Itdeductorresppersonfathername": {
-      "Name": "Itdeductorresppersonfathername",
+    "ITDeductorRespPersonFatherName": {
+      "Name": "ITDeductorRespPersonFatherName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Itdeductorresppersonname": {
-      "Name": "Itdeductorresppersonname",
+    "ITDeductorRespPersonName": {
+      "Name": "ITDeductorRespPersonName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Itdeductorresppersonpan": {
-      "Name": "Itdeductorresppersonpan",
+    "ITDeductorRespPersonPAN": {
+      "Name": "ITDeductorRespPersonPAN",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Itdeductortype": {
-      "Name": "Itdeductortype",
+    "ITDeductorType": {
+      "Name": "ITDeductorType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Itdeductorward": {
-      "Name": "Itdeductorward",
+    "ITDeductorWard": {
+      "Name": "ITDeductorWard",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -2888,69 +2922,72 @@
         "Datatype": "Date"
       }
     },
-    "Last Whatsapp Template": {
-      "Name": "Last Whatsapp Template",
+    "Last WhatsApp Template": {
+      "Name": "Last WhatsApp Template",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Lbtregndate": {
-      "Name": "Lbtregndate",
+    "LBTRegnDate": {
+      "Name": "LBTRegnDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Lbtregndetails": {
-      "Name": "Lbtregndetails",
-      "IsComplex": false,
-      "Meta": {}
+    "LBTRegnDetails": {
+      "Name": "LBTRegnDetails",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Cmp LBTRegnDetails",
+        "Is Repeated": "Yes"
+      }
     },
-    "Lbtregnno": {
-      "Name": "Lbtregnno",
+    "LBTRegnNo": {
+      "Name": "LBTRegnNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Lbtzone": {
-      "Name": "Lbtzone",
+    "LBTZone": {
+      "Name": "LBTZone",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Lettersinpwd": {
-      "Name": "Lettersinpwd",
+    "LettersInPwd": {
+      "Name": "LettersInPwd",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Lineofbussiness": {
-      "Name": "Lineofbussiness",
+    "LineofBussiness": {
+      "Name": "LineofBussiness",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Logopath": {
-      "Name": "Logopath",
+    "LogoPath": {
+      "Name": "LogoPath",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Maxcashvalue": {
-      "Name": "Maxcashvalue",
+    "MaxCashValue": {
+      "Name": "MaxCashValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -2961,79 +2998,84 @@
       "Name": "Member List",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Member List"
+        "Object Name": "Member List",
+        "Is Repeated": "Yes"
       }
     },
-    "Migbckuppath": {
-      "Name": "Migbckuppath",
+    "MigBckupPath": {
+      "Name": "MigBckupPath",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Miggstdiffmargin": {
-      "Name": "Miggstdiffmargin",
+    "MigGSTDiffMargin": {
+      "Name": "MigGSTDiffMargin",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Mignumstyleconfig": {
-      "Name": "Mignumstyleconfig",
+    "MigNumStyleConfig": {
+      "Name": "MigNumStyleConfig",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Mincashvalue": {
-      "Name": "Mincashvalue",
+    "MinCashValue": {
+      "Name": "MinCashValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Mobilenumbers": {
-      "Name": "Mobilenumbers",
+    "Mobile Numbers": {
+      "Name": "Mobile Numbers",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "Yes",
         "Datatype": "String"
       }
     },
-    "Msme Creditdaysdetails": {
-      "Name": "Msme Creditdaysdetails",
+    "MSME CreditDaysDetails": {
+      "Name": "MSME CreditDaysDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Msme Creditdaysdetails"
+        "Object Name": "MSME CreditDaysDetails",
+        "Is Repeated": "Yes"
       }
     },
-    "Msme Registration Details": {
-      "Name": "Msme Registration Details",
+    "MSME Registration Details": {
+      "Name": "MSME Registration Details",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Msme Registration Details"
+        "Object Name": "MSME Registration Details",
+        "Is Repeated": "Yes"
       }
     },
-    "Multi Addresslist": {
-      "Name": "Multi Addresslist",
+    "Multi AddressList": {
+      "Name": "Multi AddressList",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Multi Addresslist"
+        "Object Name": "Multi AddressList",
+        "Is Repeated": "Yes"
       }
     },
     "Nach Bank Lists": {
       "Name": "Nach Bank Lists",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Nach Bank Lists"
+        "Object Name": "Nach Bank Lists",
+        "Is Repeated": "Yes"
       }
     },
-    "Nach Version": {
-      "Name": "Nach Version",
+    "NACH Version": {
+      "Name": "NACH Version",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -3048,418 +3090,420 @@
         "Datatype": "String"
       }
     },
-    "Notifyofexpiry": {
-      "Name": "Notifyofexpiry",
+    "NotifyOfExpiry": {
+      "Name": "NotifyOfExpiry",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Notionalbanks": {
-      "Name": "Notionalbanks",
+    "NotionalBanks": {
+      "Name": "NotionalBanks",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Notionalbanks"
+        "Object Name": "NotionalBanks",
+        "Is Repeated": "Yes"
       }
     },
-    "Numadjustmentclassification": {
-      "Name": "Numadjustmentclassification",
+    "NumAdjustmentClassification": {
+      "Name": "NumAdjustmentClassification",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Numattendancetypes": {
-      "Name": "Numattendancetypes",
+    "NumAttendanceTypes": {
+      "Name": "NumAttendanceTypes",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Numbudgets": {
-      "Name": "Numbudgets",
+    "NumBudgets": {
+      "Name": "NumBudgets",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Numclientrules": {
-      "Name": "Numclientrules",
+    "NumClientRules": {
+      "Name": "NumClientRules",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Numcostcategories": {
-      "Name": "Numcostcategories",
+    "NumCostCategories": {
+      "Name": "NumCostCategories",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Numcostcenters": {
-      "Name": "Numcostcenters",
+    "NumCostCenters": {
+      "Name": "NumCostCenters",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Numcurrencies": {
-      "Name": "Numcurrencies",
+    "NumCurrencies": {
+      "Name": "NumCurrencies",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Numdcnotes": {
-      "Name": "Numdcnotes",
+    "NumDCNotes": {
+      "Name": "NumDCNotes",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Numdeducteetypes": {
-      "Name": "Numdeducteetypes",
+    "NumDeducteeTypes": {
+      "Name": "NumDeducteeTypes",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Numemployeegroups": {
-      "Name": "Numemployeegroups",
+    "NumEmployeeGroups": {
+      "Name": "NumEmployeeGroups",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Numemployees": {
-      "Name": "Numemployees",
+    "NumEmployees": {
+      "Name": "NumEmployees",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Numeralsinpwd": {
-      "Name": "Numeralsinpwd",
+    "NumeralsInPwd": {
+      "Name": "NumeralsInPwd",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Numexciseandsttaxunit": {
-      "Name": "Numexciseandsttaxunit",
+    "NumExciseandSTTaxUnit": {
+      "Name": "NumExciseandSTTaxUnit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Numexcisedutyclassification": {
-      "Name": "Numexcisedutyclassification",
+    "NumExciseDutyClassification": {
+      "Name": "NumExciseDutyClassification",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Numexcisetaxunit": {
-      "Name": "Numexcisetaxunit",
+    "NumExciseTaxUnit": {
+      "Name": "NumExciseTaxUnit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Numfbtcategory": {
-      "Name": "Numfbtcategory",
+    "NumFBTCategory": {
+      "Name": "NumFBTCategory",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Numfbttypes": {
-      "Name": "Numfbttypes",
+    "NumFBTTYpes": {
+      "Name": "NumFBTTYpes",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Numfixedclientrules": {
-      "Name": "Numfixedclientrules",
+    "NumFixedClientRules": {
+      "Name": "NumFixedClientRules",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Numgodowns": {
-      "Name": "Numgodowns",
+    "NumGodowns": {
+      "Name": "NumGodowns",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Numgroups": {
-      "Name": "Numgroups",
+    "NumGroups": {
+      "Name": "NumGroups",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Numgstclassification": {
-      "Name": "Numgstclassification",
+    "NumGSTClassification": {
+      "Name": "NumGSTClassification",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Numgsttaxunit": {
-      "Name": "Numgsttaxunit",
+    "NumGSTTaxUnit": {
+      "Name": "NumGSTTaxUnit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Numitclassif": {
-      "Name": "Numitclassif",
+    "NumITClassif": {
+      "Name": "NumITClassif",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Numitslab": {
-      "Name": "Numitslab",
+    "NumITSlab": {
+      "Name": "NumITSlab",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Numlbtclassif": {
-      "Name": "Numlbtclassif",
+    "NumLBTClassif": {
+      "Name": "NumLBTClassif",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Numledgers": {
-      "Name": "Numledgers",
+    "NumLedgers": {
+      "Name": "NumLedgers",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Nummerchantprofiles": {
-      "Name": "Nummerchantprofiles",
+    "NumMerchantProfiles": {
+      "Name": "NumMerchantProfiles",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Numpayheads": {
-      "Name": "Numpayheads",
+    "NumPayheads": {
+      "Name": "NumPayheads",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Numpricelevels": {
-      "Name": "Numpricelevels",
+    "NumPriceLevels": {
+      "Name": "NumPriceLevels",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Numrejectioninout": {
-      "Name": "Numrejectioninout",
+    "NumRejectionInOut": {
+      "Name": "NumRejectionInOut",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Numreturnmaster": {
-      "Name": "Numreturnmaster",
+    "NumReturnMaster": {
+      "Name": "NumReturnMaster",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Numscenarios": {
-      "Name": "Numscenarios",
+    "NumScenarios": {
+      "Name": "NumScenarios",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Numserialnumber": {
-      "Name": "Numserialnumber",
+    "NumSerialNumber": {
+      "Name": "NumSerialNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Numserverrules": {
-      "Name": "Numserverrules",
+    "NumServerRules": {
+      "Name": "NumServerRules",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Numstates": {
-      "Name": "Numstates",
+    "NumStates": {
+      "Name": "NumStates",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Numstcategories": {
-      "Name": "Numstcategories",
+    "NumStCategories": {
+      "Name": "NumStCategories",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Numstockcategories": {
-      "Name": "Numstockcategories",
+    "NumStockCategories": {
+      "Name": "NumStockCategories",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Numstockgroups": {
-      "Name": "Numstockgroups",
+    "NumStockGroups": {
+      "Name": "NumStockGroups",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Numstockitems": {
-      "Name": "Numstockitems",
+    "NumStockItems": {
+      "Name": "NumStockItems",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Numsttaxunit": {
-      "Name": "Numsttaxunit",
+    "NumSTTaxUnit": {
+      "Name": "NumSTTaxUnit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Numtariffclassification": {
-      "Name": "Numtariffclassification",
+    "NumTariffClassification": {
+      "Name": "NumTariffClassification",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Numtaxunit": {
-      "Name": "Numtaxunit",
+    "NumTaxUnit": {
+      "Name": "NumTaxUnit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Numtcsrates": {
-      "Name": "Numtcsrates",
+    "NumTCSRates": {
+      "Name": "NumTCSRates",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Numtdsrates": {
-      "Name": "Numtdsrates",
+    "NumTDSRates": {
+      "Name": "NumTDSRates",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Numunits": {
-      "Name": "Numunits",
+    "NumUnits": {
+      "Name": "NumUnits",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Numvatclassifications": {
-      "Name": "Numvatclassifications",
+    "NumVatClassifications": {
+      "Name": "NumVatClassifications",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Numvattaxunit": {
-      "Name": "Numvattaxunit",
+    "NumVatTaxUnit": {
+      "Name": "NumVatTaxUnit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Numvouchernumberseries": {
-      "Name": "Numvouchernumberseries",
+    "NumVoucherNumberSeries": {
+      "Name": "NumVoucherNumberSeries",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Numvouchertypes": {
-      "Name": "Numvouchertypes",
+    "NumVoucherTypes": {
+      "Name": "NumVoucherTypes",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Oldauditworkingpaper": {
-      "Name": "Oldauditworkingpaper",
+    "OldAuditWorkingPaper": {
+      "Name": "OldAuditWorkingPaper",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Auditworkingpaper"
+        "Object Name": "AuditWorkingPaper",
+        "Is Repeated": "Yes"
       }
     },
     "Online Recon Applicable From": {
@@ -3526,32 +3570,48 @@
         "Datatype": "Amount"
       }
     },
-    "Person Responsible Altemail": {
-      "Name": "Person Responsible Altemail",
+    "Owner Name": {
+      "Name": "Owner Name",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Person Responsible Altmobile": {
-      "Name": "Person Responsible Altmobile",
+    "Owner Password": {
+      "Name": "Owner Password",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Person Responsible Altphone": {
-      "Name": "Person Responsible Altphone",
+    "Person Responsible AltEMail": {
+      "Name": "Person Responsible AltEMail",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Person Responsible Altstdcode": {
-      "Name": "Person Responsible Altstdcode",
+    "Person Responsible AltMobile": {
+      "Name": "Person Responsible AltMobile",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Person Responsible AltPhone": {
+      "Name": "Person Responsible AltPhone",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Person Responsible AltSTDCode": {
+      "Name": "Person Responsible AltSTDCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -3574,16 +3634,16 @@
         "Datatype": "String"
       }
     },
-    "Person Responsible Email": {
-      "Name": "Person Responsible Email",
+    "Person Responsible EMail": {
+      "Name": "Person Responsible EMail",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Person Responsible Flatno": {
-      "Name": "Person Responsible Flatno",
+    "Person Responsible FlatNo": {
+      "Name": "Person Responsible FlatNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -3598,8 +3658,8 @@
         "Datatype": "String"
       }
     },
-    "Person Responsible Pan": {
-      "Name": "Person Responsible Pan",
+    "Person Responsible PAN": {
+      "Name": "Person Responsible PAN",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -3638,176 +3698,176 @@
         "Datatype": "String"
       }
     },
-    "Person Responsible Stdcode": {
-      "Name": "Person Responsible Stdcode",
+    "Person Responsible STDCode": {
+      "Name": "Person Responsible STDCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Personresponsiblestate": {
-      "Name": "Personresponsiblestate",
+    "PersonResponsibleState": {
+      "Name": "PersonResponsibleState",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Pfpymtduedate": {
-      "Name": "Pfpymtduedate",
+    "PFPymtDueDate": {
+      "Name": "PFPymtDueDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Pfpymtperiod": {
-      "Name": "Pfpymtperiod",
+    "PFPymtPeriod": {
+      "Name": "PFPymtPeriod",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Phonenumber": {
-      "Name": "Phonenumber",
+    "Phone Number": {
+      "Name": "Phone Number",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Pin Code": {
-      "Name": "Pin Code",
+    "PIN Code": {
+      "Name": "PIN Code",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Plasincomeexpense": {
-      "Name": "Plasincomeexpense",
+    "PLasIncomeExpense": {
+      "Name": "PLasIncomeExpense",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Previsbudgetson": {
-      "Name": "Previsbudgetson",
+    "prevIsBudgetsOn": {
+      "Name": "prevIsBudgetsOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Previscostcategoryon": {
-      "Name": "Previscostcategoryon",
+    "prevIsCostCategoryOn": {
+      "Name": "prevIsCostCategoryOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Previsdcnoteon": {
-      "Name": "Previsdcnoteon",
+    "prevIsDCNoteOn": {
+      "Name": "prevIsDCNoteOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Previsinvoicingon": {
-      "Name": "Previsinvoicingon",
+    "prevIsInvoicingOn": {
+      "Name": "prevIsInvoicingOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Prevismaterialtransferon": {
-      "Name": "Prevismaterialtransferon",
+    "prevIsMaterialTransferOn": {
+      "Name": "prevIsMaterialTransferOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Prevismulticurrencyon": {
-      "Name": "Prevismulticurrencyon",
+    "prevIsMultiCurrencyOn": {
+      "Name": "prevIsMultiCurrencyOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Prevismultigodownon": {
-      "Name": "Prevismultigodownon",
+    "prevIsMultiGodownOn": {
+      "Name": "prevIsMultiGodownOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Previspurcorderson": {
-      "Name": "Previspurcorderson",
+    "prevIsPurcOrdersOn": {
+      "Name": "prevIsPurcOrdersOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Previsrejectionon": {
-      "Name": "Previsrejectionon",
+    "prevIsRejectionOn": {
+      "Name": "prevIsRejectionOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Previsrevjrnlon": {
-      "Name": "Previsrevjrnlon",
+    "prevIsRevJrnlOn": {
+      "Name": "prevIsRevJrnlOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Previssalesorderson": {
-      "Name": "Previssalesorderson",
+    "prevIsSalesOrdersOn": {
+      "Name": "prevIsSalesOrdersOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Previsstockcategoryon": {
-      "Name": "Previsstockcategoryon",
+    "prevIsStockCategoryOn": {
+      "Name": "prevIsStockCategoryOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Previstrackingon": {
-      "Name": "Previstrackingon",
+    "prevIsTrackingOn": {
+      "Name": "prevIsTrackingOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Prevplasincomeexpense": {
-      "Name": "Prevplasincomeexpense",
+    "prevPLasIncomeExpense": {
+      "Name": "prevPLasIncomeExpense",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Prevuseautocost": {
-      "Name": "Prevuseautocost",
+    "prevUseAutoCost": {
+      "Name": "prevUseAutoCost",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -3886,8 +3946,8 @@
         "Datatype": "Amount"
       }
     },
-    "Printewaybill": {
-      "Name": "Printewaybill",
+    "PrinteWayBill": {
+      "Name": "PrinteWayBill",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -3910,111 +3970,112 @@
         "Datatype": "String"
       }
     },
-    "Promptonconnect": {
-      "Name": "Promptonconnect",
+    "PromptOnConnect": {
+      "Name": "PromptOnConnect",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Ptpymtduedate": {
-      "Name": "Ptpymtduedate",
+    "PTPymtDueDate": {
+      "Name": "PTPymtDueDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Ptpymtperiod": {
-      "Name": "Ptpymtperiod",
+    "PTPymtPeriod": {
+      "Name": "PTPymtPeriod",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Purcasinvoice": {
-      "Name": "Purcasinvoice",
+    "PurcAsInvoice": {
+      "Name": "PurcAsInvoice",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Pwdexpiry": {
-      "Name": "Pwdexpiry",
+    "PwdExpiry": {
+      "Name": "PwdExpiry",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Pwdhistory": {
-      "Name": "Pwdhistory",
+    "PwdHistory": {
+      "Name": "PwdHistory",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Pwdlength": {
-      "Name": "Pwdlength",
+    "PwdLength": {
+      "Name": "PwdLength",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Remotecmpinfo": {
-      "Name": "Remotecmpinfo",
+    "RemoteCmpInfo": {
+      "Name": "RemoteCmpInfo",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Remotecmpinfo"
+        "Object Name": "RemoteCmpInfo",
+        "Is Repeated": "Yes"
       }
     },
-    "Resetmanualreconstatus": {
-      "Name": "Resetmanualreconstatus",
+    "ResetManualReconStatus": {
+      "Name": "ResetManualReconStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Resetpwdonfirstlogin": {
-      "Name": "Resetpwdonfirstlogin",
+    "ResetPwdOnFirstLogin": {
+      "Name": "ResetPwdOnFirstLogin",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Resettrackedchanges": {
-      "Name": "Resettrackedchanges",
+    "ResetTrackedChanges": {
+      "Name": "ResetTrackedChanges",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Restrictpwdreuse": {
-      "Name": "Restrictpwdreuse",
+    "RestrictPwdReuse": {
+      "Name": "RestrictPwdReuse",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Rettransalterid": {
-      "Name": "Rettransalterid",
+    "RetTransAlterId": {
+      "Name": "RetTransAlterId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Rettransmasterid": {
-      "Name": "Rettransmasterid",
+    "RetTransMasterId": {
+      "Name": "RetTransMasterId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -4029,8 +4090,8 @@
         "Datatype": "Date"
       }
     },
-    "Revchargetype": {
-      "Name": "Revchargetype",
+    "RevChargeType": {
+      "Name": "RevChargeType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -4045,8 +4106,8 @@
         "Datatype": "Logical"
       }
     },
-    "Rtgs Limit": {
-      "Name": "Rtgs Limit",
+    "RTGS Limit": {
+      "Name": "RTGS Limit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -4061,46 +4122,56 @@
         "Datatype": "String"
       }
     },
-    "Salestaxcessdetails": {
-      "Name": "Salestaxcessdetails",
+    "SalesTaxCessDetails": {
+      "Name": "SalesTaxCessDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Salestaxcessdetails"
+        "Object Name": "SalesTaxCessDetails",
+        "Is Repeated": "Yes"
       }
     },
-    "Searchmaxtermlimit": {
-      "Name": "Searchmaxtermlimit",
+    "SearchMaxTermLimit": {
+      "Name": "SearchMaxTermLimit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Sendemptyproddesctoeinv": {
-      "Name": "Sendemptyproddesctoeinv",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "Logical"
-      }
-    },
-    "Servicetaxdetails": {
-      "Name": "Servicetaxdetails",
+    "Security": {
+      "Name": "Security",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Servicetaxdetails"
+        "Object Name": "Security",
+        "Is Repeated": "Yes"
       }
     },
-    "Servicetaxissez": {
-      "Name": "Servicetaxissez",
+    "SendEmptyProdDescToEInv": {
+      "Name": "SendEmptyProdDescToEInv",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Servicetaxliabilitytype": {
-      "Name": "Servicetaxliabilitytype",
+    "ServiceTaxDetails": {
+      "Name": "ServiceTaxDetails",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "ServiceTaxDetails",
+        "Is Repeated": "Yes"
+      }
+    },
+    "ServiceTaxIsSEZ": {
+      "Name": "ServiceTaxIsSEZ",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "ServiceTaxLiabilityType": {
+      "Name": "ServiceTaxLiabilityType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -4115,152 +4186,152 @@
         "Datatype": "String (Sysname)"
       }
     },
-    "Smsprefix": {
-      "Name": "Smsprefix",
+    "SMSPrefix": {
+      "Name": "SMSPrefix",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Smsshortcode": {
-      "Name": "Smsshortcode",
+    "SMSShortCode": {
+      "Name": "SMSShortCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Spclcharsinpwd": {
-      "Name": "Spclcharsinpwd",
+    "SpclCharsInPwd": {
+      "Name": "SpclCharsInPwd",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "St Adj Expenses": {
-      "Name": "St Adj Expenses",
+    "ST Adj Expenses": {
+      "Name": "ST Adj Expenses",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "St Assessee Code": {
-      "Name": "St Assessee Code",
+    "ST Assessee Code": {
+      "Name": "ST Assessee Code",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "St Commrt Code": {
-      "Name": "St Commrt Code",
+    "ST Commrt Code": {
+      "Name": "ST Commrt Code",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "St Commrt Name": {
-      "Name": "St Commrt Name",
+    "ST Commrt Name": {
+      "Name": "ST Commrt Name",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "St Cr Adj Percent": {
-      "Name": "St Cr Adj Percent",
+    "ST Cr Adj Percent": {
+      "Name": "ST Cr Adj Percent",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "St Division Code": {
-      "Name": "St Division Code",
+    "ST Division Code": {
+      "Name": "ST Division Code",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "St Division Name": {
-      "Name": "St Division Name",
+    "ST Division Name": {
+      "Name": "ST Division Name",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "St Focal Bank Addr": {
-      "Name": "St Focal Bank Addr",
+    "ST Focal Bank Addr": {
+      "Name": "ST Focal Bank Addr",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "St Focal Bank Code": {
-      "Name": "St Focal Bank Code",
+    "ST Focal Bank Code": {
+      "Name": "ST Focal Bank Code",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "St Focal Bank Name": {
-      "Name": "St Focal Bank Name",
+    "ST Focal Bank Name": {
+      "Name": "ST Focal Bank Name",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "St Major Service": {
-      "Name": "St Major Service",
+    "ST Major Service": {
+      "Name": "ST Major Service",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "St Org Type": {
-      "Name": "St Org Type",
+    "ST Org Type": {
+      "Name": "ST Org Type",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "St Range Code": {
-      "Name": "St Range Code",
+    "ST Range Code": {
+      "Name": "ST Range Code",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "St Range Name": {
-      "Name": "St Range Name",
+    "ST Range Name": {
+      "Name": "ST Range Name",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "St Reg Date": {
-      "Name": "St Reg Date",
+    "ST Reg Date": {
+      "Name": "ST Reg Date",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "St Reg Number": {
-      "Name": "St Reg Number",
+    "ST Reg Number": {
+      "Name": "ST Reg Number",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -4275,19 +4346,20 @@
         "Datatype": "Date"
       }
     },
-    "State Name": {
-      "Name": "State Name",
+    "StateName": {
+      "Name": "StateName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Statuploaddetail": {
-      "Name": "Statuploaddetail",
+    "StatUploadDetail": {
+      "Name": "StatUploadDetail",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Statuploaddetail"
+        "Object Name": "StatUploadDetail",
+        "Is Repeated": "Yes"
       }
     },
     "Statutory Version": {
@@ -4298,48 +4370,48 @@
         "Datatype": "Number (Integer)"
       }
     },
-    "Stisinputservdistributor": {
-      "Name": "Stisinputservdistributor",
+    "STIsInputServDistributor": {
+      "Name": "STIsInputServDistributor",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Stismonthlyreturns": {
-      "Name": "Stismonthlyreturns",
+    "STIsMonthlyReturns": {
+      "Name": "STIsMonthlyReturns",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Stismultiunit": {
-      "Name": "Stismultiunit",
+    "STIsMultiUnit": {
+      "Name": "STIsMultiUnit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Stisstlargetaxpayer": {
-      "Name": "Stisstlargetaxpayer",
+    "STIsSTLargeTaxPayer": {
+      "Name": "STIsSTLargeTaxPayer",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Stlargetaxpayerunit": {
-      "Name": "Stlargetaxpayerunit",
+    "STLargeTaxPayerUnit": {
+      "Name": "STLargeTaxPayerUnit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Stmaintainsepaccforexempt": {
-      "Name": "Stmaintainsepaccforexempt",
+    "STMaintainSepAccForExempt": {
+      "Name": "STMaintainSepAccForExempt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -4350,179 +4422,184 @@
       "Name": "Stock Ageing Analysis",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Ageing Analysis"
+        "Object Name": "Ageing Analysis",
+        "Is Repeated": "Yes"
       }
     },
-    "Stpremisescodeno": {
-      "Name": "Stpremisescodeno",
+    "STPremisesCodeNo": {
+      "Name": "STPremisesCodeNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Stpymtduedate": {
-      "Name": "Stpymtduedate",
+    "STPymtDueDate": {
+      "Name": "STPymtDueDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Stpymtperiod": {
-      "Name": "Stpymtperiod",
+    "STPymtPeriod": {
+      "Name": "STPymtPeriod",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Sttaxliabcomputedtls": {
-      "Name": "Sttaxliabcomputedtls",
+    "STTaxLiabComputeDtls": {
+      "Name": "STTaxLiabComputeDtls",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Sttaxliabcomputedtls"
+        "Object Name": "STTaxLiabComputeDtls",
+        "Is Repeated": "Yes"
       }
     },
-    "Stuserdefinedclass": {
-      "Name": "Stuserdefinedclass",
+    "STUserDefinedClass": {
+      "Name": "STUserDefinedClass",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Stxisroundoffapplicable": {
-      "Name": "Stxisroundoffapplicable",
+    "STXIsRoundOffApplicable": {
+      "Name": "STXIsRoundOffApplicable",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Ta Number": {
-      "Name": "Ta Number",
+    "TA Number": {
+      "Name": "TA Number",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Tallykey": {
-      "Name": "Tallykey",
+    "TallyKey": {
+      "Name": "TallyKey",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Tanregno": {
-      "Name": "Tanregno",
+    "TANRegNo": {
+      "Name": "TANRegNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Taxauthorisedperson": {
-      "Name": "Taxauthorisedperson",
+    "TaxAuthorisedPerson": {
+      "Name": "TaxAuthorisedPerson",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Taxinvoicecode": {
-      "Name": "Taxinvoicecode",
+    "TaxInvoiceCode": {
+      "Name": "TaxInvoiceCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Tcsforothergoods": {
-      "Name": "Tcsforothergoods",
+    "TCSforOtherGoods": {
+      "Name": "TCSforOtherGoods",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Tcsnatureofgood": {
-      "Name": "Tcsnatureofgood",
+    "TCSNatureofGood": {
+      "Name": "TCSNatureofGood",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Tcspymtduedate": {
-      "Name": "Tcspymtduedate",
+    "TCSPymtDueDate": {
+      "Name": "TCSPymtDueDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Tcspymtperiod": {
-      "Name": "Tcspymtperiod",
+    "TCSPymtPeriod": {
+      "Name": "TCSPymtPeriod",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Tcssurchargedetails": {
-      "Name": "Tcssurchargedetails",
+    "TCSSurchargeDetails": {
+      "Name": "TCSSurchargeDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Tcssurchargedetails"
+        "Object Name": "TCSSurchargeDetails",
+        "Is Repeated": "Yes"
       }
     },
-    "Tdsdeductortype": {
-      "Name": "Tdsdeductortype",
+    "TDSDeductorType": {
+      "Name": "TDSDeductorType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Tdsnatureofpayment": {
-      "Name": "Tdsnatureofpayment",
+    "TDSNatureofPayment": {
+      "Name": "TDSNatureofPayment",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Tdsnonpanratedetails": {
-      "Name": "Tdsnonpanratedetails",
+    "TDSNonPANRateDetails": {
+      "Name": "TDSNonPANRateDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Tdsnonpanratedetails"
+        "Object Name": "TDSNonPANRateDetails",
+        "Is Repeated": "Yes"
       }
     },
-    "Tdspymtduedate": {
-      "Name": "Tdspymtduedate",
+    "TDSPymtDueDate": {
+      "Name": "TDSPymtDueDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Tdspymtperiod": {
-      "Name": "Tdspymtperiod",
+    "TDSPymtPeriod": {
+      "Name": "TDSPymtPeriod",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Tdssurchargedetails": {
-      "Name": "Tdssurchargedetails",
+    "TDSSurchargeDetails": {
+      "Name": "TDSSurchargeDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Tdssurchargedetails"
+        "Object Name": "TDSSurchargeDetails",
+        "Is Repeated": "Yes"
       }
     },
     "Time": {
@@ -4581,16 +4658,16 @@
         "Datatype": "Amount"
       }
     },
-    "Ukvat Returns": {
-      "Name": "Ukvat Returns",
+    "UKVAT Returns": {
+      "Name": "UKVAT Returns",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Uploadlastrefresh": {
-      "Name": "Uploadlastrefresh",
+    "UploadLastRefresh": {
+      "Name": "UploadLastRefresh",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -4605,8 +4682,8 @@
         "Datatype": "Logical"
       }
     },
-    "Useautocost": {
-      "Name": "Useautocost",
+    "UseAutoCost": {
+      "Name": "UseAutoCost",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -4617,19 +4694,20 @@
       "Name": "User List",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "User List"
+        "Object Name": "User List",
+        "Is Repeated": "Yes"
       }
     },
-    "Useraccountids": {
-      "Name": "Useraccountids",
+    "UserAccountIds": {
+      "Name": "UserAccountIds",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "Yes",
         "Datatype": "Number (Integer)"
       }
     },
-    "Usezeroentries": {
-      "Name": "Usezeroentries",
+    "UseZeroEntries": {
+      "Name": "UseZeroEntries",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -4644,118 +4722,121 @@
         "Datatype": "Date"
       }
     },
-    "Vat Tin Number": {
-      "Name": "Vat Tin Number",
+    "VAT TIN Number": {
+      "Name": "VAT TIN Number",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Vatadditionaldetails": {
-      "Name": "Vatadditionaldetails",
+    "VATAdditionalDetails": {
+      "Name": "VATAdditionalDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Vatadditionaldetails"
+        "Object Name": "VATAdditionalDetails",
+        "Is Repeated": "Yes"
       }
     },
-    "Vatdealertype": {
-      "Name": "Vatdealertype",
+    "VATDealerType": {
+      "Name": "VATDealerType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Vatdetails": {
-      "Name": "Vatdetails",
+    "VATDetails": {
+      "Name": "VATDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Vatdetails"
+        "Object Name": "VatDetails",
+        "Is Repeated": "Yes"
       }
     },
-    "Vatdistrictname": {
-      "Name": "Vatdistrictname",
+    "VATDistrictName": {
+      "Name": "VATDistrictName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Vatfilingperiodicity": {
-      "Name": "Vatfilingperiodicity",
+    "VATFilingPeriodicity": {
+      "Name": "VATFilingPeriodicity",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Vatlastonlineactivitydatetime": {
-      "Name": "Vatlastonlineactivitydatetime",
+    "VATLastOnlineActivityDateTime": {
+      "Name": "VATLastOnlineActivityDateTime",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "DateTime"
       }
     },
-    "Vatoldtinnumber": {
-      "Name": "Vatoldtinnumber",
+    "VATOldTINNumber": {
+      "Name": "VATOldTINNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Vatpymtduedate": {
-      "Name": "Vatpymtduedate",
+    "VATPymtDueDate": {
+      "Name": "VATPymtDueDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Vatpymtperiod": {
-      "Name": "Vatpymtperiod",
+    "VATPymtPeriod": {
+      "Name": "VATPymtPeriod",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Vatregdate": {
-      "Name": "Vatregdate",
+    "VATRegDate": {
+      "Name": "VATRegDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Vatregistrationdate": {
-      "Name": "Vatregistrationdate",
+    "VATRegistrationDate": {
+      "Name": "VATRegistrationDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Vatreturnform": {
-      "Name": "Vatreturnform",
+    "VATReturnForm": {
+      "Name": "VATReturnForm",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Vns Name": {
-      "Name": "Vns Name",
+    "VNS Name": {
+      "Name": "VNS Name",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "Yes",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Voucher Number Series"
       }
     },
-    "Waseditlogon": {
-      "Name": "Waseditlogon",
+    "WasEditLogOn": {
+      "Name": "WasEditLogOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -4770,24 +4851,24 @@
         "Datatype": "String"
       }
     },
-    "Xbrlcin": {
-      "Name": "Xbrlcin",
+    "XBRLCIN": {
+      "Name": "XBRLCIN",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Xbrlindustrytype": {
-      "Name": "Xbrlindustrytype",
+    "XBRLIndustryType": {
+      "Name": "XBRLIndustryType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Xbrlisconsolidatedreptype": {
-      "Name": "Xbrlisconsolidatedreptype",
+    "XBRLIsConsolidatedRepType": {
+      "Name": "XBRLIsConsolidatedRepType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -4801,49 +4882,52 @@
     "Is Primary": "Yes"
   },
   "ComplexProperties": {
-    "Accountauditworkingpaper": "Accountauditworkingpaper",
+    "AccountAuditWorkingPaper": "AccountAuditWorkingPaper",
     "Ageing Analysis": "Ageing Analysis",
-    "Auditworkingpaper": "Accountauditworkingpaper",
-    "Autocostlist": "Autocostlist",
-    "Btoclthresholddetails": "Btocl Threshold Info",
-    "Cashpaymentrange": "Cashpaymentrange",
-    "Cmpactivitylog": "Cmpactivitylog",
-    "Cmpgstdetails": "Cmpgstdetails",
-    "Cmpload_details": "Cmploaddetails",
+    "AuditPeriod": "AuditPeriod",
+    "AuditWorkingPaper": "AccountAuditWorkingPaper",
+    "AutoCostList": "AutoCostList",
+    "BTOCLThresholdDetails": "BTOCL Threshold Info",
+    "CashPaymentRange": "CashPaymentRange",
+    "Cmp Gst Details": "CmpGSTDetails",
+    "CMPActivityLog": "CMPActivityLog",
+    "CmpLoad_Details": "CmpLoadDetails",
     "Company Columns": "Company Columns",
-    "Companychequebanks": "Companychequebanks",
-    "Cst Rate Details": "Cst Rate Details",
+    "CompanyChequeBanks": "CompanyChequeBanks",
+    "CSTRateDetails": "CST Rate Details",
     "Default Transaction Type": "Default Transaction Type",
-    "Devicedetails": "Devicedetails",
-    "Ewaybill Details": "Ewaybill Details",
-    "Ewaybill Intrastatedetails": "Ewaybill Intrastatedetails",
-    "Fetchdel": "Fetchdel",
-    "Gst Source Details": "Gst Source Details",
-    "Gst Turnover Rate Details": "Gst Turnover Rate Details",
-    "Gstadvancedetails": "Gst Advance Detail",
-    "Gstdetails": "Gstdetails",
-    "Gstratedetails": "Gstratedetails",
-    "Hsn Details": "Hsn Details",
-    "Hsnsummarydetails": "Hsnsummarydetails",
+    "DeviceDetails": "DeviceDetails",
+    "eWayBill Details": "eWayBill Details",
+    "eWayBill IntraStateDetails": "eWayBill IntraStateDetails",
+    "FetchDel": "FetchDel",
+    "GST Advance Details": "GST Advance Detail",
+    "GSTDetails": "GSTDetails",
+    "GSTRateDetails": "GSTRateDetails",
+    "GSTSourceDetails": "GST Source Details",
+    "GSTTurnOverRateDetails": "GST Turnover Rate Details",
+    "HSNDetails": "HSN Details",
+    "HSNSummaryDetails": "HSNSummaryDetails",
+    "LBTRegnDetails": "Cmp LBTRegnDetails",
     "Member List": "Member List",
-    "Msme Creditdaysdetails": "Msme Creditdaysdetails",
-    "Msme Registration Details": "Msme Registration Details",
-    "Multi Addresslist": "Multi Addresslist",
+    "MSME CreditDaysDetails": "MSME CreditDaysDetails",
+    "MSME Registration Details": "MSME Registration Details",
+    "Multi AddressList": "Multi AddressList",
     "Nach Bank Lists": "Nach Bank Lists",
-    "Notionalbanks": "Notionalbanks",
-    "Oldauditworkingpaper": "Auditworkingpaper",
-    "Remotecmpinfo": "Remotecmpinfo",
-    "Salestaxcessdetails": "Salestaxcessdetails",
-    "Servicetaxdetails": "Servicetaxdetails",
-    "Statuploaddetail": "Statuploaddetail",
+    "NotionalBanks": "NotionalBanks",
+    "OldAuditWorkingPaper": "AuditWorkingPaper",
+    "RemoteCmpInfo": "RemoteCmpInfo",
+    "SalesTaxCessDetails": "SalesTaxCessDetails",
+    "Security": "Security",
+    "ServiceTaxDetails": "ServiceTaxDetails",
+    "StatUploadDetail": "StatUploadDetail",
     "Stock Ageing Analysis": "Ageing Analysis",
-    "Sttaxliabcomputedtls": "Sttaxliabcomputedtls",
-    "Tcssurchargedetails": "Tcssurchargedetails",
-    "Tdsnonpanratedetails": "Tdsnonpanratedetails",
-    "Tdssurchargedetails": "Tdssurchargedetails",
+    "STTaxLiabComputeDtls": "STTaxLiabComputeDtls",
+    "TCSSurchargeDetails": "TCSSurchargeDetails",
+    "TDSNonPANRateDetails": "TDSNonPANRateDetails",
+    "TDSSurchargeDetails": "TDSSurchargeDetails",
     "User List": "User List",
-    "Vatadditionaldetails": "Vatadditionaldetails",
-    "Vatdetails": "Vatdetails"
+    "VATAdditionalDetails": "VATAdditionalDetails",
+    "VATDetails": "VatDetails"
   },
   "Name": "Company"
 }

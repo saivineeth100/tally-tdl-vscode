@@ -8,10 +8,20 @@ export interface OffsetRange {
     end: number;
 }
 
+export interface ProjectSummaryDTO {
+    id: string;
+    name: string;
+    kind: 'tpj' | 'folder' | 'standalone' | 'untitled';
+    tpjUri?: string;
+    workspaceFolderUri?: string;
+}
+
 export interface ScopeNodeDTO {
     id: string;
     name?: string;
     kind: string;
+    projectId?: string;
+    projectName?: string;
     range?: OffsetRange;
     structuralParents?: string[];
     structuralChildren?: string[];
@@ -74,6 +84,8 @@ export interface ScopeDetailsDTO {
     id: string;
     name: string;
     kind: string;
+    projectId?: string;
+    projectName?: string;
     definitionType?: string;
     objectScope?: string;
     collectionScope?: string;
@@ -153,6 +165,8 @@ export interface PlaygroundSuggestionQueryDTO {
     attributeName?: string;
     paramIndex?: number;
     currentDefinition?: PlaygroundDefinitionDTO;
+    uri?: string;
+    projectId?: string;
 }
 
 /** Response for on-demand suggestions */

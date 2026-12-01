@@ -1,7 +1,7 @@
 {
   "Properties": {
-    "Fromdate": {
-      "Name": "Fromdate",
+    "From Date": {
+      "Name": "From Date",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -24,144 +24,144 @@
         "Datatype": "Amount"
       }
     },
-    "Pedcessstamount": {
-      "Name": "Pedcessstamount",
+    "PEdCessSTAmount": {
+      "Name": "PEdCessSTAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Pexemptamt": {
-      "Name": "Pexemptamt",
+    "PExemptAmt": {
+      "Name": "PExemptAmt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Pexportamt": {
-      "Name": "Pexportamt",
+    "PExportAmt": {
+      "Name": "PExportAmt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Pgrossservice Amt": {
-      "Name": "Pgrossservice Amt",
+    "PGrossService Amt": {
+      "Name": "PGrossService Amt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Pkkcamount": {
-      "Name": "Pkkcamount",
+    "PKKCAmount": {
+      "Name": "PKKCAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Pmoneyeqvamt": {
-      "Name": "Pmoneyeqvamt",
+    "PMoneyEqvAmt": {
+      "Name": "PMoneyEqvAmt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Pnet Taxable Amt Other Rate": {
-      "Name": "Pnet Taxable Amt Other Rate",
+    "PNet taxable amt other rate": {
+      "Name": "PNet taxable amt other rate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Pnet Taxable Rule 6": {
-      "Name": "Pnet Taxable Rule 6",
+    "PNet taxable rule 6": {
+      "Name": "PNet taxable rule 6",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Potherdeductions": {
-      "Name": "Potherdeductions",
+    "POtherdeductions": {
+      "Name": "POtherdeductions",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Ppureagentamt": {
-      "Name": "Ppureagentamt",
+    "PPureAgentAmt": {
+      "Name": "PPureAgentAmt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Prandd Cess Payable": {
-      "Name": "Prandd Cess Payable",
+    "PRandD Cess Payable": {
+      "Name": "PRandD Cess Payable",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Prealizationamt": {
-      "Name": "Prealizationamt",
+    "PRealizationAmt": {
+      "Name": "PRealizationAmt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Prev Charge Amt": {
-      "Name": "Prev Charge Amt",
+    "PRev charge Amt": {
+      "Name": "PRev charge Amt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Psbcamount": {
-      "Name": "Psbcamount",
+    "PSBCAmount": {
+      "Name": "PSBCAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Psedcessstamount": {
-      "Name": "Psedcessstamount",
+    "PSEdCessSTAmount": {
+      "Name": "PSEdCessSTAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Pstamount": {
-      "Name": "Pstamount",
+    "PSTAmount": {
+      "Name": "PSTAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Ptaxableamt No Bills": {
-      "Name": "Ptaxableamt No Bills",
+    "PTaxableAmt no bills": {
+      "Name": "PTaxableAmt no bills",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Ptotalstamt": {
-      "Name": "Ptotalstamt",
+    "PTotalSTAmt": {
+      "Name": "PTotalSTAmt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -176,16 +176,16 @@
         "Datatype": "Amount"
       }
     },
-    "Radv Paid Amt": {
-      "Name": "Radv Paid Amt",
+    "RAdv Paid Amt": {
+      "Name": "RAdv Paid Amt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Redcessstamount": {
-      "Name": "Redcessstamount",
+    "REdCessSTAmount": {
+      "Name": "REdCessSTAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -200,168 +200,168 @@
         "Datatype": "Amount"
       }
     },
-    "Rgrossservice Amt": {
-      "Name": "Rgrossservice Amt",
+    "RGrossService Amt": {
+      "Name": "RGrossService Amt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Rimportntt": {
-      "Name": "Rimportntt",
+    "RImportNTT": {
+      "Name": "RImportNTT",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Rimportotherntt": {
-      "Name": "Rimportotherntt",
+    "RImportOtherNTT": {
+      "Name": "RImportOtherNTT",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Rkkcamount": {
-      "Name": "Rkkcamount",
+    "RKKCAmount": {
+      "Name": "RKKCAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Rmoneyeqvamt": {
-      "Name": "Rmoneyeqvamt",
+    "RMoneyEqvAmt": {
+      "Name": "RMoneyEqvAmt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Rnet Taxable Amt 5": {
-      "Name": "Rnet Taxable Amt 5",
+    "RNet taxable amt 5": {
+      "Name": "RNet taxable amt 5",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Rnet Taxable Amt Other Rate": {
-      "Name": "Rnet Taxable Amt Other Rate",
+    "RNet taxable amt other rate": {
+      "Name": "RNet taxable amt other rate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Rnet Taxable Rule 6": {
-      "Name": "Rnet Taxable Rule 6",
+    "RNet taxable Rule 6": {
+      "Name": "RNet taxable Rule 6",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Rnet Taxableamt10": {
-      "Name": "Rnet Taxableamt10",
+    "RNet taxableamt10": {
+      "Name": "RNet taxableamt10",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Rnet Taxableamt8": {
-      "Name": "Rnet Taxableamt8",
+    "RNet taxableamt8": {
+      "Name": "RNet taxableamt8",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Rnettaxableamt12": {
-      "Name": "Rnettaxableamt12",
+    "RNettaxableamt12": {
+      "Name": "RNettaxableamt12",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Rother Deductions": {
-      "Name": "Rother Deductions",
+    "ROther deductions": {
+      "Name": "ROther deductions",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Rpure Agent Amt": {
-      "Name": "Rpure Agent Amt",
+    "RPure Agent Amt": {
+      "Name": "RPure Agent Amt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Rrealization Amt": {
-      "Name": "Rrealization Amt",
+    "RRealization amt": {
+      "Name": "RRealization amt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Rrev Charge Amt": {
-      "Name": "Rrev Charge Amt",
+    "RRev charge Amt": {
+      "Name": "RRev charge Amt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Rrnd Cess Payable": {
-      "Name": "Rrnd Cess Payable",
+    "RRnD Cess Payable": {
+      "Name": "RRnD Cess Payable",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Rsbcamount": {
-      "Name": "Rsbcamount",
+    "RSBCAmount": {
+      "Name": "RSBCAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Rsedcessstamount": {
-      "Name": "Rsedcessstamount",
+    "RSEdCessSTAmount": {
+      "Name": "RSEdCessSTAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Rstamount": {
-      "Name": "Rstamount",
+    "RSTAmount": {
+      "Name": "RSTAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Rtotalstamt": {
-      "Name": "Rtotalstamt",
+    "RTotalSTAmt": {
+      "Name": "RTotalSTAmt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Todate": {
-      "Name": "Todate",
+    "To Date": {
+      "Name": "To Date",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -369,9 +369,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
   "Name": "Service Tax Period Details"
 }

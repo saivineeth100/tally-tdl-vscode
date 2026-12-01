@@ -1,0 +1,31 @@
+{
+  "Properties": {
+    "SearchMatchStartNdx": {
+      "Name": "SearchMatchStartNdx",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "SearchMatchTermLength": {
+      "Name": "SearchMatchTermLength",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "SearchMatchType": {
+      "Name": "SearchMatchType",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {},
+  "Name": "SearchFieldInfo"
+}

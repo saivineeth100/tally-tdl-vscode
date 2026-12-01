@@ -1,7 +1,7 @@
 {
   "Properties": {
-    "Advanceamount": {
-      "Name": "Advanceamount",
+    "AdvanceAmount": {
+      "Name": "AdvanceAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -16,280 +16,280 @@
         "Datatype": "Amount"
       }
     },
-    "Assessablevalue": {
-      "Name": "Assessablevalue",
+    "AssessableValue": {
+      "Name": "AssessableValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Hsncode": {
-      "Name": "Hsncode",
+    "HSNCode": {
+      "Name": "HSNCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Inferredapplicablefrom": {
-      "Name": "Inferredapplicablefrom",
+    "InferredApplicableFrom": {
+      "Name": "InferredApplicableFrom",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Inferredcalculationtype": {
-      "Name": "Inferredcalculationtype",
+    "InferredCalculationType": {
+      "Name": "InferredCalculationType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Inferredcessgstrate": {
-      "Name": "Inferredcessgstrate",
+    "InferredCessGSTRate": {
+      "Name": "InferredCessGSTRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Inferredcessgstrateperunit": {
-      "Name": "Inferredcessgstrateperunit",
+    "InferredCessGSTRatePerUnit": {
+      "Name": "InferredCessGSTRatePerUnit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Inferredcessgstvaluationtype": {
-      "Name": "Inferredcessgstvaluationtype",
+    "InferredCessGSTValuationType": {
+      "Name": "InferredCessGSTValuationType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Inferredcessonqtygstrate": {
-      "Name": "Inferredcessonqtygstrate",
+    "InferredCessOnQtyGSTRate": {
+      "Name": "InferredCessOnQtyGSTRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Inferredcessonqtygstrateperunit": {
-      "Name": "Inferredcessonqtygstrateperunit",
+    "InferredCessOnQtyGSTRatePerUnit": {
+      "Name": "InferredCessOnQtyGSTRatePerUnit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Inferredcessonqtygstvaluationtype": {
-      "Name": "Inferredcessonqtygstvaluationtype",
+    "InferredCessOnQtyGSTValuationType": {
+      "Name": "InferredCessOnQtyGSTValuationType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Inferredcgstrate": {
-      "Name": "Inferredcgstrate",
+    "InferredCGSTRate": {
+      "Name": "InferredCGSTRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Inferredcgstrateperunit": {
-      "Name": "Inferredcgstrateperunit",
+    "InferredCGSTRatePerUnit": {
+      "Name": "InferredCGSTRatePerUnit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Inferredcgstvaluationtype": {
-      "Name": "Inferredcgstvaluationtype",
+    "InferredCGSTValuationType": {
+      "Name": "InferredCGSTValuationType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Inferredgstineligibleitc": {
-      "Name": "Inferredgstineligibleitc",
+    "InferredGSTIneligibleITC": {
+      "Name": "InferredGSTIneligibleITC",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Inferredgstnatureoftransaction": {
-      "Name": "Inferredgstnatureoftransaction",
+    "InferredGSTNatureOfTransaction": {
+      "Name": "InferredGSTNatureOfTransaction",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Inferredigstrate": {
-      "Name": "Inferredigstrate",
+    "InferredIGSTRate": {
+      "Name": "InferredIGSTRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Inferredigstrateperunit": {
-      "Name": "Inferredigstrateperunit",
+    "InferredIGSTRatePerUnit": {
+      "Name": "InferredIGSTRatePerUnit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Inferredigstvaluationtype": {
-      "Name": "Inferredigstvaluationtype",
+    "InferredIGSTValuationType": {
+      "Name": "InferredIGSTValuationType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Inferredisreversechargeapplicable": {
-      "Name": "Inferredisreversechargeapplicable",
+    "InferredIsReverseChargeApplicable": {
+      "Name": "InferredIsReverseChargeApplicable",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Inferredmastername": {
-      "Name": "Inferredmastername",
+    "InferredMasterName": {
+      "Name": "InferredMasterName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Inferredmastertype": {
-      "Name": "Inferredmastertype",
+    "InferredMasterType": {
+      "Name": "InferredMasterType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Inferredsgstrate": {
-      "Name": "Inferredsgstrate",
+    "InferredSGSTRate": {
+      "Name": "InferredSGSTRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Inferredsgstrateperunit": {
-      "Name": "Inferredsgstrateperunit",
+    "InferredSGSTRatePerUnit": {
+      "Name": "InferredSGSTRatePerUnit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Inferredsgstvaluationtype": {
-      "Name": "Inferredsgstvaluationtype",
+    "InferredSGSTValuationType": {
+      "Name": "InferredSGSTValuationType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Inferredstatecessgstrate": {
-      "Name": "Inferredstatecessgstrate",
+    "InferredStateCessGSTRate": {
+      "Name": "InferredStateCessGSTRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Inferredstatecessgstrateperunit": {
-      "Name": "Inferredstatecessgstrateperunit",
+    "InferredStateCessGSTRatePerUnit": {
+      "Name": "InferredStateCessGSTRatePerUnit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Inferredstatecessgstvaluationtype": {
-      "Name": "Inferredstatecessgstvaluationtype",
+    "InferredStateCessGSTValuationType": {
+      "Name": "InferredStateCessGSTValuationType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Inferredtaxability": {
-      "Name": "Inferredtaxability",
+    "InferredTaxability": {
+      "Name": "InferredTaxability",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Inferredutgstrate": {
-      "Name": "Inferredutgstrate",
+    "InferredUTGSTRate": {
+      "Name": "InferredUTGSTRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Inferredutgstrateperunit": {
-      "Name": "Inferredutgstrateperunit",
+    "InferredUTGSTRatePerUnit": {
+      "Name": "InferredUTGSTRatePerUnit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Inferredutgstvaluationtype": {
-      "Name": "Inferredutgstvaluationtype",
+    "InferredUTGSTValuationType": {
+      "Name": "InferredUTGSTValuationType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Isgst Applicable": {
-      "Name": "Isgst Applicable",
+    "IsGSTApplicable": {
+      "Name": "IsGSTApplicable",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isreversechargeapplicable": {
-      "Name": "Isreversechargeapplicable",
+    "IsReverseChargeApplicable": {
+      "Name": "IsReverseChargeApplicable",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Itemquantity": {
-      "Name": "Itemquantity",
+    "ItemQuantity": {
+      "Name": "ItemQuantity",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Quantity"
       }
     },
-    "Itemrate": {
-      "Name": "Itemrate",
+    "ItemRate": {
+      "Name": "ItemRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -301,7 +301,8 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Ledger"
       }
     },
     "Stock Item Name": {
@@ -309,42 +310,44 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Stock Item"
       }
     },
-    "Strd Isgst Applicable": {
-      "Name": "Strd Isgst Applicable",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "Logical"
-      }
-    },
-    "Strdgstderivedtaxability": {
-      "Name": "Strdgstderivedtaxability",
+    "StrdGSTDerivedTaxability": {
+      "Name": "StrdGSTDerivedTaxability",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
+    "StrdIsGST Applicable": {
+      "Name": "StrdIsGST Applicable",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
     "Tax Details": {
       "Name": "Tax Details",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Tax Details"
+        "Object Name": "Tax Details",
+        "Is Repeated": "Yes"
       }
     },
-    "Taxrate": {
-      "Name": "Taxrate",
+    "Tax Rate": {
+      "Name": "Tax Rate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Taxvalue": {
-      "Name": "Taxvalue",
+    "TaxValue": {
+      "Name": "TaxValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -352,11 +355,9 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
     "Tax Details": "Tax Details"
   },
-  "Name": "Advancetaxdetails"
+  "Name": "AdvanceTaxDetails"
 }

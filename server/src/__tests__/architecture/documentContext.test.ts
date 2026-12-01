@@ -12,7 +12,15 @@ import { normalizeUri } from '../../utils/uri';
 const mockStateStore = {
     get: vi.fn(),
     getOpen: vi.fn(),
-    getScopeManager: vi.fn()
+    getScopeManager: vi.fn(),
+    projectRegistry: {
+        getActiveProject: (uri: string) => ({
+            id: 'test-project',
+            name: 'test-project',
+            kind: 'standalone',
+            scopeManager: mockStateStore.getScopeManager(uri)
+        })
+    }
 } as any;
 
 const mockIncludeGraph = {

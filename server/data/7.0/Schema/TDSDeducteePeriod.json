@@ -1,0 +1,87 @@
+{
+  "Properties": {
+    "TDSECExemptLimit": {
+      "Name": "TDSECExemptLimit",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "TDSECRate": {
+      "Name": "TDSECRate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "TDSITExemptLimit": {
+      "Name": "TDSITExemptLimit",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "TDSITRate": {
+      "Name": "TDSITRate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "TDSNotificationDate": {
+      "Name": "TDSNotificationDate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Date"
+      }
+    },
+    "TDSPeriodFrom": {
+      "Name": "TDSPeriodFrom",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Date"
+      }
+    },
+    "TDSSCExemptLimit": {
+      "Name": "TDSSCExemptLimit",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "TDSSCRate": {
+      "Name": "TDSSCRate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "TDSSHECExemptLimit": {
+      "Name": "TDSSHECExemptLimit",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "TDSSHECRate": {
+      "Name": "TDSSHECRate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {},
+  "Name": "TDSDeducteePeriod"
+}

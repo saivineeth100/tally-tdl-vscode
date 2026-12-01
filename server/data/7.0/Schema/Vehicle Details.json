@@ -1,31 +1,31 @@
 {
   "Properties": {
-    "Document Date": {
-      "Name": "Document Date",
+    "DocumentDate": {
+      "Name": "DocumentDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Document Number": {
-      "Name": "Document Number",
+    "DocumentNumber": {
+      "Name": "DocumentNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Totalqty": {
-      "Name": "Totalqty",
+    "TotalQty": {
+      "Name": "TotalQty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Vehicle Number": {
-      "Name": "Vehicle Number",
+    "VehicleNumber": {
+      "Name": "VehicleNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -33,9 +33,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
   "Name": "Vehicle Details"
 }

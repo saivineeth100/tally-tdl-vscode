@@ -1,0 +1,26 @@
+{
+  "Properties": {
+    "TDSDeducteePeriod": {
+      "Name": "TDSDeducteePeriod",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "TDSDeducteePeriod",
+        "Is Repeated": "Yes"
+      }
+    },
+    "TDSNatureOfPayment": {
+      "Name": "TDSNatureOfPayment",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Master Reference)",
+        "Object Name": "TDS Rate"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {
+    "TDSDeducteePeriod": "TDSDeducteePeriod"
+  },
+  "Name": "NatureOfPayment"
+}

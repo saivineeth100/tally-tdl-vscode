@@ -87,7 +87,7 @@ describe('Code Lens Provider', () => {
             const normUri = normalizeUri(uri);
             const doc = TextDocument.create(uri, 'tdl', 1, text);
             
-            harness.runtime.services.documentStateStore.tdlScopeManager.buildFileScope(normUri, sourceFile);
+            harness.runtime.services.documentStateStore.getScopeManager(normUri).buildFileScope(normUri, sourceFile);
             
             harness.documents.set(uri, doc);
             harness.runtime.services.documentStateStore.setOpen(normUri, { sourceFile, diagnostics: [] } as any);
@@ -122,7 +122,7 @@ describe('Code Lens Provider', () => {
             const normUri = normalizeUri(uri);
             const doc = TextDocument.create(uri, 'tdl', 1, text);
             
-            harness.runtime.services.documentStateStore.tdlScopeManager.buildFileScope(normUri, sourceFile);
+            harness.runtime.services.documentStateStore.getScopeManager(normUri).buildFileScope(normUri, sourceFile);
             
             harness.documents.set(uri, doc);
             harness.runtime.services.documentStateStore.setOpen(normUri, { sourceFile, diagnostics: [] } as any);

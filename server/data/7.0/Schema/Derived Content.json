@@ -1,78 +1,79 @@
 {
   "Properties": {
-    "Addlqualifiers": {
-      "Name": "Addlqualifiers",
+    "AddlQualifiers": {
+      "Name": "AddlQualifiers",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Content Qualifier"
+        "Object Name": "Content Qualifier",
+        "Is Repeated": "Yes"
       }
     },
-    "Gstcurrentactionstatus": {
-      "Name": "Gstcurrentactionstatus",
+    "GSTCurrentActionStatus": {
+      "Name": "GSTCurrentActionStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Gstimsdeclaredcess": {
-      "Name": "Gstimsdeclaredcess",
+    "GSTIMSDeclaredCess": {
+      "Name": "GSTIMSDeclaredCess",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Gstimsdeclaredcgst": {
-      "Name": "Gstimsdeclaredcgst",
+    "GSTIMSDeclaredCGST": {
+      "Name": "GSTIMSDeclaredCGST",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Gstimsdeclaredigst": {
-      "Name": "Gstimsdeclaredigst",
+    "GSTIMSDeclaredIGST": {
+      "Name": "GSTIMSDeclaredIGST",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Gstimsdeclaredsgst": {
-      "Name": "Gstimsdeclaredsgst",
+    "GSTIMSDeclaredSGST": {
+      "Name": "GSTIMSDeclaredSGST",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Gstimsisitcredrequired": {
-      "Name": "Gstimsisitcredrequired",
+    "GSTIMSIsITCRedRequired": {
+      "Name": "GSTIMSIsITCRedRequired",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Gstimsremarks": {
-      "Name": "Gstimsremarks",
+    "GSTIMSRemarks": {
+      "Name": "GSTIMSRemarks",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Gstpreviousactedstatus": {
-      "Name": "Gstpreviousactedstatus",
+    "GSTPreviousActedStatus": {
+      "Name": "GSTPreviousActedStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Is Amend As Zero": {
-      "Name": "Is Amend As Zero",
+    "Is Amend as Zero": {
+      "Name": "Is Amend as Zero",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -87,59 +88,60 @@
         "Datatype": "Date"
       }
     },
-    "Platformappldate": {
-      "Name": "Platformappldate",
+    "PlatformApplDate": {
+      "Name": "PlatformApplDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Platformdetailsversion": {
-      "Name": "Platformdetailsversion",
+    "PlatformDetailsVersion": {
+      "Name": "PlatformDetailsVersion",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Platformversion": {
-      "Name": "Platformversion",
+    "PlatformVersion": {
+      "Name": "PlatformVersion",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Sectionreturnversion": {
-      "Name": "Sectionreturnversion",
+    "SectionReturnVersion": {
+      "Name": "SectionReturnVersion",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Sectionschemaqualifier": {
-      "Name": "Sectionschemaqualifier",
+    "SectionSchemaQualifier": {
+      "Name": "SectionSchemaQualifier",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Subpurposeid": {
-      "Name": "Subpurposeid",
+    "SubPurposeId": {
+      "Name": "SubPurposeId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Tally Content Addlqualifiers": {
-      "Name": "Tally Content Addlqualifiers",
+    "Tally Content AddlQualifiers": {
+      "Name": "Tally Content AddlQualifiers",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Content Qualifier"
+        "Object Name": "Content Qualifier",
+        "Is Repeated": "Yes"
       }
     },
     "Tally Content Period": {
@@ -158,32 +160,32 @@
         "Datatype": "Number (Integer)"
       }
     },
-    "Thirdpartycrc": {
-      "Name": "Thirdpartycrc",
+    "ThirdPartyCrc": {
+      "Name": "ThirdPartyCrc",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Thirdpartyname": {
-      "Name": "Thirdpartyname",
+    "ThirdPartyName": {
+      "Name": "ThirdPartyName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Thirdpartyprevcrc": {
-      "Name": "Thirdpartyprevcrc",
+    "ThirdPartyPrevCrc": {
+      "Name": "ThirdPartyPrevCrc",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Thirdpartyvalue": {
-      "Name": "Thirdpartyvalue",
+    "ThirdPartyValue": {
+      "Name": "ThirdPartyValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -191,12 +193,10 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Addlqualifiers": "Content Qualifier",
-    "Tally Content Addlqualifiers": "Content Qualifier"
+    "AddlQualifiers": "Content Qualifier",
+    "Tally Content AddlQualifiers": "Content Qualifier"
   },
-  "Name": "Derived Content"
+  "Name": "Derived content"
 }

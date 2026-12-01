@@ -1,23 +1,23 @@
 {
   "Properties": {
-    "Applicablefrom": {
-      "Name": "Applicablefrom",
+    "ApplicableFrom": {
+      "Name": "ApplicableFrom",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Gstsourcepriority": {
-      "Name": "Gstsourcepriority",
+    "GSTSourcePriority": {
+      "Name": "GSTSourcePriority",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Hsnsourcepriority": {
-      "Name": "Hsnsourcepriority",
+    "HSNSourcePriority": {
+      "Name": "HSNSourcePriority",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -25,9 +25,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Gst Source Details"
+  "Name": "GST Source Details"
 }

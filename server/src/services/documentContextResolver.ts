@@ -5,6 +5,7 @@ import { ScopeManager } from '../semantics/scopeManager';
 import { DocumentRepository } from '../ports/documentRepository';
 import { DocumentStateStore } from './documentStateStore';
 import { IncludeGraphManager } from './includeGraphManager';
+import { ProjectContext } from './projectRegistry';
 import { normalizeUri } from '../utils/uri';
 
 export interface OpenDocumentContext {
@@ -14,6 +15,7 @@ export interface OpenDocumentContext {
 
 export interface ParsedDocumentContext extends OpenDocumentContext {
     sourceFile: SourceFile;
+    projectContext: ProjectContext;
     scopeManager: ScopeManager;
     projectNodes: Set<string>;
 }
@@ -60,12 +62,14 @@ export class DocumentContextResolver {
         }
 
         const doc = docState.document || openCtx.document;
+        const projectContext = this.stateStore.projectRegistry.getActiveProject(openCtx.uri, doc.languageId);
         return {
             ...openCtx,
             document: doc,
             sourceFile: docState.sourceFile,
-            scopeManager: this.stateStore.getScopeManager(openCtx.uri, doc.languageId),
-            projectNodes: this.graphManager.getProjectNodes(openCtx.uri) || new Set<string>()
+            projectContext,
+            scopeManager: projectContext.scopeManager,
+            projectNodes: this.graphManager.getProjectNodes(openCtx.uri, projectContext.id) || new Set<string>()
         };
     }
 

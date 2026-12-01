@@ -1,26 +1,26 @@
 {
   "Properties": {
-    "Fixedassetsdetails": {
-      "Name": "Fixedassetsdetails",
+    "FixedAssetsDetails": {
+      "Name": "FixedAssetsDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Fixedassetsdetails"
+        "Object Name": "FixedAssetsDetails",
+        "Is Repeated": "Yes"
       }
     },
-    "Fixedassetsschedule": {
-      "Name": "Fixedassetsschedule",
+    "FixedAssetsSchedule": {
+      "Name": "FixedAssetsSchedule",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Fixedassetsschedule"
+        "Object Name": "FixedAssetsSchedule",
+        "Is Repeated": "Yes"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Fixedassetsdetails": "Fixedassetsdetails",
-    "Fixedassetsschedule": "Fixedassetsschedule"
+    "FixedAssetsDetails": "FixedAssetsDetails",
+    "FixedAssetsSchedule": "FixedAssetsSchedule"
   },
-  "Name": "Schvifixedassets"
+  "Name": "SchVIFixedAssets"
 }

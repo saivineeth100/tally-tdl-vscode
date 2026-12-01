@@ -1,38 +1,39 @@
 {
   "Properties": {
-    "Fromdate": {
-      "Name": "Fromdate",
+    "FromDate": {
+      "Name": "FromDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Isaltered": {
-      "Name": "Isaltered",
+    "IsAltered": {
+      "Name": "IsAltered",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Mrpratedetails": {
-      "Name": "Mrpratedetails",
+    "MRPRateDetails": {
+      "Name": "MRPRateDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Mrpratedetails"
+        "Object Name": "MRPRateDetails",
+        "Is Repeated": "Yes"
       }
     },
-    "Totalvercount": {
-      "Name": "Totalvercount",
+    "TotalVerCount": {
+      "Name": "TotalVerCount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Vercount": {
-      "Name": "Vercount",
+    "VerCount": {
+      "Name": "VerCount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -40,11 +41,9 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Mrpratedetails": "Mrpratedetails"
+    "MRPRateDetails": "MRPRateDetails"
   },
-  "Name": "Mrpdetails"
+  "Name": "MRPDetails"
 }

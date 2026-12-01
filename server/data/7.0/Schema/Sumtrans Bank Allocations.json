@@ -1,740 +1,746 @@
 {
   "Properties": {
-    "Sumvch Account Number": {
-      "Name": "Sumvch Account Number",
+    "SumVch Account Number": {
+      "Name": "SumVch Account Number",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Account Type": {
-      "Name": "Sumvch Account Type",
+    "SumVch Account Type": {
+      "Name": "SumVch Account Type",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Amount": {
-      "Name": "Sumvch Amount",
+    "SumVch Amount": {
+      "Name": "SumVch Amount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sumvch Approvalcode": {
-      "Name": "Sumvch Approvalcode",
+    "SumVch ApprovalCode": {
+      "Name": "SumVch ApprovalCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Bank Employee Name": {
-      "Name": "Sumvch Bank Employee Name",
+    "SumVch Bank Employee Name": {
+      "Name": "SumVch Bank Employee Name",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Cost Centre"
       }
     },
-    "Sumvch Bank Location": {
-      "Name": "Sumvch Bank Location",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "String"
-      }
-    },
-    "Sumvch Bank Name": {
-      "Name": "Sumvch Bank Name",
+    "SumVch Bank Location": {
+      "Name": "SumVch Bank Location",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Bank Party Name": {
-      "Name": "Sumvch Bank Party Name",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
-      }
-    },
-    "Sumvch Bankcode": {
-      "Name": "Sumvch Bankcode",
+    "SumVch Bank Name": {
+      "Name": "SumVch Bank Name",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Bankers Date": {
-      "Name": "Sumvch Bankers Date",
+    "SumVch Bank Party Name": {
+      "Name": "SumVch Bank Party Name",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Ledger"
+      }
+    },
+    "SumVch BankCode": {
+      "Name": "SumVch BankCode",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "SumVch Bankers Date": {
+      "Name": "SumVch Bankers Date",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Sumvch Bankers Remarks": {
-      "Name": "Sumvch Bankers Remarks",
+    "SumVch Bankers Remarks": {
+      "Name": "SumVch Bankers Remarks",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Bankersstatus": {
-      "Name": "Sumvch Bankersstatus",
+    "SumVch BankersStatus": {
+      "Name": "SumVch BankersStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Bankid": {
-      "Name": "Sumvch Bankid",
+    "SumVch BankID": {
+      "Name": "SumVch BankID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Bankkeyvaluescrc": {
-      "Name": "Sumvch Bankkeyvaluescrc",
+    "SumVch BankKeyValuesCrc": {
+      "Name": "SumVch BankKeyValuesCrc",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Sumvch Banklinkexternaltransids": {
-      "Name": "Sumvch Banklinkexternaltransids",
+    "SumVch BankLinkExternalTransIds": {
+      "Name": "SumVch BankLinkExternalTransIds",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "Yes",
         "Datatype": "Number (Integer)"
       }
     },
-    "Sumvch Bankmanualstatus": {
-      "Name": "Sumvch Bankmanualstatus",
+    "SumVch BankManualStatus": {
+      "Name": "SumVch BankManualStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Sumvch Bankoperationreference": {
-      "Name": "Sumvch Bankoperationreference",
+    "SumVch BankOperationReference": {
+      "Name": "SumVch BankOperationReference",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Bankotherreferences": {
-      "Name": "Sumvch Bankotherreferences",
+    "SumVch BankOtherReferences": {
+      "Name": "SumVch BankOtherReferences",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Sumtrans Bank Otherrefs"
+        "Object Name": "SumTrans Bank OtherRefs",
+        "Is Repeated": "Yes"
       }
     },
-    "Sumvch Bankportalreference": {
-      "Name": "Sumvch Bankportalreference",
+    "SumVch BankPortalReference": {
+      "Name": "SumVch BankPortalReference",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Bankreference": {
-      "Name": "Sumvch Bankreference",
+    "SumVch BankReference": {
+      "Name": "SumVch BankReference",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Bankrefnumber": {
-      "Name": "Sumvch Bankrefnumber",
+    "SumVch BankRefNumber": {
+      "Name": "SumVch BankRefNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Bankstatus": {
-      "Name": "Sumvch Bankstatus",
+    "SumVch BankStatus": {
+      "Name": "SumVch BankStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Bankstatusinfo": {
-      "Name": "Sumvch Bankstatusinfo",
+    "SumVch BankStatusInfo": {
+      "Name": "SumVch BankStatusInfo",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Sumtrans Bankstatusinfo"
+        "Object Name": "SumTrans BankStatusInfo",
+        "Is Repeated": "Yes"
       }
     },
-    "Sumvch Banktransactionreference": {
-      "Name": "Sumvch Banktransactionreference",
+    "SumVch BankTransactionReference": {
+      "Name": "SumVch BankTransactionReference",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Batchnumber": {
-      "Name": "Sumvch Batchnumber",
+    "SumVch BatchNumber": {
+      "Name": "SumVch BatchNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Beneficiary Code": {
-      "Name": "Sumvch Beneficiary Code",
+    "SumVch Beneficiary Code": {
+      "Name": "SumVch Beneficiary Code",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Beneficiarybankcharges": {
-      "Name": "Sumvch Beneficiarybankcharges",
+    "SumVch BeneficiaryBankCharges": {
+      "Name": "SumVch BeneficiaryBankCharges",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Beoperationreference": {
-      "Name": "Sumvch Beoperationreference",
+    "SumVch BEOperationReference": {
+      "Name": "SumVch BEOperationReference",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Betransactionreference": {
-      "Name": "Sumvch Betransactionreference",
+    "SumVch BETransactionReference": {
+      "Name": "SumVch BETransactionReference",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Branch Name": {
-      "Name": "Sumvch Branch Name",
+    "SumVch Branch Name": {
+      "Name": "SumVch Branch Name",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Brsgroupid": {
-      "Name": "Sumvch Brsgroupid",
+    "SumVch BRSGroupID": {
+      "Name": "SumVch BRSGroupID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Cardnumber": {
-      "Name": "Sumvch Cardnumber",
+    "SumVch CardNumber": {
+      "Name": "SumVch CardNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Cashdenomination": {
-      "Name": "Sumvch Cashdenomination",
+    "SumVch CashDenomination": {
+      "Name": "SumVch CashDenomination",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Cheque Cross Comment": {
-      "Name": "Sumvch Cheque Cross Comment",
+    "SumVch Cheque Cross Comment": {
+      "Name": "SumVch Cheque Cross Comment",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Cheque Printed": {
-      "Name": "Sumvch Cheque Printed",
+    "SumVch Cheque Printed": {
+      "Name": "SumVch Cheque Printed",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Sumvch Chequerange": {
-      "Name": "Sumvch Chequerange",
+    "SumVch ChequeRange": {
+      "Name": "SumVch ChequeRange",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch City": {
-      "Name": "Sumvch City",
+    "SumVch City": {
+      "Name": "SumVch City",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Clearingbankcode": {
-      "Name": "Sumvch Clearingbankcode",
+    "SumVch ClearingBankCode": {
+      "Name": "SumVch ClearingBankCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Contractdetails": {
-      "Name": "Sumvch Contractdetails",
+    "SumVch ContractDetails": {
+      "Name": "SumVch ContractDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Sumtrans Contractdetails"
+        "Object Name": "SumTrans ContractDetails",
+        "Is Repeated": "Yes"
       }
     },
-    "Sumvch Date": {
-      "Name": "Sumvch Date",
+    "SumVch Date": {
+      "Name": "SumVch Date",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Sumvch Delivery Mode": {
-      "Name": "Sumvch Delivery Mode",
+    "SumVch Delivery Mode": {
+      "Name": "SumVch Delivery Mode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Delivery To": {
-      "Name": "Sumvch Delivery To",
+    "SumVch Delivery To": {
+      "Name": "SumVch Delivery To",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Draweebankcode": {
-      "Name": "Sumvch Draweebankcode",
+    "SumVch DraweeBankCode": {
+      "Name": "SumVch DraweeBankCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Duplicatereference": {
-      "Name": "Sumvch Duplicatereference",
+    "SumVch DuplicateReference": {
+      "Name": "SumVch DuplicateReference",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Email": {
-      "Name": "Sumvch Email",
+    "SumVch EMail": {
+      "Name": "SumVch EMail",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Errorcode": {
-      "Name": "Sumvch Errorcode",
+    "SumVch ErrorCode": {
+      "Name": "SumVch ErrorCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Filereference": {
-      "Name": "Sumvch Filereference",
+    "SumVch FileReference": {
+      "Name": "SumVch FileReference",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Ifs Code": {
-      "Name": "Sumvch Ifs Code",
+    "SumVch IFS Code": {
+      "Name": "SumVch IFS Code",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Imbcode": {
-      "Name": "Sumvch Imbcode",
+    "SumVch IMBCode": {
+      "Name": "SumVch IMBCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Instrument Date": {
-      "Name": "Sumvch Instrument Date",
+    "SumVch Instrument Date": {
+      "Name": "SumVch Instrument Date",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Sumvch Instrument Number": {
-      "Name": "Sumvch Instrument Number",
+    "SumVch Instrument Number": {
+      "Name": "SumVch Instrument Number",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Instrument Return Date": {
-      "Name": "Sumvch Instrument Return Date",
+    "SumVch Instrument Return Date": {
+      "Name": "SumVch Instrument Return Date",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Sumvch Invoicenumber": {
-      "Name": "Sumvch Invoicenumber",
+    "SumVch InvoiceNumber": {
+      "Name": "SumVch InvoiceNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Isacceptedwithwarning": {
-      "Name": "Sumvch Isacceptedwithwarning",
+    "SumVch IsAcceptedWithWarning": {
+      "Name": "SumVch IsAcceptedWithWarning",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Sumvch Isconnectedpayment": {
-      "Name": "Sumvch Isconnectedpayment",
+    "SumVch IsConnectedPayment": {
+      "Name": "SumVch IsConnectedPayment",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Sumvch Iscontractused": {
-      "Name": "Sumvch Iscontractused",
+    "SumVch IsContractUsed": {
+      "Name": "SumVch IsContractUsed",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Sumvch Issplit": {
-      "Name": "Sumvch Issplit",
+    "SumVch IsSplit": {
+      "Name": "SumVch IsSplit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Sumvch Istransforced": {
-      "Name": "Sumvch Istransforced",
+    "SumVch IsTransForced": {
+      "Name": "SumVch IsTransForced",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Sumvch Localbankcharges": {
-      "Name": "Sumvch Localbankcharges",
+    "SumVch LocalBankCharges": {
+      "Name": "SumVch LocalBankCharges",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Manualstatusremarks": {
-      "Name": "Sumvch Manualstatusremarks",
+    "SumVch ManualStatusRemarks": {
+      "Name": "SumVch ManualStatusRemarks",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Merchantid": {
-      "Name": "Sumvch Merchantid",
+    "SumVch MerchantId": {
+      "Name": "SumVch MerchantId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Micr Code": {
-      "Name": "Sumvch Micr Code",
+    "SumVch MICR Code": {
+      "Name": "SumVch MICR Code",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Name": {
-      "Name": "Sumvch Name",
+    "SumVch Name": {
+      "Name": "SumVch Name",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Link Master Reference)"
+        "Datatype": "String (Link Master Reference)",
+        "Object Name": "PayLink"
       }
     },
-    "Sumvch Narration": {
-      "Name": "Sumvch Narration",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "String"
-      }
-    },
-    "Sumvch Payable Location": {
-      "Name": "Sumvch Payable Location",
+    "SumVch Narration": {
+      "Name": "SumVch Narration",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Payablelocationcode": {
-      "Name": "Sumvch Payablelocationcode",
+    "SumVch Payable Location": {
+      "Name": "SumVch Payable Location",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Payment Favouring": {
-      "Name": "Sumvch Payment Favouring",
+    "SumVch PayableLocationCode": {
+      "Name": "SumVch PayableLocationCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Payment Mode": {
-      "Name": "Sumvch Payment Mode",
+    "SumVch Payment Favouring": {
+      "Name": "SumVch Payment Favouring",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "SumVch Payment Mode": {
+      "Name": "SumVch Payment Mode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Sumvch Paymentgateway": {
-      "Name": "Sumvch Paymentgateway",
+    "SumVch PaymentGateway": {
+      "Name": "SumVch PaymentGateway",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Pdcactualdate": {
-      "Name": "Sumvch Pdcactualdate",
+    "SumVch PDCActualDate": {
+      "Name": "SumVch PDCActualDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Sumvch Pdcremarks": {
-      "Name": "Sumvch Pdcremarks",
+    "SumVch PDCRemarks": {
+      "Name": "SumVch PDCRemarks",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Print Location": {
-      "Name": "Sumvch Print Location",
+    "SumVch Print Location": {
+      "Name": "SumVch Print Location",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Printlocationcode": {
-      "Name": "Sumvch Printlocationcode",
+    "SumVch PrintLocationCode": {
+      "Name": "SumVch PrintLocationCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Pymtadvicestatus": {
-      "Name": "Sumvch Pymtadvicestatus",
+    "SumVch PymtAdviceStatus": {
+      "Name": "SumVch PymtAdviceStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Reservationstatus": {
-      "Name": "Sumvch Reservationstatus",
+    "SumVch ReservationStatus": {
+      "Name": "SumVch ReservationStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Secamount": {
-      "Name": "Sumvch Secamount",
+    "SumVch SecAmount": {
+      "Name": "SumVch SecAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sumvch Secondarystatus": {
-      "Name": "Sumvch Secondarystatus",
+    "SumVch SecondaryStatus": {
+      "Name": "SumVch SecondaryStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Sumvch Setid": {
-      "Name": "Sumvch Setid",
+    "SumVch SetId": {
+      "Name": "SumVch SetId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Settleamount": {
-      "Name": "Sumvch Settleamount",
+    "SumVch SettleAmount": {
+      "Name": "SumVch SettleAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sumvch Status": {
-      "Name": "Sumvch Status",
+    "SumVch Status": {
+      "Name": "SumVch Status",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Sumvch Terminalid": {
-      "Name": "Sumvch Terminalid",
+    "SumVch TerminalId": {
+      "Name": "SumVch TerminalId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Tipamount": {
-      "Name": "Sumvch Tipamount",
+    "SumVch TipAmount": {
+      "Name": "SumVch TipAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sumvch Tipremarks": {
-      "Name": "Sumvch Tipremarks",
+    "SumVch TipRemarks": {
+      "Name": "SumVch TipRemarks",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Transaction Name": {
-      "Name": "Sumvch Transaction Name",
+    "SumVch Transaction Name": {
+      "Name": "SumVch Transaction Name",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Transaction Type": {
-      "Name": "Sumvch Transaction Type",
+    "SumVch Transaction Type": {
+      "Name": "SumVch Transaction Type",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Sumvch Transactiondigest": {
-      "Name": "Sumvch Transactiondigest",
+    "SumVch TransactionDigest": {
+      "Name": "SumVch TransactionDigest",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Transactionid": {
-      "Name": "Sumvch Transactionid",
+    "SumVch TransactionId": {
+      "Name": "SumVch TransactionId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Transactionindex": {
-      "Name": "Sumvch Transactionindex",
+    "SumVch TransactionIndex": {
+      "Name": "SumVch TransactionIndex",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Transfer Mode": {
-      "Name": "Sumvch Transfer Mode",
+    "SumVch Transfer Mode": {
+      "Name": "SumVch Transfer Mode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Typeoftransaction": {
-      "Name": "Sumvch Typeoftransaction",
+    "SumVch TypeOfTransaction": {
+      "Name": "SumVch TypeOfTransaction",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Unique Reference Number": {
-      "Name": "Sumvch Unique Reference Number",
+    "SumVch Unique Reference Number": {
+      "Name": "SumVch Unique Reference Number",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Virtualpaymentaddress": {
-      "Name": "Sumvch Virtualpaymentaddress",
+    "SumVch VirtualPaymentAddress": {
+      "Name": "SumVch VirtualPaymentAddress",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Voidamount": {
-      "Name": "Sumvch Voidamount",
+    "SumVch VoidAmount": {
+      "Name": "SumVch VoidAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -742,13 +748,11 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Sumvch Bankotherreferences": "Sumtrans Bank Otherrefs",
-    "Sumvch Bankstatusinfo": "Sumtrans Bankstatusinfo",
-    "Sumvch Contractdetails": "Sumtrans Contractdetails"
+    "SumVch BankOtherReferences": "SumTrans Bank OtherRefs",
+    "SumVch BankStatusInfo": "SumTrans BankStatusInfo",
+    "SumVch ContractDetails": "SumTrans ContractDetails"
   },
-  "Name": "Sumtrans Bank Allocations"
+  "Name": "SumTrans Bank Allocations"
 }

@@ -8,8 +8,8 @@
         "Datatype": "Quantity"
       }
     },
-    "Excise Assessablevalue": {
-      "Name": "Excise Assessablevalue",
+    "Excise AssessableValue": {
+      "Name": "Excise AssessableValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -53,7 +53,8 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Ledger"
       }
     },
     "Excise Type Of Purchase": {
@@ -64,46 +65,48 @@
         "Datatype": "String (Sysname)"
       }
     },
-    "Exciseactualqty": {
-      "Name": "Exciseactualqty",
+    "ExciseActualQty": {
+      "Name": "ExciseActualQty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Quantity"
       }
     },
-    "Excisegodowndetails": {
-      "Name": "Excisegodowndetails",
+    "ExciseGodownDetails": {
+      "Name": "ExciseGodownDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Excisegodowndetails"
+        "Object Name": "ExciseGodownDetails",
+        "Is Repeated": "Yes"
       }
     },
-    "Excisependingqty": {
-      "Name": "Excisependingqty",
+    "ExcisePendingQty": {
+      "Name": "ExcisePendingQty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Quantity"
       }
     },
-    "Excisepurchase Number": {
-      "Name": "Excisepurchase Number",
+    "ExcisePurchase Number": {
+      "Name": "ExcisePurchase Number",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Excisetaxunitdetails": {
-      "Name": "Excisetaxunitdetails",
+    "ExciseTaxUnitDetails": {
+      "Name": "ExciseTaxUnitDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Excisetaxunitdetails"
+        "Object Name": "ExciseTaxUnitDetails",
+        "Is Repeated": "Yes"
       }
     },
-    "Issplaedofcvdnotpasson": {
-      "Name": "Issplaedofcvdnotpasson",
+    "IsSplAEDofCVDNotPassOn": {
+      "Name": "IsSplAEDofCVDNotPassOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -115,7 +118,7 @@
       "IsComplex": true,
       "Meta": {
         "Object Name": "Voucher",
-        "Schema Missing": "Yes"
+        "Is Repeated": "Yes"
       }
     },
     "Opening Balance": {
@@ -131,83 +134,84 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Stock Item"
       }
     },
-    "Tradermfgrassessablevalue": {
-      "Name": "Tradermfgrassessablevalue",
+    "TraderMfgrAssessableValue": {
+      "Name": "TraderMfgrAssessableValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Tradermfgrexciseqty": {
-      "Name": "Tradermfgrexciseqty",
+    "TraderMfgrExciseQty": {
+      "Name": "TraderMfgrExciseQty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Quantity"
       }
     },
-    "Tradermfgrimportername": {
-      "Name": "Tradermfgrimportername",
+    "TraderMfgrImporterName": {
+      "Name": "TraderMfgrImporterName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Tradermfgrinvoicedate": {
-      "Name": "Tradermfgrinvoicedate",
+    "TraderMfgrInvoiceDate": {
+      "Name": "TraderMfgrInvoiceDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Tradermfgrinvoicenumber": {
-      "Name": "Tradermfgrinvoicenumber",
+    "TraderMfgrInvoiceNumber": {
+      "Name": "TraderMfgrInvoiceNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Tradermfgrplargslno": {
-      "Name": "Tradermfgrplargslno",
+    "TraderMfgrPLARGSLNo": {
+      "Name": "TraderMfgrPLARGSLNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Traderorigrefno": {
-      "Name": "Traderorigrefno",
+    "TraderOrigRefNo": {
+      "Name": "TraderOrigRefNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Traderplargslno": {
-      "Name": "Traderplargslno",
+    "TraderPLARGSlNo": {
+      "Name": "TraderPLARGSlNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Traderrgslnumber": {
-      "Name": "Traderrgslnumber",
+    "TraderRGSlNumber": {
+      "Name": "TraderRGSlNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Tradersupplierrgno": {
-      "Name": "Tradersupplierrgno",
+    "TraderSupplierRGNo": {
+      "Name": "TraderSupplierRGNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -219,8 +223,8 @@
     "Is Primary": "Yes"
   },
   "ComplexProperties": {
-    "Excisegodowndetails": "Excisegodowndetails",
-    "Excisetaxunitdetails": "Excisetaxunitdetails",
+    "ExciseGodownDetails": "ExciseGodownDetails",
+    "ExciseTaxUnitDetails": "ExciseTaxUnitDetails",
     "Ledger Entries": "Voucher"
   },
   "Name": "Excise"

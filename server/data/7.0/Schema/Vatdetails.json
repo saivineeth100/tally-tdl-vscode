@@ -1,31 +1,31 @@
 {
   "Properties": {
-    "Additionaltax": {
-      "Name": "Additionaltax",
+    "AdditionalTax": {
+      "Name": "AdditionalTax",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Businessnature": {
-      "Name": "Businessnature",
+    "BusinessNature": {
+      "Name": "BusinessNature",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Calculation Type": {
-      "Name": "Calculation Type",
+    "CalculationType": {
+      "Name": "CalculationType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Cessonvat": {
-      "Name": "Cessonvat",
+    "CessOnVAT": {
+      "Name": "CessOnVAT",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -48,88 +48,88 @@
         "Datatype": "Date"
       }
     },
-    "Goodsnature": {
-      "Name": "Goodsnature",
+    "GoodsNature": {
+      "Name": "GoodsNature",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Goodstype": {
-      "Name": "Goodstype",
+    "GoodsType": {
+      "Name": "GoodsType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Iscalconactualqty": {
-      "Name": "Iscalconactualqty",
+    "IsCalcOnActualQty": {
+      "Name": "IsCalcOnActualQty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isinvdetailsenable": {
-      "Name": "Isinvdetailsenable",
+    "IsInvDetailsEnable": {
+      "Name": "IsInvDetailsEnable",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isinzrbasicservices": {
-      "Name": "Isinzrbasicservices",
+    "IsInZRBasicServices": {
+      "Name": "IsInZRBasicServices",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Localadditionaltaxrate": {
-      "Name": "Localadditionaltaxrate",
+    "LocalAdditionalTaxRate": {
+      "Name": "LocalAdditionalTaxRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Localcessonvat": {
-      "Name": "Localcessonvat",
+    "LocalCessOnVAT": {
+      "Name": "LocalCessOnVAT",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Localrateofvat": {
-      "Name": "Localrateofvat",
+    "LocalRateofVAT": {
+      "Name": "LocalRateofVAT",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Partyorgtype": {
-      "Name": "Partyorgtype",
+    "PartyOrgType": {
+      "Name": "PartyOrgType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Rate Of Vat": {
-      "Name": "Rate Of Vat",
+    "RateOfVAT": {
+      "Name": "RateOfVAT",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Reportinguom": {
-      "Name": "Reportinguom",
+    "ReportingUOM": {
+      "Name": "ReportingUOM",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -144,79 +144,81 @@
         "Datatype": "String"
       }
     },
-    "Scheduleserialnumber": {
-      "Name": "Scheduleserialnumber",
+    "ScheduleSerialNumber": {
+      "Name": "ScheduleSerialNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Statclassificationname": {
-      "Name": "Statclassificationname",
+    "StatClassificationName": {
+      "Name": "StatClassificationName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Tax Classification"
       }
     },
-    "Statnaturename": {
-      "Name": "Statnaturename",
+    "StatNatureName": {
+      "Name": "StatNatureName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Tax Type": {
-      "Name": "Tax Type",
+    "TaxType": {
+      "Name": "TaxType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Vatcommoditycode": {
-      "Name": "Vatcommoditycode",
+    "VATCommodityCode": {
+      "Name": "VATCommodityCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Vatcommodityname": {
-      "Name": "Vatcommodityname",
+    "VATCommodityName": {
+      "Name": "VATCommodityName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Vatitem Slabrates": {
-      "Name": "Vatitem Slabrates",
+    "VATItem SlabRates": {
+      "Name": "VATItem SlabRates",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Vatitem Slabrates"
+        "Object Name": "VATItem SlabRates",
+        "Is Repeated": "Yes"
       }
     },
-    "Vatmajorcommodityname": {
-      "Name": "Vatmajorcommodityname",
+    "VATMajorCommodityName": {
+      "Name": "VATMajorCommodityName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Vatsubcommoditycode": {
-      "Name": "Vatsubcommoditycode",
+    "VATSubCommodityCode": {
+      "Name": "VATSubCommodityCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Vattradename": {
-      "Name": "Vattradename",
+    "VATTradeName": {
+      "Name": "VATTradeName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -224,11 +226,9 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Vatitem Slabrates": "Vatitem Slabrates"
+    "VATItem SlabRates": "VATItem SlabRates"
   },
-  "Name": "Vatdetails"
+  "Name": "VatDetails"
 }

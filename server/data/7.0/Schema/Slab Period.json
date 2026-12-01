@@ -20,13 +20,12 @@
       "Name": "Slab Rate",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Slab Rate"
+        "Object Name": "Slab Rate",
+        "Is Repeated": "Yes"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
     "Slab Rate": "Slab Rate"
   },

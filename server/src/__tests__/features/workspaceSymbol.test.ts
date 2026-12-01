@@ -20,7 +20,7 @@ describe('Workspace Symbols', () => {
     });
 
     function addSymbol(name: string, kind: SymbolKind, definitionType: string = 'Report') {
-        const scopeMgr = harness.runtime.services.documentStateStore.tdlScopeManager;
+        const scopeMgr = harness.runtime.services.documentStateStore.getScopeManager('file:///test.tdl');
         const normalizedType = definitionType.toLowerCase();
         const normalizedName = name.toLowerCase();
         

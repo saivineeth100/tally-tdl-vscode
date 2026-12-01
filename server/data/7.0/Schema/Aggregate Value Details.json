@@ -1,0 +1,17 @@
+{
+  "Properties": {
+    "Aggr Value By Name": {
+      "Name": "Aggr Value By Name",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Aggrgeate Valye By Name",
+        "Is Repeated": "Yes"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {
+    "Aggr Value By Name": "Aggrgeate Valye By Name"
+  },
+  "Name": "Aggregate Value Details"
+}

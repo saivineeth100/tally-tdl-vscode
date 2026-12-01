@@ -1,23 +1,23 @@
 {
   "Properties": {
-    "Hsnsummaryapplfrom": {
-      "Name": "Hsnsummaryapplfrom",
+    "HSNSummaryApplFrom": {
+      "Name": "HSNSummaryApplFrom",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Ishsnapplicabilityof": {
-      "Name": "Ishsnapplicabilityof",
+    "IsHSNApplicabilityOf": {
+      "Name": "IsHSNApplicabilityOf",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Ishsnapplicabilityon": {
-      "Name": "Ishsnapplicabilityon",
+    "IsHSNApplicabilityOn": {
+      "Name": "IsHSNApplicabilityOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -25,9 +25,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Hsnsummarydetails"
+  "Name": "HSNSummaryDetails"
 }

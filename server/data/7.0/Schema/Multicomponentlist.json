@@ -1,34 +1,33 @@
 {
   "Properties": {
-    "Componentbasicqty": {
-      "Name": "Componentbasicqty",
+    "ComponentBasicQty": {
+      "Name": "ComponentBasicQty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Quantity"
       }
     },
-    "Componentlistname": {
-      "Name": "Componentlistname",
+    "ComponentListName": {
+      "Name": "ComponentListName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Multicomponentitemlist": {
-      "Name": "Multicomponentitemlist",
+    "MultiComponentItemList": {
+      "Name": "MultiComponentItemList",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Multicomponentitemlist"
+        "Object Name": "MultiComponentItemList",
+        "Is Repeated": "Yes"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Multicomponentitemlist": "Multicomponentitemlist"
+    "MultiComponentItemList": "MultiComponentItemList"
   },
-  "Name": "Multicomponentlist"
+  "Name": "MultiComponentList"
 }

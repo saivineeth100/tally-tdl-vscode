@@ -1,15 +1,15 @@
 {
   "Properties": {
-    "Ledauditfrom": {
-      "Name": "Ledauditfrom",
+    "LedAuditFrom": {
+      "Name": "LedAuditFrom",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Ledauditto": {
-      "Name": "Ledauditto",
+    "LedAuditTo": {
+      "Name": "LedAuditTo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -17,9 +17,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Ledauditperiod"
+  "Name": "LedAuditPeriod"
 }

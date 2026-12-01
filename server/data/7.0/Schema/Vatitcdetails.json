@@ -1,39 +1,39 @@
 {
   "Properties": {
-    "Taxamount": {
-      "Name": "Taxamount",
+    "TaxAmount": {
+      "Name": "TaxAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Taxnature": {
-      "Name": "Taxnature",
+    "TaxNature": {
+      "Name": "TaxNature",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Taxpaidoncommoninput": {
-      "Name": "Taxpaidoncommoninput",
+    "TaxPaidOnCommonInput": {
+      "Name": "TaxPaidOnCommonInput",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Taxpaidonspecificinput": {
-      "Name": "Taxpaidonspecificinput",
+    "TaxPaidOnSpecificInput": {
+      "Name": "TaxPaidOnSpecificInput",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Taxrate": {
-      "Name": "Taxrate",
+    "TaxRate": {
+      "Name": "TaxRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -41,9 +41,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Vatitcdetails"
+  "Name": "VATITCDetails"
 }

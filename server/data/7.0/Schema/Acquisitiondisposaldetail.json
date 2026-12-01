@@ -1,55 +1,55 @@
 {
   "Properties": {
-    "Investmentnature": {
-      "Name": "Investmentnature",
+    "InvestmentNature": {
+      "Name": "InvestmentNature",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Investmenttype": {
-      "Name": "Investmenttype",
+    "InvestmentType": {
+      "Name": "InvestmentType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Purchfacevalue": {
-      "Name": "Purchfacevalue",
+    "PurchFaceValue": {
+      "Name": "PurchFaceValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Purchqty": {
-      "Name": "Purchqty",
+    "PurchQty": {
+      "Name": "PurchQty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Purchrate": {
-      "Name": "Purchrate",
+    "PurchRate": {
+      "Name": "PurchRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Selllingprice": {
-      "Name": "Selllingprice",
+    "SelllingPrice": {
+      "Name": "SelllingPrice",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Soldqty": {
-      "Name": "Soldqty",
+    "SoldQty": {
+      "Name": "SoldQty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -57,9 +57,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Acquisitiondisposaldetail"
+  "Name": "AcquisitionDisposalDetail"
 }

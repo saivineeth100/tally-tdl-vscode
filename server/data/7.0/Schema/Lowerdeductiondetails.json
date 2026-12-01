@@ -1,71 +1,71 @@
 {
   "Properties": {
-    "Certificateno": {
-      "Name": "Certificateno",
+    "CertificateNo": {
+      "Name": "CertificateNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Fromdate": {
-      "Name": "Fromdate",
+    "FromDate": {
+      "Name": "FromDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Lowerdeductionlimit": {
-      "Name": "Lowerdeductionlimit",
+    "LowerDeductionLimit": {
+      "Name": "LowerDeductionLimit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sectionno": {
-      "Name": "Sectionno",
+    "SectionNo": {
+      "Name": "SectionNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Tdsecrate": {
-      "Name": "Tdsecrate",
+    "TDSECRate": {
+      "Name": "TDSECRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Tdsitrate": {
-      "Name": "Tdsitrate",
+    "TDSITRate": {
+      "Name": "TDSITRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Tdsscrate": {
-      "Name": "Tdsscrate",
+    "TDSSCRate": {
+      "Name": "TDSSCRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Tdsshecrate": {
-      "Name": "Tdsshecrate",
+    "TDSSHECRate": {
+      "Name": "TDSSHECRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Todate": {
-      "Name": "Todate",
+    "ToDate": {
+      "Name": "ToDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -73,9 +73,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Lowerdeductiondetails"
+  "Name": "LowerDeductionDetails"
 }

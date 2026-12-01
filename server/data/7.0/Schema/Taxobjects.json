@@ -1,30 +1,31 @@
 {
   "Properties": {
-    "Abatementfortax": {
-      "Name": "Abatementfortax",
+    "AbatementForTax": {
+      "Name": "AbatementForTax",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Accountaudit Entries": {
-      "Name": "Accountaudit Entries",
+    "AccountAuditEntries": {
+      "Name": "AccountAuditEntries",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Accountaudit Entries"
+        "Object Name": "AccountAudit Entries",
+        "Is Repeated": "Yes"
       }
     },
-    "Assessablevalue": {
-      "Name": "Assessablevalue",
+    "AssessableValue": {
+      "Name": "AssessableValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Cashpartyname": {
-      "Name": "Cashpartyname",
+    "CashPartyName": {
+      "Name": "CashPartyName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -39,8 +40,8 @@
         "Datatype": "String"
       }
     },
-    "Deductee Type": {
-      "Name": "Deductee Type",
+    "DeducteeType": {
+      "Name": "DeducteeType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -60,19 +61,20 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Ledger"
       }
     },
-    "Expensesamount": {
-      "Name": "Expensesamount",
+    "ExpensesAmount": {
+      "Name": "ExpensesAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Hasinputcredit": {
-      "Name": "Hasinputcredit",
+    "HasInputCredit": {
+      "Name": "HasInputCredit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -103,56 +105,56 @@
         "Datatype": "Logical"
       }
     },
-    "Isbasedonrealization": {
-      "Name": "Isbasedonrealization",
+    "IsBasedOnRealization": {
+      "Name": "IsBasedOnRealization",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isdeductnow": {
-      "Name": "Isdeductnow",
+    "IsDeductNow": {
+      "Name": "IsDeductNow",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Ispannotavailable": {
-      "Name": "Ispannotavailable",
+    "IsPANNotAvailable": {
+      "Name": "IsPANNotAvailable",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Ispanvalid": {
-      "Name": "Ispanvalid",
+    "IsPANValid": {
+      "Name": "IsPANValid",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Ispureagent": {
-      "Name": "Ispureagent",
+    "IsPureAgent": {
+      "Name": "IsPureAgent",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Issupplementary": {
-      "Name": "Issupplementary",
+    "IsSupplementary": {
+      "Name": "IsSupplementary",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Istdsdeducted": {
-      "Name": "Istdsdeducted",
+    "IsTDSDeducted": {
+      "Name": "IsTDSDeducted",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -164,42 +166,43 @@
       "IsComplex": true,
       "Meta": {
         "Object Name": "Voucher",
-        "Schema Missing": "Yes"
+        "Is Repeated": "Yes"
       }
     },
-    "Natureofservice": {
-      "Name": "Natureofservice",
+    "NatureOfService": {
+      "Name": "NatureOfService",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Notificationno": {
-      "Name": "Notificationno",
+    "NotificationNo": {
+      "Name": "NotificationNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Oldauditentries": {
-      "Name": "Oldauditentries",
+    "OldAuditEntries": {
+      "Name": "OldAuditEntries",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Audit Entries"
+        "Object Name": "Audit Entries",
+        "Is Repeated": "Yes"
       }
     },
-    "Oldauditentryids": {
-      "Name": "Oldauditentryids",
+    "OldAuditEntryIds": {
+      "Name": "OldAuditEntryIds",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "Yes",
         "Datatype": "Number (Integer)"
       }
     },
-    "Pan Number": {
-      "Name": "Pan Number",
+    "PANNumber": {
+      "Name": "PANNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -211,7 +214,8 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Ledger"
       }
     },
     "Realized Assessable Value": {
@@ -222,24 +226,24 @@
         "Datatype": "Amount"
       }
     },
-    "Reversechargerate": {
-      "Name": "Reversechargerate",
+    "ReverseChargeRate": {
+      "Name": "ReverseChargeRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Runningbalance": {
-      "Name": "Runningbalance",
+    "RunningBalance": {
+      "Name": "RunningBalance",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Servicetaxliabilitytype": {
-      "Name": "Servicetaxliabilitytype",
+    "ServiceTaxLiabilityType": {
+      "Name": "ServiceTaxLiabilityType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -250,7 +254,8 @@
       "Name": "Sub Category List",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Sub Category List"
+        "Object Name": "Sub Category List",
+        "Is Repeated": "Yes"
       }
     },
     "Tax Date": {
@@ -277,24 +282,24 @@
         "Datatype": "String (Sysname)"
       }
     },
-    "Tdschallandate": {
-      "Name": "Tdschallandate",
+    "TDSChallanDate": {
+      "Name": "TDSChallanDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Tdschallannumber": {
-      "Name": "Tdschallannumber",
+    "TDSChallanNumber": {
+      "Name": "TDSChallanNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Transactionid": {
-      "Name": "Transactionid",
+    "TransactionID": {
+      "Name": "TransactionID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -314,10 +319,10 @@
     "Is Primary": "Yes"
   },
   "ComplexProperties": {
-    "Accountaudit Entries": "Accountaudit Entries",
+    "AccountAuditEntries": "AccountAudit Entries",
     "Ledger Entries": "Voucher",
-    "Oldauditentries": "Audit Entries",
+    "OldAuditEntries": "Audit Entries",
     "Sub Category List": "Sub Category List"
   },
-  "Name": "Taxobjects"
+  "Name": "TaxObjects"
 }

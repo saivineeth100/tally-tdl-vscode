@@ -1,0 +1,26 @@
+{
+  "Properties": {
+    "Amount": {
+      "Name": "Amount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "DutyHead": {
+      "Name": "DutyHead",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Master Reference)",
+        "Object Name": "ExciseDutyClassification"
+      }
+    }
+  },
+  "Meta": {
+    "Aliases": "ExciseDutyHeadDetails"
+  },
+  "ComplexProperties": {},
+  "Name": "Excise Duty Head Det"
+}

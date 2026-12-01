@@ -1,0 +1,65 @@
+{
+  "Properties": {
+    "AdditionalAccountInternalId": {
+      "Name": "AdditionalAccountInternalId",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "Yes",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "CompanyNameList": {
+      "Name": "CompanyNameList",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "Yes",
+        "Datatype": "String"
+      }
+    },
+    "DelegatedAccInternalID": {
+      "Name": "DelegatedAccInternalID",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "DelegatorUserInternalID": {
+      "Name": "DelegatorUserInternalID",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "DelegatorUserName": {
+      "Name": "DelegatorUserName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "DeniedReport": {
+      "Name": "DeniedReport",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "DeniedReport",
+        "Is Repeated": "Yes"
+      }
+    },
+    "IsBAP": {
+      "Name": "IsBAP",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {
+    "DeniedReport": "DeniedReport"
+  },
+  "Name": "DelegationInfo"
+}

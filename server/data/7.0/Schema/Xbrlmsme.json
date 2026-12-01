@@ -8,27 +8,26 @@
         "Datatype": "String"
       }
     },
-    "Disclosurehtml": {
-      "Name": "Disclosurehtml",
+    "DisclosureHtml": {
+      "Name": "DisclosureHtml",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Msme Detail": {
-      "Name": "Msme Detail",
+    "MSMEDetail": {
+      "Name": "MSMEDetail",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Msme Detail"
+        "Object Name": "MSME Detail",
+        "Is Repeated": "Yes"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Msme Detail": "Msme Detail"
+    "MSMEDetail": "MSME Detail"
   },
-  "Name": "Xbrlmsme"
+  "Name": "XBRLMsme"
 }

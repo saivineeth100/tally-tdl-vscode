@@ -1,39 +1,39 @@
 {
   "Properties": {
-    "Ispannumberchange": {
-      "Name": "Ispannumberchange",
+    "IsPanNumberChange": {
+      "Name": "IsPanNumberChange",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Mastermstid": {
-      "Name": "Mastermstid",
+    "MasterMstId": {
+      "Name": "MasterMstId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Mastermstrid": {
-      "Name": "Mastermstrid",
+    "MasterMstrId": {
+      "Name": "MasterMstrId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Mastername": {
-      "Name": "Mastername",
+    "MasterName": {
+      "Name": "MasterName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Mastertype": {
-      "Name": "Mastertype",
+    "MasterType": {
+      "Name": "MasterType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -41,9 +41,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Alteredmasterslist"
+  "Name": "AlteredMastersList"
 }

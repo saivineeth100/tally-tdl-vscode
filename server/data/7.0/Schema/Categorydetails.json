@@ -1,112 +1,120 @@
 {
   "Properties": {
-    "Abatementnotification": {
-      "Name": "Abatementnotification",
+    "AbatementNotification": {
+      "Name": "AbatementNotification",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Abatementnotification"
+        "Object Name": "AbatementNotification",
+        "Is Repeated": "Yes"
       }
     },
-    "Categoryname": {
-      "Name": "Categoryname",
+    "CategoryName": {
+      "Name": "CategoryName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Exemptionnotification": {
-      "Name": "Exemptionnotification",
+    "ExemptionNotification": {
+      "Name": "ExemptionNotification",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Exemptionnotification"
+        "Object Name": "ExemptionNotification",
+        "Is Repeated": "Yes"
       }
     },
-    "Inclassificationdetails": {
-      "Name": "Inclassificationdetails",
+    "InClassificationDetails": {
+      "Name": "InClassificationDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Classificationdetails"
+        "Object Name": "ClassificationDetails",
+        "Is Repeated": "Yes"
       }
     },
-    "Outclassificationdetails": {
-      "Name": "Outclassificationdetails",
+    "OutClassificationDetails": {
+      "Name": "OutClassificationDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Classificationdetails"
+        "Object Name": "ClassificationDetails",
+        "Is Repeated": "Yes"
       }
     },
-    "Providerreversechargeper": {
-      "Name": "Providerreversechargeper",
+    "ProviderReverseChargePer": {
+      "Name": "ProviderReverseChargePer",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Provisionalassessmentno": {
-      "Name": "Provisionalassessmentno",
+    "ProvisionalAssessmentNo": {
+      "Name": "ProvisionalAssessmentNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Pservicetaxratedetails": {
-      "Name": "Pservicetaxratedetails",
+    "PServiceTaxRateDetails": {
+      "Name": "PServiceTaxRateDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Service Tax Rate Details"
+        "Object Name": "Service Tax Rate Details",
+        "Is Repeated": "Yes"
       }
     },
-    "Receiverreversechargeper": {
-      "Name": "Receiverreversechargeper",
+    "ReceiverReverseChargePer": {
+      "Name": "ReceiverReverseChargePer",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Rservicetaxratedetails": {
-      "Name": "Rservicetaxratedetails",
+    "RServiceTaxRateDetails": {
+      "Name": "RServiceTaxRateDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Service Tax Rate Details"
+        "Object Name": "Service Tax Rate Details",
+        "Is Repeated": "Yes"
       }
     },
     "Service Tax Period Details": {
       "Name": "Service Tax Period Details",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Service Tax Period Details"
+        "Object Name": "Service Tax Period Details",
+        "Is Repeated": "Yes"
       }
     },
-    "Stcategoryname": {
-      "Name": "Stcategoryname",
+    "STCategoryName": {
+      "Name": "STCategoryName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "ST Category"
       }
     },
-    "Stcatservcode": {
-      "Name": "Stcatservcode",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "String"
-      }
-    },
-    "Stsubclause": {
-      "Name": "Stsubclause",
+    "STCatServCode": {
+      "Name": "STCatServCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Tdstaxabletype": {
-      "Name": "Tdstaxabletype",
+    "STSubClause": {
+      "Name": "STSubClause",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "TDSTaxableType": {
+      "Name": "TDSTaxableType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -114,17 +122,15 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Abatementnotification": "Abatementnotification",
-    "Exemptionnotification": "Exemptionnotification",
-    "Inclassificationdetails": "Classificationdetails",
-    "Outclassificationdetails": "Classificationdetails",
-    "Pservicetaxratedetails": "Service Tax Rate Details",
-    "Rservicetaxratedetails": "Service Tax Rate Details",
+    "AbatementNotification": "AbatementNotification",
+    "ExemptionNotification": "ExemptionNotification",
+    "InClassificationDetails": "ClassificationDetails",
+    "OutClassificationDetails": "ClassificationDetails",
+    "PServiceTaxRateDetails": "Service Tax Rate Details",
+    "RServiceTaxRateDetails": "Service Tax Rate Details",
     "Service Tax Period Details": "Service Tax Period Details"
   },
-  "Name": "Categorydetails"
+  "Name": "CategoryDetails"
 }

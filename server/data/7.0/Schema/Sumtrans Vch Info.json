@@ -1,42 +1,44 @@
 {
   "Properties": {
-    "Sumvch Vch Cctree Infos": {
-      "Name": "Sumvch Vch Cctree Infos",
+    "SumVch Vch CCTree Infos": {
+      "Name": "SumVch Vch CCTree Infos",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Sumtrans Category Allocations"
+        "Object Name": "SumTrans Category Allocations",
+        "Is Repeated": "Yes"
       }
     },
-    "Sumvch Vch Inv Infos": {
-      "Name": "Sumvch Vch Inv Infos",
+    "SumVch Vch Inv Infos": {
+      "Name": "SumVch Vch Inv Infos",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Sumtrans Inventory Entry"
+        "Object Name": "SumTrans Inventory Entry",
+        "Is Repeated": "Yes"
       }
     },
-    "Sumvch Vch Led Infos": {
-      "Name": "Sumvch Vch Led Infos",
+    "SumVch Vch Led Infos": {
+      "Name": "SumVch Vch Led Infos",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Sumtrans Ledger Entry"
+        "Object Name": "SumTrans Ledger Entry",
+        "Is Repeated": "Yes"
       }
     },
-    "Sumvch Vchcosttrackallocations": {
-      "Name": "Sumvch Vchcosttrackallocations",
+    "SumVch VchCostTrackAllocations": {
+      "Name": "SumVch VchCostTrackAllocations",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Sumtrans Costtrackallocations"
+        "Object Name": "SumTrans CostTrackAllocations",
+        "Is Repeated": "Yes"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Sumvch Vch Cctree Infos": "Sumtrans Category Allocations",
-    "Sumvch Vch Inv Infos": "Sumtrans Inventory Entry",
-    "Sumvch Vch Led Infos": "Sumtrans Ledger Entry",
-    "Sumvch Vchcosttrackallocations": "Sumtrans Costtrackallocations"
+    "SumVch Vch CCTree Infos": "SumTrans Category Allocations",
+    "SumVch Vch Inv Infos": "SumTrans Inventory Entry",
+    "SumVch Vch Led Infos": "SumTrans Ledger Entry",
+    "SumVch VchCostTrackAllocations": "SumTrans CostTrackAllocations"
   },
-  "Name": "Sumtrans Vch Info"
+  "Name": "SumTrans Vch Info"
 }

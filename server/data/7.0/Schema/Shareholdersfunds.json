@@ -1,14 +1,15 @@
 {
   "Properties": {
-    "Shareholderfundsdetail": {
-      "Name": "Shareholderfundsdetail",
+    "ShareHolderFundsDetail": {
+      "Name": "ShareHolderFundsDetail",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Shareholderfundsdetail"
+        "Object Name": "ShareHolderFundsDetail",
+        "Is Repeated": "Yes"
       }
     },
-    "Sharename": {
-      "Name": "Sharename",
+    "ShareName": {
+      "Name": "ShareName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -16,11 +17,9 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Shareholderfundsdetail": "Shareholderfundsdetail"
+    "ShareHolderFundsDetail": "ShareHolderFundsDetail"
   },
-  "Name": "Shareholdersfunds"
+  "Name": "ShareHoldersFunds"
 }

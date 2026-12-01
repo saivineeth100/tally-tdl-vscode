@@ -1,26 +1,25 @@
 {
   "Properties": {
-    "Collecteestatus": {
-      "Name": "Collecteestatus",
+    "CollecteeStatus": {
+      "Name": "CollecteeStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Surchargeratedetails": {
-      "Name": "Surchargeratedetails",
+    "SurchargeRateDetails": {
+      "Name": "SurchargeRateDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Surchargeratedetails"
+        "Object Name": "SurchargeRateDetails",
+        "Is Repeated": "Yes"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Surchargeratedetails": "Surchargeratedetails"
+    "SurchargeRateDetails": "SurchargeRateDetails"
   },
-  "Name": "Collecteedetails"
+  "Name": "CollecteeDetails"
 }

@@ -8,27 +8,28 @@
         "Datatype": "Amount"
       }
     },
-    "Gst Assessable Value": {
-      "Name": "Gst Assessable Value",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "Amount"
-      }
-    },
-    "Gsttaxrate": {
-      "Name": "Gsttaxrate",
+    "GST Tax Rate": {
+      "Name": "GST Tax Rate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Tax  Additional Details": {
-      "Name": "Tax  Additional Details",
+    "GSTAssessableValue": {
+      "Name": "GSTAssessableValue",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "Tax Additional Details": {
+      "Name": "Tax Additional Details",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Tax  Additional Details"
+        "Object Name": "Tax Additional Details",
+        "Is Repeated": "Yes"
       }
     },
     "Tax Type": {
@@ -40,11 +41,9 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Tax  Additional Details": "Tax  Additional Details"
+    "Tax Additional Details": "Tax Additional Details"
   },
   "Name": "Tax Type Allocations"
 }

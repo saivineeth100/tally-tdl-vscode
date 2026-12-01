@@ -1,6 +1,6 @@
 {
   "AddHours": {
-    "Description": "The function is used to add hours to \u0027Datetime\u0027 datatype",
+    "Description": "The function is used to add hours to 'Datetime' datatype",
     "Parameters": [
       {
         "Description": "To specify DateTime expression.",
@@ -10,7 +10,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify DateTime expression.",
+        "Description": "To specify the number of hours which are to be added",
         "Parameter Type": "Value",
         "Datatype": "Number",
         "Is Mandatory": "Yes",
@@ -27,7 +27,7 @@
     "Name": "AddHours"
   },
   "AddMinutes": {
-    "Description": "The function is used to add minutes to \u0027Datetime\u0027 datatype",
+    "Description": "The function is used to add minutes to 'Datetime' datatype",
     "Parameters": [
       {
         "Description": "To specify DateTime expression.",
@@ -37,7 +37,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify DateTime expression.",
+        "Description": "To specify the number of minutes which are to be added",
         "Parameter Type": "Value",
         "Datatype": "Number",
         "Is Mandatory": "Yes",
@@ -54,7 +54,7 @@
     "Name": "AddMinutes"
   },
   "AddSeconds": {
-    "Description": "The function is used to add seconds to \u0027Datetime\u0027 datatype",
+    "Description": "The function is used to add seconds to 'Datetime' datatype",
     "Parameters": [
       {
         "Description": "To specify DateTime expression.",
@@ -64,7 +64,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify DateTime expression.",
+        "Description": "To specify the number of seconds which are to be added",
         "Parameter Type": "Value",
         "Datatype": "Number",
         "Is Mandatory": "Yes",
@@ -161,7 +161,7 @@
     "Name": "SecondOfDay"
   },
   "SubHours": {
-    "Description": "The function is used to subtract hours from \u0027Datetime\u0027 datatype",
+    "Description": "The function is used to subtract hours from 'Datetime' datatype",
     "Parameters": [
       {
         "Description": "To specify DateTime expression.",
@@ -171,7 +171,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify DateTime expression.",
+        "Description": "To specify the number of hours which are to be subtracted",
         "Parameter Type": "Value",
         "Datatype": "Number",
         "Is Mandatory": "Yes",
@@ -188,7 +188,7 @@
     "Name": "SubHours"
   },
   "SubMinutes": {
-    "Description": "The function is used to subtract minutes from \u0027Datetime\u0027 datatype",
+    "Description": "The function is used to subtract minutes from 'Datetime' datatype",
     "Parameters": [
       {
         "Description": "To specify DateTime expression.",
@@ -198,7 +198,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify DateTime expression.",
+        "Description": "To specify the number of minutes which are to be subtracted",
         "Parameter Type": "Value",
         "Datatype": "Number",
         "Is Mandatory": "Yes",
@@ -215,7 +215,7 @@
     "Name": "SubMinutes"
   },
   "SubSeconds": {
-    "Description": "The function is used to subtract seconds to \u0027Datetime\u0027 datatype",
+    "Description": "The function is used to subtract seconds to 'Datetime' datatype",
     "Parameters": [
       {
         "Description": "To specify DateTime expression.",
@@ -225,7 +225,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify DateTime expression.",
+        "Description": "To specify the number of seconds which are to be subtracted",
         "Parameter Type": "Value",
         "Datatype": "Number",
         "Is Mandatory": "Yes",
@@ -242,7 +242,7 @@
     "Name": "SubSeconds"
   },
   "Time": {
-    "Description": "The function $$time is used to convert a time specified in string format into the \u0027Time\u0027 data type.This is mainly required when a string contains a time on which manipulations are to be performed treating it as a time format eg: filtering the data based on the time comparison.TDL allows Addition or substraction of a number to a time type field and in turn it will return a time type field.",
+    "Description": "The function $$time is used to convert a time specified in string format into the 'Time' data type.This is mainly required when a string contains a time on which manipulations are to be performed treating it as a time format eg: filtering the data based on the time comparison.TDL allows Addition or substraction of a number to a time type field and in turn it will return a time type field.",
     "Parameters": [
       {
         "Description": "To specify  String expression which is to beconverted into time.",

@@ -1,31 +1,31 @@
 {
   "Properties": {
-    "Sumvch Bankcode": {
-      "Name": "Sumvch Bankcode",
+    "SumVch BankCode": {
+      "Name": "SumVch BankCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Bankdescription": {
-      "Name": "Sumvch Bankdescription",
+    "SumVch BankDescription": {
+      "Name": "SumVch BankDescription",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Errorkey": {
-      "Name": "Sumvch Errorkey",
+    "SumVch ErrorKey": {
+      "Name": "SumVch ErrorKey",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Errormessage": {
-      "Name": "Sumvch Errormessage",
+    "SumVch ErrorMessage": {
+      "Name": "SumVch ErrorMessage",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -33,9 +33,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Sumtrans Bankstatusinfo"
+  "Name": "SumTrans BankStatusInfo"
 }

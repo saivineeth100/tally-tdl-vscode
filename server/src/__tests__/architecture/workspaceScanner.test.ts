@@ -6,6 +6,7 @@ import { DocumentLifecycleService } from '../../services/documentLifecycleServic
 import { MockClientGateway, MockDiagnosticPublisher, InMemoryFileAccess, DeterministicScheduler } from '../harness/testAdapters';
 import { TextDocument } from 'vscode-languageserver-textdocument';
 import { URI } from 'vscode-uri';
+import { normalizeUri } from '../../utils/uri';
 
 describe('Phase 1: Workspace Scanner - Open File Scope Migration', () => {
     let stateStore: DocumentStateStore;
@@ -60,21 +61,22 @@ describe('Phase 1: Workspace Scanner - Open File Scope Migration', () => {
         // Manually flush the pending open documents queue to simulate completion of the workspace scan
         lifecycle.processPendingDocuments();
 
-        // Verify it was opened and has definitions in the tdlScopeManager
+        // Verify it was opened and has definitions in its isolated ScopeManager
         expect(stateStore.getOpen(childDoc.uri)).toBeDefined();
-        const initialSymbolCount = stateStore.tdlScopeManager.getSymbolCount();
+        const initialSymbolCount = stateStore.getScopeManager(childDoc.uri).getSymbolCount();
         expect(initialSymbolCount).toBeGreaterThan(0);
 
         // 2. Simulate the workspace scan starting
         await scanner['scanWorkspaceFolders']([rootUri]);
 
-        // 3. Verify the file scope was successfully reconstructed and inserted into projectScope
-        const finalSymbolCount = stateStore.tdlScopeManager.getSymbolCount();
+        // 3. Verify the file scope was successfully reconstructed and inserted into the .tpj ProjectScope
+        const projMgr = stateStore.getScopeManager(childDoc.uri);
+        const finalSymbolCount = projMgr.getSymbolCount();
         expect(finalSymbolCount).toBeGreaterThan(0);
 
-        // Explicitly check that the child's definitions are still accessible in the scopeIndex
-        const defs = stateStore.tdlScopeManager.getGlobalDefinitionsByType('report', true);
-        const childReportDef = defs.find(d => d.name.toLowerCase() === 'childreport');
+        // Explicitly check that the child's definitions are accessible in the project scopeIndex
+        const defs = projMgr.getGlobalDefinitionsByType('report', true);
+        const childReportDef = defs.find((d: { name: string }) => d.name.toLowerCase() === 'childreport');
         expect(childReportDef).toBeDefined();
         expect(childReportDef?.uri).toBe(URI.file(childPath).toString());
     });
@@ -92,39 +94,30 @@ describe('Phase 1: Workspace Scanner - Open File Scope Migration', () => {
         lifecycle.onDidOpen(mainDoc);
 
         // 2. Simulate the workspace scan starting
-        scanner.scanWorkspaceFolders([rootUri]);
+        await scanner.scanWorkspaceFolders([rootUri]);
 
         // 2.5 Manually flush pending open documents
         lifecycle.processPendingDocuments();
 
-        // 3. Verify the file was migrated to (or remained in) ProjectScope
-        expect(stateStore.tdlScopeManager.isFileWorkspaceScope(mainDoc.uri)).toBe(false);
+        // 3. Verify the file was migrated to ProjectScope
+        const mainMgr = stateStore.getScopeManager(mainDoc.uri);
+        expect(mainMgr.isFileWorkspaceScope(mainDoc.uri)).toBe(false);
 
         // Verify that getScopeAt correctly finds the inner scope (since [Report: MainReport] starts at offset 0)
-        const scopeAt = stateStore.tdlScopeManager.getScopeAt(mainDoc.uri, 0);
+        const scopeAt = mainMgr.getScopeAt(mainDoc.uri, 0);
         expect(scopeAt).toBeDefined();
         expect(scopeAt?.kind).toBe('Definition');
         expect(scopeAt?.id).toBe('Report:MainReport');
 
         // Explicitly check that the main's definitions are accessible in the project scope index
-        const defs = stateStore.tdlScopeManager.getGlobalDefinitionsByType('report', true);
-        const mainReportDef = defs.find(d => d.name.toLowerCase() === 'mainreport');
+        const defs = mainMgr.getGlobalDefinitionsByType('report', true);
+        const mainReportDef = defs.find((d: { name: string }) => d.name.toLowerCase() === 'mainreport');
         expect(mainReportDef).toBeDefined();
         expect(mainReportDef?.uri).toBe(URI.file(mainPath).toString());
     });
 
-    it('correctly traverses a nested "samples" directory collecting projects and standalone files', async () => {
+    it('correctly traverses a nested "samples" directory collecting projects and non-included files in isolation', async () => {
         const rootUri = URI.file('z:/test_workspace').toString();
-        
-        // Setup a complex folder structure with a "samples" directory
-        // root/
-        //   samples/
-        //     projectA/
-        //       main.tpj
-        //       foo.tdl
-        //     standalone/
-        //       bar.tdl
-        //   standalone_root.tdl
         
         fileAccess.set('z:/test_workspace/samples/projectA/main.tpj', 'Project File=foo.tdl');
         fileAccess.set('z:/test_workspace/samples/projectA/foo.tdl', '[Report: FooReport]');
@@ -134,26 +127,28 @@ describe('Phase 1: Workspace Scanner - Open File Scope Migration', () => {
         // 1. Simulate the workspace scan starting
         await scanner['scanWorkspaceFolders']([rootUri]);
 
-        // Verify the scanner processed all files across the deep folder hierarchy
-        
-        // 2. Project file should have been indexed (Phase 1)
+        // 2. Project file should be in projectA's isolated ScopeManager
         const fooUri = URI.file('z:/test_workspace/samples/projectA/foo.tdl').toString();
-        const fooScope = stateStore.tdlScopeManager.isFileWorkspaceScope(fooUri);
-        expect(fooScope).toBe(false); // In ProjectScope because it was included
+        const projMgr = stateStore.getScopeManager(fooUri);
+        expect(projMgr.isFileWorkspaceScope(fooUri)).toBe(false);
 
-        // 3. Standalone files should have been indexed (Phase 2)
-        const barUri = URI.file('z:/test_workspace/samples/standalone/bar.tdl').toString();
-        const barScope = stateStore.tdlScopeManager.isFileWorkspaceScope(barUri);
-        expect(barScope).toBe(true); // In WorkspaceScope because it was standalone
+        // 3. Non-included files should be isolated in the workspace folder's nonIncluded pool (never leaking into projMgr)
+        const folderEntry = stateStore.projectRegistry.findContainingWorkspaceFolder(rootUri);
+        expect(folderEntry).toBeDefined();
+        const nonIncMgr = stateStore.projectRegistry.getNonIncludedScopeManager(folderEntry!.uri);
 
-        const rootStandaloneUri = URI.file('z:/test_workspace/standalone_root.tdl').toString();
-        const rootScope = stateStore.tdlScopeManager.isFileWorkspaceScope(rootStandaloneUri);
-        expect(rootScope).toBe(true); // In WorkspaceScope because it was standalone
+        const barUri = normalizeUri(URI.file('z:/test_workspace/samples/standalone/bar.tdl').toString());
+        const rootStandaloneUri = normalizeUri(URI.file('z:/test_workspace/standalone_root.tdl').toString());
+        expect(nonIncMgr.isFileWorkspaceScope(barUri)).toBe(true);
+        expect(nonIncMgr.isFileWorkspaceScope(rootStandaloneUri)).toBe(true);
 
-        // 4. Verify definitions are globally accessible
-        const defs = stateStore.tdlScopeManager.getGlobalDefinitionsByType('report', true);
-        expect(defs.find(d => d.name.toLowerCase() === 'fooreport')).toBeDefined();
-        expect(defs.find(d => d.name.toLowerCase() === 'barreport')).toBeDefined();
-        expect(defs.find(d => d.name.toLowerCase() === 'rootreport')).toBeDefined();
+        // 4. Verify project symbols are strictly isolated from non-included files
+        const projDefs = projMgr.getGlobalDefinitionsByType('report', true);
+        expect(projDefs.find((d: { name: string }) => d.name.toLowerCase() === 'fooreport')).toBeDefined();
+        expect(projDefs.find((d: { name: string }) => d.name.toLowerCase() === 'barreport')).toBeUndefined();
+        expect(projDefs.find((d: { name: string }) => d.name.toLowerCase() === 'rootreport')).toBeUndefined();
+
+        const nonIncMatches = stateStore.projectRegistry.findNonIncludedSymbols(fooUri, 'BarReport', 'Report');
+        expect(nonIncMatches.some(m => m.name === 'BarReport')).toBe(true);
     });
 });

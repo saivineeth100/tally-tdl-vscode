@@ -67,7 +67,10 @@ export const SchemaTreeNode: React.FC<SchemaTreeNodeProps> = ({ prop, scopeId })
             <span style={{ color: '#9cdcfe' }}>{prop.ObjectName}</span>
           </span>
         ) : (
-          <span style={{ color: '#9cdcfe' }}>: {prop.DataType || prop.ObjectName || 'Unknown'}</span>
+          <span style={{ color: '#9cdcfe' }}>
+            : {prop.DataType || prop.ObjectName || 'Unknown'}
+            {prop.DataType && prop.ObjectName ? ` -> ${prop.ObjectName}` : ''}
+          </span>
         )}
         {prop.IsComplex && <span className="badge" style={{ background: 'rgba(197, 134, 192, 0.2)', color: '#c586c0', fontSize: '9px' }}>Complex</span>}
         {prop.IsRepeated && <span className="badge" style={{ background: 'rgba(156, 220, 254, 0.2)', color: '#9cdcfe', fontSize: '9px' }}>Repeated</span>}

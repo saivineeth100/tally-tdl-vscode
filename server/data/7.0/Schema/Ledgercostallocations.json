@@ -1,10 +1,11 @@
 {
   "Properties": {
-    "Itemcostallocations": {
-      "Name": "Itemcostallocations",
+    "Item Cost Allocations": {
+      "Name": "Item Cost Allocations",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Itemcostallocations"
+        "Object Name": "ItemCostAllocations",
+        "Is Repeated": "Yes"
       }
     },
     "Ledger Name": {
@@ -12,27 +13,28 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Ledger"
       }
     },
-    "Ledgerinvalue": {
-      "Name": "Ledgerinvalue",
+    "LedgerInValue": {
+      "Name": "LedgerInValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Ledgernettvalue": {
-      "Name": "Ledgernettvalue",
+    "LedgerNettValue": {
+      "Name": "LedgerNettValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Ledgeroutvalue": {
-      "Name": "Ledgeroutvalue",
+    "LedgerOutValue": {
+      "Name": "LedgerOutValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -40,11 +42,9 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Itemcostallocations": "Itemcostallocations"
+    "Item Cost Allocations": "ItemCostAllocations"
   },
-  "Name": "Ledgercostallocations"
+  "Name": "LedgerCostAllocations"
 }

@@ -24,28 +24,27 @@ describe('commands', () => {
             subscriptions: []
         };
         const mockOutputChannel = {} as any;
-        const mockGetDefaultClient = vi.fn();
-        const mockGetClients = vi.fn();
-        const mockGetOuterMostWorkspaceFolder = vi.fn();
-        const mockRestartServers = vi.fn();
+        const mockGetClient = vi.fn();
+        const mockRestartServer = vi.fn();
+        const mockOnProjectChanged = vi.fn();
 
         registerCommands(
             mockContext as any,
             mockOutputChannel,
-            mockGetDefaultClient,
-            mockGetClients,
-            mockGetOuterMostWorkspaceFolder,
-            mockRestartServers
+            mockGetClient,
+            mockRestartServer,
+            mockOnProjectChanged
         );
 
         // Verify that commands.registerCommand was called multiple times
         expect(vscode.commands.registerCommand).toHaveBeenCalled();
-        
+
         // Find which commands were registered
         const registeredCommands = vi.mocked(vscode.commands.registerCommand).mock.calls.map(call => call[0]);
-        
+
         expect(registeredCommands).toContain('tally-tdl.runCurrentFile');
         expect(registeredCommands).toContain('tally-tdl.restartServer');
         expect(registeredCommands).toContain('tally-tdl.setupTallyPath');
+        expect(registeredCommands).toContain('tally-tdl.selectActiveProject');
     });
 });

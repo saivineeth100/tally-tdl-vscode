@@ -1,0 +1,155 @@
+{
+  "Properties": {
+    "CfgKey": {
+      "Name": "CfgKey",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "EndDataRow": {
+      "Name": "EndDataRow",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "EndHeaderColumn": {
+      "Name": "EndHeaderColumn",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "FieldColumnMapList": {
+      "Name": "FieldColumnMapList",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "FieldColumnMap",
+        "Is Repeated": "Yes"
+      }
+    },
+    "FileName": {
+      "Name": "FileName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "HasHeader": {
+      "Name": "HasHeader",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "HeaderRowNum": {
+      "Name": "HeaderRowNum",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "IsAppMap": {
+      "Name": "IsAppMap",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "IsMasterMap": {
+      "Name": "IsMasterMap",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "IsSkipOnSpecified": {
+      "Name": "IsSkipOnSpecified",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "MapFor": {
+      "Name": "MapFor",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Name": {
+      "Name": "Name",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "SkipOnList": {
+      "Name": "SkipOnList",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "SkipOnColumns",
+        "Is Repeated": "Yes"
+      }
+    },
+    "StartDataRow": {
+      "Name": "StartDataRow",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "StartHeaderColumn": {
+      "Name": "StartHeaderColumn",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "UniqueOnList": {
+      "Name": "UniqueOnList",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "UniqueOnColumns",
+        "Is Repeated": "Yes"
+      }
+    },
+    "UniqueOnNRow": {
+      "Name": "UniqueOnNRow",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "UniqueOnStr": {
+      "Name": "UniqueOnStr",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {
+    "FieldColumnMapList": "FieldColumnMap",
+    "SkipOnList": "SkipOnColumns",
+    "UniqueOnList": "UniqueOnColumns"
+  },
+  "Name": "ExcelTallyMap"
+}

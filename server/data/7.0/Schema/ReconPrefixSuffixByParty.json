@@ -1,0 +1,26 @@
+{
+  "Properties": {
+    "PartyID": {
+      "Name": "PartyID",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Ledger"
+      }
+    },
+    "ReconPrefixSuffixList": {
+      "Name": "ReconPrefixSuffixList",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Prefix Suffix Only",
+        "Is Repeated": "Yes"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {
+    "ReconPrefixSuffixList": "Prefix Suffix Only"
+  },
+  "Name": "ReconPrefixSuffixByParty"
+}

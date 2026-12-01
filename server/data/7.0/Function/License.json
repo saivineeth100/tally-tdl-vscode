@@ -1,4 +1,116 @@
 {
+  "AddOnInfo": {
+    "Description": "This function returns Addons related information.",
+    "Parameters": [
+      {
+        "Description": "AddOn key",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Category": "License",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "AddOnInfo"
+  },
+  "AllowConrolAcTDL": {
+    "Description": "This function returns TRUE if it is allowed for control account TDL else returns FALSE.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "License",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "AllowConrolAcTDL"
+  },
+  "AllowLocalCliSrvConfig": {
+    "Description": "This function returns TRUE if it is allowed for local client-server configuration else returns FALSE.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "License",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "AllowLocalCliSrvConfig"
+  },
+  "AllowLocalGenConfig": {
+    "Description": "This function returns TRUE if it is allowed for local general configuration else returns FALSE.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "License",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "AllowLocalGenConfig"
+  },
+  "AllowLocalTDLs": {
+    "Description": "This function returns TRUE if the local TDLs are allowed for the current license user else returns FALSE.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "License",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "AllowLocalTDLs"
+  },
+  "ApplicationMode": {
+    "Description": "Returns the application mode whether it is in start up mode, educational mode and licensed mode.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "License",
+      "Execution Mode": "Client",
+      "Return Type": "Long",
+      "Is Internal": "Yes"
+    },
+    "Name": "ApplicationMode"
+  },
+  "CanAccountIdFieldEdit": {
+    "Description": "This function returns TRUE if Account ID Field should be enabled else returns FALSE.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "License",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "CanAccountIdFieldEdit"
+  },
+  "CanSiteNameFieldEdit": {
+    "Description": "This function returns TRUE if Site Name Field should be enabled else returns FALSE.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "License",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "CanSiteNameFieldEdit"
+  },
   "CliSrvBoth": {
     "Description": "This function returns application behavoiour (client,Server or Both).",
     "Parameters": [],
@@ -35,6 +147,367 @@
     },
     "Name": "CurrentLicStatus"
   },
+  "GetAddOnDeployPath": {
+    "Description": "This function returns Addon deployment full path.",
+    "Parameters": [
+      {
+        "Description": "AddOn GUID",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Category": "License",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetAddOnDeployPath"
+  },
+  "GetAddOnExpiryDt": {
+    "Description": "This function returns Addon expiry date.",
+    "Parameters": [
+      {
+        "Description": "AddOn GUID",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Category": "License",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetAddOnExpiryDt"
+  },
+  "GetAddOnHelpFile": {
+    "Description": "This function returns Addon help file with full path.",
+    "Parameters": [
+      {
+        "Description": "AddOn GUID",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Category": "License",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetAddOnHelpFile"
+  },
+  "GetAddOnInternalId": {
+    "Description": "This function returns Addon internal id, numeric value.",
+    "Parameters": [
+      {
+        "Description": "AddOn GUID",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Category": "License",
+      "Execution Mode": "Client",
+      "Return Type": "Long",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetAddOnInternalId"
+  },
+  "GetAddOnMajRel": {
+    "Description": "This function returns Addon major release.",
+    "Parameters": [
+      {
+        "Description": "AddOn GUID",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Category": "License",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetAddOnMajRel"
+  },
+  "GetAddOnMinRel": {
+    "Description": "This function returns Addon minor release.",
+    "Parameters": [
+      {
+        "Description": "AddOn GUID",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Category": "License",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetAddOnMinRel"
+  },
+  "GetAddOnName": {
+    "Description": "This function returns Addon name.",
+    "Parameters": [
+      {
+        "Description": "AddOn GUID",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Category": "License",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetAddOnName"
+  },
+  "GetAddOnsConfigured": {
+    "Description": "This function returns number of Add Ons configured.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "License",
+      "Execution Mode": "Client",
+      "Return Type": "Long",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetAddOnsConfigured"
+  },
+  "GetAddOnsDisabled": {
+    "Description": "This function returns number of Add Ons disabled.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "License",
+      "Execution Mode": "Client",
+      "Return Type": "Long",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetAddOnsDisabled"
+  },
+  "GetCPTokenForUpdate": {
+    "Description": "This function is used to get one-time use Token from Enterprise Backend to update Customer Profile. This function consumes the TDL variables 'SVCPUserName' and 'SVCPUserPassword'. It also checks if the user is having the Profile edit rights. Returns the Token received from Backend which can be used to send in update request.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "License",
+      "Execution Mode": "Client",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetCPTokenForUpdate"
+  },
+  "GetLicenseGatewayCount": {
+    "Description": "This function returns the count of Gateway servers with valid License.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "License",
+      "Execution Mode": "Client",
+      "Return Type": "Long",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetLicenseGatewayCount"
+  },
+  "GetLicensingStartUpSysError": {
+    "Description": "This function returns the startup error and the Licensing operations error code.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "License",
+      "Execution Mode": "Client",
+      "Return Type": "Long",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetLicensingStartUpSysError"
+  },
+  "GetStartupLicError": {
+    "Description": "This function returns the startup license error code required for resolution.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "License",
+      "Execution Mode": "Client",
+      "Return Type": "Long",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetStartupLicError"
+  },
+  "GetStartUpSysError": {
+    "Description": "This function returns the winsock error code required to display in the resolution.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "License",
+      "Execution Mode": "Client",
+      "Return Type": "Long",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetStartUpSysError"
+  },
+  "GetTallyPluginPath": {
+    "Description": "Returns the relative path of the specified plugin relative to the executable path.",
+    "Parameters": [
+      {
+        "Description": "Provide the name of the Plugin",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Category": "License",
+      "Execution Mode": "Server",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetTallyPluginPath"
+  },
+  "GetTallyPluginState": {
+    "Description": "Returns the state of the plugin - No Action Required, Downloading, Restart Required.",
+    "Parameters": [
+      {
+        "Description": "Provide the name of the Plugin",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Category": "License",
+      "Execution Mode": "Server",
+      "Return Type": "Long",
+      "Is Internal": "Yes"
+    },
+    "Name": "GetTallyPluginState"
+  },
+  "HasReqFile": {
+    "Description": "This function returns TRUE if license request file exits in the System else returns FALSE.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "License",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "HasReqFile"
+  },
+  "IsAddOnExists": {
+    "Description": "This function returns whether specified Addon is exists or not.",
+    "Parameters": [
+      {
+        "Description": "To specify the Addon GUID string.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Category": "License",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsAddOnExists"
+  },
+  "IsAddOnExpired": {
+    "Description": "This function returns whether specified Addon is expired or not.",
+    "Parameters": [
+      {
+        "Description": "To specify the Addon GUID string.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Category": "License",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsAddOnExpired"
+  },
+  "IsAllowedToConnForTNet": {
+    "Description": "This function checks and returns if the company can be connected based on License and TSS Validity.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "License",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsAllowedToConnForTNet"
+  },
+  "IsEvaluationLicense": {
+    "Description": "This function returns TRUE if Product License is Evaluation License else returns FALSE.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "License",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsEvaluationLicense"
+  },
   "IsGlobalTallyAuditOn": {
     "Description": "This function returns True if the Tally audit on feature is set in any of the loaded companies.",
     "Parameters": [],
@@ -46,6 +519,92 @@
       "Return Type": "Logical"
     },
     "Name": "IsGlobalTallyAuditOn"
+  },
+  "IsLicServerExeExists": {
+    "Description": "This function checks whether tally gateway server exe exists in the user specified path.",
+    "Parameters": [
+      {
+        "Description": "To specify the directory path.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Category": "License",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsLicServerExeExists"
+  },
+  "IsLockConverter": {
+    "Description": "This function returns TRUE if a valid Hardware Lock is connected to the system else returns FALSE.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "License",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsLockConverter"
+  },
+  "IsODBCServerEnabled": {
+    "Description": "This function returns TRUE if ODBC server is enabled else returns FALSE.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "License",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsODBCServerEnabled"
+  },
+  "IsOperationalClientMode": {
+    "Description": "This function returns TRUE if the application operational mode is client else returns FALSE.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "License",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsOperationalClientMode"
+  },
+  "IsPhoneConnected": {
+    "Description": "This function returns TRUE is Phone is connected to system else returns FALSE.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "License",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsPhoneConnected"
+  },
+  "IsProductUpdatesAvailable": {
+    "Description": "This function returns TRUE if product updates are available else FALSE.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "License",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsProductUpdatesAvailable"
   },
   "IsPromoCode": {
     "Description": "This function is used to check whether the entered information at the time of activation is promocode or serail number.",
@@ -66,6 +625,19 @@
       "Return Type": "Logical"
     },
     "Name": "IsPromoCode"
+  },
+  "IsRDPLimitExceeded": {
+    "Description": "This function returns logical indicating whether rdp limit has been exceeded or not.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "License",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsRDPLimitExceeded"
   },
   "IsTallyAuditOn": {
     "Description": "This function returns True if the Tally audit on feature is set in the selected company.",
@@ -97,6 +669,27 @@
       "Return Type": "Logical"
     },
     "Name": "IsTallyClient"
+  },
+  "IsTallyPluginIntact": {
+    "Description": "This function returns whether the given plugin is intact or not.",
+    "Parameters": [
+      {
+        "Description": "Provide the name of the Plugin",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Category": "License",
+      "Execution Mode": "Server",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsTallyPluginIntact"
   },
   "IsTallyServer": {
     "Description": "This function returns TRUE if it is configured as a Tally Server either direct IP to IP or through Link tally server else returns FALSE.",
@@ -161,7 +754,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "To specify Gateway IP or Name.",
+        "Description": "To specify Gateway Port.",
         "Parameter Type": "Value",
         "Datatype": "String",
         "Is Mandatory": "Yes",
@@ -176,5 +769,245 @@
       "Return Type": "Logical"
     },
     "Name": "IsValidGateway"
+  },
+  "IsWindowsNT": {
+    "Description": "This function returns TRUE if current Operating System is Windows NT else returns FALSE.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "License",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "IsWindowsNT"
+  },
+  "LicenseInfo": {
+    "Description": "This function returns License related information.",
+    "Parameters": [
+      {
+        "Description": "License info key",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Category": "License",
+      "Execution Mode": "Client",
+      "Is Internal": "Yes"
+    },
+    "Name": "LicenseInfo"
+  },
+  "LicenseState": {
+    "Description": "This function returns the number indicating the license state whether it is Permanent or Temporary license.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "License",
+      "Execution Mode": "Client",
+      "Return Type": "Long",
+      "Is Internal": "Yes"
+    },
+    "Name": "LicenseState"
+  },
+  "LicenseType": {
+    "Description": "This function returns number indicating License Type.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "License",
+      "Execution Mode": "Client",
+      "Return Type": "Long",
+      "Is Internal": "Yes"
+    },
+    "Name": "LicenseType"
+  },
+  "LicenseTypeStr": {
+    "Description": "This function returns license type in string format, e.g., Temporary, Permanent, etc.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "License",
+      "Execution Mode": "Client",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "LicenseTypeStr"
+  },
+  "LicServerPath": {
+    "Description": "This function returns the folder path where license is installed in server.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "License",
+      "Execution Mode": "Client",
+      "Return Type": "String",
+      "Is Internal": "Yes"
+    },
+    "Name": "LicServerPath"
+  },
+  "LicStatus": {
+    "Description": "This function checks for license status and returns 1 if License is active else returns 0.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "License",
+      "Execution Mode": "Client",
+      "Return Type": "Long",
+      "Is Internal": "Yes"
+    },
+    "Name": "LicStatus"
+  },
+  "NumTallyPlugIns": {
+    "Description": "This function returns the number of TallyPlugins configured against the license.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "License",
+      "Execution Mode": "Server",
+      "Return Type": "Long",
+      "Is Internal": "Yes"
+    },
+    "Name": "NumTallyPlugIns"
+  },
+  "ProdInfo": {
+    "Description": "This function returns Product related information.",
+    "Parameters": [
+      {
+        "Description": "Product key",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Category": "License",
+      "Execution Mode": "Client",
+      "Is Internal": "Yes"
+    },
+    "Name": "ProdInfo"
+  },
+  "SetGatewayProxy": {
+    "Description": "This function configures a network proxy. The gateway server uses this proxy to connect to services like BSS, CDS, etc. over the internet.",
+    "Parameters": [
+      {
+        "Description": "Specifies if a proxy should be used or not.",
+        "Parameter Type": "Value",
+        "Datatype": "Logical",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "URL of the proxy server. If a port is needed the expected format is <url:port>.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Specifies if the configured proxy requires username/password based authentication.",
+        "Parameter Type": "Value",
+        "Datatype": "Logical",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Username to access the configured proxy.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Password to access the configured proxy.",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Specifies if an absolute http url should be used for http actions",
+        "Parameter Type": "Value",
+        "Datatype": "Logical",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      },
+      {
+        "Description": "Proxy server http timeout",
+        "Parameter Type": "Value",
+        "Datatype": "Number",
+        "Is Mandatory": "No",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "7",
+      "Total Mandatory Parameters": "1",
+      "Category": "License",
+      "Execution Mode": "Client",
+      "Return Type": "Logical",
+      "Is Internal": "Yes"
+    },
+    "Name": "SetGatewayProxy"
+  },
+  "StatLoadError": {
+    "Description": "This function returns Stat loading time error code.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "License",
+      "Execution Mode": "Client",
+      "Return Type": "Long",
+      "Is Internal": "Yes"
+    },
+    "Name": "StatLoadError"
+  },
+  "TNSubscInfo": {
+    "Description": "This function returns TSS related information.",
+    "Parameters": [
+      {
+        "Description": "Tally.NET key",
+        "Parameter Type": "Value",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Category": "License",
+      "Execution Mode": "Client",
+      "Is Internal": "Yes"
+    },
+    "Name": "TNSubscInfo"
+  },
+  "VoidSerialNumber": {
+    "Description": "This function returns Serial Number after license becomes invalid.",
+    "Parameters": [],
+    "Meta": {
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "License",
+      "Execution Mode": "Client",
+      "Return Type": "Long",
+      "Is Internal": "Yes"
+    },
+    "Name": "VoidSerialNumber"
   }
 }

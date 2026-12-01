@@ -1,7 +1,7 @@
 {
   "Properties": {
-    "Bsrcode": {
-      "Name": "Bsrcode",
+    "BSRCode": {
+      "Name": "BSRCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -16,27 +16,28 @@
         "Datatype": "String"
       }
     },
-    "Challandate": {
-      "Name": "Challandate",
+    "ChallanDate": {
+      "Name": "ChallanDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Challanno": {
-      "Name": "Challanno",
+    "ChallanNo": {
+      "Name": "ChallanNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Deducteedetails": {
-      "Name": "Deducteedetails",
+    "DeducteeDetails": {
+      "Name": "DeducteeDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Deducteedetails"
+        "Object Name": "DeducteeDetails",
+        "Is Repeated": "Yes"
       }
     },
     "Interest": {
@@ -47,8 +48,8 @@
         "Datatype": "Amount"
       }
     },
-    "Otheramt": {
-      "Name": "Otheramt",
+    "OtherAmt": {
+      "Name": "OtherAmt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -63,8 +64,8 @@
         "Datatype": "String"
       }
     },
-    "Taxpaymenttype": {
-      "Name": "Taxpaymenttype",
+    "TaxPaymentType": {
+      "Name": "TaxPaymentType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -72,11 +73,9 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Deducteedetails": "Deducteedetails"
+    "DeducteeDetails": "DeducteeDetails"
   },
-  "Name": "Challandetails"
+  "Name": "ChallanDetails"
 }

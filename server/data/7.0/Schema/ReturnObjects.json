@@ -1,0 +1,31 @@
+{
+  "Properties": {
+    "IsVchAltered": {
+      "Name": "IsVchAltered",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "IsVchCancelled": {
+      "Name": "IsVchCancelled",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "IsVchDeleted": {
+      "Name": "IsVchDeleted",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {},
+  "Name": "ReturnObjects"
+}

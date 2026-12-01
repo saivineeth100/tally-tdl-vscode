@@ -16,99 +16,104 @@
         "Datatype": "Date"
       }
     },
-    "Allowrecvlist": {
-      "Name": "Allowrecvlist",
+    "AllowRecvList": {
+      "Name": "AllowRecvList",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Syncallowdisallow"
+        "Object Name": "SyncAllowDisallow",
+        "Is Repeated": "Yes"
       }
     },
-    "Allowsendlist": {
-      "Name": "Allowsendlist",
+    "AllowSendList": {
+      "Name": "AllowSendList",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Syncallowdisallow"
+        "Object Name": "SyncAllowDisallow",
+        "Is Repeated": "Yes"
       }
     },
-    "Allvchtypelastsentid": {
-      "Name": "Allvchtypelastsentid",
+    "AllVchTypeLastSentID": {
+      "Name": "AllVchTypeLastSentID",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Allvchtypelastsentid"
+        "Object Name": "AllVchTypeLastSentID",
+        "Is Repeated": "Yes"
       }
     },
-    "Allvchtypesendrecv": {
-      "Name": "Allvchtypesendrecv",
+    "AllVchTypeSendRecv": {
+      "Name": "AllVchTypeSendRecv",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Allvchtypesendrecv"
+        "Object Name": "AllVchTypeSendRecv",
+        "Is Repeated": "Yes"
       }
     },
-    "Allvchtypesourceid": {
-      "Name": "Allvchtypesourceid",
+    "AllVchTypeSourceID": {
+      "Name": "AllVchTypeSourceID",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Allvchtypesourceid"
+        "Object Name": "AllVchTypeSourceID",
+        "Is Repeated": "Yes"
       }
     },
-    "Alteredby": {
-      "Name": "Alteredby",
+    "AlteredBy": {
+      "Name": "AlteredBy",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Alterid": {
-      "Name": "Alterid",
+    "AlterID": {
+      "Name": "AlterID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Batchlastaltmstid": {
-      "Name": "Batchlastaltmstid",
+    "BatchLastAltMstID": {
+      "Name": "BatchLastAltMstID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Batchlastaltsumid": {
-      "Name": "Batchlastaltsumid",
+    "BatchLastAltSumID": {
+      "Name": "BatchLastAltSumID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Batchlastaltvchid": {
-      "Name": "Batchlastaltvchid",
+    "BatchLastAltVchID": {
+      "Name": "BatchLastAltVchID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Batchlastmstid": {
-      "Name": "Batchlastmstid",
+    "BatchLastMstID": {
+      "Name": "BatchLastMstID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Batchlastsumid": {
-      "Name": "Batchlastsumid",
+    "BatchLastSumID": {
+      "Name": "BatchLastSumID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Batchlastvchid": {
-      "Name": "Batchlastvchid",
+    "BatchLastVchID": {
+      "Name": "BatchLastVchID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -123,40 +128,40 @@
         "Datatype": "Logical"
       }
     },
-    "Clientaccountid": {
-      "Name": "Clientaccountid",
+    "ClientAccountID": {
+      "Name": "ClientAccountID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Clientisremotealter": {
-      "Name": "Clientisremotealter",
+    "ClientIsRemoteAlter": {
+      "Name": "ClientIsRemoteAlter",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Clientsynccmpname": {
-      "Name": "Clientsynccmpname",
+    "ClientSyncCmpName": {
+      "Name": "ClientSyncCmpName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Clienturl": {
-      "Name": "Clienturl",
+    "ClientURL": {
+      "Name": "ClientURL",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Combineopeningbrs": {
-      "Name": "Combineopeningbrs",
+    "CombineOpeningBRS": {
+      "Name": "CombineOpeningBRS",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -171,125 +176,120 @@
         "Datatype": "Number"
       }
     },
-    "Disabledeletedtransaction": {
-      "Name": "Disabledeletedtransaction",
+    "DisableDeletedTransaction": {
+      "Name": "DisableDeletedTransaction",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Disablesummarytransaction": {
-      "Name": "Disablesummarytransaction",
+    "DisableSummaryTransaction": {
+      "Name": "DisableSummaryTransaction",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Disallowrecvlist": {
-      "Name": "Disallowrecvlist",
+    "DisallowRecvList": {
+      "Name": "DisallowRecvList",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Syncallowdisallow"
+        "Object Name": "SyncAllowDisallow",
+        "Is Repeated": "Yes"
       }
     },
-    "Disallowsendlist": {
-      "Name": "Disallowsendlist",
+    "DisallowSendList": {
+      "Name": "DisallowSendList",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Syncallowdisallow"
+        "Object Name": "SyncAllowDisallow",
+        "Is Repeated": "Yes"
       }
     },
-    "Enableonewaysync": {
-      "Name": "Enableonewaysync",
+    "EnableOneWaySync": {
+      "Name": "EnableOneWaySync",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Enablevchtypesync": {
-      "Name": "Enablevchtypesync",
+    "EnableVchTypeSync": {
+      "Name": "EnableVchTypeSync",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Enteredby": {
-      "Name": "Enteredby",
+    "EnteredBy": {
+      "Name": "EnteredBy",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Errinfo": {
-      "Name": "Errinfo",
+    "ErrInfo": {
+      "Name": "ErrInfo",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Error Info"
+        "Object Name": "Error Info",
+        "Is Repeated": "Yes"
       }
     },
-    "Errkey": {
-      "Name": "Errkey",
+    "ErrKey": {
+      "Name": "ErrKey",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Excludemasters": {
-      "Name": "Excludemasters",
+    "ExcludeMasters": {
+      "Name": "ExcludeMasters",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Expbasecurrency": {
-      "Name": "Expbasecurrency",
+    "ExpBaseCurrency": {
+      "Name": "ExpBaseCurrency",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Ignoremodvchtypemasters": {
-      "Name": "Ignoremodvchtypemasters",
+    "IgnoreModVchTypeMasters": {
+      "Name": "IgnoreModVchTypeMasters",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Ignoremstifpresent": {
-      "Name": "Ignoremstifpresent",
+    "IgnoreMstIfPresent": {
+      "Name": "IgnoreMstIfPresent",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Ignorevchnumbering": {
-      "Name": "Ignorevchnumbering",
+    "IgnoreVchNumbering": {
+      "Name": "IgnoreVchNumbering",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Impforexinstdrate": {
-      "Name": "Impforexinstdrate",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "Logical"
-      }
-    },
-    "Is Deemed Positive": {
-      "Name": "Is Deemed Positive",
+    "ImpForexInStdRate": {
+      "Name": "ImpForexInStdRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -312,80 +312,88 @@
         "Datatype": "Logical"
       }
     },
-    "Isactive": {
-      "Name": "Isactive",
+    "IsActive": {
+      "Name": "IsActive",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isbasecurrsame": {
-      "Name": "Isbasecurrsame",
+    "IsBaseCurrSame": {
+      "Name": "IsBaseCurrSame",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isbatchinprogress": {
-      "Name": "Isbatchinprogress",
+    "IsBatchInProgress": {
+      "Name": "IsBatchInProgress",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isdeleted": {
-      "Name": "Isdeleted",
+    "IsDeemedPositive": {
+      "Name": "IsDeemedPositive",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isfixedrule": {
-      "Name": "Isfixedrule",
+    "IsDeleted": {
+      "Name": "IsDeleted",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Ismastersync": {
-      "Name": "Ismastersync",
+    "IsFixedRule": {
+      "Name": "IsFixedRule",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isofflinesync": {
-      "Name": "Isofflinesync",
+    "IsMasterSync": {
+      "Name": "IsMasterSync",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Istallycompression": {
-      "Name": "Istallycompression",
+    "IsOfflineSync": {
+      "Name": "IsOfflineSync",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Istallylinkserver": {
-      "Name": "Istallylinkserver",
+    "IsTallyCompression": {
+      "Name": "IsTallyCompression",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isuploadrule": {
-      "Name": "Isuploadrule",
+    "IsTallyLinkServer": {
+      "Name": "IsTallyLinkServer",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "IsUploadRule": {
+      "Name": "IsUploadRule",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -396,171 +404,172 @@
       "Name": "Language Name",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Language Name"
+        "Object Name": "LanguageName",
+        "Is Repeated": "Yes"
       }
     },
-    "Lastackaltid": {
-      "Name": "Lastackaltid",
+    "LastAckAltId": {
+      "Name": "LastAckAltId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Lastackmstid": {
-      "Name": "Lastackmstid",
+    "LastAckMstId": {
+      "Name": "LastAckMstId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Lastrefremmstaltid": {
-      "Name": "Lastrefremmstaltid",
+    "LastRefRemMstAltId": {
+      "Name": "LastRefRemMstAltId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Lastrefremmstid": {
-      "Name": "Lastrefremmstid",
+    "LastRefRemMstId": {
+      "Name": "LastRefRemMstId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Lastrefsrcmstaltid": {
-      "Name": "Lastrefsrcmstaltid",
+    "LastRefSrcMstAltId": {
+      "Name": "LastRefSrcMstAltId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Lastrefsrcmstid": {
-      "Name": "Lastrefsrcmstid",
+    "LastRefSrcMstId": {
+      "Name": "LastRefSrcMstId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Lastsentaltid": {
-      "Name": "Lastsentaltid",
+    "LastSentAltID": {
+      "Name": "LastSentAltID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Lastsentaltmid": {
-      "Name": "Lastsentaltmid",
+    "LastSentAltMID": {
+      "Name": "LastSentAltMID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Lastsentaltmstid": {
-      "Name": "Lastsentaltmstid",
+    "LastSentAltMSTID": {
+      "Name": "LastSentAltMSTID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Lastsentaltsumid": {
-      "Name": "Lastsentaltsumid",
+    "LastSentAltSUMID": {
+      "Name": "LastSentAltSUMID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Lastsentmid": {
-      "Name": "Lastsentmid",
+    "LastSentMID": {
+      "Name": "LastSentMID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Lastsentmstid": {
-      "Name": "Lastsentmstid",
+    "LastSentMSTID": {
+      "Name": "LastSentMSTID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Lastsentsumid": {
-      "Name": "Lastsentsumid",
+    "LastSentSUMID": {
+      "Name": "LastSentSUMID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Lastsenttid": {
-      "Name": "Lastsenttid",
+    "LastSentTID": {
+      "Name": "LastSentTID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Lastsyncdate": {
-      "Name": "Lastsyncdate",
+    "LastSyncDate": {
+      "Name": "LastSyncDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Lastsynctime": {
-      "Name": "Lastsynctime",
+    "LastSyncTime": {
+      "Name": "LastSyncTime",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Loopcollection": {
-      "Name": "Loopcollection",
+    "LoopCollection": {
+      "Name": "LoopCollection",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Loopcollectionmst": {
-      "Name": "Loopcollectionmst",
+    "LoopCollectionMST": {
+      "Name": "LoopCollectionMST",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Loopcollectionsum": {
-      "Name": "Loopcollectionsum",
+    "LoopCollectionSUM": {
+      "Name": "LoopCollectionSUM",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Looperror": {
-      "Name": "Looperror",
+    "LoopError": {
+      "Name": "LoopError",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Masterid": {
-      "Name": "Masterid",
+    "MasterId": {
+      "Name": "MasterId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -583,160 +592,176 @@
         "Datatype": "String"
       }
     },
-    "Notifyserversync": {
-      "Name": "Notifyserversync",
+    "NotifyServerSync": {
+      "Name": "NotifyServerSync",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Objectupdateaction": {
-      "Name": "Objectupdateaction",
+    "ObjectUpdateAction": {
+      "Name": "ObjectUpdateAction",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Originaldepth": {
-      "Name": "Originaldepth",
+    "OriginalDepth": {
+      "Name": "OriginalDepth",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Originalname": {
-      "Name": "Originalname",
+    "OriginalName": {
+      "Name": "OriginalName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Originalsortposition": {
-      "Name": "Originalsortposition",
+    "OriginalSortPosition": {
+      "Name": "OriginalSortPosition",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Overridevchbankmanualstatus": {
-      "Name": "Overridevchbankmanualstatus",
+    "OverrideVchBankManualStatus": {
+      "Name": "OverrideVchBankManualStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Publickey": {
-      "Name": "Publickey",
+    "Owner Name": {
+      "Name": "Owner Name",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Recvdata": {
-      "Name": "Recvdata",
+    "Owner Password": {
+      "Name": "Owner Password",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "PublicKey": {
+      "Name": "PublicKey",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "RecvData": {
+      "Name": "RecvData",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Remignorevchnumbering": {
-      "Name": "Remignorevchnumbering",
+    "RemIgnoreVchNumbering": {
+      "Name": "RemIgnoreVchNumbering",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Remotecmpbasecurrency": {
-      "Name": "Remotecmpbasecurrency",
+    "RemoteCmpBaseCurrency": {
+      "Name": "RemoteCmpBaseCurrency",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Remotecompanyname": {
-      "Name": "Remotecompanyname",
+    "RemoteCompanyName": {
+      "Name": "RemoteCompanyName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Remoteguid": {
-      "Name": "Remoteguid",
+    "RemoteGUID": {
+      "Name": "RemoteGUID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Remotelastsyncdate": {
-      "Name": "Remotelastsyncdate",
+    "RemoteLastSyncDate": {
+      "Name": "RemoteLastSyncDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Remotelastsynctime": {
-      "Name": "Remotelastsynctime",
+    "RemoteLastSyncTime": {
+      "Name": "RemoteLastSyncTime",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Remoteurl": {
-      "Name": "Remoteurl",
+    "RemoteURL": {
+      "Name": "RemoteURL",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Ruledeactivated": {
-      "Name": "Ruledeactivated",
+    "RuleDeactivated": {
+      "Name": "RuleDeactivated",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Ruleguid": {
-      "Name": "Ruleguid",
+    "RULEGUID": {
+      "Name": "RULEGUID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Senddata": {
-      "Name": "Senddata",
+    "SendData": {
+      "Name": "SendData",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Serusestallynet": {
-      "Name": "Serusestallynet",
+    "SerUsesTallyNet": {
+      "Name": "SerUsesTallyNet",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Servertallylinkid": {
-      "Name": "Servertallylinkid",
+    "ServerTallyLinkId": {
+      "Name": "ServerTallyLinkId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -751,196 +776,200 @@
         "Datatype": "Number (Integer)"
       }
     },
-    "Sourcealtid": {
-      "Name": "Sourcealtid",
+    "SourceAltID": {
+      "Name": "SourceAltID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Sourcealtmid": {
-      "Name": "Sourcealtmid",
+    "SourceAltMID": {
+      "Name": "SourceAltMID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Sourcealtmstid": {
-      "Name": "Sourcealtmstid",
+    "SourceAltMSTID": {
+      "Name": "SourceAltMSTID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Sourcealtsumid": {
-      "Name": "Sourcealtsumid",
+    "SourceAltSUMID": {
+      "Name": "SourceAltSUMID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Sourcemid": {
-      "Name": "Sourcemid",
+    "SourceMID": {
+      "Name": "SourceMID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Sourcemstid": {
-      "Name": "Sourcemstid",
+    "SourceMSTID": {
+      "Name": "SourceMSTID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Sourcesumid": {
-      "Name": "Sourcesumid",
+    "SourceSUMID": {
+      "Name": "SourceSUMID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Sourcetid": {
-      "Name": "Sourcetid",
+    "SourceTID": {
+      "Name": "SourceTID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Syncaftersave": {
-      "Name": "Syncaftersave",
+    "SyncAfterSave": {
+      "Name": "SyncAfterSave",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Syncaftersavelist": {
-      "Name": "Syncaftersavelist",
+    "SyncAfterSaveList": {
+      "Name": "SyncAfterSaveList",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Syncaftersave"
+        "Object Name": "SyncAfterSave",
+        "Is Repeated": "Yes"
       }
     },
-    "Syncalterid": {
-      "Name": "Syncalterid",
+    "SyncAlterID": {
+      "Name": "SyncAlterID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Syncdeletionlist": {
-      "Name": "Syncdeletionlist",
+    "SyncDeletionList": {
+      "Name": "SyncDeletionList",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Syncdeletiondetails"
+        "Object Name": "SyncDeletionDetails",
+        "Is Repeated": "Yes"
       }
     },
-    "Syncexceptionlist": {
-      "Name": "Syncexceptionlist",
+    "SyncExceptionList": {
+      "Name": "SyncExceptionList",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Syncexceptiondetails"
+        "Object Name": "SyncExceptionDetails",
+        "Is Repeated": "Yes"
       }
     },
-    "Syncfrom": {
-      "Name": "Syncfrom",
+    "SyncFrom": {
+      "Name": "SyncFrom",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Syncfromserenabled": {
-      "Name": "Syncfromserenabled",
+    "SyncFromSerEnabled": {
+      "Name": "SyncFromSerEnabled",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Syncoverslowconn": {
-      "Name": "Syncoverslowconn",
+    "SyncOverSlowConn": {
+      "Name": "SyncOverSlowConn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Syncremoteexceptionlist": {
-      "Name": "Syncremoteexceptionlist",
+    "SyncRemoteExceptionList": {
+      "Name": "SyncRemoteExceptionList",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Syncexceptiondetails"
+        "Object Name": "SyncExceptionDetails",
+        "Is Repeated": "Yes"
       }
     },
-    "Syncto": {
-      "Name": "Syncto",
+    "SyncTo": {
+      "Name": "SyncTo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Typeofupdateactivity": {
-      "Name": "Typeofupdateactivity",
+    "TypeOfUpdateActivity": {
+      "Name": "TypeOfUpdateActivity",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Updateddatetime": {
-      "Name": "Updateddatetime",
+    "UpdatedDateTime": {
+      "Name": "UpdatedDateTime",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "DateTime"
       }
     },
-    "Updatemoditemopbal": {
-      "Name": "Updatemoditemopbal",
+    "UpdateModItemOpBal": {
+      "Name": "UpdateModItemOpBal",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Updatemodledopbal": {
-      "Name": "Updatemodledopbal",
+    "UpdateModLedOpBal": {
+      "Name": "UpdateModLedOpBal",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Updateresponsename": {
-      "Name": "Updateresponsename",
+    "UpdateResponseName": {
+      "Name": "UpdateResponseName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Updatetrigger": {
-      "Name": "Updatetrigger",
+    "UpdateTrigger": {
+      "Name": "UpdateTrigger",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Uploadreportname": {
-      "Name": "Uploadreportname",
+    "UploadReportName": {
+      "Name": "UploadReportName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -953,19 +982,19 @@
     "Is Primary": "Yes"
   },
   "ComplexProperties": {
-    "Allowrecvlist": "Syncallowdisallow",
-    "Allowsendlist": "Syncallowdisallow",
-    "Allvchtypelastsentid": "Allvchtypelastsentid",
-    "Allvchtypesendrecv": "Allvchtypesendrecv",
-    "Allvchtypesourceid": "Allvchtypesourceid",
-    "Disallowrecvlist": "Syncallowdisallow",
-    "Disallowsendlist": "Syncallowdisallow",
-    "Errinfo": "Error Info",
-    "Language Name": "Language Name",
-    "Syncaftersavelist": "Syncaftersave",
-    "Syncdeletionlist": "Syncdeletiondetails",
-    "Syncexceptionlist": "Syncexceptiondetails",
-    "Syncremoteexceptionlist": "Syncexceptiondetails"
+    "AllowRecvList": "SyncAllowDisallow",
+    "AllowSendList": "SyncAllowDisallow",
+    "AllVchTypeLastSentID": "AllVchTypeLastSentID",
+    "AllVchTypeSendRecv": "AllVchTypeSendRecv",
+    "AllVchTypeSourceID": "AllVchTypeSourceID",
+    "DisallowRecvList": "SyncAllowDisallow",
+    "DisallowSendList": "SyncAllowDisallow",
+    "ErrInfo": "Error Info",
+    "Language Name": "LanguageName",
+    "SyncAfterSaveList": "SyncAfterSave",
+    "SyncDeletionList": "SyncDeletionDetails",
+    "SyncExceptionList": "SyncExceptionDetails",
+    "SyncRemoteExceptionList": "SyncExceptionDetails"
   },
-  "Name": "Clientrule"
+  "Name": "ClientRule"
 }

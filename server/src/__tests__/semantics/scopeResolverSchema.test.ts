@@ -2,14 +2,14 @@ import { describe, it, expect } from 'vitest';
 import { ScopeManager, ScopeKind } from '../../semantics/scopeManager';
 import { SymbolKind } from 'tally-tdl-shared';
 import { SourceFile, SyntaxKind, IdentifierNode } from '../../core/ast/ast';
-import { resolveVariable } from '../../semantics/scopeManager/scopeResolver';
+import { Parser } from '../../core/parser/parser';
+import { resolveVariable, resolveSchema, IScopeResolverState } from '../../semantics/scopeManager/scopeResolver';
 
 describe('ScopeManager - Schema Integration', () => {
     it('should parse Type, Fetch, Compute attributes and resolve schema fields', () => {
                 const manager = new ScopeManager();
 
         // Add a mock schema "Ledger" to global scope
-        manager.initializeGlobalScope();
         manager.globalScope.schemas.set('ledger', {
             name: 'Ledger',
             kind: SymbolKind.Object,
@@ -114,7 +114,6 @@ describe('ScopeManager - Schema Integration', () => {
 
     it('should allow all properties if fetch/compute is missing', () => {
                 const manager = new ScopeManager();
-        manager.initializeGlobalScope();
         manager.globalScope.schemas.set('ledger', {
             name: 'Ledger',
             kind: SymbolKind.Object,
@@ -174,6 +173,53 @@ describe('ScopeManager - Schema Integration', () => {
 
         const resolvedParent = resolveVariable(state, '$Parent', collScope, undefined);
         expect(resolvedParent).toBeDefined();
+        expect(resolvedParent?.definitionType).toBe('SchemaProperty');
+    });
+
+    it('should resolve display-cased schema properties and schema aliases', () => {
+        const manager = new ScopeManager();
+        manager.globalScope.schemas.set('ledger', {
+            name: 'Ledger',
+            kind: SymbolKind.Object,
+            uri: 'global:schema',
+            start: 0,
+            end: 0,
+            definitionType: 'Schema',
+            properties: new Map([
+                ['Closing Balance', { Name: 'Closing Balance', IsComplex: false, IsRepeated: false, DataType: 'Amount' }],
+                ['Parent', { Name: 'Parent', IsComplex: false, IsRepeated: false, DataType: 'String (Master Reference)', ObjectName: 'Group' }]
+            ]),
+            complexProperties: new Map(),
+            isPrimary: true
+        });
+        manager.globalScope.schemaAliases = new Map([['ledgers', 'ledger']]);
+
+        const parser = new Parser('[Collection: AliasColl]\n    Type: Ledgers');
+        const sourceFile = parser.parse();
+        const fileScope = manager.buildFileScope('file://alias_test.tdl', sourceFile);
+        const collScope = fileScope.childScopes[0];
+
+        const state: IScopeResolverState = {
+            useInheritance: manager.useInheritance,
+            inUseInheritance: manager.inUseInheritance,
+            parentDefinitions: manager.parentDefinitions,
+            childDefinitions: manager.childDefinitions,
+            globalScope: manager.globalScope,
+            projectScope: manager.projectScope,
+            findDefinitionScope: (id: string) => manager.findDefinitionScope(id),
+            findGlobalSymbolsByName: (n: string, s?: Set<string>) => manager.findGlobalSymbolsByName(n, s),
+            getCanonicalTypeName: (n: string) => manager.getCanonicalTypeName(n),
+            normalizeScopeId: (id: string) => manager.normalizeScopeId(id),
+            getProjectDefinition: (d: string, n: string) => manager.getProjectDefinition(d, n),
+            getWorkspaceDefinition: (d: string, n: string) => manager.getWorkspaceDefinition(d, n)
+        };
+
+        expect(resolveSchema(state, 'Ledgers', collScope)?.name).toBe('Ledger');
+
+        const resolvedClosing = resolveVariable(state, '$ClosingBalance', collScope, undefined);
+        expect(resolvedClosing?.definitionType).toBe('SchemaProperty');
+
+        const resolvedParent = resolveVariable(state, '$Parent', collScope, undefined);
         expect(resolvedParent?.definitionType).toBe('SchemaProperty');
     });
 });

@@ -1,31 +1,32 @@
 {
   "Properties": {
-    "Bankledger": {
-      "Name": "Bankledger",
+    "BankLedger": {
+      "Name": "BankLedger",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Ledger"
       }
     },
-    "Banklinkrecid": {
-      "Name": "Banklinkrecid",
+    "BankLinkRecId": {
+      "Name": "BankLinkRecId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Bankmanualstatus": {
-      "Name": "Bankmanualstatus",
+    "BankManualStatus": {
+      "Name": "BankManualStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Bankreconstatus": {
-      "Name": "Bankreconstatus",
+    "BankReconStatus": {
+      "Name": "BankReconStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -40,53 +41,56 @@
         "Datatype": "Date"
       }
     },
-    "Isauthenticated": {
-      "Name": "Isauthenticated",
+    "IsAuthenticated": {
+      "Name": "IsAuthenticated",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Issplit": {
-      "Name": "Issplit",
+    "IsSplit": {
+      "Name": "IsSplit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Linkedobjectsdetails": {
-      "Name": "Linkedobjectsdetails",
+    "LinkedObjectsDetails": {
+      "Name": "LinkedObjectsDetails",
       "IsComplex": false,
-      "Meta": {}
+      "Meta": {
+        "Is Repeated": "Yes",
+        "Datatype": "Aggregate"
+      }
     },
-    "Manualstatusremarks": {
-      "Name": "Manualstatusremarks",
+    "ManualStatusRemarks": {
+      "Name": "ManualStatusRemarks",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Masterid": {
-      "Name": "Masterid",
+    "MasterId": {
+      "Name": "MasterId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Objtype": {
-      "Name": "Objtype",
+    "ObjType": {
+      "Name": "ObjType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Parentobjidentifier": {
-      "Name": "Parentobjidentifier",
+    "ParentObjIdentifier": {
+      "Name": "ParentObjIdentifier",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "Yes",
@@ -101,24 +105,24 @@
         "Datatype": "String (Sysname)"
       }
     },
-    "Schemaversionsindex": {
-      "Name": "Schemaversionsindex",
+    "SchemaVersionsIndex": {
+      "Name": "SchemaVersionsIndex",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Sectionschemaqualifier": {
-      "Name": "Sectionschemaqualifier",
+    "SectionSchemaQualifier": {
+      "Name": "SectionSchemaQualifier",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Usedfor": {
-      "Name": "Usedfor",
+    "UsedFor": {
+      "Name": "UsedFor",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",

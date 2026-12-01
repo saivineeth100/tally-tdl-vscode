@@ -1,26 +1,26 @@
 {
   "Properties": {
-    "Lowerdeductiondetails": {
-      "Name": "Lowerdeductiondetails",
+    "LowerDeductionDetails": {
+      "Name": "LowerDeductionDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Lowerdeductiondetails"
+        "Object Name": "LowerDeductionDetails",
+        "Is Repeated": "Yes"
       }
     },
-    "Natureofpayment": {
-      "Name": "Natureofpayment",
+    "NatureOfPayment": {
+      "Name": "NatureOfPayment",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "TDS Rate"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Lowerdeductiondetails": "Lowerdeductiondetails"
+    "LowerDeductionDetails": "LowerDeductionDetails"
   },
-  "Name": "Lowerdeduction"
+  "Name": "LowerDeduction"
 }

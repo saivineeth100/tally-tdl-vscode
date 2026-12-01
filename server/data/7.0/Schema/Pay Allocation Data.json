@@ -32,8 +32,8 @@
         "Datatype": "Date"
       }
     },
-    "Is Optional": {
-      "Name": "Is Optional",
+    "IsOptional": {
+      "Name": "IsOptional",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -64,16 +64,16 @@
         "Datatype": "String"
       }
     },
-    "Voucherid": {
-      "Name": "Voucherid",
+    "VoucherId": {
+      "Name": "VoucherId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Voucherkey": {
-      "Name": "Voucherkey",
+    "VoucherKey": {
+      "Name": "VoucherKey",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -81,9 +81,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
   "Name": "Pay Allocation Data"
 }

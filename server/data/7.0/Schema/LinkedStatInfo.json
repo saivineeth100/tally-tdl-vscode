@@ -1,0 +1,49 @@
+{
+  "Properties": {
+    "LinkedAddl qualifiers": {
+      "Name": "LinkedAddl qualifiers",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Content Qualifier",
+        "Is Repeated": "Yes"
+      }
+    },
+    "LinkedDate": {
+      "Name": "LinkedDate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Date"
+      }
+    },
+    "LinkedReturnId": {
+      "Name": "LinkedReturnId",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "LinkedSectionId": {
+      "Name": "LinkedSectionId",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "LinkedStatId": {
+      "Name": "LinkedStatId",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {
+    "LinkedAddl qualifiers": "Content Qualifier"
+  },
+  "Name": "LinkedStatInfo"
+}

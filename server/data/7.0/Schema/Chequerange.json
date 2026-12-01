@@ -1,66 +1,67 @@
 {
   "Properties": {
-    "Chequebookname": {
-      "Name": "Chequebookname",
+    "ChequeBookName": {
+      "Name": "ChequeBookName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Chequedetails": {
-      "Name": "Chequedetails",
+    "ChequeDetails": {
+      "Name": "ChequeDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Chequedetails"
+        "Object Name": "ChequeDetails",
+        "Is Repeated": "Yes"
       }
     },
-    "Chequefrom": {
-      "Name": "Chequefrom",
+    "ChequeFrom": {
+      "Name": "ChequeFrom",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Chequeleafavailable": {
-      "Name": "Chequeleafavailable",
+    "ChequeLeafAvailable": {
+      "Name": "ChequeLeafAvailable",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Chequeto": {
-      "Name": "Chequeto",
+    "ChequeTo": {
+      "Name": "ChequeTo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Openingchequedetails": {
-      "Name": "Openingchequedetails",
+    "OpeningChequeDetails": {
+      "Name": "OpeningChequeDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Openingchequedetails"
+        "Object Name": "OpeningChequeDetails",
+        "Is Repeated": "Yes"
       }
     },
-    "Vchchequedetails": {
-      "Name": "Vchchequedetails",
+    "VchChequeDetails": {
+      "Name": "VchChequeDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Vchchequedetails"
+        "Object Name": "VchChequeDetails",
+        "Is Repeated": "Yes"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Chequedetails": "Chequedetails",
-    "Openingchequedetails": "Openingchequedetails",
-    "Vchchequedetails": "Vchchequedetails"
+    "ChequeDetails": "ChequeDetails",
+    "OpeningChequeDetails": "OpeningChequeDetails",
+    "VchChequeDetails": "VchChequeDetails"
   },
-  "Name": "Chequerange"
+  "Name": "ChequeRange"
 }

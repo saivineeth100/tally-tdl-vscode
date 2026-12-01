@@ -1,31 +1,31 @@
 {
   "Properties": {
-    "Exemptionamount": {
-      "Name": "Exemptionamount",
+    "ExemptionAmount": {
+      "Name": "ExemptionAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Incomeamount": {
-      "Name": "Incomeamount",
+    "IncomeAmount": {
+      "Name": "IncomeAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Period From": {
-      "Name": "Period From",
+    "PeriodFrom": {
+      "Name": "PeriodFrom",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Period To": {
-      "Name": "Period To",
+    "PeriodTo": {
+      "Name": "PeriodTo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -33,9 +33,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Itcomponentperiod"
+  "Name": "ITComponentPeriod"
 }

@@ -1,55 +1,55 @@
 {
   "Properties": {
-    "Applicablefrom": {
-      "Name": "Applicablefrom",
+    "ApplicableFrom": {
+      "Name": "ApplicableFrom",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Basis Of Calc": {
-      "Name": "Basis Of Calc",
+    "Basis of Calc": {
+      "Name": "Basis of Calc",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Gstr1 Hsn Basis": {
-      "Name": "Gstr1 Hsn Basis",
+    "GSTR1 HSN Basis": {
+      "Name": "GSTR1 HSN Basis",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Gstsourcepriority": {
-      "Name": "Gstsourcepriority",
+    "GSTSourcePriority": {
+      "Name": "GSTSourcePriority",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Hsn Applicable Section": {
-      "Name": "Hsn Applicable Section",
+    "HSN Applicable Section": {
+      "Name": "HSN Applicable Section",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Hsn Code Length": {
-      "Name": "Hsn Code Length",
+    "HSN Code Length": {
+      "Name": "HSN Code Length",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Hsnsourcepriority": {
-      "Name": "Hsnsourcepriority",
+    "HSNSourcePriority": {
+      "Name": "HSNSourcePriority",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -72,16 +72,16 @@
         "Datatype": "Number"
       }
     },
-    "Usecommonvchnumseries": {
-      "Name": "Usecommonvchnumseries",
+    "UseCommonVchNumSeries": {
+      "Name": "UseCommonVchNumSeries",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Usenameasdescription": {
-      "Name": "Usenameasdescription",
+    "UseNameAsDescription": {
+      "Name": "UseNameAsDescription",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -89,9 +89,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Cmpgstdetails"
+  "Name": "CmpGSTDetails"
 }

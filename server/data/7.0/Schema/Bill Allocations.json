@@ -40,8 +40,8 @@
         "Datatype": "String (Sysname)"
       }
     },
-    "Billcreationdate": {
-      "Name": "Billcreationdate",
+    "BillCreationDate": {
+      "Name": "BillCreationDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -76,7 +76,8 @@
       "Name": "Interest Collection",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Interest Collection"
+        "Object Name": "Interest Collection",
+        "Is Repeated": "Yes"
       }
     },
     "Interest From Date": {
@@ -124,19 +125,20 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Link Master Reference)"
+        "Datatype": "String (Link Master Reference)",
+        "Object Name": "Bill"
       }
     },
-    "Roundlimit": {
-      "Name": "Roundlimit",
+    "RoundLimit": {
+      "Name": "RoundLimit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Roundtype": {
-      "Name": "Roundtype",
+    "RoundType": {
+      "Name": "RoundType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -148,54 +150,57 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Ledger"
       }
     },
-    "Stbillcategories": {
-      "Name": "Stbillcategories",
+    "STBillCategories": {
+      "Name": "STBillCategories",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Stbillcategory"
+        "Object Name": "StBillCategory",
+        "Is Repeated": "Yes"
       }
     },
-    "Sumname": {
-      "Name": "Sumname",
+    "SumName": {
+      "Name": "SumName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Tds Deductee Is Special Rate": {
-      "Name": "Tds Deductee Is Special Rate",
+    "TDS Deductee Is Special Rate": {
+      "Name": "TDS Deductee Is Special Rate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Tds Deductee Section Number": {
-      "Name": "Tds Deductee Section Number",
+    "TDS Deductee Section Number": {
+      "Name": "TDS Deductee Section Number",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Tds Deductee Special Rate": {
-      "Name": "Tds Deductee Special Rate",
+    "TDS Deductee Special Rate": {
+      "Name": "TDS Deductee Special Rate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Tds Ledger Nc": {
-      "Name": "Tds Ledger Nc",
+    "TDS Ledger NC": {
+      "Name": "TDS Ledger NC",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Ledger"
       }
     },
     "Year End": {
@@ -207,12 +212,10 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
     "Interest Collection": "Interest Collection",
-    "Stbillcategories": "Stbillcategory"
+    "STBillCategories": "StBillCategory"
   },
   "Name": "Bill Allocations"
 }

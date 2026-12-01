@@ -11,30 +11,6 @@ async function setupHarness(files: Record<string, string>) {
     const harness = new ServerTestHarness();
     let targetUri = '';
     let position = Position.create(0, 0);
-    
-    // Force all files into a single mock project so cross-file tests work without explicit Include statements
-    harness.runtime.services.includeGraphManager.getProjectNodes = () => new Set(Array.from(harness.files.files.keys()).map(p => 'file:///' + p));
-
-    // Mock schema definitions for attributes
-    const scopeManager = harness.runtime.services.documentStateStore.tdlScopeManager;
-    const reportAttrs = new Map<string, any>();
-    reportAttrs.set('use', { name: 'Use', parameters: [{ RefersTo: 'Report' }] });
-    reportAttrs.set('part', { name: 'Part', parameters: [{ RefersTo: 'Part' }] });
-    reportAttrs.set('local', { name: 'Local', parameters: [] });
-    reportAttrs.set('set', { name: 'Set', parameters: [{ RefersTo: 'Variable' }] });
-    reportAttrs.set('set as', { name: 'Set as', parameters: [{ RefersTo: 'Variable' }] });
-    scopeManager.globalScope.attributes.set('report', reportAttrs);
-
-    const partAttrs = new Map<string, any>();
-    partAttrs.set('line', { name: 'Line', parameters: [{ RefersTo: 'Line' }] });
-    scopeManager.globalScope.attributes.set('part', partAttrs);
-
-    const fieldAttrs = new Map<string, any>();
-    fieldAttrs.set('set as', { name: 'Set as', parameters: [{ RefersTo: 'Variable' }] });
-    scopeManager.globalScope.attributes.set('field', fieldAttrs);
-    
-    // Also mock variable definition attribute mapping
-    scopeManager.globalScope.attributes.set('variable', new Map());
 
     // Map mock URIs to valid absolute URIs so path.resolve works consistently
     const absoluteFiles: Record<string, string> = {};
@@ -42,6 +18,31 @@ async function setupHarness(files: Record<string, string>) {
         const absUri = uri.replace('file:///', 'file:///d:/');
         absoluteFiles[absUri] = content;
     }
+
+    // Force all files into a single mock project so cross-file tests work without explicit Include statements
+    harness.runtime.services.documentStateStore.projectRegistry.registerTpjProject('file:///d:/mock.tpj', Object.keys(absoluteFiles));
+    harness.runtime.services.includeGraphManager.getProjectNodes = () => new Set(Object.keys(absoluteFiles).map(u => normalizeUri(u)));
+
+    // Mock schema definitions for attributes
+    const globalScope = harness.runtime.services.documentStateStore.globalStore.globalScope;
+    const reportAttrs = new Map<string, any>();
+    reportAttrs.set('use', { name: 'Use', parameters: [{ RefersTo: 'Report' }] });
+    reportAttrs.set('part', { name: 'Part', parameters: [{ RefersTo: 'Part' }] });
+    reportAttrs.set('local', { name: 'Local', parameters: [] });
+    reportAttrs.set('set', { name: 'Set', parameters: [{ RefersTo: 'Variable' }] });
+    reportAttrs.set('set as', { name: 'Set as', parameters: [{ RefersTo: 'Variable' }] });
+    globalScope.attributes.set('report', reportAttrs);
+
+    const partAttrs = new Map<string, any>();
+    partAttrs.set('line', { name: 'Line', parameters: [{ RefersTo: 'Line' }] });
+    globalScope.attributes.set('part', partAttrs);
+
+    const fieldAttrs = new Map<string, any>();
+    fieldAttrs.set('set as', { name: 'Set as', parameters: [{ RefersTo: 'Variable' }] });
+    globalScope.attributes.set('field', fieldAttrs);
+    
+    // Also mock variable definition attribute mapping
+    globalScope.attributes.set('variable', new Map());
 
     for (const [uri, content] of Object.entries(absoluteFiles)) {
         let cleanContent = content;

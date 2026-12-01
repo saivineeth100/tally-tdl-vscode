@@ -1,47 +1,47 @@
 {
   "Properties": {
-    "Fromdate": {
-      "Name": "Fromdate",
+    "FromDate": {
+      "Name": "FromDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Gstr1periodicity": {
-      "Name": "Gstr1periodicity",
+    "GSTR1Periodicity": {
+      "Name": "GSTR1Periodicity",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Isinactive": {
-      "Name": "Isinactive",
+    "IsInactive": {
+      "Name": "IsInactive",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isothterritoryassessee": {
-      "Name": "Isothterritoryassessee",
+    "IsOthTerritoryAssessee": {
+      "Name": "IsOthTerritoryAssessee",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isstatecesson": {
-      "Name": "Isstatecesson",
+    "IsStateCessOn": {
+      "Name": "IsStateCessOn",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Placeofsupply": {
-      "Name": "Placeofsupply",
+    "PlaceOfSupply": {
+      "Name": "PlaceOfSupply",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -65,9 +65,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Gst Registration Details"
+  "Name": "GST Registration Details"
 }

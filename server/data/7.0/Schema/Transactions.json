@@ -5,7 +5,8 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Link Master Reference)"
+        "Datatype": "String (Link Master Reference)",
+        "Object Name": "Batch"
       }
     },
     "Godown Name": {
@@ -13,7 +14,8 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Godown"
       }
     },
     "Is Inwards": {
@@ -24,12 +26,13 @@
         "Datatype": "Logical"
       }
     },
-    "Ordernumber": {
-      "Name": "Ordernumber",
+    "OrderNumber": {
+      "Name": "OrderNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Link Master Reference)"
+        "Datatype": "String (Link Master Reference)",
+        "Object Name": "Order"
       }
     },
     "Party Name": {
@@ -37,7 +40,8 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Ledger"
       }
     },
     "Rate": {
@@ -53,7 +57,8 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Stock Item"
       }
     },
     "Tracking Number": {
@@ -61,43 +66,45 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Link Master Reference)"
+        "Datatype": "String (Link Master Reference)",
+        "Object Name": "Tracking Number"
       }
     },
-    "Voucher Date": {
-      "Name": "Voucher Date",
+    "Voucher Type Name": {
+      "Name": "Voucher Type Name",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Voucher Type"
+      }
+    },
+    "VoucherDate": {
+      "Name": "VoucherDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Voucherid": {
-      "Name": "Voucherid",
+    "VoucherId": {
+      "Name": "VoucherId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Voucherqty": {
-      "Name": "Voucherqty",
+    "VoucherQty": {
+      "Name": "VoucherQty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Quantity"
       }
     },
-    "Vouchertypename": {
-      "Name": "Vouchertypename",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
-      }
-    },
-    "Vouchervalue": {
-      "Name": "Vouchervalue",
+    "VoucherValue": {
+      "Name": "VoucherValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -105,9 +112,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
   "Name": "Transactions"
 }

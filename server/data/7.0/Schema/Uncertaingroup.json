@@ -1,7 +1,7 @@
 {
   "Properties": {
-    "Uncertaincode": {
-      "Name": "Uncertaincode",
+    "UncertainCode": {
+      "Name": "UncertainCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -9,9 +9,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Uncertaingroup"
+  "Name": "UncertainGroup"
 }

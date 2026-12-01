@@ -1,38 +1,39 @@
 {
   "Properties": {
-    "Detailsstntsec212": {
-      "Name": "Detailsstntsec212",
+    "DetailsStntSec212": {
+      "Name": "DetailsStntSec212",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Subsidiarycmp": {
-      "Name": "Subsidiarycmp",
+    "SubsidiaryCmp": {
+      "Name": "SubsidiaryCmp",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Subsidiarydetails": {
-      "Name": "Subsidiarydetails",
+    "SubsidiaryDetails": {
+      "Name": "SubsidiaryDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Subsidiarydetails"
+        "Object Name": "SubsidiaryDetails",
+        "Is Repeated": "Yes"
       }
     },
-    "Subsidiaryinfo": {
-      "Name": "Subsidiaryinfo",
+    "SubsidiaryInfo": {
+      "Name": "SubsidiaryInfo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Subsidiaryinfohtml": {
-      "Name": "Subsidiaryinfohtml",
+    "SubsidiaryInfoHtml": {
+      "Name": "SubsidiaryInfoHtml",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -40,11 +41,9 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Subsidiarydetails": "Subsidiarydetails"
+    "SubsidiaryDetails": "SubsidiaryDetails"
   },
-  "Name": "Xbrlsubsidiaryinfo"
+  "Name": "XBRLSubsidiaryInfo"
 }

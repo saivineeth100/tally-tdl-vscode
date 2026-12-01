@@ -8,16 +8,16 @@
         "Datatype": "Number"
       }
     },
-    "Defaultbillcreditdays": {
-      "Name": "Defaultbillcreditdays",
+    "DefaultBillCreditDays": {
+      "Name": "DefaultBillCreditDays",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Fromdate": {
-      "Name": "Fromdate",
+    "FromDate": {
+      "Name": "FromDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -25,9 +25,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Msme Creditdaysdetails"
+  "Name": "MSME CreditDaysDetails"
 }

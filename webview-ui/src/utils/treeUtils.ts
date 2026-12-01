@@ -5,6 +5,10 @@ export const buildFolderTree = (files: any[]): ScopeNode[] => {
 
   const getPath = (file: any) => {
     let p = file.id;
+    if (p.startsWith('::proj::')) {
+      const sep = p.indexOf('::', 8);
+      if (sep !== -1) p = p.slice(sep + 2);
+    }
     if (p.startsWith('file:')) p = p.substring(5);
     if (p.startsWith('file:///')) p = p.substring(8);
     try { p = decodeURIComponent(p); } catch {}

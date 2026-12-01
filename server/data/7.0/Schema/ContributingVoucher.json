@@ -1,0 +1,79 @@
+{
+  "Properties": {
+    "Contri Vch Stat Contri Ver Num": {
+      "Name": "Contri Vch Stat Contri Ver Num",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "Contri Vch Stat Rec Id": {
+      "Name": "Contri Vch Stat Rec Id",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "Contri Vch Stat Ver Num": {
+      "Name": "Contri Vch Stat Ver Num",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "ContriVchContentQua": {
+      "Name": "ContriVchContentQua",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "ContriVchDefunc": {
+      "Name": "ContriVchDefunc",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "ContriVchId": {
+      "Name": "ContriVchId",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "ContriVchVerId": {
+      "Name": "ContriVchVerId",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "PurposeId": {
+      "Name": "PurposeId",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "SubPurposeId": {
+      "Name": "SubPurposeId",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {},
+  "Name": "ContributingVoucher"
+}

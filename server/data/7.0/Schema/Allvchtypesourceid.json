@@ -5,19 +5,20 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Voucher Type"
       }
     },
-    "Vchtype Sourcealtid": {
-      "Name": "Vchtype Sourcealtid",
+    "VchType SourceAltID": {
+      "Name": "VchType SourceAltID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Vchtype Sourcetid": {
-      "Name": "Vchtype Sourcetid",
+    "VchType SourceTID": {
+      "Name": "VchType SourceTID",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -25,9 +26,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Allvchtypesourceid"
+  "Name": "AllVchTypeSourceID"
 }

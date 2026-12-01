@@ -1,32 +1,22 @@
-import { beforeAll, vi } from 'vitest';
-import { ScopeManager } from '../semantics/scopeManager/index';
+import { beforeAll } from 'vitest';
+import { ScopeManager, GlobalScopeStore } from '../semantics/scopeManager/index';
 import * as path from 'path';
-
-import * as fs from 'fs';
 import { loadMetadata } from '../semantics/metadataLoader';
 
 /**
- * Global ScopeManager instance shared across all tests
+ * Shared GlobalScopeStore and default ScopeManager wrapper for tests.
  */
+export let testGlobalStore: GlobalScopeStore | undefined;
 export let testScopeManager: ScopeManager | undefined;
 
 /**
- * Creates an isolated ScopeManager pre-populated with basic structural map for tests.
+ * Creates an isolated project ScopeManager backed by the shared testGlobalStore.
  */
-export function createTestScopeManager(): ScopeManager {
-    const manager = new ScopeManager();
-    
-    if (testScopeManager) {
-        manager.globalScope.attributes = testScopeManager.globalScope.attributes;
-        manager.globalScope.definitions = testScopeManager.globalScope.definitions;
-        manager.globalScope.functions = testScopeManager.globalScope.functions;
-        manager.globalScope.actions = testScopeManager.globalScope.actions;
-        manager.globalScope.interchangeableTypesMap = testScopeManager.globalScope.interchangeableTypesMap;
-        manager.globalScope.interchangeableAttributesMap = testScopeManager.globalScope.interchangeableAttributesMap;
-        manager.globalScope.interchangeableTypesAliasesMap = testScopeManager.globalScope.interchangeableTypesAliasesMap;
+export function createTestScopeManager(projectId: string = 'test-project'): ScopeManager {
+    if (testGlobalStore) {
+        return new ScopeManager(testGlobalStore, projectId);
     }
-    
-    return manager;
+    return new ScopeManager(undefined, projectId);
 }
 
 /**
@@ -36,16 +26,14 @@ export function createTestScopeManager(): ScopeManager {
 beforeAll(async () => {
     try {
         const metadataPath = path.join(__dirname, '..', '..', 'data');
-        const binPath = path.join(metadataPath, '7.0.bin');
-        
-        testScopeManager = new ScopeManager();
-        
-        // Pass false so that it loads the metadata from the downloaded binary cache
-        await loadMetadata(metadataPath, "7.0", testScopeManager, false, false);
 
-        // Add fallback mock formula for tests requiring base TDL formulas (like completion tests)
-        // when the binary cache has not been downloaded or built.
-        testScopeManager.globalScope.formulas.set('dspmstnamestylestr', {
+        testGlobalStore = new GlobalScopeStore();
+        testScopeManager = new ScopeManager(testGlobalStore, 'test-global');
+
+        // Pass false so that it loads the metadata from the downloaded binary cache
+        await loadMetadata(metadataPath, '7.0', testGlobalStore, false, false);
+
+        testGlobalStore.globalScope.formulas.set('dspmstnamestylestr', {
             name: 'DSPMSTNameStyleStr',
             uri: 'global:metadata',
             start: 0,
@@ -56,6 +44,7 @@ beforeAll(async () => {
         console.error('Test Setup Error:', error);
     }
 }, 60000);
+
 let isBaseTdlLoaded = false;
 
 /**
@@ -63,11 +52,11 @@ let isBaseTdlLoaded = false;
  * Tests that require base TDL should call this in their beforeAll.
  */
 export async function ensureBaseTdlLoaded() {
-    if (isBaseTdlLoaded || !testScopeManager) return;
-    
+    if (isBaseTdlLoaded || !testGlobalStore) return;
+
     try {
         const metadataPath = path.join(__dirname, '..', '..', 'data');
-        await loadMetadata(metadataPath, "7.0", testScopeManager, false, true);
+        await loadMetadata(metadataPath, '7.0', testGlobalStore, false, true);
         isBaseTdlLoaded = true;
     } catch (error) {
         console.error('Failed to load Base TDL in test:', error);
@@ -75,33 +64,26 @@ export async function ensureBaseTdlLoaded() {
 }
 
 /**
- * Populates all metadata-related fields on a ServerTestHarness or standard scope managers.
+ * Populates GlobalScopeStore metadata & base TDL graphs on a ServerTestHarness or StateStore.
  */
 export function populateMetadata(harness: any) {
-    if (!testScopeManager) return;
-    
-    const tdlMgr = harness.runtime?.services?.documentStateStore?.tdlScopeManager || harness.tdlScopeManager;
-    const xmlMgr = harness.runtime?.services?.documentStateStore?.xmlScopeManager || harness.xmlScopeManager;
+    if (!testGlobalStore) return;
 
-    if (tdlMgr) {
-        tdlMgr.globalScope = testScopeManager.globalScope;
-        tdlMgr.keywordSets = testScopeManager.keywordSets;
-        tdlMgr.primarySchemaNames = testScopeManager.primarySchemaNames;
-        tdlMgr.definitionTypeLabels = testScopeManager.definitionTypeLabels;
-        tdlMgr.parentDefinitions = testScopeManager.parentDefinitions;
-        tdlMgr.childDefinitions = testScopeManager.childDefinitions;
-        tdlMgr.useInheritance = testScopeManager.useInheritance;
-        tdlMgr.inUseInheritance = testScopeManager.inUseInheritance;
-    }
+    const targetStore: GlobalScopeStore | undefined =
+        harness?.runtime?.services?.documentStateStore?.globalStore ||
+        harness?.globalStore;
 
-    if (xmlMgr) {
-        xmlMgr.globalScope = testScopeManager.globalScope;
-        xmlMgr.keywordSets = testScopeManager.keywordSets;
-        xmlMgr.primarySchemaNames = testScopeManager.primarySchemaNames;
-        xmlMgr.definitionTypeLabels = testScopeManager.definitionTypeLabels;
-        xmlMgr.parentDefinitions = testScopeManager.parentDefinitions;
-        xmlMgr.childDefinitions = testScopeManager.childDefinitions;
-        xmlMgr.useInheritance = testScopeManager.useInheritance;
-        xmlMgr.inUseInheritance = testScopeManager.inUseInheritance;
-    }
+    if (!targetStore) return;
+
+    Object.assign(targetStore.globalScope, testGlobalStore.globalScope);
+    targetStore.keywordSets = testGlobalStore.keywordSets;
+    targetStore.primarySchemaNames = testGlobalStore.primarySchemaNames;
+    targetStore.definitionTypeLabels = testGlobalStore.definitionTypeLabels;
+    targetStore.baseScopeIndex = testGlobalStore.baseScopeIndex;
+    targetStore.baseNameIndex = testGlobalStore.baseNameIndex;
+    targetStore.baseParentDefinitions = testGlobalStore.baseParentDefinitions;
+    targetStore.baseChildDefinitions = testGlobalStore.baseChildDefinitions;
+    targetStore.baseUseInheritance = testGlobalStore.baseUseInheritance;
+    targetStore.baseInUseInheritance = testGlobalStore.baseInUseInheritance;
+    targetStore.baseModifierContributions = testGlobalStore.baseModifierContributions;
 }

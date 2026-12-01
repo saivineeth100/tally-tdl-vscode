@@ -1,63 +1,64 @@
 {
   "Properties": {
-    "Cvdrate": {
-      "Name": "Cvdrate",
+    "CVDRate": {
+      "Name": "CVDRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Cvdrateperunit": {
-      "Name": "Cvdrateperunit",
+    "CVDRateperUnit": {
+      "Name": "CVDRateperUnit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Dutyhead": {
-      "Name": "Dutyhead",
+    "DutyHead": {
+      "Name": "DutyHead",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "ExciseDutyClassification"
       }
     },
-    "Exciserate": {
-      "Name": "Exciserate",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "Number"
-      }
-    },
-    "Exciserateperunit": {
-      "Name": "Exciserateperunit",
+    "ExciseRate": {
+      "Name": "ExciseRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Notification Number": {
-      "Name": "Notification Number",
+    "ExciseRateperUnit": {
+      "Name": "ExciseRateperUnit",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "NotificationNumber": {
+      "Name": "NotificationNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Notificationserial": {
-      "Name": "Notificationserial",
+    "NotificationSerial": {
+      "Name": "NotificationSerial",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Valuationtype": {
-      "Name": "Valuationtype",
+    "ValuationType": {
+      "Name": "ValuationType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -65,9 +66,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
   "Name": "Excise Duty Head Details"
 }

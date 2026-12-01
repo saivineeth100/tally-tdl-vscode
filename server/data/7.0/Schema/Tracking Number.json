@@ -1,7 +1,7 @@
 {
   "Properties": {
-    "Addlexpenseamount": {
-      "Name": "Addlexpenseamount",
+    "AddlExpenseAmount": {
+      "Name": "AddlExpenseAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -29,7 +29,8 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Link Master Reference)"
+        "Datatype": "String (Link Master Reference)",
+        "Object Name": "Batch"
       }
     },
     "Billed Qty": {
@@ -69,7 +70,8 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Godown"
       }
     },
     "Is Inward Track": {
@@ -85,7 +87,7 @@
       "IsComplex": true,
       "Meta": {
         "Object Name": "Voucher",
-        "Schema Missing": "Yes"
+        "Is Repeated": "Yes"
       }
     },
     "Name": {
@@ -112,20 +114,21 @@
         "Datatype": "Amount"
       }
     },
-    "Orderduedate": {
-      "Name": "Orderduedate",
+    "OrderDueDate": {
+      "Name": "OrderDueDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Due Date"
       }
     },
-    "Orderno": {
-      "Name": "Orderno",
+    "OrderNo": {
+      "Name": "OrderNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Link Master Reference)"
+        "Datatype": "String (Link Master Reference)",
+        "Object Name": "Order"
       }
     },
     "Parent": {
@@ -133,7 +136,8 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Stock Item"
       }
     },
     "Rate": {
@@ -160,12 +164,13 @@
         "Datatype": "Date"
       }
     },
-    "Trackledger": {
-      "Name": "Trackledger",
+    "TrackLedger": {
+      "Name": "TrackLedger",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Ledger"
       }
     }
   },

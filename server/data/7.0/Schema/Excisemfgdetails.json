@@ -1,23 +1,23 @@
 {
   "Properties": {
-    "Applicablefrom": {
-      "Name": "Applicablefrom",
+    "ApplicableFrom": {
+      "Name": "ApplicableFrom",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Excisemanufacturertype": {
-      "Name": "Excisemanufacturertype",
+    "ExciseManufacturerType": {
+      "Name": "ExciseManufacturerType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Isexcisemfgoflessgoods": {
-      "Name": "Isexcisemfgoflessgoods",
+    "IsExciseMfgofLessGoods": {
+      "Name": "IsExciseMfgofLessGoods",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -25,9 +25,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Excisemfgdetails"
+  "Name": "ExciseMfgDetails"
 }

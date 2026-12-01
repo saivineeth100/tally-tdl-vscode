@@ -1,7 +1,7 @@
 {
   "Properties": {
-    "Ach Date": {
-      "Name": "Ach Date",
+    "ACH Date": {
+      "Name": "ACH Date",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -16,24 +16,24 @@
         "Datatype": "String"
       }
     },
-    "Ecs Date": {
-      "Name": "Ecs Date",
+    "ECS Date": {
+      "Name": "ECS Date",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Ifs Code": {
-      "Name": "Ifs Code",
+    "IFS Code": {
+      "Name": "IFS Code",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Micrcode": {
-      "Name": "Micrcode",
+    "MICR Code": {
+      "Name": "MICR Code",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -49,9 +49,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
   "Name": "Nach Bank Lists"
 }

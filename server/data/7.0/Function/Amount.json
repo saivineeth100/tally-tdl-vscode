@@ -173,7 +173,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an expression which evaluates to a Amount.",
+        "Description": "This expression is a Format which can be 'Forex' or 'No Symbol'",
         "Parameter Type": "Value",
         "Is Mandatory": "No",
         "Variable Argument": "No"
@@ -336,7 +336,7 @@
     "Name": "SignedAmount"
   },
   "WithForexRate": {
-    "Description": "If the amount has the same forex as the RateX then amount will be set as per the new RateX specified. Here Parameter type ?RateX? accepts Amount and it will be converted into RateX using function \u0027$$RateXValue\u0027.",
+    "Description": "If the amount has the same forex as the RateX then amount will be set as per the new RateX specified. Here Parameter type ?RateX? accepts Amount and it will be converted into RateX using function '$$RateXValue'.",
     "Parameters": [
       {
         "Description": "This is an expression which evaluates to a Amount.",

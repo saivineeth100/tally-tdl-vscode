@@ -1,0 +1,334 @@
+{
+  "Properties": {
+    "AlteredBy": {
+      "Name": "AlteredBy",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "DiffDataObj": {
+      "Name": "DiffDataObj",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Diff Data Object",
+        "Is Repeated": "Yes"
+      }
+    },
+    "EnteredBy": {
+      "Name": "EnteredBy",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "HasDifference": {
+      "Name": "HasDifference",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "Is Security On When Entered": {
+      "Name": "Is Security On When Entered",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "IsCancelled": {
+      "Name": "IsCancelled",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "IsDeleted": {
+      "Name": "IsDeleted",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "IsEmpty": {
+      "Name": "IsEmpty",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "IsOptional": {
+      "Name": "IsOptional",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "ObjectId": {
+      "Name": "ObjectId",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "ObjectName": {
+      "Name": "ObjectName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "ObjectType": {
+      "Name": "ObjectType",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "ObjectUpdateAction": {
+      "Name": "ObjectUpdateAction",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "ObjVersion": {
+      "Name": "ObjVersion",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "Previous EnteredBy": {
+      "Name": "Previous EnteredBy",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Previous Is Security On When Entered": {
+      "Name": "Previous Is Security On When Entered",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "Previous IsDeleted": {
+      "Name": "Previous IsDeleted",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "Previous Object Name": {
+      "Name": "Previous Object Name",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Previous ObjectId": {
+      "Name": "Previous ObjectId",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "Previous ObjectUpdateAction": {
+      "Name": "Previous ObjectUpdateAction",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "Previous ObjVersion": {
+      "Name": "Previous ObjVersion",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "Previous TypeOfUpdateActivity": {
+      "Name": "Previous TypeOfUpdateActivity",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "Previous UpdatedDateTime": {
+      "Name": "Previous UpdatedDateTime",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "DateTime"
+      }
+    },
+    "Previous VchAlteredByTypeId": {
+      "Name": "Previous VchAlteredByTypeId",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "Yes",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "Previous VchOnlyAddlInfoUpdated": {
+      "Name": "Previous VchOnlyAddlInfoUpdated",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "PreviousAlteredBy": {
+      "Name": "PreviousAlteredBy",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "PreviousIsCancelled": {
+      "Name": "PreviousIsCancelled",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "PreviousIsEmpty": {
+      "Name": "PreviousIsEmpty",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "PreviousIsOptional": {
+      "Name": "PreviousIsOptional",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "PreviousSourceOfCreate": {
+      "Name": "PreviousSourceOfCreate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "PreviousStatusBeforeCreate": {
+      "Name": "PreviousStatusBeforeCreate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "RepeatedObject": {
+      "Name": "RepeatedObject",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Repeated Data Object",
+        "Is Repeated": "Yes"
+      }
+    },
+    "SimpleRepeatValue": {
+      "Name": "SimpleRepeatValue",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Simple Repeat Value",
+        "Is Repeated": "Yes"
+      }
+    },
+    "SimpleValue": {
+      "Name": "SimpleValue",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Simple Value",
+        "Is Repeated": "Yes"
+      }
+    },
+    "SourceOfCreate": {
+      "Name": "SourceOfCreate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "StatusBeforeCreate": {
+      "Name": "StatusBeforeCreate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "TypeOfUpdateActivity": {
+      "Name": "TypeOfUpdateActivity",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "UpdatedDateTime": {
+      "Name": "UpdatedDateTime",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "DateTime"
+      }
+    },
+    "VchAlteredByTypeId": {
+      "Name": "VchAlteredByTypeId",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "Yes",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "VchOnlyAddlInfoUpdated": {
+      "Name": "VchOnlyAddlInfoUpdated",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    }
+  },
+  "Meta": {
+    "Is Primary": "Yes"
+  },
+  "ComplexProperties": {
+    "DiffDataObj": "Diff Data Object",
+    "RepeatedObject": "Repeated Data Object",
+    "SimpleRepeatValue": "Simple Repeat Value",
+    "SimpleValue": "Simple Value"
+  },
+  "Name": "Diff Data Object"
+}

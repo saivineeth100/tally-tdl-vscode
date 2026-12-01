@@ -1,7 +1,7 @@
 {
   "Properties": {
-    "Autocostlevel": {
-      "Name": "Autocostlevel",
+    "AutoCostLevel": {
+      "Name": "AutoCostLevel",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -12,15 +12,14 @@
       "Name": "Category Allocations",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Cmp Category Allocations"
+        "Object Name": "CMP Category Allocations",
+        "Is Repeated": "Yes"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Category Allocations": "Cmp Category Allocations"
+    "Category Allocations": "CMP Category Allocations"
   },
-  "Name": "Autocostlist"
+  "Name": "AutoCostList"
 }

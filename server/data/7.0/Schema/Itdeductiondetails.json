@@ -1,103 +1,103 @@
 {
   "Properties": {
-    "Bank Name": {
-      "Name": "Bank Name",
+    "BankName": {
+      "Name": "BankName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Bsrcode": {
-      "Name": "Bsrcode",
+    "BSRCode": {
+      "Name": "BSRCode",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Challanno": {
-      "Name": "Challanno",
+    "ChallanNo": {
+      "Name": "ChallanNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Chargeableamount": {
-      "Name": "Chargeableamount",
+    "ChargeableAmount": {
+      "Name": "ChargeableAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Deductedamount": {
-      "Name": "Deductedamount",
+    "DeductedAmount": {
+      "Name": "DeductedAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Deductorname": {
-      "Name": "Deductorname",
+    "DeductorName": {
+      "Name": "DeductorName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Depositdate": {
-      "Name": "Depositdate",
+    "DepositDate": {
+      "Name": "DepositDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Payableamount": {
-      "Name": "Payableamount",
+    "PayableAmount": {
+      "Name": "PayableAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Period From": {
-      "Name": "Period From",
+    "PeriodFrom": {
+      "Name": "PeriodFrom",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Period To": {
-      "Name": "Period To",
+    "PeriodTo": {
+      "Name": "PeriodTo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Refundableamount": {
-      "Name": "Refundableamount",
+    "RefundableAmount": {
+      "Name": "RefundableAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Tanno": {
-      "Name": "Tanno",
+    "TanNo": {
+      "Name": "TanNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Taxableamount": {
-      "Name": "Taxableamount",
+    "TaxableAmount": {
+      "Name": "TaxableAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -113,9 +113,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Itdeductiondetails"
+  "Name": "ITDeductionDetails"
 }

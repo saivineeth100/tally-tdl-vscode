@@ -4,18 +4,20 @@
       "Name": "Accounting Allocations",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Budget Ledger Allocations"
+        "Object Name": "Budget Ledger Allocations",
+        "Is Repeated": "Yes"
       }
     },
     "Cost Centre Allocations": {
       "Name": "Cost Centre Allocations",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Budget Cost Center Allocations"
+        "Object Name": "Budget Cost Center Allocations",
+        "Is Repeated": "Yes"
       }
     },
-    "Ending at": {
-      "Name": "Ending at",
+    "Ending At": {
+      "Name": "Ending At",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -26,14 +28,16 @@
       "Name": "Group Allocations",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Budget Group Allocations"
+        "Object Name": "Budget Group Allocations",
+        "Is Repeated": "Yes"
       }
     },
     "Inventory Allocations": {
       "Name": "Inventory Allocations",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Budget Inventory Allocations"
+        "Object Name": "Budget Inventory Allocations",
+        "Is Repeated": "Yes"
       }
     },
     "Starting From": {
@@ -45,9 +49,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
     "Accounting Allocations": "Budget Ledger Allocations",
     "Cost Centre Allocations": "Budget Cost Center Allocations",

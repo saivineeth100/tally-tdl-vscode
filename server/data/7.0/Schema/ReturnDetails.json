@@ -1,0 +1,23 @@
+{
+  "Properties": {
+    "ReturnName": {
+      "Name": "ReturnName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "SectionName": {
+      "Name": "SectionName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {},
+  "Name": "ReturnDetails"
+}

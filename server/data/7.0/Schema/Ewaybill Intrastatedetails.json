@@ -1,15 +1,15 @@
 {
   "Properties": {
-    "Ewaybill Intrastatename": {
-      "Name": "Ewaybill Intrastatename",
+    "eWayBill IntraStateName": {
+      "Name": "eWayBill IntraStateName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Ewaybill Intrastatethreshold": {
-      "Name": "Ewaybill Intrastatethreshold",
+    "eWayBill IntraStateThreshold": {
+      "Name": "eWayBill IntraStateThreshold",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -17,9 +17,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Ewaybill Intrastatedetails"
+  "Name": "eWayBill IntraStateDetails"
 }

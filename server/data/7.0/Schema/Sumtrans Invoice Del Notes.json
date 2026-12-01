@@ -1,15 +1,15 @@
 {
   "Properties": {
-    "Sumvch Basic Ship Delivery Note": {
-      "Name": "Sumvch Basic Ship Delivery Note",
+    "SumVch Basic Ship Delivery Note": {
+      "Name": "SumVch Basic Ship Delivery Note",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Basic Shipping Date": {
-      "Name": "Sumvch Basic Shipping Date",
+    "SumVch Basic Shipping Date": {
+      "Name": "SumVch Basic Shipping Date",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -17,9 +17,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Sumtrans Invoice Del Notes"
+  "Name": "SumTrans Invoice Del Notes"
 }

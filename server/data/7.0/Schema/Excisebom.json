@@ -1,25 +1,24 @@
 {
   "Properties": {
-    "Actual Qty": {
-      "Name": "Actual Qty",
+    "ActualQty": {
+      "Name": "ActualQty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Quantity"
       }
     },
-    "Stock Item Name": {
-      "Name": "Stock Item Name",
+    "StockItemName": {
+      "Name": "StockItemName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Stock Item"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Excisebom"
+  "Name": "ExciseBOM"
 }

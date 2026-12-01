@@ -1,17 +1,16 @@
 {
   "Properties": {
-    "Natureofpayment": {
-      "Name": "Natureofpayment",
+    "NatureOfPayment": {
+      "Name": "NatureOfPayment",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "TDS Rate"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Deductinsamevchrules"
+  "Name": "DeductInSameVCHRules"
 }

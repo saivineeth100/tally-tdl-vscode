@@ -1,94 +1,95 @@
 {
   "Properties": {
-    "Sumvch Erroractivitytype": {
-      "Name": "Sumvch Erroractivitytype",
+    "SumVch ErrorActivityType": {
+      "Name": "SumVch ErrorActivityType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Sumvch Errorconflictingmaster": {
-      "Name": "Sumvch Errorconflictingmaster",
+    "SumVch ErrorConflictingMaster": {
+      "Name": "SumVch ErrorConflictingMaster",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Errorconflictingwith": {
-      "Name": "Sumvch Errorconflictingwith",
+    "SumVch ErrorConflictingWith": {
+      "Name": "SumVch ErrorConflictingWith",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Errorlangname": {
-      "Name": "Sumvch Errorlangname",
+    "SumVch ErrorLangName": {
+      "Name": "SumVch ErrorLangName",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Sumtrans Languagename"
+        "Object Name": "SumTrans LanguageName",
+        "Is Repeated": "Yes"
       }
     },
-    "Sumvch Errormissingfieldname": {
-      "Name": "Sumvch Errormissingfieldname",
+    "SumVch ErrorMissingFieldName": {
+      "Name": "SumVch ErrorMissingFieldName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Errormissingfieldsubtype": {
-      "Name": "Sumvch Errormissingfieldsubtype",
+    "SumVch ErrorMissingFieldSubType": {
+      "Name": "SumVch ErrorMissingFieldSubType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Errormissingfieldtype": {
-      "Name": "Sumvch Errormissingfieldtype",
+    "SumVch ErrorMissingFieldType": {
+      "Name": "SumVch ErrorMissingFieldType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Errormissingmstid": {
-      "Name": "Sumvch Errormissingmstid",
+    "SumVch ErrorMissingMstId": {
+      "Name": "SumVch ErrorMissingMstId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Sumvch Errorpartno": {
-      "Name": "Sumvch Errorpartno",
+    "SumVch ErrorPartNo": {
+      "Name": "SumVch ErrorPartNo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "Yes",
         "Datatype": "String"
       }
     },
-    "Sumvch Errorsubtype": {
-      "Name": "Sumvch Errorsubtype",
+    "SumVch ErrorSubType": {
+      "Name": "SumVch ErrorSubType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Sumvch Errortype": {
-      "Name": "Sumvch Errortype",
+    "SumVch ErrorType": {
+      "Name": "SumVch ErrorType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Sumvch Errorunder": {
-      "Name": "Sumvch Errorunder",
+    "SumVch ErrorUnder": {
+      "Name": "SumVch ErrorUnder",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -96,11 +97,9 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Sumvch Errorlangname": "Sumtrans Languagename"
+    "SumVch ErrorLangName": "SumTrans LanguageName"
   },
-  "Name": "Sumtrans Error Info"
+  "Name": "SumTrans Error Info"
 }

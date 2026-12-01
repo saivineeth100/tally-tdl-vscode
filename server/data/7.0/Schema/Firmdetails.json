@@ -8,16 +8,16 @@
         "Datatype": "Amount"
       }
     },
-    "Cin": {
-      "Name": "Cin",
+    "CIN": {
+      "Name": "CIN",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Party Name": {
-      "Name": "Party Name",
+    "PartyName": {
+      "Name": "PartyName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -25,9 +25,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Firmdetails"
+  "Name": "FirmDetails"
 }

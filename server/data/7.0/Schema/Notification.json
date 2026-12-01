@@ -1,103 +1,103 @@
 {
   "Properties": {
-    "Iscompanynotif": {
-      "Name": "Iscompanynotif",
+    "IsCompanyNotif": {
+      "Name": "IsCompanyNotif",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isinmemnotif": {
-      "Name": "Isinmemnotif",
+    "IsInMemNotif": {
+      "Name": "IsInMemNotif",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isnotifdismissible": {
-      "Name": "Isnotifdismissible",
+    "IsNotifDismissible": {
+      "Name": "IsNotifDismissible",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isnotifread": {
-      "Name": "Isnotifread",
+    "IsNotifRead": {
+      "Name": "IsNotifRead",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isschedulernotif": {
-      "Name": "Isschedulernotif",
+    "IsSchedulerNotif": {
+      "Name": "IsSchedulerNotif",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Notifactivitydescription": {
-      "Name": "Notifactivitydescription",
+    "NotifActivityDescription": {
+      "Name": "NotifActivityDescription",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Notifactivityname": {
-      "Name": "Notifactivityname",
+    "NotifActivityName": {
+      "Name": "NotifActivityName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Notifcreationdatetime": {
-      "Name": "Notifcreationdatetime",
+    "NotifCreationDateTime": {
+      "Name": "NotifCreationDateTime",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "DateTime"
       }
     },
-    "Notifinstanceid": {
-      "Name": "Notifinstanceid",
+    "NotifInstanceId": {
+      "Name": "NotifInstanceId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Notiforiginator": {
-      "Name": "Notiforiginator",
+    "NotifOriginator": {
+      "Name": "NotifOriginator",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Notifrunid": {
-      "Name": "Notifrunid",
+    "NotifRunId": {
+      "Name": "NotifRunId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Notiftextstr": {
-      "Name": "Notiftextstr",
+    "NotifTextStr": {
+      "Name": "NotifTextStr",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Referencecount": {
-      "Name": "Referencecount",
+    "ReferenceCount": {
+      "Name": "ReferenceCount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",

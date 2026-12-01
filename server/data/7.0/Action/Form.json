@@ -146,7 +146,7 @@
     "Name": "Form Query Accept"
   },
   "Form Query Reject": {
-    "Description": "This action is used to reject the form after the query (Quit Y / N). If it is \u0027N\u0027 then it goes back to current location else it rejects the form and the control returns back.",
+    "Description": "This action is used to reject the form after the query (Quit Y / N). If it is 'N' then it goes back to current location else it rejects the form and the control returns back.",
     "Parameters": [],
     "Meta": {
       "Aliases": "Form Query Reject",
@@ -181,6 +181,28 @@
     },
     "Name": "Form Reject to Menu"
   },
+  "Form Return": {
+    "Description": "This action is used to return user choice from query box. The choices can be defined in platform or any TDL based on how query box is called.",
+    "Parameters": [
+      {
+        "Description": "Query Choice as Sting literal",
+        "Parameter Type": "Value",
+        "Is Constant": "No",
+        "Datatype": "String",
+        "Is Mandatory": "Yes",
+        "Variable Argument": "No"
+      }
+    ],
+    "Meta": {
+      "Aliases": "Form Return",
+      "Total Parameters": "1",
+      "Total Mandatory Parameters": "1",
+      "Category": "User Interface",
+      "Mode": "Both",
+      "Is Internal": "Yes"
+    },
+    "Name": "Form Return"
+  },
   "Form Select End": {
     "Description": "This action selects all the line from the current focused line to the last line at the bottom of the form.",
     "Parameters": [],
@@ -204,6 +226,32 @@
       "Mode": "Display"
     },
     "Name": "Form Select Home"
+  },
+  "Form Select Next Part": {
+    "Description": "",
+    "Parameters": [],
+    "Meta": {
+      "Aliases": "Form Select Next Part",
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "Generic Operations",
+      "Mode": "Display",
+      "Is Internal": "Yes"
+    },
+    "Name": "Form Select Next Part"
+  },
+  "Form Select Prev Part": {
+    "Description": "",
+    "Parameters": [],
+    "Meta": {
+      "Aliases": "Form Select Prev Part",
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "Generic Operations",
+      "Mode": "Display",
+      "Is Internal": "Yes"
+    },
+    "Name": "Form Select Prev Part"
   },
   "Form Select Range": {
     "Description": "This action selects all the line from the focused line to the line where mouse is clicked.",
@@ -229,7 +277,7 @@
         "Variable Argument": "No"
       },
       {
-        "Description": "This is an string expression which is displayed in the message box.",
+        "Description": "This is an expression which evaluates to logical value. If the value is TRUE it dispalys the Error box else a Warning box.",
         "Parameter Type": "Identifier",
         "Is Constant": "No",
         "Datatype": "String",

@@ -1,6 +1,12 @@
 import { URI } from 'vscode-uri';
-import { TextDocument } from 'vscode-languageserver-textdocument';
-import { Connection } from 'vscode-languageserver/node';
+import {
+    PlaygroundSuggestionQueryDTO,
+    PlaygroundSuggestionsDTO,
+    PlaygroundStateDTO,
+    DefTypeAttributeDTO,
+    SchemaPropertyDTO,
+    ProjectSummaryDTO
+} from 'tally-tdl-shared';
 import { DocumentStateStore } from './documentStateStore';
 import { IncludeGraphManager } from './includeGraphManager';
 import { DocumentRepository } from '../ports/documentRepository';
@@ -8,10 +14,44 @@ import { generateXml } from '../features/xmlGenerator';
 import { buildCustomLibraryCache } from '../semantics/cacheBuilder';
 import { provideDefinitionTypeCompletions, getSuggestionsForDefinitionType } from '../features/completion/providers/definitionProvider';
 import { provideSchemaTypeCompletions } from '../features/completion/providers/xmlProvider';
-import { provideAttributeCompletions, provideAttributeValueCompletions } from '../features/completion/providers/attributeProvider';
+import { provideAttributeValueCompletions } from '../features/completion/providers/attributeProvider';
 import { CompletionContext } from '../features/completion/contextAnalyzer';
 import { parseXmlEnvelopeToPlaygroundState } from '../core/xml/xmlAdapter';
-import { normalizeTypeName } from '../utils/normalizeUtils';
+import { ScopeManager, ScopeNodeDTO } from '../semantics/scopeManager';
+
+const PROJ_SCOPE_PREFIX = '::proj::';
+
+function encodeProjectScopeId(projectId: string, rawScopeId: string): string {
+    if (rawScopeId === 'global' || rawScopeId.startsWith('global_') || rawScopeId.startsWith(PROJ_SCOPE_PREFIX)) {
+        return rawScopeId;
+    }
+    return `${PROJ_SCOPE_PREFIX}${encodeURIComponent(projectId)}::${rawScopeId}`;
+}
+
+function decodeProjectScopeId(scopeId: string): { projectId?: string; rawScopeId: string } {
+    if (scopeId && scopeId.startsWith(PROJ_SCOPE_PREFIX)) {
+        const rest = scopeId.slice(PROJ_SCOPE_PREFIX.length);
+        const sep = rest.indexOf('::');
+        if (sep !== -1) {
+            return {
+                projectId: decodeURIComponent(rest.slice(0, sep)),
+                rawScopeId: rest.slice(sep + 2)
+            };
+        }
+    }
+    return { rawScopeId: scopeId };
+}
+
+function namespaceNodeDTOs(nodes: ScopeNodeDTO[], projectId: string, projectName?: string): ScopeNodeDTO[] {
+    return nodes.map(node => ({
+        ...node,
+        name: node.name || node.id,
+        id: encodeProjectScopeId(projectId, node.id),
+        projectId,
+        projectName: projectName || node.projectName,
+        children: node.children ? namespaceNodeDTOs(node.children, projectId, projectName) : []
+    }));
+}
 
 export class CustomRequestsService {
     constructor(
@@ -22,37 +62,108 @@ export class CustomRequestsService {
         private resolveIncludePath: (currentPath: string, includeName: string) => string | null
     ) {}
 
+    private getFallbackScopeManager(uri?: string, projectId?: string): ScopeManager {
+        if (projectId) {
+            const proj = this.stateStore.projectRegistry.getProject(projectId);
+            if (proj) return proj.scopeManager;
+        }
+        if (uri) {
+            const doc = this.docs.get(uri);
+            return this.stateStore.getScopeManager(uri, doc?.languageId);
+        }
+        const firstProject = this.stateStore.getAllProjectContexts()[0];
+        if (firstProject) return firstProject.scopeManager;
+        return new ScopeManager(this.stateStore.globalStore, 'global');
+    }
+
+    public async getProjectsForUri(params: { uri: string }): Promise<{ projects: ProjectSummaryDTO[]; activeProjectId?: string }> {
+        const doc = this.docs.get(params.uri);
+        return this.stateStore.projectRegistry.getProjectSummariesForUri(params.uri, doc?.languageId);
+    }
+
+    public async setActiveProjectForUri(params: { uri: string; projectId: string }): Promise<{ ok: boolean }> {
+        const ok = this.stateStore.projectRegistry.setActiveProjectForUri(params.uri, params.projectId);
+        if (ok) {
+            this.graphManager.invalidateCache();
+            this.client.refreshSemanticTokens();
+            this.client.refreshCodeLens();
+        }
+        return { ok };
+    }
+
     public async getScopeTreeDebug(params: { uri: string }) {
         const doc = this.docs.get(params.uri);
-        const scopeMgr = this.stateStore.getScopeManager(params.uri, doc?.languageId);
-        return scopeMgr.viewer.serializeScopeTree(params.uri);
+        const activeMgr = this.stateStore.getScopeManager(params.uri, doc?.languageId);
+        const globalNode = activeMgr.viewer.serializeScopeTree(params.uri)[0];
+        globalNode.name = 'Global Scope (Immutable)';
+
+        const allProjects = this.stateStore.getAllProjectContexts();
+        if (allProjects.length === 0) {
+            return [globalNode, activeMgr.viewer.serializeScopeTree(params.uri)[1]];
+        }
+
+        // Order active project first, followed by remaining projects
+        const ordered = [
+            ...allProjects.filter(p => p.id === activeMgr.projectId),
+            ...allProjects.filter(p => p.id !== activeMgr.projectId)
+        ];
+
+        const projectNodes: ScopeNodeDTO[] = ordered.map(proj => {
+            const rawProjNode = proj.scopeManager.viewer.serializeScopeTree(params.uri)[1];
+            const isActive = proj.id === activeMgr.projectId;
+            return {
+                ...rawProjNode,
+                id: encodeProjectScopeId(proj.id, rawProjNode.id),
+                name: `Project: ${proj.name}${isActive ? ' (Active)' : ''}`,
+                projectId: proj.id,
+                projectName: proj.name
+            };
+        });
+
+        return [globalNode, ...projectNodes];
     }
 
-    public async getScopeChildren(params: { uri: string, scopeId: string }) {
-        const doc = this.docs.get(params.uri);
-        const scopeMgr = this.stateStore.getScopeManager(params.uri, doc?.languageId);
-        return scopeMgr.viewer.getScopeChildren(params.scopeId);
+    public async getScopeChildren(params: { uri: string; scopeId: string }) {
+        const { projectId, rawScopeId } = decodeProjectScopeId(params.scopeId);
+        const scopeMgr = this.getFallbackScopeManager(params.uri, projectId);
+        const children = scopeMgr.viewer.getScopeChildren(rawScopeId);
+        if (projectId) {
+            const proj = this.stateStore.projectRegistry.getProject(projectId);
+            return namespaceNodeDTOs(children, projectId, proj?.name);
+        }
+        return children;
     }
 
-    public async getScopeNode(params: { uri: string, scopeId: string }) {
-        const doc = this.docs.get(params.uri);
-        const scopeMgr = this.stateStore.getScopeManager(params.uri, doc?.languageId);
-        return scopeMgr.viewer.getScopeNode(params.scopeId);
+    public async getScopeNode(params: { uri: string; scopeId: string }) {
+        const { projectId, rawScopeId } = decodeProjectScopeId(params.scopeId);
+        const scopeMgr = this.getFallbackScopeManager(params.uri, projectId);
+        const node = scopeMgr.viewer.getScopeNode(rawScopeId);
+        if (node && projectId) {
+            const proj = this.stateStore.projectRegistry.getProject(projectId);
+            return namespaceNodeDTOs([node], projectId, proj?.name)[0];
+        }
+        return node;
     }
 
-    public async getScopeSymbols(params: { uri: string, scopeId: string, kind: string, page: number, limit: number, query?: string }) {
-        const doc = this.docs.get(params.uri);
-        const scopeMgr = this.stateStore.getScopeManager(params.uri, doc?.languageId);
-        return scopeMgr.viewer.getSymbolsPaginated(params.scopeId, params.kind, params.page, params.limit, params.query);
+    public async getScopeSymbols(params: { uri: string; scopeId: string; kind: string; page: number; limit: number; query?: string }) {
+        const { projectId, rawScopeId } = decodeProjectScopeId(params.scopeId);
+        const scopeMgr = this.getFallbackScopeManager(params.uri, projectId);
+        return scopeMgr.viewer.getSymbolsPaginated(rawScopeId, params.kind, params.page, params.limit, params.query);
     }
 
-    public async getScopeDetails(params: { uri: string, scopeId: string }) {
-        const doc = this.docs.get(params.uri);
-        const scopeMgr = this.stateStore.getScopeManager(params.uri, doc?.languageId);
-        return scopeMgr.viewer.getScopeDetails(params.scopeId);
+    public async getScopeDetails(params: { uri: string; scopeId: string }) {
+        const { projectId, rawScopeId } = decodeProjectScopeId(params.scopeId);
+        const scopeMgr = this.getFallbackScopeManager(params.uri, projectId);
+        const details = scopeMgr.viewer.getScopeDetails(rawScopeId);
+        if (details && projectId) {
+            const proj = this.stateStore.projectRegistry.getProject(projectId);
+            details.projectId = projectId;
+            details.projectName = proj?.name;
+        }
+        return details;
     }
 
-    public async resolveGlobalSymbol(params: { uri: string, name: string, expectedType: string }) {
+    public async resolveGlobalSymbol(params: { uri: string; name: string; expectedType: string }) {
         const doc = this.docs.get(params.uri);
         const scopeMgr = this.stateStore.getScopeManager(params.uri, doc?.languageId);
         const projectScope = this.graphManager.getProjectNodes(params.uri);
@@ -75,8 +186,9 @@ export class CustomRequestsService {
         }
     }
 
-    public async getPlaygroundSuggestions(params: import('tally-tdl-shared').PlaygroundSuggestionQueryDTO): Promise<import('tally-tdl-shared').PlaygroundSuggestionsDTO> {
-        const scopeMgr = this.stateStore.tdlScopeManager;
+    public async getPlaygroundSuggestions(params: PlaygroundSuggestionQueryDTO): Promise<PlaygroundSuggestionsDTO> {
+        const scopeMgr = this.getFallbackScopeManager(params.uri, params.projectId);
+        const projectScope = params.uri ? this.graphManager.getProjectNodes(params.uri, params.projectId) : undefined;
         const category = params.category || 'definitionType';
         const query = params.query || '';
         const limit = params.limit || 500;
@@ -116,12 +228,9 @@ export class CustomRequestsService {
                 }
             }
         } else if (category === 'schemaType') {
-            const primaryList = scopeMgr.primarySchemaNames && scopeMgr.primarySchemaNames.length > 0
-                ? scopeMgr.primarySchemaNames
-                : Array.from(scopeMgr.globalScope.schemas.keys());
-
+            const primaryList = scopeMgr.getAllPrimarySchemas();
             for (const sName of primaryList) {
-                const schemaSym = scopeMgr.globalScope.schemas.get(normalizeTypeName(sName));
+                const schemaSym = scopeMgr.resolveSchema(sName);
                 const originalName = schemaSym?.name || sName;
                 if (!query || originalName.toLowerCase().includes(query.toLowerCase())) {
                     addItem(originalName);
@@ -139,7 +248,7 @@ export class CustomRequestsService {
                     }
                 }
             } else {
-                const completions = getSuggestionsForDefinitionType(targetDefType, query, scopeMgr, true);
+                const completions = getSuggestionsForDefinitionType(targetDefType, query, scopeMgr, true, projectScope);
                 completions.sort((a, b) => (a.sortText || a.label).localeCompare(b.sortText || b.label, undefined, { sensitivity: 'base' }));
                 for (const item of completions) {
                     const label = getLabel(item);
@@ -151,8 +260,8 @@ export class CustomRequestsService {
             }
         } else if (category === 'staticVariable') {
             const standardStaticVars = [
-                'SVCURRENTCOMPANY', 'SVEXPORTFORMAT', 'SVFROMDATE', 'SVTODATE', 
-                'SVMSTIMPORTFORMAT', 'EXPLODEFLAG', 'SVINVENTORY', 'SVACCOUNTS', 
+                'SVCURRENTCOMPANY', 'SVEXPORTFORMAT', 'SVFROMDATE', 'SVTODATE',
+                'SVMSTIMPORTFORMAT', 'EXPLODEFLAG', 'SVINVENTORY', 'SVACCOUNTS',
                 'SVCOMPANY', 'SVVOUCHERTYPE', 'SVCOSTCENTRE', 'SVGODOWN',
                 'SVVIEWNAME', 'SVPRINTING', 'SVEXPORT'
             ];
@@ -162,7 +271,7 @@ export class CustomRequestsService {
                     if (itemsMap.size >= limit) break;
                 }
             }
-            const vars = getSuggestionsForDefinitionType('variable', query, scopeMgr, true);
+            const vars = getSuggestionsForDefinitionType('variable', query, scopeMgr, true, projectScope);
             for (const item of vars) {
                 const label = getLabel(item);
                 if (label) {
@@ -199,9 +308,8 @@ export class CustomRequestsService {
                         }
                     }
                 } else {
-                    // Formulae: provide functions & formulas
                     const formulaExamples = [
-                        '$$SysInfo:SystemDate', '$$SysInfo:SystemTimeHMS', '$$String:...', 
+                        '$$SysInfo:SystemDate', '$$SysInfo:SystemTimeHMS', '$$String:...',
                         '$$InWords:$Amount + " Only"', '$$IsEmpty:...', '$$LocaleString:...',
                         '$$CollAmtTotal:...', 'NOT $$IsEmpty:...', 'if $$IsEmpty:... then "" else ...'
                     ];
@@ -210,20 +318,17 @@ export class CustomRequestsService {
                             addItem(fe);
                         }
                     }
-                    if (scopeMgr.globalScope.functions) {
-                        for (const fn of scopeMgr.globalScope.functions.values()) {
-                            if (!query || fn.name.toLowerCase().includes(query.toLowerCase())) {
-                                addItem(`$$${fn.name}`);
-                                if (itemsMap.size >= limit) break;
-                            }
+                    for (const fn of scopeMgr.getAllFunctions()) {
+                        if (!query || fn.name.toLowerCase().includes(query.toLowerCase())) {
+                            addItem(`$$${fn.name}`);
+                            if (itemsMap.size >= limit) break;
                         }
                     }
                 }
             } else {
-                // 1. Resolve objectScope from currentDefinition if available
                 let objectScopeName: string | undefined;
                 if (params.currentDefinition && params.currentDefinition.attributes) {
-                    const typeAttr = params.currentDefinition.attributes.find(a => 
+                    const typeAttr = params.currentDefinition.attributes.find(a =>
                         a.name.toLowerCase().trim() === 'type' || a.name.toLowerCase().trim() === 'object'
                     );
                     if (typeAttr && typeAttr.values && typeAttr.values.length > 0) {
@@ -235,7 +340,7 @@ export class CustomRequestsService {
 
                 let valueParts: string[] = [];
                 if (params.currentDefinition && params.currentDefinition.attributes) {
-                    const currentAttr = params.currentDefinition.attributes.find(a => 
+                    const currentAttr = params.currentDefinition.attributes.find(a =>
                         a.name.toLowerCase().trim() === attrName.toLowerCase().trim()
                     );
                     if (currentAttr && currentAttr.values) {
@@ -267,7 +372,7 @@ export class CustomRequestsService {
                     scopeMgr,
                     defType,
                     completionCtx,
-                    undefined,
+                    projectScope,
                     currentScope,
                     mockDefNode
                 );
@@ -282,27 +387,26 @@ export class CustomRequestsService {
                     }
                 }
 
-                // Fallback for common XML/TDL patterns if metadata wasn't exhaustive
                 const normAttr = attrName.toLowerCase().trim();
                 if (itemsMap.size === 0) {
                     if (normAttr === 'form') {
-                        for (const item of getSuggestionsForDefinitionType('form', query, scopeMgr, true)) {
+                        for (const item of getSuggestionsForDefinitionType('form', query, scopeMgr, true, projectScope)) {
                             addItem(getLabel(item));
                         }
                     } else if (normAttr === 'part' || normAttr === 'parts') {
-                        for (const item of getSuggestionsForDefinitionType('part', query, scopeMgr, true)) {
+                        for (const item of getSuggestionsForDefinitionType('part', query, scopeMgr, true, projectScope)) {
                             addItem(getLabel(item));
                         }
                     } else if (normAttr === 'line' || normAttr === 'lines') {
-                        for (const item of getSuggestionsForDefinitionType('line', query, scopeMgr, true)) {
+                        for (const item of getSuggestionsForDefinitionType('line', query, scopeMgr, true, projectScope)) {
                             addItem(getLabel(item));
                         }
                     } else if (normAttr === 'field' || normAttr === 'fields' || normAttr === 'rightfield' || normAttr === 'leftfield') {
-                        for (const item of getSuggestionsForDefinitionType('field', query, scopeMgr, true)) {
+                        for (const item of getSuggestionsForDefinitionType('field', query, scopeMgr, true, projectScope)) {
                             addItem(getLabel(item));
                         }
                     } else if (normAttr === 'collection' || normAttr === 'sourcecollection' || normAttr === 'childof') {
-                        for (const item of getSuggestionsForDefinitionType('collection', query, scopeMgr, true)) {
+                        for (const item of getSuggestionsForDefinitionType('collection', query, scopeMgr, true, projectScope)) {
                             addItem(getLabel(item));
                         }
                     } else if (normAttr === 'type' && defType.toLowerCase() === 'collection') {
@@ -325,16 +429,14 @@ export class CustomRequestsService {
         };
     }
 
-    public async parseEnvelopeXml(params: { xml: string }): Promise<import('tally-tdl-shared').PlaygroundStateDTO> {
-        const scopeMgr = this.stateStore.tdlScopeManager;
+    public async parseEnvelopeXml(params: { xml: string; uri?: string; projectId?: string }): Promise<PlaygroundStateDTO> {
+        const scopeMgr = this.getFallbackScopeManager(params.uri, params.projectId);
         return parseXmlEnvelopeToPlaygroundState(params.xml, scopeMgr);
     }
 
-
-
-    public async getAttributesForDefType(params: { defType: string }): Promise<import('tally-tdl-shared').DefTypeAttributeDTO[]> {
+    public async getAttributesForDefType(params: { defType: string; uri?: string; projectId?: string }): Promise<DefTypeAttributeDTO[]> {
         if (!params || !params.defType) return [];
-        const scopeMgr = this.stateStore.tdlScopeManager;
+        const scopeMgr = this.getFallbackScopeManager(params.uri, params.projectId);
         const norm = params.defType.replace(/\s+/g, '').toLowerCase();
 
         if (norm === 'system') {
@@ -346,7 +448,7 @@ export class CustomRequestsService {
         const attrMap = scopeMgr.globalScope.attributes.get(canonical) || scopeMgr.globalScope.attributes.get(norm);
         if (!attrMap) return [];
 
-        const results: import('tally-tdl-shared').DefTypeAttributeDTO[] = [];
+        const results: DefTypeAttributeDTO[] = [];
         const seen = new Set<string>();
 
         for (const attr of attrMap.values()) {
@@ -366,24 +468,14 @@ export class CustomRequestsService {
         return results.sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
     }
 
-    public async getSchemaProperties(params: { schemaType: string }): Promise<import('tally-tdl-shared').SchemaPropertyDTO[]> {
+    public async getSchemaProperties(params: { schemaType: string; uri?: string; projectId?: string }): Promise<SchemaPropertyDTO[]> {
         if (!params || !params.schemaType) return [];
-        const scopeMgr = this.stateStore.tdlScopeManager;
-        const norm = params.schemaType.replace(/\s+/g, '').toLowerCase();
-
-        let schema = scopeMgr.globalScope.schemas.get(norm);
-        if (!schema) {
-            for (const [k, v] of scopeMgr.globalScope.schemas.entries()) {
-                if (k.replace(/\s+/g, '').toLowerCase() === norm) {
-                    schema = v;
-                    break;
-                }
-            }
-        }
+        const scopeMgr = this.getFallbackScopeManager(params.uri, params.projectId);
+        const schema = scopeMgr.resolveSchema(params.schemaType);
 
         if (!schema || !schema.properties) return [];
 
-        const results: import('tally-tdl-shared').SchemaPropertyDTO[] = [];
+        const results: SchemaPropertyDTO[] = [];
         for (const prop of schema.properties.values()) {
             results.push({
                 name: prop.Name,
@@ -397,4 +489,3 @@ export class CustomRequestsService {
         return results.sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
     }
 }
-

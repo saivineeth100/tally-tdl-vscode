@@ -1,34 +1,33 @@
 {
   "Properties": {
-    "Borrid": {
-      "Name": "Borrid",
+    "BorrId": {
+      "Name": "BorrId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Borrnote": {
-      "Name": "Borrnote",
+    "BorrNote": {
+      "Name": "BorrNote",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Mcaborrowmemberdetail": {
-      "Name": "Mcaborrowmemberdetail",
+    "MCABorrowMemberDetail": {
+      "Name": "MCABorrowMemberDetail",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Mcaborrowmemberdetail"
+        "Object Name": "MCABorrowMemberDetail",
+        "Is Repeated": "Yes"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Mcaborrowmemberdetail": "Mcaborrowmemberdetail"
+    "MCABorrowMemberDetail": "MCABorrowMemberDetail"
   },
-  "Name": "Mcaborrowingsmember"
+  "Name": "MCABorrowingsMember"
 }

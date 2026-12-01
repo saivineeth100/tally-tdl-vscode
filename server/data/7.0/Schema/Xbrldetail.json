@@ -1,71 +1,71 @@
 {
   "Properties": {
-    "Fromdate": {
-      "Name": "Fromdate",
+    "FromDate": {
+      "Name": "FromDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Isrevised": {
-      "Name": "Isrevised",
+    "IsRevised": {
+      "Name": "IsRevised",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Longtermamount": {
-      "Name": "Longtermamount",
+    "LongTermAmount": {
+      "Name": "LongTermAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Prevyearamount": {
-      "Name": "Prevyearamount",
+    "PrevYearAmount": {
+      "Name": "PrevYearAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Receivableamount": {
-      "Name": "Receivableamount",
+    "ReceivableAmount": {
+      "Name": "ReceivableAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Shorttermamount": {
-      "Name": "Shorttermamount",
+    "ShortTermAmount": {
+      "Name": "ShortTermAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sundrydebtorcategory": {
-      "Name": "Sundrydebtorcategory",
+    "SundryDebtorCategory": {
+      "Name": "SundryDebtorCategory",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Todate": {
-      "Name": "Todate",
+    "ToDate": {
+      "Name": "ToDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Xbrlgroup": {
-      "Name": "Xbrlgroup",
+    "XBRLGroup": {
+      "Name": "XBRLGroup",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -73,9 +73,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Xbrldetail"
+  "Name": "XBRLDetail"
 }

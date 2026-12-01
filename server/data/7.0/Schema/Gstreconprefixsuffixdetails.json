@@ -1,7 +1,7 @@
 {
   "Properties": {
-    "Applicablefrom": {
-      "Name": "Applicablefrom",
+    "Applicable From": {
+      "Name": "Applicable From",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -12,15 +12,14 @@
       "Name": "Prefix Suffix List",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Prefix Suffix Only"
+        "Object Name": "Prefix Suffix Only",
+        "Is Repeated": "Yes"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
     "Prefix Suffix List": "Prefix Suffix Only"
   },
-  "Name": "Gstreconprefixsuffixdetails"
+  "Name": "GSTReconPrefixSuffixDetails"
 }

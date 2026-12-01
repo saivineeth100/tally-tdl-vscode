@@ -16,24 +16,24 @@
         "Datatype": "Amount"
       }
     },
-    "Avgpurccost": {
-      "Name": "Avgpurccost",
+    "AvgPurcCost": {
+      "Name": "AvgPurcCost",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Rate"
       }
     },
-    "Avgpurcprice": {
-      "Name": "Avgpurcprice",
+    "AvgPurcPrice": {
+      "Name": "AvgPurcPrice",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Rate"
       }
     },
-    "Avgsaleprice": {
-      "Name": "Avgsaleprice",
+    "AvgSalePrice": {
+      "Name": "AvgSalePrice",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -136,32 +136,32 @@
         "Datatype": "Amount"
       }
     },
-    "Journalinqty": {
-      "Name": "Journalinqty",
+    "JournalInQty": {
+      "Name": "JournalInQty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Quantity"
       }
     },
-    "Journalinvalue": {
-      "Name": "Journalinvalue",
+    "JournalInValue": {
+      "Name": "JournalInValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Journaloutqty": {
-      "Name": "Journaloutqty",
+    "JournalOutQty": {
+      "Name": "JournalOutQty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Quantity"
       }
     },
-    "Journaloutvalue": {
-      "Name": "Journaloutvalue",
+    "JournalOutValue": {
+      "Name": "JournalOutValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -229,43 +229,44 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Stock Item"
       }
     },
-    "Purcbasevalue": {
-      "Name": "Purcbasevalue",
+    "PurcBaseValue": {
+      "Name": "PurcBaseValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Purcqty": {
-      "Name": "Purcqty",
+    "PurcQty": {
+      "Name": "PurcQty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Quantity"
       }
     },
-    "Purcvalue": {
-      "Name": "Purcvalue",
+    "PurcValue": {
+      "Name": "PurcValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Saleqty": {
-      "Name": "Saleqty",
+    "SaleQty": {
+      "Name": "SaleQty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Quantity"
       }
     },
-    "Salevalue": {
-      "Name": "Salevalue",
+    "SaleValue": {
+      "Name": "SaleValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",

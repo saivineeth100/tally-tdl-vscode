@@ -1,31 +1,31 @@
 {
   "Properties": {
-    "Slab Amount From": {
-      "Name": "Slab Amount From",
+    "SlabAmountFrom": {
+      "Name": "SlabAmountFrom",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Slab Amount To": {
-      "Name": "Slab Amount To",
+    "SlabAmountTo": {
+      "Name": "SlabAmountTo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Slab Rate": {
-      "Name": "Slab Rate",
+    "SlabRate": {
+      "Name": "SlabRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Slabvalue": {
-      "Name": "Slabvalue",
+    "SlabValue": {
+      "Name": "SlabValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -33,9 +33,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Itslabrate"
+  "Name": "ITSlabRate"
 }

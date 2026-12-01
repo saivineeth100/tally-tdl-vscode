@@ -1,27 +1,28 @@
 {
   "Properties": {
-    "Formtype": {
-      "Name": "Formtype",
+    "FormType": {
+      "Name": "FormType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Fromdate": {
-      "Name": "Fromdate",
+    "FromDate": {
+      "Name": "FromDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Godown Name": {
-      "Name": "Godown Name",
+    "GodownName": {
+      "Name": "GodownName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Godown"
       }
     },
     "Name": {
@@ -29,163 +30,165 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Link Master Reference)"
+        "Datatype": "String (Link Master Reference)",
+        "Object Name": "ReturnLinkMaster"
       }
     },
-    "Paidamount": {
-      "Name": "Paidamount",
+    "PaidAmount": {
+      "Name": "PaidAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Payableamount": {
-      "Name": "Payableamount",
+    "PayableAmount": {
+      "Name": "PayableAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Paymenttype": {
-      "Name": "Paymenttype",
+    "PaymentType": {
+      "Name": "PaymentType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Sbcpaidamount": {
-      "Name": "Sbcpaidamount",
+    "SBCPaidAmount": {
+      "Name": "SBCPaidAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sbcpayableamount": {
-      "Name": "Sbcpayableamount",
+    "SBCPayableAmount": {
+      "Name": "SBCPayableAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "State Name": {
-      "Name": "State Name",
+    "StateName": {
+      "Name": "StateName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Tax Bank Challan Number": {
-      "Name": "Tax Bank Challan Number",
+    "TaxBankBranchName": {
+      "Name": "TaxBankBranchName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Tax Bank Name": {
-      "Name": "Tax Bank Name",
+    "TaxBankChallanNumber": {
+      "Name": "TaxBankChallanNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Tax Challan Bsr Code": {
-      "Name": "Tax Challan Bsr Code",
+    "TaxBankName": {
+      "Name": "TaxBankName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Tax Challan Date": {
-      "Name": "Tax Challan Date",
+    "TaxChallanBSRCode": {
+      "Name": "TaxChallanBSRCode",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "TaxChallanDate": {
+      "Name": "TaxChallanDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Tax Cheque Number": {
-      "Name": "Tax Cheque Number",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "String"
-      }
-    },
-    "Tax Type": {
-      "Name": "Tax Type",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "String (Sysname)"
-      }
-    },
-    "Taxbankbranchname": {
-      "Name": "Taxbankbranchname",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "String"
-      }
-    },
-    "Taxchequedate": {
-      "Name": "Taxchequedate",
+    "TaxChequeDate": {
+      "Name": "TaxChequeDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Taxunit": {
-      "Name": "Taxunit",
-      "IsComplex": false,
-      "Meta": {
-        "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
-      }
-    },
-    "Tdsdednstatus": {
-      "Name": "Tdsdednstatus",
+    "TaxChequeNumber": {
+      "Name": "TaxChequeNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Tdsnatureofpayment": {
-      "Name": "Tdsnatureofpayment",
+    "TaxType": {
+      "Name": "TaxType",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "TaxUnit": {
+      "Name": "TaxUnit",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Master Reference)",
+        "Object Name": "TaxUnit"
+      }
+    },
+    "TDSDednStatus": {
+      "Name": "TDSDednStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Tdsresidentialstatus": {
-      "Name": "Tdsresidentialstatus",
+    "TdsNatureOfPayment": {
+      "Name": "TdsNatureOfPayment",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Tdssectionno": {
-      "Name": "Tdssectionno",
+    "TdsResidentialStatus": {
+      "Name": "TdsResidentialStatus",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Todate": {
-      "Name": "Todate",
+    "TdsSectionNo": {
+      "Name": "TdsSectionNo",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "ToDate": {
+      "Name": "ToDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -193,9 +196,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Summaryallocs"
+  "Name": "SummaryAllocs"
 }

@@ -1,0 +1,214 @@
+{
+  "Properties": {
+    "Allow WhatsAppAddDelNum": {
+      "Name": "Allow WhatsAppAddDelNum",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "AllowConnect": {
+      "Name": "AllowConnect",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "AllowOverridingModList": {
+      "Name": "AllowOverridingModList",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "Yes",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "Data Exclude List": {
+      "Name": "Data Exclude List",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "DataIncludeExclude",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Data Include List": {
+      "Name": "Data Include List",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "DataIncludeExclude",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Disallow DeleteReportView": {
+      "Name": "Disallow DeleteReportView",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "Disallow NewNumber": {
+      "Name": "Disallow NewNumber",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "Disallow OnAccount": {
+      "Name": "Disallow OnAccount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "Disallow SaveReportView": {
+      "Name": "Disallow SaveReportView",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "DisAllowDeletePrintTemplate": {
+      "Name": "DisAllowDeletePrintTemplate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "DisAllowSavePrintTemplate": {
+      "Name": "DisAllowSavePrintTemplate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "Exclude List": {
+      "Name": "Exclude List",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "SecurityIncludeExclude",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Include List": {
+      "Name": "Include List",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "SecurityIncludeExclude",
+        "Is Repeated": "Yes"
+      }
+    },
+    "IsCARole": {
+      "Name": "IsCARole",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "IsTallyNetAuditor": {
+      "Name": "IsTallyNetAuditor",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "IsTallyNetUser": {
+      "Name": "IsTallyNetUser",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "Name": {
+      "Name": "Name",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Parent": {
+      "Name": "Parent",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "PrintBefSaveAllowList": {
+      "Name": "PrintBefSaveAllowList",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Print Bef Save List",
+        "Is Repeated": "Yes"
+      }
+    },
+    "PrintBefSaveDisallowList": {
+      "Name": "PrintBefSaveDisallowList",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Print Bef Save List",
+        "Is Repeated": "Yes"
+      }
+    },
+    "TaxOverride": {
+      "Name": "TaxOverride",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "Threshold": {
+      "Name": "Threshold",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "Threshold Date": {
+      "Name": "Threshold Date",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Date"
+      }
+    },
+    "TreatMasterWarningAsError": {
+      "Name": "TreatMasterWarningAsError",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "TreatWarningAsError": {
+      "Name": "TreatWarningAsError",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {
+    "Data Exclude List": "DataIncludeExclude",
+    "Data Include List": "DataIncludeExclude",
+    "Exclude List": "SecurityIncludeExclude",
+    "Include List": "SecurityIncludeExclude",
+    "PrintBefSaveAllowList": "Print Bef Save List",
+    "PrintBefSaveDisallowList": "Print Bef Save List"
+  },
+  "Name": "Security"
+}

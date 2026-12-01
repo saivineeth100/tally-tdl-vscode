@@ -1,0 +1,33 @@
+{
+  "Properties": {
+    "Message Cat Desc": {
+      "Name": "Message Cat Desc",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Message Cat ID": {
+      "Name": "Message Cat ID",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "Message Cat Unsubsc": {
+      "Name": "Message Cat Unsubsc",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    }
+  },
+  "Meta": {
+    "Is Primary": "Yes"
+  },
+  "ComplexProperties": {},
+  "Name": "TallyMsgCategory"
+}

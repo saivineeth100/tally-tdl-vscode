@@ -1,11 +1,12 @@
 {
   "Properties": {
-    "Ledger Name": {
-      "Name": "Ledger Name",
+    "LedgerName": {
+      "Name": "LedgerName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Ledger"
       }
     },
     "Pending Amount": {
@@ -17,9 +18,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
   "Name": "Ledger Contributor List"
 }

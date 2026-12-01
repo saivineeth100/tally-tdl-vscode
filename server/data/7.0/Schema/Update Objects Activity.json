@@ -1,0 +1,53 @@
+{
+  "Properties": {
+    "Date": {
+      "Name": "Date",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Date"
+      }
+    },
+    "Is Update Complete": {
+      "Name": "Is Update Complete",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "Object Parms": {
+      "Name": "Object Parms",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Object Parameters",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Object to Update Details": {
+      "Name": "Object to Update Details",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Object Details for Update",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Processor Object Map": {
+      "Name": "Processor Object Map",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    }
+  },
+  "Meta": {
+    "SDF Id": "UO",
+    "Is Primary": "Yes"
+  },
+  "ComplexProperties": {
+    "Object Parms": "Object Parameters",
+    "Object to Update Details": "Object Details for Update"
+  },
+  "Name": "Update Objects Activity"
+}

@@ -1,7 +1,7 @@
 {
   "Properties": {
-    "Bookvalue": {
-      "Name": "Bookvalue",
+    "BookValue": {
+      "Name": "BookValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -16,32 +16,32 @@
         "Datatype": "String"
       }
     },
-    "Debenturenumber": {
-      "Name": "Debenturenumber",
+    "DebentureNumber": {
+      "Name": "DebentureNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Debenturerate": {
-      "Name": "Debenturerate",
+    "DebentureRate": {
+      "Name": "DebentureRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Debenturevalue": {
-      "Name": "Debenturevalue",
+    "DebentureValue": {
+      "Name": "DebentureValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Earliestdateofred": {
-      "Name": "Earliestdateofred",
+    "EarliestDateofRed": {
+      "Name": "EarliestDateofRed",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -56,24 +56,24 @@
         "Datatype": "String"
       }
     },
-    "Nominalamount": {
-      "Name": "Nominalamount",
+    "NominalAmount": {
+      "Name": "NominalAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Nominalvalue": {
-      "Name": "Nominalvalue",
+    "NominalValue": {
+      "Name": "NominalValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Termsofredconv": {
-      "Name": "Termsofredconv",
+    "TermsofRedConv": {
+      "Name": "TermsofRedConv",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -81,9 +81,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Xbrldebenturedetails"
+  "Name": "XBRLDebenturedetails"
 }

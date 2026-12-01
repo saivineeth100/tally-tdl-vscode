@@ -5,19 +5,20 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Voucher Type"
       }
     },
-    "Recvdata": {
-      "Name": "Recvdata",
+    "RecvData": {
+      "Name": "RecvData",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Senddata": {
-      "Name": "Senddata",
+    "SendData": {
+      "Name": "SendData",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -25,9 +26,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Allvchtypesendrecv"
+  "Name": "AllVchTypeSendRecv"
 }

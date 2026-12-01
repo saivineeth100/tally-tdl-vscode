@@ -1,31 +1,31 @@
 {
   "Properties": {
-    "Stxapplicablefrom": {
-      "Name": "Stxapplicablefrom",
+    "STXApplicableFrom": {
+      "Name": "STXApplicableFrom",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Stxcess": {
-      "Name": "Stxcess",
+    "STXCess": {
+      "Name": "STXCess",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Stxseccess": {
-      "Name": "Stxseccess",
+    "STXSecCess": {
+      "Name": "STXSecCess",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Stxservicetax": {
-      "Name": "Stxservicetax",
+    "STXServiceTax": {
+      "Name": "STXServiceTax",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -33,9 +33,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Stxtaxperiod"
+  "Name": "STXTaxPeriod"
 }

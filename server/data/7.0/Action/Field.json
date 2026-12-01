@@ -59,6 +59,32 @@
     },
     "Name": "Field Blank"
   },
+  "Field CB Copy": {
+    "Description": "",
+    "Parameters": [],
+    "Meta": {
+      "Aliases": "Field CB Copy",
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "Generic Operations",
+      "Mode": "Edit",
+      "Is Internal": "Yes"
+    },
+    "Name": "Field CB Copy"
+  },
+  "Field CB Paste": {
+    "Description": "",
+    "Parameters": [],
+    "Meta": {
+      "Aliases": "Field CB Paste",
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "Generic Operations",
+      "Mode": "Edit",
+      "Is Internal": "Yes"
+    },
+    "Name": "Field CB Paste"
+  },
   "Field Char Delete": {
     "Description": "This action is used to delete the current character.",
     "Parameters": [],
@@ -299,6 +325,58 @@
     },
     "Name": "Field Table Accept"
   },
+  "Field Table Explode": {
+    "Description": "This action is used to explode the current item focused in table to display the next level of table items as specified in the Object Attribute Explode.",
+    "Parameters": [],
+    "Meta": {
+      "Aliases": "Field Table Explode",
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "User Interface",
+      "Mode": "Edit",
+      "Is Internal": "Yes"
+    },
+    "Name": "Field Table Explode"
+  },
+  "Field Table Match": {
+    "Description": "Do a match of entered text in field with table. This can be regular or reducing based on the Table Search attribute",
+    "Parameters": [],
+    "Meta": {
+      "Aliases": "Field Table Match",
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "Generic Operations",
+      "Mode": "Edit",
+      "Is Internal": "Yes"
+    },
+    "Name": "Field Table Match"
+  },
+  "Field Table Match Reduce": {
+    "Description": "Do a reducing match of entered text in field with table.",
+    "Parameters": [],
+    "Meta": {
+      "Aliases": "Field Table Match Reduce",
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "Generic Operations",
+      "Mode": "Edit",
+      "Is Internal": "Yes"
+    },
+    "Name": "Field Table Match Reduce"
+  },
+  "Field Table Match Regular": {
+    "Description": "Do a regular match of entered text in field with table.",
+    "Parameters": [],
+    "Meta": {
+      "Aliases": "Field Table Match Regular",
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "Generic Operations",
+      "Mode": "Edit",
+      "Is Internal": "Yes"
+    },
+    "Name": "Field Table Match Regular"
+  },
   "Field Table Maximize": {
     "Description": "During table search it will autofill with maximum matching characters that are common within currently hilighted lines.",
     "Parameters": [],
@@ -322,6 +400,32 @@
       "Mode": "Edit"
     },
     "Name": "Field Table Mode"
+  },
+  "Field Table PageDn": {
+    "Description": "This action is used to navigate between the pages in the table in downward direction.",
+    "Parameters": [],
+    "Meta": {
+      "Aliases": "Field Table PageDn",
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "User Interface",
+      "Mode": "Edit",
+      "Is Internal": "Yes"
+    },
+    "Name": "Field Table PageDn"
+  },
+  "Field Table PageUp": {
+    "Description": "This action is used to navigate between the pages in the table in upward direction.",
+    "Parameters": [],
+    "Meta": {
+      "Aliases": "Field Table PageUp",
+      "Total Parameters": "0",
+      "Total Mandatory Parameters": "0",
+      "Category": "User Interface",
+      "Mode": "Edit",
+      "Is Internal": "Yes"
+    },
+    "Name": "Field Table PageUp"
   },
   "Field Toggle case": {
     "Description": "This action will toggle case of the field from defined case to normal and viceversa.",

@@ -1,0 +1,163 @@
+{
+  "Properties": {
+    "AddlQualifiers": {
+      "Name": "AddlQualifiers",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Content Qualifier",
+        "Is Repeated": "Yes"
+      }
+    },
+    "ContriMatchingKey": {
+      "Name": "ContriMatchingKey",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Exchange Status": {
+      "Name": "Exchange Status",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "ExchangeContriObjKey": {
+      "Name": "ExchangeContriObjKey",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "ExchangeContriObjs": {
+      "Name": "ExchangeContriObjs",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "ExchangeContriObj",
+        "Is Repeated": "Yes"
+      }
+    },
+    "ExchangeErrorCode": {
+      "Name": "ExchangeErrorCode",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "ExchangeErrorDetails": {
+      "Name": "ExchangeErrorDetails",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "ExchErrInfo",
+        "Is Repeated": "Yes"
+      }
+    },
+    "ExchangeErrorMessage": {
+      "Name": "ExchangeErrorMessage",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Is Consumed": {
+      "Name": "Is Consumed",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "Is Marked Defunct": {
+      "Name": "Is Marked Defunct",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "IsFetchedOnly": {
+      "Name": "IsFetchedOnly",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "MasterId": {
+      "Name": "MasterId",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "ObjIdentifier": {
+      "Name": "ObjIdentifier",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Period": {
+      "Name": "Period",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Date"
+      }
+    },
+    "ReconStatus": {
+      "Name": "ReconStatus",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "Section": {
+      "Name": "Section",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    },
+    "StatId": {
+      "Name": "StatId",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    },
+    "UpdatePending": {
+      "Name": "UpdatePending",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "Version Number": {
+      "Name": "Version Number",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number (Integer)"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {
+    "AddlQualifiers": "Content Qualifier",
+    "ExchangeContriObjs": "ExchangeContriObj",
+    "ExchangeErrorDetails": "ExchErrInfo"
+  },
+  "Name": "ExchangeContriObj"
+}

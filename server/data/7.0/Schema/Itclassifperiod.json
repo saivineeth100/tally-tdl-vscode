@@ -1,79 +1,79 @@
 {
   "Properties": {
-    "Eligibleamt": {
-      "Name": "Eligibleamt",
+    "EligibleAmt": {
+      "Name": "EligibleAmt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Exemptionamtmonth": {
-      "Name": "Exemptionamtmonth",
+    "ExemptionAmtMonth": {
+      "Name": "ExemptionAmtMonth",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Exemptionamtyear": {
-      "Name": "Exemptionamtyear",
+    "ExemptionAmtYear": {
+      "Name": "ExemptionAmtYear",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Exemptionrate": {
-      "Name": "Exemptionrate",
+    "ExemptionRate": {
+      "Name": "ExemptionRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Isnoexemptionperiod": {
-      "Name": "Isnoexemptionperiod",
+    "IsNoExemptionPeriod": {
+      "Name": "IsNoExemptionPeriod",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Isprorated": {
-      "Name": "Isprorated",
+    "IsProrated": {
+      "Name": "IsProrated",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Numunits": {
-      "Name": "Numunits",
+    "NumUnits": {
+      "Name": "NumUnits",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Period From": {
-      "Name": "Period From",
+    "PeriodFrom": {
+      "Name": "PeriodFrom",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Slabrateone": {
-      "Name": "Slabrateone",
+    "SlabRateOne": {
+      "Name": "SlabRateOne",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Slabratetwo": {
-      "Name": "Slabratetwo",
+    "SlabRateTwo": {
+      "Name": "SlabRateTwo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -81,9 +81,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Itclassifperiod"
+  "Name": "ITClassifPeriod"
 }

@@ -1,0 +1,51 @@
+{
+  "Properties": {
+    "Addon Default Currency": {
+      "Name": "Addon Default Currency",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Addon Shop Serial": {
+      "Name": "Addon Shop Serial",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Addon Shop Sub Obj": {
+      "Name": "Addon Shop Sub Obj",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "AddonShop Sub Obj",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Addon Shop Voucher": {
+      "Name": "Addon Shop Voucher",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "Is TVP Customer": {
+      "Name": "Is TVP Customer",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    }
+  },
+  "Meta": {
+    "Aliases": "AddonShopCarts"
+  },
+  "ComplexProperties": {
+    "Addon Shop Sub Obj": "AddonShop Sub Obj"
+  },
+  "Name": "AddonShopCart"
+}

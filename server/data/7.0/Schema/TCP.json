@@ -1,0 +1,17 @@
+{
+  "Properties": {
+    "TCP Products": {
+      "Name": "TCP Products",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "Yes",
+        "Datatype": "Aggregate"
+      }
+    }
+  },
+  "Meta": {
+    "Is Primary": "Yes"
+  },
+  "ComplexProperties": {},
+  "Name": "TCP"
+}

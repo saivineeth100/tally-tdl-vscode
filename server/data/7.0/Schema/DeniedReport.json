@@ -1,0 +1,23 @@
+{
+  "Properties": {
+    "AccessType": {
+      "Name": "AccessType",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "ReportName": {
+      "Name": "ReportName",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {},
+  "Name": "DeniedReport"
+}

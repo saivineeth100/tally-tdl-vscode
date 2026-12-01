@@ -1,31 +1,31 @@
 {
   "Properties": {
-    "Actualtime": {
-      "Name": "Actualtime",
+    "ActualTime": {
+      "Name": "ActualTime",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Approvedby": {
-      "Name": "Approvedby",
+    "ApprovedBy": {
+      "Name": "ApprovedBy",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Auditarea": {
-      "Name": "Auditarea",
+    "AuditArea": {
+      "Name": "AuditArea",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Estimatedtime": {
-      "Name": "Estimatedtime",
+    "EstimatedTime": {
+      "Name": "EstimatedTime",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -40,24 +40,24 @@
         "Datatype": "String"
       }
     },
-    "Reviewremarks": {
-      "Name": "Reviewremarks",
+    "ReviewRemarks": {
+      "Name": "ReviewRemarks",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Verificationextent": {
-      "Name": "Verificationextent",
+    "VerificationExtent": {
+      "Name": "VerificationExtent",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Verifiedby": {
-      "Name": "Verifiedby",
+    "VerifiedBy": {
+      "Name": "VerifiedBy",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "Yes",
@@ -65,9 +65,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Apauditdetails"
+  "Name": "APAuditDetails"
 }

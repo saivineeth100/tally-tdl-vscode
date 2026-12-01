@@ -1,23 +1,23 @@
 {
   "Properties": {
-    "Corporatebodyname": {
-      "Name": "Corporatebodyname",
+    "CorporateBodyName": {
+      "Name": "CorporateBodyName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Extentofholding": {
-      "Name": "Extentofholding",
+    "ExtentOfHolding": {
+      "Name": "ExtentOfHolding",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Facevalue": {
-      "Name": "Facevalue",
+    "FaceValue": {
+      "Name": "FaceValue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -32,32 +32,32 @@
         "Datatype": "String"
       }
     },
-    "Isstatedatcost": {
-      "Name": "Isstatedatcost",
+    "IsStatedAtCost": {
+      "Name": "IsStatedAtCost",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Paidinfo": {
-      "Name": "Paidinfo",
+    "PaidInfo": {
+      "Name": "PaidInfo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Quotedinfo": {
-      "Name": "Quotedinfo",
+    "QuotedInfo": {
+      "Name": "QuotedInfo",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sharenumber": {
-      "Name": "Sharenumber",
+    "ShareNumber": {
+      "Name": "ShareNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -72,8 +72,8 @@
         "Datatype": "String"
       }
     },
-    "Valuationbasic": {
-      "Name": "Valuationbasic",
+    "ValuationBasic": {
+      "Name": "ValuationBasic",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -81,9 +81,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Schviinvestmentinfo"
+  "Name": "SchVIInvestmentInfo"
 }

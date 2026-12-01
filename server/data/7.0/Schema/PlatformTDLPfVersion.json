@@ -1,0 +1,15 @@
+{
+  "Properties": {
+    "PlatformTDLApplDate": {
+      "Name": "PlatformTDLApplDate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Date"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {},
+  "Name": "PlatformTDLPfVersion"
+}

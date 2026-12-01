@@ -1,70 +1,71 @@
 {
   "Properties": {
-    "Sumvch Addl Qualifiers": {
-      "Name": "Sumvch Addl Qualifiers",
+    "SumVch Addl qualifiers": {
+      "Name": "SumVch Addl qualifiers",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Sumtrans Content Qualifier"
+        "Object Name": "SumTrans Content Qualifier",
+        "Is Repeated": "Yes"
       }
     },
-    "Sumvch Contritranscontentversionid": {
-      "Name": "Sumvch Contritranscontentversionid",
+    "SumVch ContriTransContentVersionId": {
+      "Name": "SumVch ContriTransContentVersionId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Sumvch Contritransdefunc": {
-      "Name": "Sumvch Contritransdefunc",
+    "SumVch ContriTransDefunc": {
+      "Name": "SumVch ContriTransDefunc",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Logical"
       }
     },
-    "Sumvch Contritransremotevchid": {
-      "Name": "Sumvch Contritransremotevchid",
+    "SumVch ContriTransRemoteVchId": {
+      "Name": "SumVch ContriTransRemoteVchId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Contritransstatid": {
-      "Name": "Sumvch Contritransstatid",
+    "SumVch ContriTransStatId": {
+      "Name": "SumVch ContriTransStatId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Sumvch Contritransvchid": {
-      "Name": "Sumvch Contritransvchid",
+    "SumVch ContriTransVchId": {
+      "Name": "SumVch ContriTransVchId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Sumvch Period": {
-      "Name": "Sumvch Period",
+    "SumVch Period": {
+      "Name": "SumVch Period",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Sumvch Return Name": {
-      "Name": "Sumvch Return Name",
+    "SumVch Return Name": {
+      "Name": "SumVch Return Name",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Sumvch Section Name": {
-      "Name": "Sumvch Section Name",
+    "SumVch Section Name": {
+      "Name": "SumVch Section Name",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -72,11 +73,9 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Sumvch Addl Qualifiers": "Sumtrans Content Qualifier"
+    "SumVch Addl qualifiers": "SumTrans Content Qualifier"
   },
-  "Name": "Sumtrans Contri Trans"
+  "Name": "SumTrans Contri Trans"
 }

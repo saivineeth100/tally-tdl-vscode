@@ -1,0 +1,87 @@
+{
+  "Properties": {
+    "RestoreVersionCmpLen": {
+      "Name": "RestoreVersionCmpLen",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "RestoreVersionDate": {
+      "Name": "RestoreVersionDate",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Date"
+      }
+    },
+    "RestoreVersionEncDESK": {
+      "Name": "RestoreVersionEncDESK",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "RestoreVersionIsIncremental": {
+      "Name": "RestoreVersionIsIncremental",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "RestoreVersionIsOptionalPwd": {
+      "Name": "RestoreVersionIsOptionalPwd",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Logical"
+      }
+    },
+    "RestoreVersionNum": {
+      "Name": "RestoreVersionNum",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    },
+    "RestoreVersionPrivateEncKey": {
+      "Name": "RestoreVersionPrivateEncKey",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "RestoreVersionPrivateSampleStr": {
+      "Name": "RestoreVersionPrivateSampleStr",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    },
+    "RestoreVersionTime": {
+      "Name": "RestoreVersionTime",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Time"
+      }
+    },
+    "RestoreVersionUncmpLen": {
+      "Name": "RestoreVersionUncmpLen",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Number"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {},
+  "Name": "RestoreCmpVerInfo"
+}

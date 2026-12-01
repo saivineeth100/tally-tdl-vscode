@@ -11,7 +11,12 @@ export function registerLspHandlers(connection: Connection, runtime: ServerRunti
     
     // 1. Workspace Lifecycle
     connection.onInitialize((params) => runtime.workspaceLifecycle.initialize(params));
-    connection.onInitialized(() => runtime.workspaceLifecycle.initialized());
+    connection.onInitialized(() => {
+        if (runtime.workspaceLifecycle.hasWorkspaceFolderCapability && connection.workspace) {
+            connection.workspace.onDidChangeWorkspaceFolders((event) => runtime.workspaceLifecycle.onDidChangeWorkspaceFolders(event));
+        }
+        return runtime.workspaceLifecycle.initialized();
+    });
     connection.onDidChangeWatchedFiles((change) => runtime.workspaceLifecycle.onDidChangeWatchedFiles(change));
     connection.onDidChangeConfiguration((change) => runtime.workspaceLifecycle.onDidChangeConfiguration(change));
 
@@ -63,8 +68,10 @@ export function registerLspHandlers(connection: Connection, runtime: ServerRunti
     connection.onRequest(CustomRequests.ResolveGlobalSymbol, (params: { uri: string, name: string, expectedType: string }) => runtime.customRequests.resolveGlobalSymbol(params));
     connection.onRequest(CustomRequests.ConvertToXml, (params: { uri: string }) => runtime.customRequests.convertToXml(params));
     connection.onRequest(CustomRequests.GetPlaygroundSuggestions, (params: import('tally-tdl-shared').PlaygroundSuggestionQueryDTO) => runtime.customRequests.getPlaygroundSuggestions(params));
-    connection.onRequest(CustomRequests.GetAttributesForDefType, (params: { defType: string }) => runtime.customRequests.getAttributesForDefType(params));
-    connection.onRequest(CustomRequests.GetSchemaProperties, (params: { schemaType: string }) => runtime.customRequests.getSchemaProperties(params));
-    connection.onRequest(CustomRequests.ParseEnvelopeXml, (params: { xml: string }) => runtime.customRequests.parseEnvelopeXml(params));
+    connection.onRequest(CustomRequests.GetAttributesForDefType, (params: { defType: string; uri?: string; projectId?: string }) => runtime.customRequests.getAttributesForDefType(params));
+    connection.onRequest(CustomRequests.GetSchemaProperties, (params: { schemaType: string; uri?: string; projectId?: string }) => runtime.customRequests.getSchemaProperties(params));
+    connection.onRequest(CustomRequests.ParseEnvelopeXml, (params: { xml: string; uri?: string; projectId?: string }) => runtime.customRequests.parseEnvelopeXml(params));
+    connection.onRequest(CustomRequests.GetProjectsForUri, (params: { uri: string }) => runtime.customRequests.getProjectsForUri(params));
+    connection.onRequest(CustomRequests.SetActiveProjectForUri, (params: { uri: string; projectId: string }) => runtime.customRequests.setActiveProjectForUri(params));
     connection.onNotification(CustomNotifications.BuildCustomLibraryCache, (params: { folderPath: string }) => runtime.customRequests.buildCustomLibraryCache(params));
 }

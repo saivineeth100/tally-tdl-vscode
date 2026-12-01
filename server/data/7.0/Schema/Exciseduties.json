@@ -1,42 +1,42 @@
 {
   "Properties": {
-    "Excisedutyrates": {
-      "Name": "Excisedutyrates",
+    "ExciseDutyRates": {
+      "Name": "ExciseDutyRates",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Excisedutyrates"
+        "Object Name": "ExciseDutyRates",
+        "Is Repeated": "Yes"
       }
     },
-    "Methodofcalc": {
-      "Name": "Methodofcalc",
+    "MethodOfCalc": {
+      "Name": "MethodOfCalc",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Rateofexciseduty": {
-      "Name": "Rateofexciseduty",
+    "RateOfExciseDuty": {
+      "Name": "RateOfExciseDuty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Typeofduties": {
-      "Name": "Typeofduties",
+    "TypeOfDuties": {
+      "Name": "TypeOfDuties",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "ExciseDutyClassification"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Excisedutyrates": "Excisedutyrates"
+    "ExciseDutyRates": "ExciseDutyRates"
   },
-  "Name": "Exciseduties"
+  "Name": "ExciseDuties"
 }

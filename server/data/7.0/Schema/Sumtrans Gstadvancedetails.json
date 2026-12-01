@@ -1,71 +1,71 @@
 {
   "Properties": {
-    "Sumvch Gstadvanceamount": {
-      "Name": "Sumvch Gstadvanceamount",
+    "SumVch GSTAdvanceAmount": {
+      "Name": "SumVch GSTAdvanceAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sumvch Gstadvancedate": {
-      "Name": "Sumvch Gstadvancedate",
+    "SumVch GSTAdvanceDate": {
+      "Name": "SumVch GSTAdvanceDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Sumvch Gstadvanceplaceofsupply": {
-      "Name": "Sumvch Gstadvanceplaceofsupply",
+    "SumVch GSTAdvancePlaceofSupply": {
+      "Name": "SumVch GSTAdvancePlaceofSupply",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sumvch Gstadvancerate": {
-      "Name": "Sumvch Gstadvancerate",
+    "SumVch GSTAdvanceRate": {
+      "Name": "SumVch GSTAdvanceRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number"
       }
     },
-    "Sumvch Gstcessamount": {
-      "Name": "Sumvch Gstcessamount",
+    "SumVch GSTCessAmount": {
+      "Name": "SumVch GSTCessAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sumvch Gstcgstamount": {
-      "Name": "Sumvch Gstcgstamount",
+    "SumVch GSTCGSTAmount": {
+      "Name": "SumVch GSTCGSTAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sumvch Gstigstamount": {
-      "Name": "Sumvch Gstigstamount",
+    "SumVch GSTIGSTAmount": {
+      "Name": "SumVch GSTIGSTAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sumvch Gstsutgstamount": {
-      "Name": "Sumvch Gstsutgstamount",
+    "SumVch GSTSUTGSTAmount": {
+      "Name": "SumVch GSTSUTGSTAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sumvch Gsttaxableamount": {
-      "Name": "Sumvch Gsttaxableamount",
+    "SumVch GSTTaxableAmount": {
+      "Name": "SumVch GSTTaxableAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -73,9 +73,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Sumtrans Gstadvancedetails"
+  "Name": "SumTrans GSTAdvanceDetails"
 }

@@ -5,14 +5,16 @@
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Cost Category"
       }
     },
     "Cost Centre Allocations": {
       "Name": "Cost Centre Allocations",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Cost Center Allocations"
+        "Object Name": "Cost Center Allocations",
+        "Is Repeated": "Yes"
       }
     },
     "Is Deemed Positive": {
@@ -24,9 +26,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
     "Cost Centre Allocations": "Cost Center Allocations"
   },

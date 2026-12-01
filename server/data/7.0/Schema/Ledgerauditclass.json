@@ -1,14 +1,15 @@
 {
   "Properties": {
-    "Ledauditperiod": {
-      "Name": "Ledauditperiod",
+    "LedAuditPeriod": {
+      "Name": "LedAuditPeriod",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Ledauditperiod"
+        "Object Name": "LedAuditPeriod",
+        "Is Repeated": "Yes"
       }
     },
-    "Ledaudittype": {
-      "Name": "Ledaudittype",
+    "LedAuditType": {
+      "Name": "LedAuditType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -16,11 +17,9 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Ledauditperiod": "Ledauditperiod"
+    "LedAuditPeriod": "LedAuditPeriod"
   },
-  "Name": "Ledgerauditclass"
+  "Name": "LedgerAuditClass"
 }

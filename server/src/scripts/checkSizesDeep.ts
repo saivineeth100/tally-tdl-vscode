@@ -1,11 +1,14 @@
 import * as fs from 'fs';
 import * as v8 from 'v8';
 import * as path from 'path';
+import { deserializeCacheBuffer, hydrateBaseTdlCache } from '../semantics/cacheCodec';
 
 const binPath = path.join(__dirname, '../../data/7.0_basetdl.bin');
 console.log(`Loading ${binPath}...`);
 const buffer = fs.readFileSync(binPath);
-const manager = v8.deserialize(buffer);
+const decoded = deserializeCacheBuffer(buffer) as any;
+const hydrated = decoded?.v === 2 ? hydrateBaseTdlCache(decoded) : decoded;
+const scopeIndex = hydrated.baseScopeIndex || hydrated.scopeIndex;
 
 let totalDefSize = 0;
 let propsSize = {
@@ -19,9 +22,11 @@ let propsSize = {
 
 let count = 0;
 
-if (manager.scopeIndex) {
-    for (const defMap of manager.scopeIndex.values()) {
-        for (const sym of defMap.values()) {
+if (scopeIndex) {
+    for (const defMap of scopeIndex.values()) {
+        for (const symList of defMap.values()) {
+            const sym = Array.isArray(symList) ? symList[0] : symList;
+            if (!sym) continue;
             const buf = v8.serialize(sym);
             totalDefSize += buf.length;
             

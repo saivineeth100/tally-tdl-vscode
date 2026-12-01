@@ -1,23 +1,23 @@
 {
   "Properties": {
-    "Originvoicebookname": {
-      "Name": "Originvoicebookname",
+    "OrigInvoiceBookName": {
+      "Name": "OrigInvoiceBookName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Originvoicedate": {
-      "Name": "Originvoicedate",
+    "OrigInvoiceDate": {
+      "Name": "OrigInvoiceDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Originvoicenumber": {
-      "Name": "Originvoicenumber",
+    "OrigInvoiceNumber": {
+      "Name": "OrigInvoiceNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -25,9 +25,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Originvoicedetails"
+  "Name": "OrigInvoiceDetails"
 }

@@ -9,11 +9,13 @@ export function provideXmlSchemaAttributeCompletions(
 ): CompletionItem[] {
     const items: CompletionItem[] = [];
 
+    const primarySchemas = scopeManager.getAllPrimarySchemas();
+
     // Find the primary schema tag in the tagPath (searching backwards from current position)
     let rootTagIdx = -1;
     let rootTag = '';
     for (let i = tagPath.length - 1; i >= 0; i--) {
-        if (scopeManager.primarySchemaNames.some(s => s.toUpperCase() === tagPath[i].toUpperCase())) {
+        if (primarySchemas.some(s => s.toUpperCase() === tagPath[i].toUpperCase())) {
             rootTagIdx = i;
             rootTag = tagPath[i];
             break;
@@ -21,17 +23,15 @@ export function provideXmlSchemaAttributeCompletions(
     }
 
     if (rootTagIdx !== -1) {
-        const rootKey = Array.from(scopeManager.globalScope.schemas.keys()).find(k => k.toUpperCase() === rootTag.toUpperCase());
-        let currentSchema = rootKey ? scopeManager.globalScope.schemas.get(rootKey) : undefined;
-        
+        let currentSchema = scopeManager.resolveSchema(rootTag);
+
         for (let i = rootTagIdx + 1; i < tagPath.length; i++) {
             const step = tagPath[i];
             const normalizedStep = step.toUpperCase().replace(/\s+/g, '').replace(/\.LIST$/, '');
             const complexPropKey = Array.from(currentSchema?.complexProperties?.keys() || []).find((k: string) => k.toUpperCase().replace(/\s+/g, '').replace(/\.LIST$/, '') === normalizedStep);
             if (complexPropKey) {
                 const nextSchemaName = currentSchema!.complexProperties!.get(complexPropKey)!;
-                const nextKey = Array.from(scopeManager.globalScope.schemas.keys()).find(k => k.toUpperCase().replace(/\s+/g, '') === nextSchemaName.toUpperCase().replace(/\s+/g, ''));
-                currentSchema = nextKey ? scopeManager.globalScope.schemas.get(nextKey) : undefined;
+                currentSchema = scopeManager.resolveSchema(nextSchemaName);
             } else {
                 currentSchema = undefined;
                 break;
@@ -117,10 +117,12 @@ export function provideXmlAttributeValueCompletions(
 ): CompletionItem[] | null {
     const items: CompletionItem[] = [];
 
+    const primarySchemas = scopeManager.getAllPrimarySchemas();
+
     let rootTagIdx = -1;
     let rootTag = '';
     for (let i = tagPath.length - 1; i >= 0; i--) {
-        if (scopeManager.primarySchemaNames.some(s => s.toUpperCase() === tagPath[i].toUpperCase())) {
+        if (primarySchemas.some(s => s.toUpperCase() === tagPath[i].toUpperCase())) {
             rootTagIdx = i;
             rootTag = tagPath[i];
             break;
@@ -128,17 +130,15 @@ export function provideXmlAttributeValueCompletions(
     }
 
     if (rootTagIdx !== -1) {
-        const rootKey = Array.from(scopeManager.globalScope.schemas.keys()).find(k => k.toUpperCase() === rootTag.toUpperCase());
-        let currentSchema = rootKey ? scopeManager.globalScope.schemas.get(rootKey) : undefined;
-        
+        let currentSchema = scopeManager.resolveSchema(rootTag);
+
         for (let i = rootTagIdx + 1; i < tagPath.length - 1; i++) {
             const step = tagPath[i];
             const normalizedStep = step.toUpperCase().replace(/\s+/g, '').replace(/\.LIST$/, '');
             const complexPropKey = Array.from(currentSchema?.complexProperties?.keys() || []).find((k: string) => k.toUpperCase().replace(/\s+/g, '').replace(/\.LIST$/, '') === normalizedStep);
             if (complexPropKey) {
                 const nextSchemaName = currentSchema!.complexProperties!.get(complexPropKey)!;
-                const nextKey = Array.from(scopeManager.globalScope.schemas.keys()).find(k => k.toUpperCase().replace(/\s+/g, '') === nextSchemaName.toUpperCase().replace(/\s+/g, ''));
-                currentSchema = nextKey ? scopeManager.globalScope.schemas.get(nextKey) : undefined;
+                currentSchema = scopeManager.resolveSchema(nextSchemaName);
             } else {
                 currentSchema = undefined;
                 break;
@@ -211,7 +211,7 @@ export function provideXmlAttributeValueCompletions(
 
 export function provideSchemaTypeCompletions(scopeManager: ScopeManager, partial: string): CompletionItem[] {
     const items: CompletionItem[] = [];
-    const schemas = scopeManager.primarySchemaNames;
+    const schemas = scopeManager.getAllPrimarySchemas();
     const normalizedSchemaPartial = normalizeTypeName(partial);
     for (const schema of schemas) {
         if (normalizedSchemaPartial === '' || normalizeTypeName(schema).includes(normalizedSchemaPartial)) {

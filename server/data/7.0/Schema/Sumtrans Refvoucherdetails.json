@@ -1,31 +1,31 @@
 {
   "Properties": {
-    "Sumvch Supplementryvchamt": {
-      "Name": "Sumvch Supplementryvchamt",
+    "SumVch SupplementryVchAmt": {
+      "Name": "SumVch SupplementryVchAmt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sumvch Supplementryvchid": {
-      "Name": "Sumvch Supplementryvchid",
+    "SumVch SupplementryVchId": {
+      "Name": "SumVch SupplementryVchId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Sumvch Supplementryvchqty": {
-      "Name": "Sumvch Supplementryvchqty",
+    "SumVch SupplementryVchQty": {
+      "Name": "SumVch SupplementryVchQty",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Quantity"
       }
     },
-    "Sumvch Supplementryvchrate": {
-      "Name": "Sumvch Supplementryvchrate",
+    "SumVch SupplementryVchRate": {
+      "Name": "SumVch SupplementryVchRate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -33,9 +33,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Sumtrans Refvoucherdetails"
+  "Name": "SumTrans RefVoucherDetails"
 }

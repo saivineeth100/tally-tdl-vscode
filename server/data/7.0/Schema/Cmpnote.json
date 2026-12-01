@@ -8,15 +8,16 @@
         "Datatype": "Logical"
       }
     },
-    "Errinfo": {
-      "Name": "Errinfo",
+    "ErrInfo": {
+      "Name": "ErrInfo",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Error Info"
+        "Object Name": "Error Info",
+        "Is Repeated": "Yes"
       }
     },
-    "Errkey": {
-      "Name": "Errkey",
+    "ErrKey": {
+      "Name": "ErrKey",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -27,11 +28,12 @@
       "Name": "Language Name",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Language Name"
+        "Object Name": "LanguageName",
+        "Is Repeated": "Yes"
       }
     },
-    "Masterid": {
-      "Name": "Masterid",
+    "MasterId": {
+      "Name": "MasterId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -46,11 +48,12 @@
         "Datatype": "String"
       }
     },
-    "Noteperiod": {
-      "Name": "Noteperiod",
+    "NotePeriod": {
+      "Name": "NotePeriod",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Noteperiod"
+        "Object Name": "NotePeriod",
+        "Is Repeated": "Yes"
       }
     }
   },
@@ -59,9 +62,9 @@
     "Is Primary": "Yes"
   },
   "ComplexProperties": {
-    "Errinfo": "Error Info",
-    "Language Name": "Language Name",
-    "Noteperiod": "Noteperiod"
+    "ErrInfo": "Error Info",
+    "Language Name": "LanguageName",
+    "NotePeriod": "NotePeriod"
   },
-  "Name": "Cmpnote"
+  "Name": "CmpNote"
 }

@@ -1,0 +1,25 @@
+{
+  "Properties": {
+    "Period Range": {
+      "Name": "Period Range",
+      "IsComplex": true,
+      "Meta": {
+        "Object Name": "Period Range",
+        "Is Repeated": "Yes"
+      }
+    },
+    "Period Type": {
+      "Name": "Period Type",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {
+    "Period Range": "Period Range"
+  },
+  "Name": "Period"
+}

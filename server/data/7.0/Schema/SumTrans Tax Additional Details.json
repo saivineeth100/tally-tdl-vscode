@@ -1,0 +1,23 @@
+{
+  "Properties": {
+    "SumVch Amount": {
+      "Name": "SumVch Amount",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "Amount"
+      }
+    },
+    "SumVch Sub Type": {
+      "Name": "SumVch Sub Type",
+      "IsComplex": false,
+      "Meta": {
+        "Is Repeated": "No",
+        "Datatype": "String (Sysname)"
+      }
+    }
+  },
+  "Meta": {},
+  "ComplexProperties": {},
+  "Name": "SumTrans Tax Additional Details"
+}

@@ -8,28 +8,29 @@
         "Datatype": "Date"
       }
     },
-    "Formtype": {
-      "Name": "Formtype",
+    "FormType": {
+      "Name": "FormType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Fromdate": {
-      "Name": "Fromdate",
+    "FromDate": {
+      "Name": "FromDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Date"
       }
     },
-    "Godown Name": {
-      "Name": "Godown Name",
+    "GodownName": {
+      "Name": "GodownName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "Godown"
       }
     },
     "Ledger Entries": {
@@ -37,27 +38,27 @@
       "IsComplex": true,
       "Meta": {
         "Object Name": "Voucher",
-        "Schema Missing": "Yes"
+        "Is Repeated": "Yes"
       }
     },
-    "Paidamount": {
-      "Name": "Paidamount",
+    "PaidAmount": {
+      "Name": "PaidAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Payableamount": {
-      "Name": "Payableamount",
+    "PayableAmount": {
+      "Name": "PayableAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Paymenttype": {
-      "Name": "Paymenttype",
+    "PaymentType": {
+      "Name": "PaymentType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -72,64 +73,65 @@
         "Datatype": "String"
       }
     },
-    "Returnid": {
-      "Name": "Returnid",
+    "ReturnId": {
+      "Name": "ReturnId",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Number (Integer)"
       }
     },
-    "Returnname": {
-      "Name": "Returnname",
+    "ReturnName": {
+      "Name": "ReturnName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Sbcpaidamount": {
-      "Name": "Sbcpaidamount",
+    "SbcPaidAmount": {
+      "Name": "SbcPaidAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Sbcpayableamount": {
-      "Name": "Sbcpayableamount",
+    "SbcPayableAmount": {
+      "Name": "SbcPayableAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "State Name": {
-      "Name": "State Name",
+    "StateName": {
+      "Name": "StateName",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Tax Type": {
-      "Name": "Tax Type",
+    "TaxType": {
+      "Name": "TaxType",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String (Sysname)"
       }
     },
-    "Taxunit": {
-      "Name": "Taxunit",
+    "TaxUnit": {
+      "Name": "TaxUnit",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
-        "Datatype": "String (Master Reference)"
+        "Datatype": "String (Master Reference)",
+        "Object Name": "TaxUnit"
       }
     },
-    "Todate": {
-      "Name": "Todate",
+    "ToDate": {
+      "Name": "ToDate",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -143,5 +145,5 @@
   "ComplexProperties": {
     "Ledger Entries": "Voucher"
   },
-  "Name": "Returnlinkmaster"
+  "Name": "ReturnLinkMaster"
 }

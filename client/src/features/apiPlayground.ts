@@ -214,18 +214,21 @@ export class ApiPlaygroundPanel {
     private readonly _extensionPath: string;
     private readonly _client: LanguageClient;
     private readonly _context: vscode.ExtensionContext;
+    private _activeUri?: string;
     private _disposables: vscode.Disposable[] = [];
 
     private constructor(
-        panel: vscode.WebviewPanel, 
-        context: vscode.ExtensionContext, 
+        panel: vscode.WebviewPanel,
+        context: vscode.ExtensionContext,
         client: LanguageClient,
-        initialState?: PlaygroundStateDTO
+        initialState?: PlaygroundStateDTO,
+        activeUri?: string
     ) {
         this._panel = panel;
         this._context = context;
         this._extensionPath = context.extensionPath;
         this._client = client;
+        this._activeUri = activeUri;
 
         this._panel.webview.html = this._getHtmlForWebview(this._panel.webview);
 
@@ -240,16 +243,24 @@ export class ApiPlaygroundPanel {
         );
     }
 
+    private _getTargetUri(): string | undefined {
+        return this._activeUri || vscode.window.activeTextEditor?.document.uri.toString();
+    }
+
     public static async createOrShow(
-        context: vscode.ExtensionContext, 
-        client: LanguageClient, 
-        initialState?: PlaygroundStateDTO
+        context: vscode.ExtensionContext,
+        client: LanguageClient,
+        initialState?: PlaygroundStateDTO,
+        activeUri?: string
     ): Promise<ApiPlaygroundPanel> {
         const column = vscode.window.activeTextEditor
             ? vscode.window.activeTextEditor.viewColumn
             : vscode.ViewColumn.One;
 
         if (ApiPlaygroundPanel.currentPanel) {
+            if (activeUri) {
+                ApiPlaygroundPanel.currentPanel._activeUri = activeUri;
+            }
             ApiPlaygroundPanel.currentPanel._panel.reveal(column);
             if (initialState) {
                 ApiPlaygroundPanel.currentPanel._panel.webview.postMessage({
@@ -274,7 +285,7 @@ export class ApiPlaygroundPanel {
             }
         );
 
-        ApiPlaygroundPanel.currentPanel = new ApiPlaygroundPanel(panel, context, client, initialState);
+        ApiPlaygroundPanel.currentPanel = new ApiPlaygroundPanel(panel, context, client, initialState, activeUri);
 
         // Open ResponsePanel beside the playground automatically
         try {
@@ -344,7 +355,10 @@ export class ApiPlaygroundPanel {
 
             case 'getAttributesForDefType': {
                 try {
-                    const attrs = await this._client.sendRequest<any[]>('tdl/getAttributesForDefType', { defType: message.defType });
+                    const attrs = await this._client.sendRequest<any[]>('tdl/getAttributesForDefType', {
+                        defType: message.defType,
+                        uri: this._getTargetUri()
+                    });
                     this._panel.webview.postMessage({
                         command: 'attributesResult',
                         defType: message.defType,
@@ -358,7 +372,10 @@ export class ApiPlaygroundPanel {
 
             case 'getSchemaProperties': {
                 try {
-                    const props = await this._client.sendRequest<any[]>('tdl/getSchemaProperties', { schemaType: message.schemaType });
+                    const props = await this._client.sendRequest<any[]>('tdl/getSchemaProperties', {
+                        schemaType: message.schemaType,
+                        uri: this._getTargetUri()
+                    });
                     this._panel.webview.postMessage({
                         command: 'schemaPropertiesResult',
                         schemaType: message.schemaType,

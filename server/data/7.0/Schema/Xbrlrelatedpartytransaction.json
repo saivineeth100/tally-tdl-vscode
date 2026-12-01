@@ -1,7 +1,7 @@
 {
   "Properties": {
-    "Cin": {
-      "Name": "Cin",
+    "CIN": {
+      "Name": "CIN",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -16,24 +16,24 @@
         "Datatype": "String"
       }
     },
-    "Expbaddoubtfuldebt": {
-      "Name": "Expbaddoubtfuldebt",
+    "ExpBadDoubtfulDebt": {
+      "Name": "ExpBadDoubtfulDebt",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Guarangivenreceosbal": {
-      "Name": "Guarangivenreceosbal",
+    "GuaranGivenReceOSBal": {
+      "Name": "GuaranGivenReceOSBal",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Idnumber": {
-      "Name": "Idnumber",
+    "IDNumber": {
+      "Name": "IDNumber",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -48,67 +48,66 @@
         "Datatype": "String"
       }
     },
-    "Naturedescription": {
-      "Name": "Naturedescription",
+    "NatureDescription": {
+      "Name": "NatureDescription",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Natureofissuingauth": {
-      "Name": "Natureofissuingauth",
+    "NatureofIssuingAuth": {
+      "Name": "NatureofIssuingAuth",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Osbaltrexpl": {
-      "Name": "Osbaltrexpl",
+    "OSBalTrExpl": {
+      "Name": "OSBalTrExpl",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Outstandingbal": {
-      "Name": "Outstandingbal",
+    "OutstandingBal": {
+      "Name": "OutstandingBal",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Pan": {
-      "Name": "Pan",
+    "PAN": {
+      "Name": "PAN",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "String"
       }
     },
-    "Provdoubtfuldebtosbal": {
-      "Name": "Provdoubtfuldebtosbal",
+    "ProvDoubtfuldebtOSBal": {
+      "Name": "ProvDoubtfuldebtOSBal",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Transactiondetails": {
-      "Name": "Transactiondetails",
+    "TransactionDetails": {
+      "Name": "TransactionDetails",
       "IsComplex": true,
       "Meta": {
-        "Object Name": "Transactiondetails"
+        "Object Name": "TransactionDetails",
+        "Is Repeated": "Yes"
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {
-    "Transactiondetails": "Transactiondetails"
+    "TransactionDetails": "TransactionDetails"
   },
-  "Name": "Xbrlrelatedpartytransaction"
+  "Name": "XBRLRelatedPartyTransaction"
 }

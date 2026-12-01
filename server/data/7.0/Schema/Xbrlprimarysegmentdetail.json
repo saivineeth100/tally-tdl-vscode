@@ -1,47 +1,47 @@
 {
   "Properties": {
-    "Assetsitemsattrsegment": {
-      "Name": "Assetsitemsattrsegment",
+    "AssetsItemsAttrSegment": {
+      "Name": "AssetsItemsAttrSegment",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Depamount": {
-      "Name": "Depamount",
+    "DepAmount": {
+      "Name": "DepAmount",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Exorditemsattrsegment": {
-      "Name": "Exorditemsattrsegment",
+    "ExOrdItemsAttrSegment": {
+      "Name": "ExOrdItemsAttrSegment",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Extcustrevenue": {
-      "Name": "Extcustrevenue",
+    "ExtCustRevenue": {
+      "Name": "ExtCustRevenue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Interestexpense": {
-      "Name": "Interestexpense",
+    "InterestExpense": {
+      "Name": "InterestExpense",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Liabilitiesattrsegment": {
-      "Name": "Liabilitiesattrsegment",
+    "LiabilitiesAttrSegment": {
+      "Name": "LiabilitiesAttrSegment",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -56,72 +56,72 @@
         "Datatype": "String"
       }
     },
-    "Noncurrassetsattrsegment": {
-      "Name": "Noncurrassetsattrsegment",
+    "NonCurrAssetsAttrSegment": {
+      "Name": "NonCurrAssetsAttrSegment",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Omitemincome": {
-      "Name": "Omitemincome",
+    "OMItemIncome": {
+      "Name": "OMItemIncome",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Omnoncashitemincome": {
-      "Name": "Omnoncashitemincome",
+    "OMNonCashItemIncome": {
+      "Name": "OMNonCashItemIncome",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Othopsegmentrev": {
-      "Name": "Othopsegmentrev",
+    "OthOPSegmentRev": {
+      "Name": "OthOPSegmentRev",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Plattrsegment": {
-      "Name": "Plattrsegment",
+    "PLAttrSegment": {
+      "Name": "PLAttrSegment",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Plexorditemsattrsegment": {
-      "Name": "Plexorditemsattrsegment",
+    "PLExordItemsAttrSegment": {
+      "Name": "PLExordItemsAttrSegment",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Provfortaxattrsegment": {
-      "Name": "Provfortaxattrsegment",
+    "ProvforTaxAttrSegment": {
+      "Name": "ProvforTaxAttrSegment",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Segmentintincome": {
-      "Name": "Segmentintincome",
+    "SegmentIntIncome": {
+      "Name": "SegmentIntIncome",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
         "Datatype": "Amount"
       }
     },
-    "Segmentrevenue": {
-      "Name": "Segmentrevenue",
+    "SegmentRevenue": {
+      "Name": "SegmentRevenue",
       "IsComplex": false,
       "Meta": {
         "Is Repeated": "No",
@@ -129,9 +129,7 @@
       }
     }
   },
-  "Meta": {
-    "Is Primary": "No"
-  },
+  "Meta": {},
   "ComplexProperties": {},
-  "Name": "Xbrlprimarysegmentdetail"
+  "Name": "XBRLPrimarySegmentDetail"
 }
