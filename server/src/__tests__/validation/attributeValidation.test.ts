@@ -47,7 +47,7 @@ describe('Attribute Validation', () => {
             const diagnostics = validateDefinitionAttributes(def, docReal, testScopeManager!);
 
             const formDiag = diagnostics.find(d =>
-                d.code === DiagnosticRules.MissingParameters.code ||
+                d.code === DiagnosticRules.MissingAttributeParameters.code ||
                 d.code === DiagnosticRules.MissingMandatoryParameter.code
             );
             expect(formDiag).toBeDefined();
@@ -62,7 +62,7 @@ describe('Attribute Validation', () => {
             const sourceFile = parser.parse();
 
             const diagnostics = validateDefinitionAttributes(sourceFile.definitions[0], docReal, testScopeManager!);
-            const formDiag = diagnostics.find(d => d.code === DiagnosticRules.MissingParameters.code);
+            const formDiag = diagnostics.find(d => d.code === DiagnosticRules.MissingAttributeParameters.code);
             expect(formDiag).toBeUndefined();
         });
     });
@@ -79,7 +79,7 @@ describe('Attribute Validation', () => {
 
             const diagnostics = validateDefinitionAttributes(sourceFile.definitions[0], docReal, testScopeManager!);
             const itemErrors = diagnostics.filter(d => 
-                d.code === DiagnosticRules.MissingParameters.code || 
+                d.code === DiagnosticRules.MissingAttributeParameters.code || 
                 d.code === DiagnosticRules.MissingMandatoryParameter.code ||
                 d.code === DiagnosticRules.TypeMismatch.code
             );
@@ -97,7 +97,7 @@ describe('Attribute Validation', () => {
 
             const diagnostics = validateDefinitionAttributes(sourceFile.definitions[0], docReal, testScopeManager!);
             const itemErrors = diagnostics.filter(d => 
-                d.code === DiagnosticRules.MissingParameters.code || 
+                d.code === DiagnosticRules.MissingAttributeParameters.code || 
                 d.code === DiagnosticRules.MissingMandatoryParameter.code ||
                 d.code === DiagnosticRules.TypeMismatch.code
             );
@@ -249,7 +249,7 @@ describe('Attribute Validation', () => {
             const sourceFile = parser.parse();
 
             const diagnostics = validateDefinitionAttributes(sourceFile.definitions[0], docReal, testScopeManager!);
-            const diag = diagnostics.find(d => d.code === DiagnosticRules.MissingParameters.code);
+            const diag = diagnostics.find(d => d.code === DiagnosticRules.MissingAttributeParameters.code);
             expect(diag).toBeUndefined();
         });
 
@@ -388,7 +388,7 @@ describe('Attribute Validation', () => {
             const sourceFile = parser.parse();
 
             const diagnostics = validateDefinitionAttributes(sourceFile.definitions[0], docReal, testScopeManager!);
-            const diag = diagnostics.filter(d => d.code === 'TDL021'); // DuplicateDiscreteAttribute
+            const diag = diagnostics.filter(d => d.code === DiagnosticRules.DuplicateDiscreteAttribute.code); // DuplicateDiscreteAttribute
             expect(diag.length).toBeGreaterThan(0);
         });
 
@@ -401,7 +401,7 @@ describe('Attribute Validation', () => {
             const sourceFile = parser.parse();
 
             const diagnostics = validateDefinitionAttributes(sourceFile.definitions[0], docReal, testScopeManager!);
-            const diag = diagnostics.filter(d => d.code === 'TDL021'); // DuplicateDiscreteAttribute
+            const diag = diagnostics.filter(d => d.code === DiagnosticRules.DuplicateDiscreteAttribute.code); // DuplicateDiscreteAttribute
             expect(diag.length).toBeGreaterThan(0);
         });
 
@@ -415,7 +415,7 @@ describe('Attribute Validation', () => {
             const sourceFile = parser.parse();
 
             const diagnostics = validateDefinitionAttributes(sourceFile.definitions[0], docReal, testScopeManager!);
-            const diag = diagnostics.filter(d => d.code === 'TDL021'); // DuplicateDiscreteAttribute
+            const diag = diagnostics.filter(d => d.code === DiagnosticRules.DuplicateDiscreteAttribute.code); // DuplicateDiscreteAttribute
             expect(diag.length).toBe(0);
         });
 
@@ -429,7 +429,7 @@ describe('Attribute Validation', () => {
             const sourceFile = parser.parse();
 
             const diagnostics = validateDefinitionAttributes(sourceFile.definitions[0], docReal, testScopeManager!);
-            const diag = diagnostics.filter(d => d.code === 'TDL021'); // DuplicateDiscreteAttribute
+            const diag = diagnostics.filter(d => d.code === DiagnosticRules.DuplicateDiscreteAttribute.code); // DuplicateDiscreteAttribute
             expect(diag.length).toBe(0);
         });
     });

@@ -12,6 +12,23 @@ import { getExpectedTypeForMenuItem } from '../utils/attributeUtils';
 import { URI } from 'vscode-uri';
 import { isValidDataType, isValidSubType, isValidFormat } from '../utils/dataTypeUtils';
 
+const ALLOWED_ON_EVENTS_BY_DEF: Record<string, ReadonlySet<string>> = {
+    report: new Set(['beforeprint', 'afterprint', 'beforeexport', 'exportobject', 'afterexport', 'load', 'close', 'endreport']),
+    form: new Set(['formaccept', 'accept', 'reject', 'beforeprint', 'afterprint', 'beforeexport', 'exportobject', 'afterexport', 'load', 'close', 'focus']),
+    part: new Set(['focus', 'beforeprint', 'afterprint', 'beforeexport', 'exportobject', 'afterexport', 'load', 'close']),
+    line: new Set(['focus', 'load', 'accept']),
+    field: new Set(['focus', 'accept']),
+    button: new Set(['focus', 'accept']),
+    key: new Set(['focus', 'accept']),
+    menu: new Set(['focus', 'load', 'close', 'accept']),
+    importfile: new Set(['startimport', 'importobject', 'afterimportobject', 'endimport']),
+    importobject: new Set(['startimport', 'importobject', 'afterimportobject', 'endimport']),
+};
+
+const KNOWN_TDL_EVENTS: ReadonlySet<string> = new Set(
+    Object.values(ALLOWED_ON_EVENTS_BY_DEF).flatMap(set => Array.from(set))
+);
+
 export function validateDefinitionAttributes(
     def: DefinitionNode,
     doc: TextDocument,
@@ -174,6 +191,14 @@ export function validateDefinitionAttributes(
                 }
 
                 if (['before', 'after', 'at beginning', 'at end'].includes(tDefType)) {
+                    if (currentModifierKind === 'delete' || currentModifierKind === 'replace') {
+                        diagnostics.push(createDiagnostic(
+                            DiagnosticRules.UnsupportedLocationKeyword,
+                            { start: doc.positionAt(tDefTypeNode.start), end: doc.positionAt(tDefTypeNode.end) },
+                            tDefTypeNode.text,
+                            currentModifierKind
+                        ));
+                    }
                     if (tDefType === 'before' || tDefType === 'after') {
                         i++; // Skip the position reference
                     }
@@ -304,29 +329,60 @@ export function validateDefinitionAttributes(
                 break;
             }
 
+            // Reject location keywords following target attribute in Delete/Replace modifiers
+            if (['delete', 'replace'].includes(currentModifierKind) && targetAttributeIndex >= 0) {
+                for (let k = targetAttributeIndex + 1; k < attr.value.length; k++) {
+                    const tailNode = attr.value[k];
+                    if (tailNode.kind === SyntaxKind.Identifier) {
+                        const kw = (tailNode as IdentifierNode).text.toLowerCase();
+                        if (['before', 'after', 'at beginning', 'at end'].includes(kw)) {
+                            diagnostics.push(createDiagnostic(
+                                DiagnosticRules.UnsupportedLocationKeyword,
+                                { start: doc.positionAt(tailNode.start), end: doc.positionAt(tailNode.end) },
+                                (tailNode as IdentifierNode).text,
+                                currentModifierKind
+                            ));
+                        }
+                    }
+                }
+            }
+
             // Once targets are validated, validate the target attribute
             if (targetAttribute && validSoFar && !['delete', 'replace'].includes(currentModifierKind)) {
                 const targetAttrs = scopeManager.globalScope.attributes.get(normalizeTypeName(currentScopeDefType));
                 const targetAttrName = targetAttribute.text;
                 const targetAttrNameLower = normalizeTypeName(targetAttrName);
 
-                if (targetAttrs && !targetAttrs.has(targetAttrNameLower)) {
-                    // Implicitly Local Formula, no unknown attribute warning
-                } else if (targetAttrs && targetAttrs.has(targetAttrNameLower)) {
-                    let mockValue = attr.value.slice(targetAttributeIndex + 1);
-                    if (currentModifierKind === 'add' && mockValue.length > 0) {
-                        const firstVal = mockValue[0];
-                        if (firstVal.kind === SyntaxKind.Identifier) {
-                            const firstValText = (firstVal as IdentifierNode).text.toLowerCase();
-                            if (['before', 'after', 'at beginning', 'at end'].includes(firstValText)) {
-                                if (firstValText === 'before' || firstValText === 'after') {
-                                    mockValue = mockValue.slice(2);
-                                } else {
-                                    mockValue = mockValue.slice(1);
-                                }
+                let mockValue = attr.value.slice(targetAttributeIndex + 1);
+                if (currentModifierKind === 'add' && mockValue.length > 0) {
+                    const firstVal = mockValue[0];
+                    if (firstVal.kind === SyntaxKind.Identifier) {
+                        const firstValText = (firstVal as IdentifierNode).text.toLowerCase();
+                        if (['before', 'after', 'at beginning', 'at end'].includes(firstValText)) {
+                            if (firstValText === 'before' || firstValText === 'after') {
+                                mockValue = mockValue.slice(2);
+                            } else {
+                                mockValue = mockValue.slice(1);
                             }
                         }
                     }
+                }
+
+                const hasEmptyMockValue =
+                    mockValue.length === 0 ||
+                    mockValue.every(node => node.kind === SyntaxKind.Empty);
+                if (hasEmptyMockValue) {
+                    diagnostics.push(createDiagnostic(
+                        DiagnosticRules.EmptyAttributeValue,
+                        { start: doc.positionAt(targetAttribute.start), end: doc.positionAt(targetAttribute.end) },
+                        targetAttrName,
+                        ` in modifier '${currentModifierKind}'`
+                    ));
+                }
+
+                if (targetAttrs && !targetAttrs.has(targetAttrNameLower)) {
+                    // Implicitly Local Formula, no unknown attribute warning
+                } else if (targetAttrs && targetAttrs.has(targetAttrNameLower)) {
                     // We need a mock attribute node that uses targetAttribute as name and the rest as value
                     const mockAttr = {
                         ...attr,
@@ -421,6 +477,40 @@ export function validateDefinitionAttributes(
             }
         }
 
+        // Validate On: event keyword scope compatibility
+        if (attrNameLower === 'on' && attr.value.length > 0 && attr.value[0].kind === SyntaxKind.Identifier) {
+            const eventNode = attr.value[0] as IdentifierNode;
+            const normEvent = normalizeTypeName(eventNode.text);
+            const allowedEvents = ALLOWED_ON_EVENTS_BY_DEF[DefTypeNorm];
+            if (allowedEvents && KNOWN_TDL_EVENTS.has(normEvent) && !allowedEvents.has(normEvent)) {
+                diagnostics.push(createDiagnostic(
+                    DiagnosticRules.InvalidEventForScope,
+                    { start: doc.positionAt(eventNode.start), end: doc.positionAt(eventNode.end) },
+                    eventNode.text,
+                    defTypeName
+                ));
+            }
+        }
+
+        // Validate Menu Item / Key Item action parameter presence
+        if (DefTypeNorm === 'menu' && (attrNameLower === 'item' || attrNameLower === 'keyitem') && attr.value.length > 0) {
+            const firstNode = attr.value[0];
+            const firstText = firstNode.kind === SyntaxKind.Identifier ? (firstNode as IdentifierNode).text.trim().toLowerCase() : '';
+            const minSlots = attrNameLower === 'keyitem' ? 3 : 2;
+            if (firstText !== 'blank' && attr.value.length < minSlots) {
+                const itemLabel = firstNode.kind === SyntaxKind.Literal
+                    ? String((firstNode as LiteralNode).value)
+                    : firstNode.kind === SyntaxKind.Identifier
+                        ? (firstNode as IdentifierNode).text
+                        : attrName;
+                diagnostics.push(createDiagnostic(
+                    DiagnosticRules.MissingMenuItemActionParameter,
+                    { start: doc.positionAt(attr.name.start), end: doc.positionAt(attr.end) },
+                    itemLabel
+                ));
+            }
+        }
+
         // Validate Parameters
         if (attrDef && attrDef.parameters && attrDef.parameters.length > 0) {
             validateAttributeParameters(
@@ -470,10 +560,28 @@ export function validateAttributeParameters(
         const startPos = doc.positionAt(attr.name.start);
         const endPos = doc.positionAt(attr.name.end);
         diagnostics.push(createDiagnostic(
-            DiagnosticRules.MissingParameters,
+            DiagnosticRules.MissingAttributeParameters,
             { start: startPos, end: endPos },
             attrDef.name, minRequired, providedCount
         ));
+    } else if (
+        !isMenuItemList &&
+        attrDef.parameters &&
+        attrDef.parameters.length > 0 &&
+        (providedCount === 0 || attr.value.every(node => node.kind === SyntaxKind.Empty))
+    ) {
+        const hasColonAfterName = doc.getText({
+            start: doc.positionAt(attr.name.end),
+            end: doc.positionAt(Math.min(doc.getText().length, attr.name.end + 32))
+        }).split(/\r?\n/)[0].includes(':');
+        if (hasColonAfterName) {
+            diagnostics.push(createDiagnostic(
+                DiagnosticRules.EmptyAttributeValue,
+                { start: doc.positionAt(attr.name.start), end: doc.positionAt(attr.name.end) },
+                attrDef.name,
+                ''
+            ));
+        }
     } else if (!isMenuItemList) {
         // Check if any mandatory parameter is skipped (EmptyNode)
         for (let i = 0; i <= lastMandatoryIndex; i++) {

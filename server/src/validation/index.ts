@@ -1,6 +1,37 @@
 import { Diagnostic, DiagnosticSeverity } from "vscode-languageserver";
 import { TextDocument } from 'vscode-languageserver-textdocument';
-import { SourceFile, SyntaxKind, IdentifierNode, FunctionCallNode, BinaryExpressionNode, Node, BreakNode, ContinueNode, ReturnNode, SetNode, ExchangeNode, IncrementNode, DecrementNode, WhileNode, WalkNode, ForNode, DoIfNode, BlockStatementNode, InUseDirectiveNode, DefTypeDirectiveNode } from '../core/ast/ast';
+import {
+    SourceFile,
+    SyntaxKind,
+    IdentifierNode,
+    FunctionCallNode,
+    BinaryExpressionNode,
+    UnaryExpressionNode,
+    ConditionalExpressionNode,
+    VariableReferenceNode,
+    ListNode,
+    Node,
+    BreakNode,
+    ContinueNode,
+    ReturnNode,
+    SetNode,
+    ExchangeNode,
+    IncrementNode,
+    DecrementNode,
+    WhileNode,
+    WalkNode,
+    ForNode,
+    DoIfNode,
+    SwitchNode,
+    CaseNode,
+    DefaultNode,
+    BlockStatementNode,
+    DefinitionNode,
+    InUseDirectiveNode,
+    DefTypeDirectiveNode,
+} from '../core/ast/ast';
+import { getChildStatements } from '../core/ast/astQuery';
+import { BLOCK_ENDERS, BLOCK_OPENERS } from '../utils/blockUtils';
 
 import { normalizeTypeName } from '../utils/normalizeUtils';
 import { normalizeUri } from '../utils/uri';
@@ -102,10 +133,19 @@ export async function validateSourceFile(
     // Phase 2: Idempotently bind colon-separated $$Function args & object specs using ScopeManager
     bindSourceFileCalls(sourceFile, scopeManager, projectNodes);
 
-    // Validate file-level directives (Deftype)
+    // Validate file-level directives (Deftype, InUse, Unknown)
+    let seenFileDeftype = false;
     for (const dir of sourceFile.directives) {
         if (dir.kind === SyntaxKind.DefTypeDirective) {
             const defTypeDir = dir as DefTypeDirectiveNode;
+            if (seenFileDeftype) {
+                diagnostics.push(createDiagnostic(
+                    DiagnosticRules.InvalidPreprocessorDirective,
+                    { start: doc.positionAt(dir.start), end: doc.positionAt(dir.end) },
+                    `Duplicate pre-processor specification '<DefType: ${defTypeDir.defType}>'.`
+                ));
+            }
+            seenFileDeftype = true;
             if (!scopeManager.isKnownDefinitionType(defTypeDir.defType)) {
                 diagnostics.push(createDiagnostic(
                     DiagnosticRules.UnknownDefinitionType,
@@ -113,8 +153,17 @@ export async function validateSourceFile(
                     defTypeDir.defType
                 ));
             }
+        } else if (dir.kind === SyntaxKind.UnknownDirective) {
+            diagnostics.push(createDiagnostic(
+                DiagnosticRules.InvalidPreprocessorDirective,
+                { start: doc.positionAt(dir.start), end: doc.positionAt(dir.end) },
+                `Invalid pre-processor directive '${dir.name}'.`
+            ));
         }
     }
+
+    let reportedCircularInclude = false;
+    const unsupportedPlaceholderTypes = new Set(['system', 'include', 'import', 'object']);
 
     for (const def of sourceFile.definitions) {
         if (def.type) {
@@ -134,10 +183,11 @@ export async function validateSourceFile(
                 continue;
             }
             
-            // Check for circular includes
-            if (normalizedType === 'include' || normalizedType === 'import') {
+            // Check for circular includes (emit at most once per file)
+            if (!reportedCircularInclude && (normalizedType === 'include' || normalizedType === 'import')) {
                 if (def.name && includeGraphManager) {
                     if (includeGraphManager.hasCircularIncludes(doc.uri)) {
+                        reportedCircularInclude = true;
                         diagnostics.push(createDiagnostic(
                             DiagnosticRules.CircularInclude,
                             { start: doc.positionAt(def.name.start), end: doc.positionAt(def.name.end) },
@@ -164,22 +214,85 @@ export async function validateSourceFile(
                 }
             }
 
-            // System definitions use a different attribute structure, validate sub-type and skip them
-            if (normalizedType === 'system') {
-                if (def.modifier) {
+            // Placeholder (!!) header modifier rules (T0055/T0056)
+            if (def.modifier?.Text === '!!') {
+                if (unsupportedPlaceholderTypes.has(normalizedType)) {
                     diagnostics.push(createDiagnostic(
-                        DiagnosticRules.InvalidModifierForSystem,
-                        { start: doc.positionAt(def.modifier.Start), end: doc.positionAt(def.modifier.Start + def.modifier.Length) }
+                        DiagnosticRules.InvalidPlaceholderModifier,
+                        { start: doc.positionAt(def.modifier.Start), end: doc.positionAt(def.modifier.Start + def.modifier.Length) },
+                        def.name?.text || def.type.text,
+                        `not supported for definition type '${def.type.text}'.`
+                    ));
+                } else if (def.attributes.length > 0 || def.statements.length > 0) {
+                    diagnostics.push(createDiagnostic(
+                        DiagnosticRules.InvalidPlaceholderModifier,
+                        { start: doc.positionAt(def.modifier.Start), end: doc.positionAt(def.modifier.Start + def.modifier.Length) },
+                        def.name?.text || def.type.text,
+                        'attributes or statements are not supported on placeholder definitions.'
                     ));
                 }
-                if (def.name) {
-                    const normalizedName = normalizeTypeName(def.name.text);
-                    if (!SYSTEM_DEFINITION_NAMES_LOWER.includes(normalizedName)) {
+            }
+
+            // System definitions use a different attribute structure, validate sub-type and entries
+            if (normalizedType === 'system') {
+                if (def.modifier) {
+                    const modText = def.modifier.Text;
+                    if (modText === '!' || modText === '!!') {
                         diagnostics.push(createDiagnostic(
-                            DiagnosticRules.UnknownDefinitionType,
-                            { start: doc.positionAt(def.name.start), end: doc.positionAt(def.name.end) },
-                            def.name.text
+                            DiagnosticRules.InvalidModifierForSystem,
+                            { start: doc.positionAt(def.modifier.Start), end: doc.positionAt(def.modifier.Start + def.modifier.Length) }
                         ));
+                    } else {
+                        diagnostics.push(createDiagnostic(
+                            DiagnosticRules.IgnoredSystemModifier,
+                            { start: doc.positionAt(def.modifier.Start), end: doc.positionAt(def.modifier.Start + def.modifier.Length) },
+                            modText,
+                            def.name?.text || 'System'
+                        ));
+                    }
+                }
+                const normalizedName = def.name ? normalizeTypeName(def.name.text) : '';
+                if (def.name && !SYSTEM_DEFINITION_NAMES_LOWER.includes(normalizedName)) {
+                    diagnostics.push(createDiagnostic(
+                        DiagnosticRules.UnknownDefinitionType,
+                        { start: doc.positionAt(def.name.start), end: doc.positionAt(def.name.end) },
+                        def.name.text
+                    ));
+                }
+
+                // Validate System entries: empty values (TDL2030), System Events missing action (TDL2024), UDF range (TDL2035)
+                for (const attr of def.attributes || []) {
+                    if (attr.value.length === 0 || attr.value.every(v => v.kind === SyntaxKind.Empty)) {
+                        diagnostics.push(createDiagnostic(
+                            DiagnosticRules.EmptyAttributeValue,
+                            { start: doc.positionAt(attr.name.start), end: doc.positionAt(attr.name.end) },
+                            attr.name.text,
+                            ` in System:${def.name?.text || ''}`
+                        ));
+                        continue;
+                    }
+                    if (normalizedName === 'event' || normalizedName === 'events') {
+                        if (attr.value.length < 3) {
+                            diagnostics.push(createDiagnostic(
+                                DiagnosticRules.MissingSystemEventAction,
+                                { start: doc.positionAt(attr.name.start), end: doc.positionAt(attr.end) },
+                                attr.name.text
+                            ));
+                        }
+                    } else if (normalizedName === 'udf' && attr.value.length >= 2) {
+                        const idxNode = attr.value[1];
+                        if (idxNode.kind === SyntaxKind.Literal) {
+                            const rawVal = (idxNode as { value?: unknown }).value;
+                            const numId = typeof rawVal === 'number' ? rawVal : Number(rawVal);
+                            if (!Number.isInteger(numId) || numId < 1 || numId > 65535) {
+                                diagnostics.push(createDiagnostic(
+                                    DiagnosticRules.UdfIndexOutOfRange,
+                                    { start: doc.positionAt(idxNode.start), end: doc.positionAt(idxNode.end) },
+                                    String(rawVal ?? ''),
+                                    attr.name.text
+                                ));
+                            }
+                        }
                     }
                 }
                 continue;
@@ -243,8 +356,8 @@ export async function validateSourceFile(
                             ));
                         }
                     }
-                } else {
-                    // Rule 2: Modifiers (#, *, etc.) must modify an existing target in metadata, external libs, or current project
+                } else if (def.modifier.Text !== '@' && def.modifier.Text !== '@@') {
+                    // Rule 2: Modifiers (#, *, !!) must modify an existing target in metadata, external libs, or current project
                     const resolvedTargets = scopeManager.resolveDefinition(defName, defType, scopeManager.projectScope, projectNodes);
                     const hasTarget =
                         existsInMetadata ||
@@ -253,12 +366,21 @@ export async function validateSourceFile(
                         resolvedTargets.some(t => !t.isModifier);
 
                     if (!hasTarget) {
-                        diagnostics.push(createDiagnosticWithData<ModifierMissingTargetData>(
-                            DiagnosticRules.ModifierMissingTarget,
-                            { start: doc.positionAt(def.name.start), end: doc.positionAt(def.name.end) },
-                            { name: defName, type: defType },
-                            defName
-                        ));
+                        if (def.modifier.Text === '*') {
+                            diagnostics.push(createDiagnostic(
+                                DiagnosticRules.ReinitializeMissingTarget,
+                                { start: doc.positionAt(def.name.start), end: doc.positionAt(def.name.end) },
+                                defType,
+                                defName
+                            ));
+                        } else {
+                            diagnostics.push(createDiagnosticWithData<ModifierMissingTargetData>(
+                                DiagnosticRules.ModifierMissingTarget,
+                                { start: doc.positionAt(def.name.start), end: doc.positionAt(def.name.end) },
+                                { name: defName, type: defType },
+                                defName
+                            ));
+                        }
                     }
                 }
             }
@@ -317,6 +439,129 @@ export async function validateSourceFile(
                             }
                         }
                     }
+                } else {
+                    diagnostics.push(createDiagnostic(
+                        DiagnosticRules.InvalidPreprocessorDirective,
+                        { start: doc.positionAt(dir.start), end: doc.positionAt(dir.end) },
+                        `Preprocessor directive '<${dir.name}>' is not supported in definition scope.`
+                    ));
+                }
+            }
+        }
+
+        // Linker checks per definition: Use cycle (TDL2023), Option/Switch cycle & modifier kind (TDL2029/TDL2033/TDL2034), Function parameter order (TDL4012)
+        if (scopeManager && def.type) {
+            const defTypeText = def.type.text;
+            const normDefType = normalizeTypeName(defTypeText);
+            const normDefName = def.name ? normalizeTypeName(def.name.text) : '';
+            const selfDefId = normDefName ? `${normDefType}:${normDefName}` : '';
+            const defScope = scopeManager.getScopeAt(doc.uri, def.start) || scopeManager.projectScope;
+            const isFunctionDef = normDefType === 'function';
+            let seenOptionalParam = false;
+
+            for (const attr of def.attributes || []) {
+                const attrNorm = normalizeTypeName(attr.name.text);
+
+                // TDL4012: Mandatory Function Parameter after Optional Parameter
+                if (isFunctionDef && (attrNorm === 'parameter' || attrNorm === 'parameters') && attr.value.length > 0) {
+                    let colonCount = 0;
+                    for (let i = 1; i < attr.value.length; i++) {
+                        if (doc.getText({ start: doc.positionAt(attr.value[i - 1].end), end: doc.positionAt(attr.value[i].start) }).includes(':')) {
+                            colonCount++;
+                        }
+                    }
+                    const hasDefault = colonCount >= 2;
+                    if (!hasDefault && seenOptionalParam) {
+                        const paramName = attr.value[0].kind === SyntaxKind.Identifier
+                            ? (attr.value[0] as IdentifierNode).text
+                            : attr.name.text;
+                        diagnostics.push(createDiagnostic(
+                            DiagnosticRules.MandatoryParameterAfterOptional,
+                            { start: doc.positionAt(attr.value[0].start), end: doc.positionAt(attr.value[0].end) },
+                            paramName,
+                            def.name?.text || 'Function'
+                        ));
+                    } else if (hasDefault) {
+                        seenOptionalParam = true;
+                    }
+                }
+
+                // TDL2023: Recursive Use
+                if (attrNorm === 'use' && selfDefId) {
+                    for (const val of attr.value) {
+                        if (val.kind !== SyntaxKind.Identifier) continue;
+                        const targetName = (val as IdentifierNode).text;
+                        const targetId = `${normDefType}:${normalizeTypeName(targetName)}`;
+                        if (targetId === selfDefId || hasUseCycle(selfDefId, targetId, scopeManager)) {
+                            diagnostics.push(createDiagnostic(
+                                DiagnosticRules.RecursiveUse,
+                                { start: doc.positionAt(val.start), end: doc.positionAt(val.end) },
+                                targetName
+                            ));
+                        } else {
+                            const resolved = scopeManager.resolveDefinition(targetName, defTypeText, defScope, projectNodes);
+                            if (resolved.some(r => r.isOptional) && !resolved.some(r => !r.isOptional && !r.isModifier)) {
+                                diagnostics.push(createDiagnostic(
+                                    DiagnosticRules.OptionalUsedDirectly,
+                                    { start: doc.positionAt(val.start), end: doc.positionAt(val.end) },
+                                    defTypeText,
+                                    targetName
+                                ));
+                            }
+                        }
+                    }
+                }
+
+                // TDL2029 & TDL2033: Option / Switch checks
+                if ((attrNorm === 'option' || attrNorm === 'switch') && attr.value.length > 0) {
+                    const targetNode = attr.value[0].kind === SyntaxKind.Identifier
+                        ? (attr.value[0] as IdentifierNode)
+                        : (attrNorm === 'switch' && attr.value.length > 1 && attr.value[1].kind === SyntaxKind.Identifier
+                            ? (attr.value[1] as IdentifierNode)
+                            : undefined);
+                    if (targetNode) {
+                        const targetName = targetNode.text;
+                        const targetNorm = normalizeTypeName(targetName);
+                        const modifierLabel = attrNorm === 'option' ? 'Option' : 'Switch';
+                        if (normDefName && targetNorm === normDefName) {
+                            diagnostics.push(createDiagnostic(
+                                DiagnosticRules.RecursiveOptionOrSwitch,
+                                { start: doc.positionAt(targetNode.start), end: doc.positionAt(targetNode.end) },
+                                defTypeText,
+                                targetName,
+                                modifierLabel
+                            ));
+                        } else {
+                            const resolved = scopeManager.resolveDefinition(targetName, defTypeText, defScope, projectNodes);
+                            if (resolved.length > 0 && !resolved.some(r => r.isOptional)) {
+                                diagnostics.push(createDiagnostic(
+                                    DiagnosticRules.NonOptionalInOptionOrSwitch,
+                                    { start: doc.positionAt(targetNode.start), end: doc.positionAt(targetNode.end) },
+                                    defTypeText,
+                                    targetName,
+                                    modifierLabel
+                                ));
+                            }
+                        }
+                    }
+                }
+
+                // TDL2034: Direct instantiation of optional (!) definitions via structural attributes
+                const directChildType = STRUCTURAL_ATTR_TO_DEF[attrNorm];
+                if (directChildType && !['add', 'delete', 'replace', 'local'].includes(attrNorm)) {
+                    for (const val of attr.value) {
+                        if (val.kind !== SyntaxKind.Identifier) continue;
+                        const childName = (val as IdentifierNode).text;
+                        const resolved = scopeManager.resolveDefinition(childName, directChildType, defScope, projectNodes);
+                        if (resolved.some(r => r.isOptional) && !resolved.some(r => !r.isOptional && !r.isModifier)) {
+                            diagnostics.push(createDiagnostic(
+                                DiagnosticRules.OptionalUsedDirectly,
+                                { start: doc.positionAt(val.start), end: doc.positionAt(val.end) },
+                                directChildType,
+                                childName
+                            ));
+                        }
+                    }
                 }
             }
         }
@@ -325,21 +570,22 @@ export async function validateSourceFile(
         if (scopeManager) {
             const scope = scopeManager.getScopeAt(doc.uri, def.start);
             if (scope) {
+                const loopIterators = new Set<string>();
                 const checkVariable = (node: Node) => {
-                    if (node.kind === SyntaxKind.Identifier) {
-                        const ident = node as IdentifierNode;
-                        if (ident.text.startsWith('##') || ident.text.startsWith('#')) {
-                            const isVariable = ident.text.startsWith('##');
-                            const varName = ident.text.replace(/^##?/, '');
-                            const resolved = isVariable
-                                ? scopeManager.resolveVariable(varName, scope, projectNodes)
-                                : scopeManager.resolveFormula(varName, scope, projectNodes);
-                            if (!resolved) {
+                    if (!node) return;
+                    if (node.kind === SyntaxKind.VariableReference) {
+                        const varRef = node as VariableReferenceNode;
+                        const varName = varRef.variableName?.text || '';
+                        if (varName) {
+                            const normVar = normalizeTypeName(varName);
+                            const isLoopIter = loopIterators.has(normVar);
+                            const resolved = isLoopIter ? undefined : scopeManager.resolveVariable(varName, scope, projectNodes);
+                            if (!isLoopIter && !resolved) {
                                 diagnostics.push(createDiagnosticWithData<UndefinedVariableData>(
                                     DiagnosticRules.UndefinedVariable,
                                     { start: doc.positionAt(node.start), end: doc.positionAt(node.end) },
-                                    { name: varName, isVariable },
-                                    ident.text
+                                    { name: varName, isVariable: true },
+                                    varRef.variableName.text
                                 ));
                             }
                         }
@@ -347,10 +593,22 @@ export async function validateSourceFile(
                         for (const arg of (node as FunctionCallNode).arguments) {
                             checkVariable(arg);
                         }
-                    } else if (node.kind === SyntaxKind.Statement && 'operator' in node) {
+                    } else if (node.kind === SyntaxKind.List) {
+                        for (const item of (node as ListNode).values) {
+                            checkVariable(item);
+                        }
+                    } else if (node.kind === SyntaxKind.BinaryExpression && 'left' in node && 'right' in node) {
                         const binExpr = node as BinaryExpressionNode;
                         if (binExpr.left) checkVariable(binExpr.left);
                         if (binExpr.right) checkVariable(binExpr.right);
+                    } else if (node.kind === SyntaxKind.UnaryExpression && 'right' in node) {
+                        const unExpr = node as UnaryExpressionNode;
+                        if (unExpr.right) checkVariable(unExpr.right);
+                    } else if (node.kind === SyntaxKind.ConditionalExpression) {
+                        const condExpr = node as ConditionalExpressionNode;
+                        if (condExpr.condition) checkVariable(condExpr.condition);
+                        if (condExpr.thenBranch) checkVariable(condExpr.thenBranch);
+                        if (condExpr.elseBranch) checkVariable(condExpr.elseBranch);
                     }
                 };
 
@@ -361,7 +619,7 @@ export async function validateSourceFile(
                 }
 
                 const labels = new Set<string>();
-                const checkStatement = (stmt: any, inLoop: boolean = false) => {
+                const checkStatement = (stmt: BlockStatementNode | SwitchNode | CaseNode | DefaultNode | DoIfNode | ReturnNode | BreakNode | ContinueNode | SetNode | ExchangeNode | IncrementNode | DecrementNode | WhileNode | WalkNode | ForNode | import('../core/ast/ast').StatementNode, inLoop: boolean = false) => {
                     if (stmt instanceof BreakNode || stmt instanceof ContinueNode) {
                         if (!inLoop) {
                             diagnostics.push(createDiagnostic(
@@ -400,7 +658,7 @@ export async function validateSourceFile(
                         }
 
                         if (stmt instanceof SetNode || stmt instanceof ExchangeNode) {
-                            if (stmt.args.length < 2) {
+                            if (stmt.args.length === 1) {
                                 diagnostics.push(createDiagnostic(
                                     DiagnosticRules.MissingArgument,
                                     { start: doc.positionAt(stmt.start), end: doc.positionAt(stmt.end) },
@@ -425,7 +683,7 @@ export async function validateSourceFile(
                         if (stmt.label.kind === SyntaxKind.Identifier) {
                             labelText = stmt.label.text;
                         } else if (stmt.label.kind === SyntaxKind.Literal) {
-                            labelText = stmt.label.value?.toString();
+                            labelText = stmt.label.value?.toString() || '';
                         }
 
                         if (labelText) {
@@ -444,20 +702,27 @@ export async function validateSourceFile(
 
                     if (stmt.action) {
                         const actionName = stmt.action.text;
-                        // Actions are already indexed by alias key in metadataLoader
-                        const foundAction = scopeManager.globalScope.actions.get(normalizeTypeName(actionName));
-
-                        if (!foundAction) {
-                            diagnostics.push(createDiagnostic(
-                                DiagnosticRules.UnknownAction,
-                                { start: doc.positionAt(stmt.action.start), end: doc.positionAt(stmt.action.end) },
-                                actionName
-                            ));
-                        } else {
-                            validateActionArity(stmt, doc, scopeManager, diagnostics);
+                        const normAction = actionName.trim().toUpperCase().replace(/\s+/g, '');
+                        const isControlConstruct =
+                            stmt instanceof BlockStatementNode ||
+                            stmt instanceof CaseNode ||
+                            stmt instanceof DefaultNode ||
+                            normAction in BLOCK_OPENERS ||
+                            BLOCK_ENDERS.has(normAction);
+                        if (!isControlConstruct) {
+                            const foundAction = scopeManager.globalScope.actions.get(normalizeTypeName(actionName));
+                            if (!foundAction) {
+                                diagnostics.push(createDiagnostic(
+                                    DiagnosticRules.UnknownAction,
+                                    { start: doc.positionAt(stmt.action.start), end: doc.positionAt(stmt.action.end) },
+                                    actionName
+                                ));
+                            } else {
+                                validateActionArity(stmt, doc, scopeManager, diagnostics);
+                            }
                         }
                     }
-                    
+
                     const defScopeId = `${def.type?.text || ''}:${def.name?.text || ''}`;
                     if (stmt instanceof DoIfNode) {
                         if (stmt.condition) {
@@ -472,37 +737,34 @@ export async function validateSourceFile(
                     }
 
                     const isLoop = stmt instanceof WhileNode || stmt instanceof WalkNode || stmt instanceof ForNode;
-                    if (stmt.statements) {
-                        for (const s of stmt.statements) checkStatement(s, inLoop || isLoop);
-                    }
-                    if (stmt.elseStatements) {
-                        for (const s of stmt.elseStatements) checkStatement(s, inLoop || isLoop);
-                    }
-                    if (stmt.endStatement) {
-                        checkStatement(stmt.endStatement, inLoop || isLoop);
-                    }
-                    if (stmt instanceof DoIfNode && stmt.actionStatement) {
-                        checkStatement(stmt.actionStatement, inLoop);
-                    }
-                    if (stmt instanceof BlockStatementNode) {
-                        const blockStmt = stmt;
-                        if (!blockStmt.endStatement) {
-                            let expectedEnd = 'End Block';
-                            const actText = stmt.action.text.toLowerCase();
-                            if (actText === 'if') expectedEnd = 'End If';
-                            else if (actText === 'while') expectedEnd = 'End While';
-                            else if (actText === 'walk collection') expectedEnd = 'End Walk';
-                            else if (actText.startsWith('for ')) expectedEnd = 'End For';
-                            else if (actText === 'start block') expectedEnd = 'End Block';
-                            
-                            const diag = createDiagnosticWithData<MissingEndStatementData>(
-                                DiagnosticRules.MissingEndStatement,
-                                { start: doc.positionAt(stmt.start), end: doc.positionAt(stmt.end) },
-                                { expectedEnd },
-                                expectedEnd.replace('End ', '')
-                            );
-                            diagnostics.push(diag);
+                    let addedLoopIter: string | undefined;
+                    if (stmt instanceof ForNode && stmt.iteratorVariable?.text) {
+                        const normIter = normalizeTypeName(stmt.iteratorVariable.text);
+                        if (!loopIterators.has(normIter)) {
+                            loopIterators.add(normIter);
+                            addedLoopIter = normIter;
                         }
+                    }
+
+                    for (const childStmt of getChildStatements(stmt)) {
+                        const childInLoop = childStmt === (stmt instanceof DoIfNode ? stmt.actionStatement : undefined)
+                            ? inLoop
+                            : (inLoop || isLoop);
+                        checkStatement(childStmt, childInLoop);
+                    }
+
+                    if (addedLoopIter) {
+                        loopIterators.delete(addedLoopIter);
+                    }
+
+                    if (stmt instanceof BlockStatementNode && !stmt.endStatement) {
+                        const expectedEnd = formatExpectedBlockEnd(stmt.action?.text || '');
+                        diagnostics.push(createDiagnosticWithData<MissingEndStatementData>(
+                            DiagnosticRules.MissingEndStatement,
+                            { start: doc.positionAt(stmt.start), end: doc.positionAt(stmt.end) },
+                            { expectedEnd },
+                            expectedEnd.replace(/^End\s+/i, '')
+                        ));
                     }
                 };
 
@@ -519,6 +781,60 @@ export async function validateSourceFile(
     diagnostics.push(...validateLabelSequences(sourceFile, doc));
 
     return diagnostics;
+}
+
+const STRUCTURAL_ATTR_TO_DEF: Record<string, string> = {
+    form: 'Form',
+    forms: 'Form',
+    part: 'Part',
+    parts: 'Part',
+    line: 'Line',
+    lines: 'Line',
+    field: 'Field',
+    fields: 'Field',
+    rightfield: 'Field',
+    rightfields: 'Field',
+    leftfield: 'Field',
+    leftfields: 'Field',
+    bottomtoolbarbutton: 'Button',
+    bottomtoolbarbuttons: 'Button',
+    button: 'Button',
+    buttons: 'Button',
+    key: 'Key',
+    keys: 'Key',
+    menu: 'Menu',
+};
+
+function hasUseCycle(startDefId: string, nextDefId: string, scopeManager: ScopeManager): boolean {
+    const visited = new Set<string>([scopeManager.normalizeScopeId(startDefId)]);
+    const queue = [scopeManager.normalizeScopeId(nextDefId)];
+
+    while (queue.length > 0) {
+        const current = queue.shift()!;
+        if (visited.has(current)) return true;
+        visited.add(current);
+
+        const parents = scopeManager.useInheritance.get(current);
+        if (!parents) continue;
+        for (const p of parents) {
+            if (p === scopeManager.normalizeScopeId(startDefId)) return true;
+            if (!visited.has(p)) queue.push(p);
+        }
+    }
+    return false;
+}
+
+function formatExpectedBlockEnd(openerAction: string): string {
+    const norm = openerAction.trim().toUpperCase().replace(/\s+/g, '');
+    const rawEnd = BLOCK_OPENERS[norm] || 'END BLOCK';
+    if (rawEnd.startsWith('END ')) {
+        return rawEnd.split(/\s+/).map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ');
+    }
+    if (rawEnd.startsWith('END') && rawEnd.length > 3) {
+        const tail = rawEnd.slice(3);
+        return `End ${tail.charAt(0).toUpperCase()}${tail.slice(1).toLowerCase()}`;
+    }
+    return 'End Block';
 }
 
 import { definitionTypeToSymbolKind, SYSTEM_DEFINITION_NAMES_LOWER } from '../semantics/scopeManager/types';

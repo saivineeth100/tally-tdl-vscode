@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { validateSourceFile } from '../../validation';
+import { DiagnosticRules, validateSourceFile } from '../../validation';
 import { ScopeManager } from '../../semantics/scopeManager';
 import { Parser } from '../../core/parser/parser';
 import { SchemaSymbol, SymbolKind, AttributeSymbol } from 'tally-tdl-shared';
@@ -88,6 +88,7 @@ describe('Method Reference Validation Tests', () => {
         const doc = createDummyDoc(input);
         const diags = await validateSourceFile(sourceFile, doc, undefined, mockScopeManager);
         expect(diags.length).toBeGreaterThan(0);
+        expect(diags[0].code).toBe(DiagnosticRules.UnknownSchemaWarning.code);
         expect(diags[0].message).toContain('Unknown schema type');
     });
 
@@ -101,6 +102,7 @@ describe('Method Reference Validation Tests', () => {
         const doc = createDummyDoc(input);
         const diags = await validateSourceFile(sourceFile, doc, undefined, mockScopeManager);
         expect(diags.length).toBeGreaterThan(0);
+        expect(diags[0].code).toBe(DiagnosticRules.UnknownPropertyWarning.code);
         expect(diags[0].message).toContain('Unknown property');
     });
 
@@ -114,6 +116,7 @@ describe('Method Reference Validation Tests', () => {
         const doc = createDummyDoc(input);
         const diags = await validateSourceFile(sourceFile, doc, undefined, mockScopeManager);
         expect(diags.length).toBeGreaterThan(0);
+        expect(diags[0].code).toBe(DiagnosticRules.IndexOnNonRepeatedWarning.code);
         expect(diags[0].message).toContain('Collection index is only allowed on repeated properties');
     });
 

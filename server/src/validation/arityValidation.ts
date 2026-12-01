@@ -7,6 +7,28 @@ import { DiagnosticRules, createDiagnostic } from '../diagnostics';
 import { TDLParameter } from 'tally-tdl-shared';
 
 /**
+ * Built-in TDL functions whose runtime colon splitting and polymorphism in `tdlserver.dll`
+ * bypass fixed min/max arity checks (`tdl_lexer_and_scilexer_guide.md` §7.3).
+ */
+export const ARITY_BYPASS_BUILTINS: ReadonlySet<string> = new Set([
+    'initvalue',
+    'evaluate',
+    'date',
+    'inwords',
+    'isexploded',
+    'string',
+    'readini',
+    'getinfofromhierarchy',
+    'getbatchinfofromhierarchy',
+    'timestamptodatetime',
+]);
+
+export function isArityBypassBuiltin(funcName: string): boolean {
+    const clean = normalizeTypeName(funcName.replace(/^\$\$/, ''));
+    return ARITY_BYPASS_BUILTINS.has(clean);
+}
+
+/**
  * Compute colon-argument arity bounds for a parameter list.
  * Mirrors tdlserver.dll (0x1800a552f vs 0x1800a55c0):
  * - Last mandatory parameter defines `min`.
@@ -38,6 +60,8 @@ export function validateFunctionArity(
 ): void {
     const funcName = funcNode.functionName?.text?.replace(/^\$\$/, '');
     if (!funcName) return;
+
+    if (isArityBypassBuiltin(funcName)) return;
 
     const scope = scopeManager.getScopeAt(doc.uri, funcNode.start) || scopeManager.projectScope;
     if (!scope) return;

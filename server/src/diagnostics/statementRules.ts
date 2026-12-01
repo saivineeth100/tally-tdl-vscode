@@ -12,5 +12,6 @@ export const StatementRules = {
     DuplicateLabel: { code: 'TDL4008', defaultSeverity: DiagnosticSeverity.Error, messageFormat: "Duplicate label '{0}'.", description: "Label is already defined." },
     BrokenLabelSeqence: { code: 'TDL4009', defaultSeverity: DiagnosticSeverity.Warning, messageFormat: "Broken procedural sequence detected. Expected: '{0}'.", description: "Broken sequence" },
     UnknownAction: { code: 'TDL4010', defaultSeverity: DiagnosticSeverity.Error, messageFormat: "Unknown action '{0}'.", description: "Action is not recognized." },
-    UnknownKeyword: { code: 'TDL4011', defaultSeverity: DiagnosticSeverity.Error, messageFormat: "Unknown Keyword '{0}'.", description: "Keyword is not recognized." }
+    UnknownKeyword: { code: 'TDL4011', defaultSeverity: DiagnosticSeverity.Error, messageFormat: "Unknown Keyword '{0}'.", description: "Keyword is not recognized." },
+    MandatoryParameterAfterOptional: { code: 'TDL4012', defaultSeverity: DiagnosticSeverity.Warning, messageFormat: "In function '{1}', mandatory parameter '{0}' is specified after an optional parameter.", description: "Mandatory function parameter follows an optional parameter." }
 } as const;

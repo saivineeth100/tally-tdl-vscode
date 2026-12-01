@@ -218,7 +218,7 @@ describe('Validation - [deftype:defname]', () => {
         expect(warning?.severity).toBe(DiagnosticSeverity.Warning);
         expect(warning?.message).toContain('InvalidName');
     });
-    it('should flag errors when modifiers are used on System definitions', async () => {
+    it('should flag Error TDL2015 for ! and Warning TDL2031 for #/*/@ modifiers on System definitions', async () => {
         const tdl = `[#System: Formula]\n[!System: Variable]`;
         const parser = new Parser(tdl);
         const sourceFile = parser.parse();
@@ -226,12 +226,14 @@ describe('Validation - [deftype:defname]', () => {
 
         const diagnostics = await validateSourceFile(sourceFile, doc, undefined, mockScopeManager);
         const errors = diagnostics.filter(d => d.code === DiagnosticRules.InvalidModifierForSystem.code);
-        
-        expect(errors.length).toBe(2);
-        errors.forEach(err => {
-            expect(err.severity).toBe(DiagnosticSeverity.Error);
-            expect(err.message).toBe("Modifiers are not allowed on System definitions.");
-        });
+        const warnings = diagnostics.filter(d => d.code === DiagnosticRules.IgnoredSystemModifier.code);
+
+        expect(errors).toHaveLength(1);
+        expect(errors[0].severity).toBe(DiagnosticSeverity.Error);
+        expect(errors[0].message).toBe("Modifiers are not allowed on System definitions.");
+
+        expect(warnings).toHaveLength(1);
+        expect(warnings[0].severity).toBe(DiagnosticSeverity.Warning);
     });
     it('should handle incomplete definitions safely', async () => {
         const tdl = `[Report:`;

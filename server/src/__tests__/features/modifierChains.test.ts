@@ -316,7 +316,7 @@ describe('Modifier Chains Validation', () => {
         const diagnostics = validateDefinitionAttributes(def, docReal, testScopeManager!);
         
         const arityErrors = diagnostics.filter(d => 
-            d.code === DiagnosticRules.MissingParameters.code || 
+            d.code === DiagnosticRules.MissingAttributeParameters.code || 
             d.code === DiagnosticRules.MissingMandatoryParameter.code
         );
         expect(arityErrors.length).toBe(0);
@@ -363,7 +363,7 @@ describe('Modifier Chains Validation', () => {
         
         const diagnostics = validateDefinitionAttributes(def, docReal, testScopeManager!);
         const arityErrors = diagnostics.filter(d => 
-            d.code === DiagnosticRules.MissingParameters.code || 
+            d.code === DiagnosticRules.MissingAttributeParameters.code || 
             d.code === DiagnosticRules.MissingMandatoryParameter.code
         );
         expect(arityErrors.length).toBe(0);

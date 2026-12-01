@@ -1,6 +1,17 @@
 import { Diagnostic, DiagnosticSeverity } from "vscode-languageserver";
 import { TextDocument } from 'vscode-languageserver-textdocument';
-import { FunctionCallNode, BinaryExpressionNode, Node, SyntaxKind, MethodReferenceNode, ComplexMethodReferenceNode, ListNode } from '../core/ast/ast';
+import {
+    BinaryExpressionNode,
+    ComplexMethodReferenceNode,
+    ConditionalExpressionNode,
+    FunctionCallNode,
+    ListNode,
+    MethodReferenceNode,
+    Node,
+    SyntaxKind,
+    UnaryExpressionNode,
+} from '../core/ast/ast';
+import { TokenKind } from '../core/lexer/tokenKind';
 import { normalizeTypeName } from '../utils/normalizeUtils';
 import { areTypesCompatible, inferExpressionType } from "./validationUtils";
 import { DiagnosticRules, createDiagnostic } from '../diagnostics';
@@ -59,6 +70,13 @@ export function walkAndValidateExpression(
         // Can add variable validation here in the future
     } else if (node.kind === SyntaxKind.MethodReference) {
         validateMethodReference(node as MethodReferenceNode | ComplexMethodReferenceNode, doc, scopeManager, diagnostics, currentDefinitionScopeId, projectScope);
+    } else if (node.kind === SyntaxKind.ConditionalExpression) {
+        const condExpr = node as ConditionalExpressionNode;
+        walkAndValidateExpression(condExpr.condition, doc, scopeManager, diagnostics, currentDefinitionScopeId, projectScope, 'Logical');
+        walkAndValidateExpression(condExpr.thenBranch, doc, scopeManager, diagnostics, currentDefinitionScopeId, projectScope, expectedType);
+        if (condExpr.elseBranch) {
+            walkAndValidateExpression(condExpr.elseBranch, doc, scopeManager, diagnostics, currentDefinitionScopeId, projectScope, expectedType);
+        }
     }
 
     if ('operator' in node && 'left' in node && 'right' in node) {
@@ -66,8 +84,7 @@ export function walkAndValidateExpression(
         walkAndValidateExpression(binExpr.left, doc, scopeManager, diagnostics, currentDefinitionScopeId, projectScope);
         walkAndValidateExpression(binExpr.right, doc, scopeManager, diagnostics, currentDefinitionScopeId, projectScope);
     } else if ('operator' in node && !('left' in node) && 'right' in node) {
-        // Unary expression has operator and right
-        const unExpr = node as any;
+        const unExpr = node as UnaryExpressionNode;
         if (unExpr.right) {
             walkAndValidateExpression(unExpr.right, doc, scopeManager, diagnostics, currentDefinitionScopeId, projectScope);
         }
@@ -144,7 +161,31 @@ export function validateFunctionCall(
 }
 
 /**
- * Validate binary expressions for type compatibility
+ * Check whether two operand types are compatible for a specific binary operator in TDL.
+ */
+function areOperandsCompatibleForOperator(opKind: TokenKind, leftType: string, rightType: string): boolean {
+    const left = normalizeTypeName(leftType);
+    const right = normalizeTypeName(rightType);
+
+    const isArithmeticMulDivSub =
+        opKind === TokenKind.MinusToken ||
+        opKind === TokenKind.AsteriskToken ||
+        opKind === TokenKind.MultiplyToken ||
+        opKind === TokenKind.DivisionToken ||
+        opKind === TokenKind.PercentToken;
+
+    if (isArithmeticMulDivSub) {
+        if (left === 'logical' || right === 'logical') return false;
+        if ((left === 'string' || right === 'string') && !(opKind === TokenKind.MinusToken && left === 'date' && right === 'date')) {
+            return false;
+        }
+    }
+
+    return areTypesCompatible(left, right) || areTypesCompatible(right, left);
+}
+
+/**
+ * Validate binary and nested expressions for type compatibility
  */
 export function validateBinaryExpression(
     exprNode: Node,
@@ -152,27 +193,42 @@ export function validateBinaryExpression(
     scopeManager: ScopeManager,
     diagnostics: Diagnostic[]
 ) {
-    if (exprNode.kind === SyntaxKind.Statement && 'operator' in exprNode && 'left' in exprNode && 'right' in exprNode) {
+    if (!exprNode) return;
+
+    if (exprNode.kind === SyntaxKind.BinaryExpression && 'operator' in exprNode && 'left' in exprNode && 'right' in exprNode) {
         const binExpr = exprNode as BinaryExpressionNode;
         const leftType = inferExpressionType(binExpr.left, scopeManager);
         const rightType = inferExpressionType(binExpr.right, scopeManager);
-        
-        if (leftType && rightType) {
-            const normalizedLeft = normalizeTypeName(leftType);
-            const normalizedRight = normalizeTypeName(rightType);
-            if (normalizedLeft !== normalizedRight && !areTypesCompatible(normalizedLeft, normalizedRight) && !areTypesCompatible(normalizedRight, normalizedLeft)) {
-                const diag = createDiagnostic(
-                    DiagnosticRules.TypeMismatch,
-                    { start: doc.positionAt(exprNode.start), end: doc.positionAt(exprNode.end) },
-                    leftType, rightType
-                );
-                diag.message = `Type mismatch in binary expression: Cannot combine '${leftType}' and '${rightType}'`;
-                diagnostics.push(diag);
-            }
+
+        if (leftType && rightType && !areOperandsCompatibleForOperator(binExpr.operator.Kind, leftType, rightType)) {
+            const diag = createDiagnostic(
+                DiagnosticRules.TypeMismatch,
+                { start: doc.positionAt(exprNode.start), end: doc.positionAt(exprNode.end) },
+                leftType, rightType
+            );
+            diag.message = `Type mismatch in binary expression: Cannot combine '${leftType}' and '${rightType}'`;
+            diagnostics.push(diag);
         }
-        
+
         validateBinaryExpression(binExpr.left, doc, scopeManager, diagnostics);
         validateBinaryExpression(binExpr.right, doc, scopeManager, diagnostics);
+    } else if (exprNode.kind === SyntaxKind.ConditionalExpression) {
+        const condExpr = exprNode as ConditionalExpressionNode;
+        validateBinaryExpression(condExpr.condition, doc, scopeManager, diagnostics);
+        validateBinaryExpression(condExpr.thenBranch, doc, scopeManager, diagnostics);
+        if (condExpr.elseBranch) {
+            validateBinaryExpression(condExpr.elseBranch, doc, scopeManager, diagnostics);
+        }
+    } else if (exprNode.kind === SyntaxKind.UnaryExpression) {
+        const unExpr = exprNode as UnaryExpressionNode;
+        if (unExpr.right) {
+            validateBinaryExpression(unExpr.right, doc, scopeManager, diagnostics);
+        }
+    } else if (exprNode.kind === SyntaxKind.List) {
+        const list = exprNode as ListNode;
+        for (const item of list.values || []) {
+            validateBinaryExpression(item, doc, scopeManager, diagnostics);
+        }
     } else if (exprNode.kind === SyntaxKind.FunctionCall) {
         const funcNode = exprNode as FunctionCallNode;
         if (funcNode.arguments) {

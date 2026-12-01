@@ -132,4 +132,30 @@ describe('XML Schema Validation', () => {
         const diagnostics = await validateSourceFile(sourceFile, createDummyDoc(), undefined, mockScopeManager);
         expect(diagnostics.length).toBe(0);
     });
+
+    it('reports InvalidInnerTag (TDL3001) on disallowed nested tag inside repeated simple property list', async () => {
+        mockScopeManager.globalScope.schemas.get('voucher')!.properties.set('TAGLIST', {
+            Name: 'TagList',
+            DataType: 'String',
+            IsComplex: false,
+            IsRepeated: true,
+        });
+
+        const sourceFile = new SourceFile(0, 100);
+        const def = new DefinitionNode(0, 50, new Token(TokenKind.OpenSquareBracketToken, 0, 0, 1), new IdentifierNode([], 'VOUCHER'), new Token(TokenKind.CloseSquareBracketToken, 10, 10, 1));
+        const repeatedContainer = new ComplexObjectNode(10, 45, new IdentifierNode([], 'TAGLIST.LIST'));
+        repeatedContainer.attributes.push(
+            new AttributeNode(15, 25, new IdentifierNode([], 'WRONGINNER'), new Token(TokenKind.ColonToken, 0, 0, 1), [])
+        );
+        repeatedContainer.attributes.push(
+            new AttributeNode(26, 36, new IdentifierNode([], 'TAGLIST'), new Token(TokenKind.ColonToken, 0, 0, 1), [])
+        );
+        def.complexObjects = [repeatedContainer];
+        sourceFile.definitions.push(def);
+
+        const diagnostics = await validateSourceFile(sourceFile, createDummyDoc(), undefined, mockScopeManager);
+        const innerErrs = diagnostics.filter(d => d.code === DiagnosticRules.InvalidInnerTag.code);
+        expect(innerErrs).toHaveLength(1);
+        expect(innerErrs[0].message).toContain('WRONGINNER');
+    });
 });
