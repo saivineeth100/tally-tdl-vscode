@@ -938,7 +938,7 @@ export function formatDocument(
 
     // Ensure final newline
     if (rules.insertFinalNewline) {
-        if (formattedText.length > 0 && !formattedText.endsWith('\n')) {
+        if (formattedText.length > 0 && !formattedText.endsWith('\n') && !formattedText.endsWith('\r')) {
             formattedText += newlineType;
         }
     }

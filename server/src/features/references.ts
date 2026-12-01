@@ -1,21 +1,17 @@
 import { Location } from 'vscode-languageserver';
 import { DocumentStateStore } from '../services/documentStateStore';
 import { DocumentRepository } from '../ports/documentRepository';
-import { TextDocument } from 'vscode-languageserver-textdocument';
-import { findReferenceAtOffset, findDefinitionByName } from './definition';
-import { URI } from 'vscode-uri';
+import { findReferenceAtOffset } from './definition';
 import { normalizeUri } from '../utils/uri';
-import * as fs from 'fs';
-import { normalizeTypeName } from '../utils/normalizeUtils';
 import { walkAST } from '../core/ast/astQuery';
 import { SyntaxKind, IdentifierNode } from '../core/ast/ast';
 import { positionAt } from '../utils/positionUtils';
-import { ScopeManager } from '../semantics/scopeManager';
 import { DocumentLoader } from '../services/documentLoader';
 import { IncludeGraphManager } from '../services/includeGraphManager';
 
 export interface TdlReferenceLocation extends Location {
     isModifier?: boolean;
+    isDefinition?: boolean;
 }
 
 export async function findReferences(
@@ -93,7 +89,7 @@ export async function findReferences(
                             end: sourceDoc.positionAt(def.name.end)
                         },
                         isDefinition: true
-                    } as any);
+                    });
                 }
                 break;
             } else {
@@ -131,13 +127,12 @@ export async function findReferences(
     const lowerTargetName = targetName.toLowerCase();
     const lowerTargetType = targetType?.toLowerCase();
 
-    var scopeManager = stateStore.getScopeManager(normUri, sourceDoc.languageId)
-    const candidateUris = scopeManager.projectScope.referenceIndex.getCandidateUris(targetName);
+    const scopeMgr = stateStore.getScopeManager(normUri, sourceDoc.languageId);
+    const candidateUris = scopeMgr.projectScope.referenceIndex.getCandidateUris(targetName);
     
     if (candidateUris && candidateUris.size === 0) return locations;
     
     const searchScope = candidateUris || new Set<string>();
-    const scopeMgr = stateStore.getScopeManager(normUri, sourceDoc.languageId);
     const targetScopeUri = scopeUri ? normalizeUri(scopeUri) : null;
     
     // Iterate through candidate documents containing the symbol
@@ -160,7 +155,27 @@ export async function findReferences(
         // 1. Add the definition itself if it resides in this file (once per file)
         if (includeDeclaration) {
             for (const def of docState.sourceFile.definitions) {
-                if (def.name && def.name.text.toLowerCase() === lowerTargetName) {
+                if (def.type?.text?.toLowerCase() === 'system') {
+                    const sysType = def.name?.text?.toLowerCase();
+                    const matchesSysKind =
+                        (sysType === 'formula' || sysType === 'formulae') ? (!lowerTargetType || lowerTargetType === 'formula') :
+                        (sysType === 'variable' || sysType === 'variables') ? (!lowerTargetType || lowerTargetType === 'variable') :
+                        sysType === 'udf' ? (!lowerTargetType || lowerTargetType === 'udf') : false;
+                    if (matchesSysKind) {
+                        for (const attr of def.attributes) {
+                            if (attr.name && attr.name.text.toLowerCase() === lowerTargetName) {
+                                locations.push({
+                                    uri: normDocUri,
+                                    range: {
+                                        start: positionAt(attr.name.start, docState.sourceFile.lineOffsets),
+                                        end: positionAt(attr.name.end, docState.sourceFile.lineOffsets)
+                                    },
+                                    isDefinition: true
+                                });
+                            }
+                        }
+                    }
+                } else if (def.name && def.name.text.toLowerCase() === lowerTargetName) {
                     if (!lowerTargetType || def.type.text.toLowerCase() === lowerTargetType) {
                         locations.push({
                             uri: normDocUri,
@@ -169,7 +184,7 @@ export async function findReferences(
                                 end: positionAt(def.name.end, docState.sourceFile.lineOffsets)
                             },
                             isDefinition: true
-                        } as any);
+                        });
                     }
                 }
             }

@@ -332,5 +332,31 @@ Local: Field: Default: Set as: ##MyVar
             expect(updatedClosed).toContain('Local: Field: Default: Set as: ##NewVar');
             harness.dispose();
         });
+
+        it('should preserve @@ prefix when renaming System Formula references across files', async () => {
+            const { harness, targetUri, position } = setupRenameHarness({
+                'file:///sys.tdl': `[System: Formula]
+GlobalRate : 18`,
+                'file:///calc.tdl': `[Field: RateOut]
+Set as : @@Global|Rate`
+            });
+
+            const edit = await renameSymbol(
+                { textDocument: { uri: targetUri }, position, newName: 'TaxRate' },
+                harness.runtime.services.documentStateStore,
+                harness.documents,
+                harness.runtime.services.documentLoader,
+                harness.runtime.services.includeGraphManager
+            );
+
+            expect(edit?.changes).toBeDefined();
+            const sysUri = normalizeUri('file:///d:/sys.tdl');
+            const calcUri = normalizeUri('file:///d:/calc.tdl');
+            const updatedSys = TextDocument.applyEdits(harness.documents.get(sysUri)!, edit!.changes![sysUri]!);
+            const updatedCalc = TextDocument.applyEdits(harness.documents.get(calcUri)!, edit!.changes![calcUri]!);
+            expect(updatedSys).toContain('TaxRate : 18');
+            expect(updatedCalc).toContain('Set as : @@TaxRate');
+            harness.dispose();
+        });
     });
 });

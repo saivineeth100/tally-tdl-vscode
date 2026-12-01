@@ -106,15 +106,18 @@ export function detectCompletionContext(
         }
     }
 
-    // 4. Check for open bracket context (typing definition header)
+    // 4. Check for open bracket context (typing definition header only at start of line)
     const openBracketIdx = trimmed.lastIndexOf('[');
     const closeBracketIdx = trimmed.lastIndexOf(']');
-    if (openBracketIdx !== -1 && openBracketIdx > closeBracketIdx) {
+    if (openBracketIdx !== -1 && openBracketIdx > closeBracketIdx && trimmed.slice(0, openBracketIdx).trim() === '') {
         // We're inside an unclosed bracket
         let content = trimmed.slice(openBracketIdx + 1);
         let modifier: string | undefined;
 
-        if (content.startsWith('#') || content.startsWith('!') || content.startsWith('*')) {
+        if (content.startsWith('@@') || content.startsWith('!!')) {
+            modifier = content.slice(0, 2);
+            content = content.slice(2).trim();
+        } else if (content.startsWith('#') || content.startsWith('!') || content.startsWith('*') || content.startsWith('@')) {
             modifier = content[0];
             content = content.slice(1).trim();
         }
@@ -336,6 +339,9 @@ export function detectCompletionContext(
                 // Procedural statement
                 const colonsCount = (lineTextBeforeCursor.match(/:/g) || []).length;
                 if (colonsCount === 0) {
+                    if (!/^\d/.test(trimmedLine)) {
+                        return { type: 'attribute', partial: trimmedLine, hasModifier: false };
+                    }
                     return { type: 'unknown', partial: trimmedLine, hasModifier: false };
                 } else if (colonsCount === 1) {
                     const actionPartial = lineTextBeforeCursor.slice(colonIndex + 1).trimStart();
@@ -380,8 +386,8 @@ export function detectCompletionContext(
                 };
             }
 
-            const isMenuItem = ['item', 'key item', 'keyitem'].includes(lowerAttrName.replace(/\s+/g, ''));
-            if (isMenuItem) {
+            const isColonSeparatedAttr = ['item', 'key item', 'keyitem', 'type'].includes(lowerAttrName.replace(/\s+/g, ''));
+            if (isColonSeparatedAttr) {
                 const parts = valuePart.split(':');
                 const paramIndex = parts.length - 1; // Number of colons
                 const partial = parts[parts.length - 1].trimStart();

@@ -6,6 +6,8 @@
 import { describe, it, expect } from 'vitest';
 import { SemanticTokenTypes } from 'vscode-languageserver';
 import { parseAndGetTokens, findTokenAtOffset } from './helpers';
+import { provideSemanticTokens, hasCachedSemanticTokenBuilder } from '../../../features/semanticTokens/semanticTokens';
+import { ServerTestHarness } from '../../harness/serverTestHarness';
 
 describe('Semantic Tokens', () => {
     it('should tokenize Directives', () => {
@@ -231,5 +233,33 @@ describe('Semantic Tokens', () => {
         const customBtnToken = findTokenAtOffset(tokens, tdl.indexOf('TSPL Pending SO Button'));
         expect(customBtnToken).toBeDefined();
         expect(customBtnToken!.type).toBe(SemanticTokenTypes.class);
+    });
+
+    it('should tokenize Switch blocks, ComplexMethodReference indices/conditions, and evict closed doc caches', () => {
+        const tdl = `[Function: SwitchFlow]
+    10 : SWITCH : ##Mode
+    20 : CASE : 1
+    30 : LOG : $(Ledger, "Cash").Bills[1, $ClosingBalance > 0].Name
+    40 : DEFAULT
+    50 : END SWITCH`;
+
+        const tokens = parseAndGetTokens(tdl);
+        expect(findTokenAtOffset(tokens, tdl.indexOf('SWITCH'))?.type).toBe(SemanticTokenTypes.keyword);
+        expect(findTokenAtOffset(tokens, tdl.indexOf('CASE'))?.type).toBe(SemanticTokenTypes.keyword);
+        expect(findTokenAtOffset(tokens, tdl.indexOf('Bills'))?.type).toBe(SemanticTokenTypes.property);
+        expect(findTokenAtOffset(tokens, tdl.indexOf('ClosingBalance'))?.type).toBe(SemanticTokenTypes.function);
+
+        const harness = new ServerTestHarness();
+        const uri = 'file:///sem_cache.tdl';
+        const doc = harness.simulateOpen(uri, 'tdl', tdl);
+        harness.runtime.documentLifecycle.processPendingDocuments();
+
+        const sf = harness.runtime.services.documentStateStore.getOpen(uri)!.sourceFile;
+        provideSemanticTokens(sf, doc);
+        expect(hasCachedSemanticTokenBuilder(uri)).toBe(true);
+
+        harness.simulateClose(uri);
+        expect(hasCachedSemanticTokenBuilder(uri)).toBe(false);
+        harness.dispose();
     });
 });

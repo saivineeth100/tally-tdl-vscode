@@ -7,21 +7,23 @@ import { buildFunctionDocumentation, buildAttributeDocumentation } from '../feat
 import { provideDefinitionTypeCompletions, getSuggestionsForDefinitionType } from '../features/completion/providers/definitionProvider';
 import { provideFunctionCompletions, getFunctionSuggestions } from '../features/completion/providers/functionProvider';
 import { provideVariableCompletions, provideFormulaCompletions, provideFieldReferenceCompletions } from '../features/completion/providers/variableProvider';
-import { provideXmlSchemaAttributeCompletions, provideSchemaTypeCompletions, provideXmlAttributeValueCompletions } from '../features/completion/providers/xmlProvider';
+import { provideXmlSchemaAttributeCompletions, provideSchemaTypeCompletions, provideXmlAttributeValueCompletions, provideMethodPropertyCompletions } from '../features/completion/providers/xmlProvider';
 import { provideAttributeCompletions, provideAttributeValueCompletions } from '../features/completion/providers/attributeProvider';
 import { provideModifierValueCompletions } from '../features/completion/providers/modifierProvider';
 import { provideFilePathCompletions } from '../features/completion/providers/pathProvider';
 import { createIncludeTextEdit } from '../utils/includeEditUtils';
 import { SourceFile } from '../core/ast/ast';
 import { TextDocument } from 'vscode-languageserver-textdocument';
-import { normalizeTypeName } from '../utils/normalizeUtils';
+import { isIncludeDefinitionType, normalizeTypeName } from '../utils/normalizeUtils';
+import { FileAccess } from '../ports/fileAccess';
 
 export class CompletionService {
     constructor(
         private stateStore: DocumentStateStore,
         private graphManager: IncludeGraphManager,
         private contextResolver: DocumentContextResolver,
-        private getWorkspaceFolders: () => string[]
+        private getWorkspaceFolders: () => string[],
+        private fileAccess?: FileAccess
     ) {}
 
     public async complete(params: CompletionParams): Promise<CompletionList> {
@@ -121,8 +123,8 @@ export class CompletionService {
             case 'definition_name':
                 if (context.defType) {
                     const lowerType = context.defType.toLowerCase();
-                    if (lowerType === 'include' || lowerType === 'import') {
-                        items.push(...(await provideFilePathCompletions(params.textDocument.uri, context.partial, this.getWorkspaceFolders())));
+                    if (isIncludeDefinitionType(context.defType)) {
+                        items.push(...(await provideFilePathCompletions(params.textDocument.uri, context.partial, this.getWorkspaceFolders(), this.fileAccess)));
                     } else if (context.hasModifier || context.isInUse || isXml || lowerType === 'system') {
                         items.push(...getSuggestionsForDefinitionType(context.defType, context.partial, scopeManager, true, projectScope));
                         if (!isXml && lowerType !== 'system') {
@@ -168,6 +170,7 @@ export class CompletionService {
                 break;
 
             case 'method_property':
+                items.push(...provideMethodPropertyCompletions(scopeManager, context.partial, currentDef));
                 break;
 
             case 'attribute':
@@ -412,18 +415,18 @@ export class CompletionService {
             if (func) {
                 item.documentation = {
                     kind: MarkupKind.Markdown,
-                    value: buildFunctionDocumentation(func as any)
+                    value: buildFunctionDocumentation(func)
                 };
             }
         } else if (item.data.type === 'attribute') {
             const targetDef = item.data.defType;
-            const attrMap = scopeMgr.globalScope.attributes.get(targetDef.toLowerCase());
+            const attrMap = scopeMgr.globalScope.attributes.get(normalizeTypeName(targetDef));
             if (attrMap) {
-                const attr = attrMap.get(item.data.name.toLowerCase());
+                const attr = attrMap.get(normalizeTypeName(item.data.name));
                 if (attr) {
                     item.documentation = {
                         kind: MarkupKind.Markdown,
-                        value: buildAttributeDocumentation(attr as any)
+                        value: buildAttributeDocumentation(attr)
                     };
                 }
             }

@@ -80,8 +80,12 @@ export function populateMetadata(harness: MetadataTargetHost) {
     let targetStore: GlobalScopeStore | undefined;
     if ('runtime' in harness && harness.runtime?.services?.documentStateStore?.globalStore) {
         targetStore = harness.runtime.services.documentStateStore.globalStore;
+        harness.runtime.services.documentStateStore.isMetadataLoaded = true;
     } else if ('globalStore' in harness) {
         targetStore = harness.globalStore;
+        if ('isMetadataLoaded' in harness) {
+            harness.isMetadataLoaded = true;
+        }
     }
 
     if (!targetStore) return;

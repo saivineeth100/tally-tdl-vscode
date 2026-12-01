@@ -1,14 +1,10 @@
-import { SymbolInformation, SymbolKind as LSPSymbolKind, WorkspaceSymbolParams, CancellationToken } from 'vscode-languageserver';
-import { TextDocument } from 'vscode-languageserver-textdocument';
+import { SymbolInformation, WorkspaceSymbolParams, CancellationToken } from 'vscode-languageserver';
 import { DocumentStateStore } from '../services/documentStateStore';
 import { DocumentRepository } from '../ports/documentRepository';
 import { DocumentLoader } from '../services/documentLoader';
-import { SymbolKind } from 'tally-tdl-shared';
+import { ScopeManager } from '../semantics/scopeManager';
 import { symbolKindToLSPSymbolKind } from '../semantics/scopeManager/types';
 import { offsetToPosition } from '../utils/positionUtils';
-
-import * as fs from 'fs';
-import { URI } from 'vscode-uri';
 
 export async function getWorkspaceSymbols(
     queryInput: string, 
@@ -77,7 +73,7 @@ export async function getWorkspaceSymbols(
     }
     // If no project has been opened/scanned yet, search a read-only GlobalScope view
     if (isFirst) {
-        collectFromManager(new (await import('../semantics/scopeManager')).ScopeManager(stateStore.globalStore, 'global'), undefined, true);
+        collectFromManager(new ScopeManager(stateStore.globalStore, 'global'), undefined, true);
     }
 
     const finalMatchedEntries = matchedEntries.slice(0, MAX_RESULTS);

@@ -381,8 +381,16 @@ export function provideAttributeValueCompletions(
         }
     }
 
-    if (attrDef && attrDef.parameters && attrDef.parameters.length > context.paramIndex) {
-        const param = attrDef.parameters[context.paramIndex];
+    if (attrDef && attrDef.parameters && attrDef.parameters.length > 0) {
+        const paramIndex = context.paramIndex ?? 0;
+        let param = attrDef.parameters[paramIndex];
+        if (!param) {
+            const lastParam = attrDef.parameters[attrDef.parameters.length - 1];
+            if (lastParam.IsList || lastParam.IsVariableArgument || attrDef.type?.toLowerCase() === 'single list') {
+                param = lastParam;
+            }
+        }
+        if (param) {
 
         // 1. If parameter has Keywords, suggest them
          if (param.KeywordSet  && param.KeywordSet === 'tdlactions') {
@@ -528,11 +536,13 @@ export function provideAttributeValueCompletions(
 
         // 5. Add function suggestions
         if (context.partial.startsWith('$$') || context.partial === '$') {
-            const funcPartial = context.partial.startsWith('$$')
+            const hasDoubleDollar = context.partial.startsWith('$$');
+            const funcPartial = hasDoubleDollar
                 ? context.partial.substring(2)
                 : '';
             const expectedType = param.DataType;
-            items.push(...getFunctionSuggestions(scopeManager, funcPartial, expectedType));
+            items.push(...getFunctionSuggestions(scopeManager, funcPartial, expectedType, !hasDoubleDollar));
+        }
         }
     }
 

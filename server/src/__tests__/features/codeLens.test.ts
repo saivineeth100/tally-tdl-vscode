@@ -130,5 +130,25 @@ describe('Code Lens Provider', () => {
             expect(resolved.command).toBeDefined();
             expect(resolved.command?.title).toContain('modifier');
         });
+
+        it('skips [@@Include] lenses and returns unresolved lens when document is closed', async () => {
+            const text = `[@@Include: common.tdl]\n[Report: ValidRpt]`;
+            const { sourceFile, doc, scopeManager } = createCodeLensContext(text);
+
+            const lenses = provideCodeLens(sourceFile, doc, scopeManager);
+            expect(lenses).toHaveLength(1);
+            expect(lenses[0].data.name).toBe('ValidRpt');
+
+            const closedLens: CodeLens = {
+                range: { start: Position.create(0, 0), end: Position.create(0, 8) },
+                data: { uri: 'file:///closed_doc.tdl', name: 'ValidRpt', position: Position.create(0, 0), type: 'usages' }
+            };
+            const unchanged = await resolveCodeLens(
+                closedLens,
+                harness.runtime.services.contextResolver,
+                harness.runtime.services.documentLoader
+            );
+            expect(unchanged.command).toBeUndefined();
+        });
     });
 });

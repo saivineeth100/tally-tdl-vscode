@@ -1,8 +1,9 @@
 import { Position, TextDocument, TextEdit, FormattingOptions, Range } from 'vscode-languageserver';
-import { incrementLabel, matchesSequencePattern } from '../utils/labelUtils';
+import { incrementLabel, inferNumericStep, matchesSequencePattern } from '../utils/labelUtils';
 import { BLOCK_OPENERS, BLOCK_ENDERS, isInsertCollectionObject, getSetTargetDotsCount, isSetTarget } from '../utils/blockUtils';
 import { Parser } from '../core/parser/parser';
 import { Node, DefinitionNode, BlockStatementNode, StatementNode, IdentifierNode, LiteralNode, SyntaxKind, IfNode, SwitchNode } from '../core/ast/ast';
+import { getChildStatements } from '../core/ast/astQuery';
 import { FormattingRules, DEFAULT_FORMATTING_RULES } from './formatting/formattingRules';
 import { ClientGateway } from '../ports/clientGateway';
 
@@ -132,24 +133,9 @@ export function provideOnTypeFormatting(
     function collectStatements(statements: StatementNode[]) {
         for (const stmt of statements) {
             allStatements.push(stmt);
-            if (stmt instanceof BlockStatementNode) {
-                collectStatements(stmt.statements);
-                if (stmt.endStatement) {
-                    allStatements.push(stmt.endStatement);
-                }
-            }
-            if (stmt instanceof IfNode) {
-                if (stmt.elseStatements) {
-                    collectStatements(stmt.elseStatements);
-                }
-            }
-            if (stmt instanceof SwitchNode) {
-                for (const caseNode of stmt.cases) {
-                    collectStatements([caseNode]);
-                }
-                if (stmt.defaultCase) {
-                    collectStatements([stmt.defaultCase]);
-                }
+            const children = getChildStatements(stmt);
+            if (children.length > 0) {
+                collectStatements(children);
             }
         }
     }
@@ -220,8 +206,18 @@ export function provideOnTypeFormatting(
     const prevLine = lines[targetLine];
     const indentMatch = prevLine.match(/^(\s*)/);
     const indent = indentMatch ? indentMatch[1] : '';
+    const eol = text.includes('\r\n') ? '\r\n' : '\n';
 
-    let nextLabel = incrementLabel(label);
+    const getLabelText = (s: StatementNode | undefined): string => {
+        if (!s?.label) return '';
+        if (s.label.kind === SyntaxKind.Identifier) return (s.label as IdentifierNode).text;
+        if (s.label.kind === SyntaxKind.Literal) return (s.label as LiteralNode).token.Text;
+        return '';
+    };
+
+    const prevStmtLabel = targetStmtIdx > 0 ? getLabelText(allStatements[targetStmtIdx - 1]) : '';
+    const step = (prevStmtLabel ? inferNumericStep(prevStmtLabel, label) : null) ?? 1;
+    let nextLabel = incrementLabel(label, step);
     
     let blockEnder = null;
     if (targetStmt.action) {
@@ -290,14 +286,15 @@ export function provideOnTypeFormatting(
         const bodyLineText = `${indent}${nextLabel} : ${nextActionIndent}`;
         edits.push(TextEdit.replace(currentLineRange, bodyLineText));
         
-        const enderText = `${indent}${incrementLabel(nextLabel)} : ${enderActionIndent}${blockEnder}\n`;
+        const afterEnderLabel = incrementLabel(nextLabel, step);
+        const enderText = `${indent}${afterEnderLabel} : ${enderActionIndent}${blockEnder}${eol}`;
         const totalLines = lines.length;
         if (position.line + 1 < totalLines) {
             edits.push(TextEdit.insert(Position.create(position.line + 1, 0), enderText));
         } else {
-            edits.push(TextEdit.insert(Position.create(position.line, position.character), `\n${enderText.trimEnd()}`));
+            edits.push(TextEdit.insert(Position.create(position.line, position.character), `${eol}${enderText.trimEnd()}`));
         }
-        nextLabel = incrementLabel(nextLabel);
+        nextLabel = afterEnderLabel;
 
         if (client) {
             client.notify('tdl/setCursorPosition', { line: position.line, character: bodyLineText.length });
@@ -337,7 +334,7 @@ export function provideOnTypeFormatting(
         if (!siblingLabelText) continue;
 
         if (matchesSequencePattern(currentCascadeLabel, siblingLabelText)) {
-            currentCascadeLabel = incrementLabel(currentCascadeLabel);
+            currentCascadeLabel = incrementLabel(currentCascadeLabel, step);
             
             const replaceRange = Range.create(
                 document.positionAt(sibling.label.start),

@@ -1,8 +1,9 @@
 import {
-    SourceFile, DefinitionNode, AttributeNode, StatementNode,
-    BlockStatementNode, IfNode, WhileNode, WalkNode, ForNode
+    SourceFile, ComplexObjectNode, StatementNode,
+    BlockStatementNode, IfNode, SwitchNode
 } from '../core/ast/ast';
 import { Parser } from '../core/parser/parser';
+import { isIncludeDefinitionType } from '../utils/normalizeUtils';
 import * as fs from 'fs';
 
 /**
@@ -25,7 +26,7 @@ function escapeXml(unsafe: string): string {
  * Generates TDL XML from a parsed SourceFile AST and original document text.
  */
 export async function generateXml(
-    ast: SourceFile, 
+    ast: SourceFile,
     documentText: string,
     currentFsPath: string | null = null,
     resolveIncludePath?: (currentPath: string, name: string) => string | null,
@@ -41,7 +42,7 @@ export async function generateXml(
 }
 
 async function generateXmlInner(
-    ast: SourceFile, 
+    ast: SourceFile,
     documentText: string,
     currentFsPath: string | null,
     resolveIncludePath: ((currentPath: string, name: string) => string | null) | undefined,
@@ -54,14 +55,13 @@ async function generateXmlInner(
 
         const typeName = def.type.text.toUpperCase();
         let name = def.name.text;
-        
-        // Remove enclosing brackets/quotes if any
-        if (name.startsWith('"') && name.endsWith('"')) {
+
+        if ((name.startsWith('"') && name.endsWith('"')) || (name.startsWith('\'') && name.endsWith('\''))) {
             name = name.slice(1, -1);
         }
 
-        // Handle Include and Import recursively
-        if (typeName === 'INCLUDE' || typeName === 'IMPORT') {
+        // Handle Include, Import, and @@Include recursively
+        if (isIncludeDefinitionType(def.type.text)) {
             if (currentFsPath && resolveIncludePath) {
                 const targetPath = resolveIncludePath(currentFsPath, name);
                 if (targetPath && !visitedFiles.has(targetPath)) {
@@ -71,7 +71,7 @@ async function generateXmlInner(
                         const parser = new Parser(content);
                         const includedAst = parser.parse();
                         xml += await generateXmlInner(includedAst, content, targetPath, resolveIncludePath, visitedFiles);
-                    } catch (e) {
+                    } catch {
                         // Ignore read errors
                     }
                 }
@@ -80,42 +80,62 @@ async function generateXmlInner(
         }
 
         // Determine Modifiers
-        let isModify = "No";
-        let isOption = "No";
-        let isInitialize = "No";
-        let isReplace = "No";
+        let isModify = 'No';
+        let isOption = 'No';
+        let isInitialize = 'No';
 
         if (def.modifier) {
             const mod = def.modifier.Text;
-            if (mod === '#') isModify = "Yes";
-            else if (mod === '!') isOption = "Yes";
-            else if (mod === '*') isInitialize = "Yes";
+            if (mod === '#') isModify = 'Yes';
+            else if (mod === '!') isOption = 'Yes';
+            else if (mod === '*') isInitialize = 'Yes';
         }
 
         xml += `  <${typeName} NAME="${escapeXml(name)}" ISMODIFY="${isModify}" ISFIXED="No" ISINITIALIZE="${isInitialize}" ISOPTION="${isOption}" ISINTERNAL="No">\n`;
 
-        // Attributes
         for (const attr of def.attributes) {
-            // Remove spaces for valid XML tag names
             const tagName = attr.name.text.toUpperCase().replace(/\s+/g, '');
-            
-            // We want the text from the end of the colon to the end of the attribute
-            // We use the original document text to preserve exact whitespace and comments
-            let valueText = documentText.substring(attr.colon.Start + attr.colon.Text.length, attr.end).trim();
-            
+            const valueText = documentText.substring(attr.colon.Start + attr.colon.Text.length, attr.end).trim();
             xml += `   <${tagName}>${escapeXml(valueText)}</${tagName}>\n`;
         }
 
-        // Statements
+        if (def.complexObjects && def.complexObjects.length > 0) {
+            xml += renderComplexObjects(def.complexObjects, documentText, 3);
+        }
+
         if (def.statements && def.statements.length > 0) {
-            const statementsXml = flattenStatements(def.statements, documentText);
-            xml += statementsXml;
+            xml += flattenStatements(def.statements, documentText);
         }
 
         xml += `  </${typeName}>\n`;
     }
 
     return xml;
+}
+
+function renderComplexObjects(objects: ComplexObjectNode[], documentText: string, indentSpaces: number): string {
+    let result = '';
+    const pad = ' '.repeat(indentSpaces);
+    const childPad = ' '.repeat(indentSpaces + 1);
+
+    for (const obj of objects) {
+        const tagName = (obj.name?.text || 'OBJECT').toUpperCase().replace(/\s+/g, '');
+        result += `${pad}<${tagName}>\n`;
+
+        for (const attr of obj.attributes || []) {
+            const attrTag = attr.name.text.toUpperCase().replace(/\s+/g, '');
+            const valueText = documentText.substring(attr.colon.Start + attr.colon.Text.length, attr.end).trim();
+            result += `${childPad}<${attrTag}>${escapeXml(valueText)}</${attrTag}>\n`;
+        }
+
+        if (obj.complexObjects && obj.complexObjects.length > 0) {
+            result += renderComplexObjects(obj.complexObjects, documentText, indentSpaces + 1);
+        }
+
+        result += `${pad}</${tagName}>\n`;
+    }
+
+    return result;
 }
 
 /**
@@ -126,35 +146,36 @@ function flattenStatements(statements: StatementNode[], documentText: string): s
 
     for (const stmt of statements) {
         if (stmt instanceof BlockStatementNode) {
-            // Reconstruct the opening line of the block
             const endOffset = stmt.args.length > 0 ? stmt.args[stmt.args.length - 1].end : stmt.action.end;
-            let startLineText = documentText.substring(stmt.start, endOffset).trim();
+            const startLineText = documentText.substring(stmt.start, endOffset).trim();
             result += `   <ACTION>${escapeXml(startLineText)}</ACTION>\n`;
 
-            // Recursively process the statements inside the block
             if (stmt.statements && stmt.statements.length > 0) {
                 result += flattenStatements(stmt.statements, documentText);
             }
 
-            // Handle If-Else structure
-            if (stmt instanceof IfNode) {
-                if (stmt.elseStatements && stmt.elseStatements.length > 0) {
-                    result += flattenStatements(stmt.elseStatements, documentText);
+            if (stmt instanceof IfNode && stmt.elseStatements && stmt.elseStatements.length > 0) {
+                result += flattenStatements(stmt.elseStatements, documentText);
+            }
+
+            if (stmt instanceof SwitchNode) {
+                if (stmt.cases && stmt.cases.length > 0) {
+                    result += flattenStatements(stmt.cases, documentText);
+                }
+                if (stmt.defaultCase) {
+                    result += flattenStatements([stmt.defaultCase], documentText);
                 }
             }
 
-            // Handle the END statement
             if (stmt.endStatement) {
-                const endStmtEndOffset = stmt.endStatement.args.length > 0 
-                    ? stmt.endStatement.args[stmt.endStatement.args.length - 1].end 
+                const endStmtEndOffset = stmt.endStatement.args.length > 0
+                    ? stmt.endStatement.args[stmt.endStatement.args.length - 1].end
                     : stmt.endStatement.action.end;
-                let endLineText = documentText.substring(stmt.endStatement.start, endStmtEndOffset).trim();
+                const endLineText = documentText.substring(stmt.endStatement.start, endStmtEndOffset).trim();
                 result += `   <ACTION>${escapeXml(endLineText)}</ACTION>\n`;
             }
-
         } else {
-            // Simple statement
-            let lineText = documentText.substring(stmt.start, stmt.end).trim();
+            const lineText = documentText.substring(stmt.start, stmt.end).trim();
             result += `   <ACTION>${escapeXml(lineText)}</ACTION>\n`;
         }
     }

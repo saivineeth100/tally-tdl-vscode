@@ -1533,14 +1533,15 @@ export class ScopeManager implements IScopeManager, IScopeResolverState {
         sourceFilter: 'all' | 'base' | 'project' = 'all'
     ): SymbolInfo[] {
         const result: SymbolInfo[] = [];
-        const lowerQuery = query.toLowerCase();
-        const normalizedQuery = query ? normalizeTypeName(query) : '';
+        const normalizedTokens = query
+            ? query.trim().split(/\s+/).map(t => normalizeTypeName(t)).filter(Boolean)
+            : [];
         const canonicalFilter = typeFilter ? this.getCanonicalTypeName(normalizeTypeName(typeFilter)) : undefined;
         const targetTypes = canonicalFilter ? this.getAliasesForType(canonicalFilter) : undefined;
 
         const processTypeMap = (typeMap: Map<string, Scope[]>, checkScope: boolean) => {
             for (const [name, defScopes] of typeMap.entries()) {
-                if (!normalizedQuery || name.includes(normalizedQuery)) {
+                if (normalizedTokens.length === 0 || normalizedTokens.every(tok => name.includes(tok))) {
                     for (const defScope of defScopes) {
                         if (defScope.kind === ScopeKind.Global || defScope.kind === ScopeKind.Project || defScope.kind === ScopeKind.Workspace) {
                             continue;
@@ -1595,7 +1596,8 @@ export class ScopeManager implements IScopeManager, IScopeResolverState {
         if (!canonicalFilter || canonicalFilter === 'attribute') {
             for (const attrMap of this.globalScope.attributes.values()) {
                 for (const [name, sym] of attrMap.entries()) {
-                    if (!lowerQuery || name.toLowerCase().includes(lowerQuery)) {
+                    const normAttr = normalizeTypeName(name);
+                    if (normalizedTokens.length === 0 || normalizedTokens.every(tok => normAttr.includes(tok))) {
                         result.push(sym);
                         if (result.length >= maxResults) return result;
                     }
@@ -1606,7 +1608,8 @@ export class ScopeManager implements IScopeManager, IScopeResolverState {
         // 5. Effective Schemas (Global + Project extensions)
         if (!canonicalFilter || canonicalFilter === 'schema') {
             for (const schema of this.getAllSchemas()) {
-                if (!lowerQuery || schema.name.toLowerCase().includes(lowerQuery)) {
+                const normSchema = normalizeTypeName(schema.name);
+                if (normalizedTokens.length === 0 || normalizedTokens.every(tok => normSchema.includes(tok))) {
                     result.push(schema);
                     if (result.length >= maxResults) return result;
                 }

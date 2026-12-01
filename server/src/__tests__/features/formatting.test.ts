@@ -839,5 +839,11 @@ Set : IsLedgerWise : No`;
 
             expect(result).toBe(`    [Report: MyReport] Title   : "My Title"\n`);
         });
+
+        it('should preserve CRLF line endings throughout formatting and final newline', () => {
+            const input = `[Report: MyReport]\r\nTitle : "My Title"\r\nForm : MyForm`;
+            const expected = `[Report: MyReport]\r\n    Title : "My Title"\r\n    Form : MyForm\r\n`;
+            apply(input, expected);
+        });
     });
 });

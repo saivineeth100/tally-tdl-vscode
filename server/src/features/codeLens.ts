@@ -1,7 +1,7 @@
 import { CodeLens } from 'vscode-languageserver/node';
 import { TextDocument } from 'vscode-languageserver-textdocument';
 import { SourceFile } from '../core/ast/ast';
-import { DocumentStateStore } from '../services/documentStateStore';
+import { isIncludeDefinitionType } from '../utils/normalizeUtils';
 import { findReferences } from './references';
 import { ScopeManager } from '../semantics/scopeManager';
 import { DocumentContextResolver } from '../services/documentContextResolver';
@@ -30,7 +30,7 @@ export function provideCodeLens(sourceFile: SourceFile, doc: TextDocument, scope
             }
         } else if (def.name) {
             const defTypeLower = def.type?.text?.toLowerCase();
-            if (defTypeLower !== 'include' && defTypeLower !== 'import') {
+            if (!isIncludeDefinitionType(def.type?.text || '')) {
                 lenses.push({
                     range: {
                         start: doc.positionAt(def.name.start),
@@ -104,8 +104,8 @@ export async function resolveCodeLens(
     documentLoader: DocumentLoader
 ): Promise<CodeLens> {
     const doc = resolver.documents.get(lens.data.uri);
-    const offset = doc ? doc.offsetAt(lens.data.position) : 0;
-    if (offset === undefined || offset === null) return lens;
+    if (!doc) return lens;
+    const offset = doc.offsetAt(lens.data.position);
 
     const cacheKey = `${lens.data.uri}:${offset}`;
     const now = Date.now();

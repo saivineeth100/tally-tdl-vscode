@@ -47,12 +47,12 @@ Local : Part :
         harness.dispose();
     });
 
-    it('suggests Option definitions for Option attribute completions', async () => {
+    it('suggests same-type optional definitions for Option attribute completions', async () => {
         const harness = new ServerTestHarness();
         populateMetadata(harness);
 
         const tdlContent = `
-[Option: MyOpt]
+[!Part: MyPartOpt]
 [Part: MyPart]
 Option : 
 `;
@@ -68,16 +68,16 @@ Option :
             position: doc.positionAt(offset)
         });
 
-        expect(result.items.find(i => i.label === 'MyOpt')).toBeDefined();
+        expect(result.items.find(i => i.label === 'MyPartOpt')).toBeDefined();
         harness.dispose();
     });
 
-    it('suggests Option definitions for Switch attribute completions at parameter index 1', async () => {
+    it('suggests same-type optional definitions for Switch attribute completions at parameter index 1', async () => {
         const harness = new ServerTestHarness();
         populateMetadata(harness);
 
         const tdlContent = `
-[Option: TargetOpt]
+[!Part: TargetPartOpt]
 [Part: MyPart]
 Switch : CaseLabel : 
 `;
@@ -93,7 +93,7 @@ Switch : CaseLabel :
             position: doc.positionAt(offset)
         });
 
-        expect(result.items.find(i => i.label === 'TargetOpt')).toBeDefined();
+        expect(result.items.find(i => i.label === 'TargetPartOpt')).toBeDefined();
         harness.dispose();
     });
 

@@ -19,6 +19,8 @@ exports[`Runtime and Capabilities > returns the expected stable capabilities 1`]
       "$",
       "<",
       ">",
+      "#",
+      "@",
     ],
   },
   "definitionProvider": true,

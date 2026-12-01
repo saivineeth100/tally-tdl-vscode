@@ -2,17 +2,45 @@ import { DefinitionNode } from '../../core/ast/ast';
 import { ScopeManager } from '../../semantics/scopeManager';
 import { AttributeSymbol, FunctionSymbol, ActionSymbol, TDLParameter } from 'tally-tdl-shared';
 
+const MODIFIER_LABELS: Record<string, string> = {
+    '#': '*Modified Definition*',
+    '!': '*Optional Definition*',
+    '!!': '*Placeholder Definition*',
+    '*': '*Re-initialized Definition*',
+    '@': '*Conditional Definition*',
+    '@@': '*Global Directive / Modifier*'
+};
+
+/**
+ * Escapes markdown control characters in user-supplied identifiers/text rendered outside code blocks.
+ */
+export function escapeMarkdown(text: string): string {
+    return text.replace(/([\\*_[\]`<>])/g, '\\$1');
+}
+
+function formatKeywords(keywords: unknown): string | undefined {
+    if (Array.isArray(keywords)) {
+        return keywords.length > 0 ? keywords.join(', ') : undefined;
+    }
+    if (typeof keywords === 'string' && keywords.trim().length > 0) {
+        return keywords;
+    }
+    return undefined;
+}
+
 /**
  * Create hover content for a definition
  */
 export function createHoverContent(def: DefinitionNode, scopeManager?: ScopeManager, uri?: string): string {
     const lines: string[] = [];
 
-    const prefix = def.modifier ? '#' : '';
-    lines.push(`**${prefix}${def.type.text}**: ${def.name?.text}`);
+    const prefix = def.modifier?.Text || '';
+    const defType = def.type?.text || 'Definition';
+    const defName = def.name?.text ? escapeMarkdown(def.name.text) : '(unnamed)';
+    lines.push(`**${prefix}${escapeMarkdown(defType)}**: ${defName}`);
 
-    if (def.modifier) {
-        lines.push('*Modified Definition*');
+    if (prefix) {
+        lines.push(MODIFIER_LABELS[prefix] || '*Modified Definition*');
     }
 
     if (scopeManager && uri) {
@@ -26,7 +54,7 @@ export function createHoverContent(def: DefinitionNode, scopeManager?: ScopeMana
         lines.push('');
         lines.push('Attributes:');
         def.attributes.slice(0, 5).forEach(attr => {
-            lines.push(`- ${attr.name.text}`);
+            lines.push(`- ${escapeMarkdown(attr.name.text)}`);
         });
         if (def.attributes.length > 5) {
             lines.push(`- ... (${def.attributes.length - 5} more)`);
@@ -62,8 +90,11 @@ export function createAttributeHover(attrSym: AttributeSymbol): string {
             if (param.IsMandatory) parts.push('**Required**');
             if (param.DataType) parts.push(`Type: ${param.DataType}`);
             if (param.RefersTo) parts.push(`Refers to: ${param.RefersTo.trim()}`);
-            if (!(param.KeywordSet && param.KeywordSet === 'tdlActions') && param.Keywords) {
-                parts.push(`Keywords: ${param.Keywords.join(", ")}`);
+            const kw = !(param.KeywordSet && param.KeywordSet === 'tdlActions')
+                ? formatKeywords(param.Keywords)
+                : undefined;
+            if (kw) {
+                parts.push(`Keywords: ${kw}`);
             }
             lines.push(`${idx + 1}. ${parts.join(', ') || 'Value'}`);
         });
@@ -101,8 +132,11 @@ export function createParameterHover(param: TDLParameter, paramIndex: number): s
         infoLines.push(`- Refers to: \`${param.RefersTo.trim()}\` definition`);
     }
 
-    if (!(param.KeywordSet && param.KeywordSet === 'tdlActions') && param.Keywords) {
-        infoLines.push(`- Valid values: ${param.Keywords}`);
+    const kw = !(param.KeywordSet && param.KeywordSet === 'tdlActions')
+        ? formatKeywords(param.Keywords)
+        : undefined;
+    if (kw) {
+        infoLines.push(`- Valid values: ${kw}`);
     }
 
 
@@ -127,7 +161,10 @@ export function createFunctionHover(func: FunctionSymbol | ActionSymbol): string
         return pStr;
     });
 
-    const sig = `$$${func.name}(${paramStrings.join(', ')})${func.returnType ? ': ' + func.returnType : ''}`;
+    const isAction = 'category' in func || 'mode' in func || func.definitionType?.toLowerCase() === 'action';
+    const sig = isAction
+        ? `${func.name}${paramStrings.length > 0 ? ' : ' + paramStrings.join(' : ') : ''}`
+        : `$$${func.name}(${paramStrings.join(', ')})${func.returnType ? ': ' + func.returnType : ''}`;
 
     lines.push('```tdl');
     lines.push(sig);
@@ -141,13 +178,14 @@ export function createFunctionHover(func: FunctionSymbol | ActionSymbol): string
     if (func.parameters && func.parameters.length > 0) {
         lines.push('___');
         lines.push('**Parameters:**');
-        func.parameters.forEach((param: any, idx: number) => {
+        func.parameters.forEach((param: TDLParameter, idx: number) => {
             const parts: string[] = [];
             if (param.IsMandatory) parts.push('**Required**');
             else parts.push('*Optional*');
             if (param.DataType) parts.push(`Type: \`${param.DataType}\``);
             if (param.RefersTo) parts.push(`Refers to: \`${param.RefersTo.trim()}\``);
-            if (param.Keywords) parts.push(`Keywords: \`${param.Keywords}\``);
+            const kw = formatKeywords(param.Keywords);
+            if (kw) parts.push(`Keywords: \`${kw}\``);
 
             lines.push(`- \`${param.ParameterType || 'param' + (idx + 1)}\` &mdash; ${parts.join(', ')}`);
         });

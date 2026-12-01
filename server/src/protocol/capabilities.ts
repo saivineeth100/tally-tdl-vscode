@@ -6,7 +6,7 @@ export function getServerCapabilities(): ServerCapabilities {
         textDocumentSync: TextDocumentSyncKind.Incremental,
         completionProvider: {
             resolveProvider: true,
-            triggerCharacters: ['.', ':', '=', '"', ',', '(', '[', '$', '<', '>']
+            triggerCharacters: ['.', ':', '=', '"', ',', '(', '[', '$', '<', '>', '#', '@']
         },
         foldingRangeProvider: true,
         documentSymbolProvider: true,

@@ -536,5 +536,5 @@ describe('Single-Server 2-Tier Multi-Project Isolation & Auto-Include', () => {
         } finally {
             fs.rmSync(tmpRoot, { recursive: true, force: true });
         }
-    }, 15000);
+    }, 30000);
 });

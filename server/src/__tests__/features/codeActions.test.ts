@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { AttributeSymbol, SchemaSymbol, SymbolKind } from 'tally-tdl-shared';
+import { TextDocument } from 'vscode-languageserver-textdocument';
 import { provideCodeActions } from '../../features/codeActions';
 import { CodeActionParams, Diagnostic, CodeActionKind, Range, DiagnosticSeverity } from 'vscode-languageserver';
 import { DiagnosticRules } from '../../diagnostics';
@@ -187,5 +188,56 @@ describe('Code Actions', () => {
         expect(actions[0].title).toBe("Change to 'Party Ledger Name'");
         expect(actions[0].edit?.changes?.[uri]).toBeDefined();
         expect(actions[0].edit?.changes?.[uri][0].newText).toBe('Party Ledger Name');
+    });
+
+    it('QuickFix for MissingEndStatement preserves opener indentation, label increment, and CRLF', () => {
+        const tdl = `[Function: EndFixFn]\r\n    10 : IF : ##Flag\r\n`;
+        const { uri, documentStateStore, documents } = setup(tdl);
+        const doc = documents.get(uri)!;
+
+        const diagnostic: Diagnostic = {
+            range: Range.create(1, 4, 1, 18),
+            message: 'Missing ENDIF',
+            severity: DiagnosticSeverity.Error,
+            code: DiagnosticRules.MissingEndStatement.code,
+            data: { expectedEnd: 'ENDIF' }
+        };
+
+        const actions = provideCodeActions(
+            { textDocument: { uri }, range: diagnostic.range, context: { diagnostics: [diagnostic] } },
+            documentStateStore,
+            documents
+        );
+
+        const fixAction = actions.find(a => a.title === "Insert 'ENDIF'");
+        expect(fixAction).toBeDefined();
+        const applied = TextDocument.applyEdits(doc, fixAction!.edit!.changes![uri]);
+        expect(applied).toContain('    10 : IF : ##Flag\r\n    11 : ENDIF');
+    });
+
+    it('QuickFix cascades label fixes across Switch Case/Default child statements', () => {
+        const tdl = `[Function: SwFixFn]\n10 : SWITCH : ##Mode\n20 : CASE : 1\n40 : DEFAULT\n50 : END SWITCH`;
+        const { uri, documentStateStore, documents } = setup(tdl);
+        const doc = documents.get(uri)!;
+        const offset = tdl.indexOf('40 :');
+
+        const diagnostic: Diagnostic = {
+            range: { start: doc.positionAt(offset), end: doc.positionAt(offset + 2) },
+            message: 'Broken label sequence',
+            severity: DiagnosticSeverity.Error,
+            code: DiagnosticRules.BrokenLabelSeqence.code,
+            data: { expectedLabel: '30' }
+        };
+
+        const actions = provideCodeActions(
+            { textDocument: { uri }, range: diagnostic.range, context: { diagnostics: [diagnostic] } },
+            documentStateStore,
+            documents
+        );
+
+        const fixAction = actions.find(a => a.title === 'Fix downstream label sequence');
+        expect(fixAction).toBeDefined();
+        const applied = TextDocument.applyEdits(doc, fixAction!.edit!.changes![uri]);
+        expect(applied).toContain('30 : DEFAULT\n31 : END SWITCH');
     });
 });

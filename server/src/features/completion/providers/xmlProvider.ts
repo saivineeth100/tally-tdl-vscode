@@ -227,3 +227,106 @@ export function provideSchemaTypeCompletions(scopeManager: ScopeManager, partial
     }
     return items;
 }
+
+/**
+ * Provides schema property and complex child object completions after `$Method.` or `$(Schema, ...).Path.`.
+ */
+export function provideMethodPropertyCompletions(
+    scopeManager: ScopeManager,
+    partial: string,
+    currentDef?: DefinitionNode
+): CompletionItem[] {
+    const items: CompletionItem[] = [];
+    const seen = new Set<string>();
+
+    const complexMatch = partial.match(/^\$\(\s*([^,)]+)[^)]*\)\.?(.*)$/);
+    const stepsRaw: string[] = [];
+    let currentSchemaName: string | undefined;
+
+    if (complexMatch) {
+        currentSchemaName = complexMatch[1].trim();
+        stepsRaw.push(...complexMatch[2].split('.'));
+    } else {
+        const clean = partial.replace(/^\$+\s*/, '');
+        const parts = clean.split('.');
+        const headStep = parts[0]?.replace(/\[[^\]]*\]$/, '').trim();
+        if (parts.length <= 1 || !headStep) {
+            return items;
+        }
+        stepsRaw.push(...parts.slice(1));
+
+        // 1. Check currentDef's Type / Object context
+        if (currentDef) {
+            const typeAttr = currentDef.attributes?.find(a => ['type', 'object'].includes(normalizeTypeName(a.name?.text || '')));
+            const candidateType = typeAttr?.value?.[0]?.kind === 3 ? (typeAttr.value[0] as { text?: string }).text : undefined;
+            if (candidateType) {
+                const candidateSchema = scopeManager.resolveSchema(candidateType);
+                const headNorm = normalizeTypeName(headStep).replace(/\.list$/, '');
+                const matchingComplex = candidateSchema && Array.from(candidateSchema.complexProperties?.keys() || [])
+                    .find(k => normalizeTypeName(k).replace(/\.list$/, '') === headNorm);
+                if (matchingComplex && candidateSchema) {
+                    currentSchemaName = candidateSchema.complexProperties.get(matchingComplex);
+                }
+            }
+        }
+
+        // 2. Fallback: search known schemas or complex properties matching `headStep` (e.g., `$Bills.`)
+        if (!currentSchemaName) {
+            const directSchema = scopeManager.resolveSchema(headStep);
+            if (directSchema) {
+                currentSchemaName = directSchema.name;
+            } else {
+                const headNorm = normalizeTypeName(headStep).replace(/\.list$/, '');
+                for (const schema of scopeManager.globalScope.schemas.values()) {
+                    const complexKey = Array.from(schema.complexProperties?.keys() || [])
+                        .find(k => normalizeTypeName(k).replace(/\.list$/, '') === headNorm);
+                    if (complexKey) {
+                        currentSchemaName = schema.complexProperties.get(complexKey);
+                        break;
+                    }
+                }
+            }
+        }
+    }
+
+    if (!currentSchemaName) {
+        return items;
+    }
+
+    let currentSchema = scopeManager.resolveSchema(currentSchemaName);
+    const propertyPartial = (stepsRaw.pop() ?? '').trim().toLowerCase();
+
+    for (const step of stepsRaw) {
+        if (!currentSchema) break;
+        const cleanStep = normalizeTypeName(step.replace(/\[[^\]]*\]$/, '')).replace(/\.list$/, '');
+        if (!cleanStep) continue;
+        const complexKey = Array.from(currentSchema.complexProperties?.keys() || [])
+            .find(k => normalizeTypeName(k).replace(/\.list$/, '') === cleanStep);
+        if (!complexKey) {
+            currentSchema = undefined;
+            break;
+        }
+        currentSchema = scopeManager.resolveSchema(currentSchema.complexProperties.get(complexKey)!);
+    }
+
+    if (!currentSchema) {
+        return items;
+    }
+
+    for (const [propName, propDef] of currentSchema.properties || []) {
+        const lowerProp = propName.toLowerCase();
+        if (propertyPartial === '' || lowerProp.includes(propertyPartial)) {
+            if (seen.has(lowerProp)) continue;
+            seen.add(lowerProp);
+            items.push({
+                label: propName,
+                kind: CompletionItemKind.Property,
+                detail: `${currentSchema.name}.${propName} (${propDef.DataType || 'String'})`,
+                insertText: propName,
+                sortText: '0_' + lowerProp,
+            });
+        }
+    }
+
+    return items;
+}

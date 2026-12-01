@@ -16,8 +16,14 @@ import {
     ListNode,
     LiteralNode,
     SyntaxKind,
-    AttributeNode
+    AttributeNode,
+    BinaryExpressionNode,
+    UnaryExpressionNode,
+    SwitchNode,
+    IfNode,
+    WhileNode
 } from '../../core/ast/ast';
+import { getChildStatements } from '../../core/ast/astQuery';
 import { TokenKind } from '../../core/lexer/tokenKind';
 import { ScopeManager, getSemanticTypeFromSymbol } from '../../semantics/scopeManager';
 import { areTypesCompatible, inferExpressionType, STRUCTURAL_DEFINITION_TYPES } from '../../validation/validationUtils';
@@ -147,6 +153,21 @@ const FUNCTION_PARAMETER_CONTEXT: Record<string, string[]> = {
  * Provide semantic tokens for LSP request
  */
 const tokenBuilders = new Map<string, SemanticTokensBuilder>();
+
+/**
+ * Evicts cached SemanticTokensBuilder instances (e.g. when a document closes).
+ */
+export function clearSemanticTokenCache(uri?: string): void {
+    if (uri) {
+        tokenBuilders.delete(uri);
+    } else {
+        tokenBuilders.clear();
+    }
+}
+
+export function hasCachedSemanticTokenBuilder(uri: string): boolean {
+    return tokenBuilders.has(uri);
+}
 
 /**
  * Provide semantic tokens for LSP request
@@ -686,20 +707,13 @@ function traverseStatement(stmt: any, tokens: SemanticToken[], scopeManager?: Sc
         }
     }
 
-    if (stmt.statements) {
-        for (const s of stmt.statements) {
-            traverseStatement(s, tokens, scopeManager, uri);
-        }
+    const condStmt = stmt as Partial<IfNode & WhileNode & SwitchNode>;
+    if (condStmt.condition) {
+        traverseNode(condStmt.condition, tokens, scopeManager, uri, undefined);
     }
 
-    if (stmt.elseStatements) {
-        for (const s of stmt.elseStatements) {
-            traverseStatement(s, tokens, scopeManager, uri);
-        }
-    }
-
-    if (stmt.endStatement) {
-        traverseStatement(stmt.endStatement, tokens, scopeManager, uri);
+    for (const child of getChildStatements(stmt)) {
+        traverseStatement(child, tokens, scopeManager, uri);
     }
 }
 
@@ -860,15 +874,6 @@ function traverseNode(node: any, tokens: SemanticToken[], scopeManager?: ScopeMa
         }
     } else if (node.kind === SyntaxKind.MethodReference) {
         const methodNode = node as any;
-        if (methodNode.methodName) {
-            tokens.push({
-                line: 0,
-                startChar: methodNode.methodName.start,
-                length: methodNode.methodName.end - methodNode.methodName.start,
-                type: SemanticTokenTypes.function,
-                text: methodNode.methodName?.text
-            });
-        }
         if (methodNode.primaryObject?.type) {
             tokens.push({
                 line: 0,
@@ -877,6 +882,9 @@ function traverseNode(node: any, tokens: SemanticToken[], scopeManager?: ScopeMa
                 type: SemanticTokenTypes.type,
                 text: methodNode.primaryObject.type.text
             });
+        }
+        if (methodNode.primaryObject?.identifier) {
+            traverseNode(methodNode.primaryObject.identifier, tokens, scopeManager, uri, SemanticTokenTypes.class);
         }
         if (methodNode.pathSpecs) {
             for (const spec of methodNode.pathSpecs) {
@@ -889,7 +897,22 @@ function traverseNode(node: any, tokens: SemanticToken[], scopeManager?: ScopeMa
                         text: spec.collectionName.text
                     });
                 }
+                if (spec.index) {
+                    traverseNode(spec.index, tokens, scopeManager, uri, undefined);
+                }
+                if (spec.condition) {
+                    traverseNode(spec.condition, tokens, scopeManager, uri, undefined);
+                }
             }
+        }
+        if (methodNode.methodName) {
+            tokens.push({
+                line: 0,
+                startChar: methodNode.methodName.start,
+                length: methodNode.methodName.end - methodNode.methodName.start,
+                type: SemanticTokenTypes.function,
+                text: methodNode.methodName?.text
+            });
         }
         if (methodNode.objectName) {
             tokens.push({
@@ -899,6 +922,9 @@ function traverseNode(node: any, tokens: SemanticToken[], scopeManager?: ScopeMa
                 type: SemanticTokenTypes.type,
                 text: methodNode.objectName.text
             });
+        }
+        if (methodNode.formula) {
+            traverseNode(methodNode.formula, tokens, scopeManager, uri, undefined);
         }
     } else if (node.kind === SyntaxKind.ConditionalExpression) {
         const condNode = node as import('../../core/ast/ast').ConditionalExpressionNode;
@@ -939,8 +965,8 @@ function traverseNode(node: any, tokens: SemanticToken[], scopeManager?: ScopeMa
                 text: litNode.token.Text
             });
         }
-    } else if (node.kind === SyntaxKind.Statement || ('operator' in node)) {
-        const binNode = node as any;
+    } else if (node.kind === SyntaxKind.BinaryExpression) {
+        const binNode = node as BinaryExpressionNode;
         if (binNode.left) traverseNode(binNode.left, tokens, scopeManager, uri, expectedType);
         if (binNode.operator) {
             const opTokenType = expectedType === SemanticTokenTypes.class ? expectedType : SemanticTokenTypes.operator;
@@ -953,5 +979,19 @@ function traverseNode(node: any, tokens: SemanticToken[], scopeManager?: ScopeMa
             });
         }
         if (binNode.right) traverseNode(binNode.right, tokens, scopeManager, uri, expectedType);
+    } else if (node.kind === SyntaxKind.UnaryExpression) {
+        const unNode = node as UnaryExpressionNode;
+        if (unNode.operator) {
+            tokens.push({
+                line: 0,
+                startChar: unNode.operator.Start,
+                length: unNode.operator.Length,
+                type: SemanticTokenTypes.operator,
+                text: unNode.operator.Text || ''
+            });
+        }
+        if (unNode.right) traverseNode(unNode.right, tokens, scopeManager, uri, expectedType);
+    } else if (node.kind === SyntaxKind.Statement) {
+        traverseStatement(node, tokens, scopeManager, uri);
     }
 }

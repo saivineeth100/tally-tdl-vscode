@@ -12,7 +12,8 @@ import { normalizeTypeName } from '../../../utils/normalizeUtils';
 export function getFunctionSuggestions(
     scopeManager: ScopeManager,
     partial: string,
-    expectedDatatype?: string
+    expectedDatatype?: string,
+    includeDollarPrefix: boolean = false
 ): CompletionItem[] {
     const items: CompletionItem[] = [];
     const normalizedPartial = partial.toLowerCase();
@@ -39,12 +40,14 @@ export function getFunctionSuggestions(
         const sortPrefix = returnTypeMatches ? '0_' : '1_';
 
         const totalParams = func.parameters ? func.parameters.length : 0;
+        const prefix = includeDollarPrefix ? '$$' : '';
 
         items.push({
             label: `$$${func.name}`,
             kind: CompletionItemKind.Function,
             detail: func.returnType ? `Returns: ${func.returnType}${returnTypeMatches ? ' ✓' : ''}` : 'TDL Function',
-            insertText: totalParams > 0 ? `$$${func.name}($0)` : `$$${func.name}`,
+            filterText: `${prefix}${func.name}`,
+            insertText: totalParams > 0 ? `${prefix}${func.name}:$0` : `${prefix}${func.name}`,
             insertTextFormat: 2, // Snippet
             data: { type: 'function', name: func.name },
             sortText: sortPrefix + func.name.toLowerCase()});
@@ -62,10 +65,13 @@ export function provideFunctionCompletions(scopeManager: ScopeManager, partial: 
 
         if (func.name.toLowerCase().includes(partial.toLowerCase())) {
             added.add(func.name);
+            const hasParams = (func.parameters?.length ?? 0) > 0;
             items.push({
                 label: func.name,
                 kind: CompletionItemKind.Function,
-                insertText: func.name,
+                detail: func.returnType ? `Returns: ${func.returnType}` : 'TDL Function',
+                insertText: hasParams ? `${func.name}:` : func.name,
+                data: { type: 'function', name: func.name },
                 documentation: func.description ? {
                     kind: MarkupKind.Markdown,
                     value: func.description

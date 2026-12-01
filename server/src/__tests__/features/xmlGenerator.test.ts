@@ -1,4 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
+import * as fs from 'fs';
 import { Parser } from '../../core/parser/parser';
 import { generateXml } from '../../features/xmlGenerator';
 import { parseXmlToAst } from '../../core/xml/xmlAdapter';
@@ -134,6 +135,38 @@ describe('XML Generator', () => {
 
         expect(xml).toContain('<REPORT NAME="MainReport"');
         expect(xml).toContain('<FORM NAME="SubForm"');
+
+        readFileSpy.mockRestore();
+    });
+
+    it('should render Switch/Case/Default blocks, ComplexObjects, single-quoted includes, and @@Include', async () => {
+        const mainInput = `[@@Include: 'child.tdl']
+[Function: SwitchProc]
+    10 : SWITCH : ##Choice
+    20 : CASE : 1
+    30 : LOG : "One"
+    40 : DEFAULT
+    50 : END SWITCH`;
+        const childInput = `[Report: ChildRpt]\n    Title : "Child"`;
+
+        const readFileSpy = vi.spyOn(fs.promises, 'readFile').mockImplementation(async (filePath) => {
+            if (filePath === '/mock/child.tdl') return childInput;
+            return '';
+        });
+
+        const parser = new Parser(mainInput);
+        const sf = parser.parse();
+        const xml = await generateXml(sf, mainInput, '/mock/main.tdl', (_cur, name) =>
+            name === 'child.tdl' ? '/mock/child.tdl' : null
+        );
+
+        expect(xml).toContain('<REPORT NAME="ChildRpt"');
+        expect(xml).toContain('<TITLE>&quot;Child&quot;</TITLE>');
+        expect(xml).toContain('<ACTION>10 : SWITCH : ##Choice</ACTION>');
+        expect(xml).toContain('<ACTION>20 : CASE : 1</ACTION>');
+        expect(xml).toContain('<ACTION>30 : LOG : &quot;One&quot;</ACTION>');
+        expect(xml).toContain('<ACTION>40 : DEFAULT</ACTION>');
+        expect(xml).toContain('<ACTION>50 : END SWITCH</ACTION>');
 
         readFileSpy.mockRestore();
     });

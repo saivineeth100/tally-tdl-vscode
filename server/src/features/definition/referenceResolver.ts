@@ -1,7 +1,7 @@
-import { SourceFile, SyntaxKind, IdentifierNode, LiteralNode } from '../../core/ast/ast';
+import { SourceFile, SyntaxKind, IdentifierNode, LiteralNode, FunctionCallNode, VariableReferenceNode, FieldReferenceNode, FormulaReferenceNode } from '../../core/ast/ast';
 import { ScopeManager } from '../../semantics/scopeManager';
 import { getExpectedTypeForMenuItem } from '../../utils/attributeUtils';
-import { normalizeTypeName } from '../../utils/normalizeUtils';
+import { normalizeTypeName, isIncludeDefinitionType } from '../../utils/normalizeUtils';
 import { findDefinitionAtOffset, findAttributeAtOffset, findStatementAtOffset, findNodeAtOffset } from '../../core/ast/astQuery';
 import { DefinitionSymbol } from 'tally-tdl-shared';
 import { resolveModifierChain } from '../../utils/modifierUtils';
@@ -176,8 +176,8 @@ export function findReferenceAtOffset(
         }
     }
 
-    // Check if we are on an Include definition
-    if (def.type.text.trim().toLowerCase() === 'include' || def.type.text.trim().toLowerCase() === 'import') {
+    // Check if we are on an Include / Import / @@Include definition
+    if (isIncludeDefinitionType(def.type.text)) {
         if (def.name && offset >= def.name.start && offset <= def.name.end) {
             let name = def.name.text;
             name = name.replace(/^"|"$|^'|'$/g, ''); // strip quotes
@@ -194,49 +194,70 @@ export function findReferenceAtOffset(
     if (def.statements) {
         const stmt = findStatementAtOffset(def, offset);
         if (stmt) {
+            // Check expression AST nodes inside statement arguments (handles ##Var, #Field, @Formula, $$Func, nested binary ops)
+            const deepestStmtNode = findNodeAtOffset(stmt.args, offset);
+            if (deepestStmtNode) {
+                if (deepestStmtNode.kind === SyntaxKind.VariableReference ||
+                    (deepestStmtNode.kind === SyntaxKind.Identifier && (deepestStmtNode as IdentifierNode).text.startsWith('##')) ||
+                    (deepestStmtNode.kind === SyntaxKind.Identifier && deepestStmtNode.parent?.kind === SyntaxKind.VariableReference)) {
+                    const varName = deepestStmtNode.kind === SyntaxKind.VariableReference
+                        ? (deepestStmtNode as VariableReferenceNode).variableName.text.replace(/^##/, '')
+                        : (deepestStmtNode as IdentifierNode).text.replace(/^##/, '');
+                    const scope = scopeManager && uri ? scopeManager.getScopeAt(uri, offset) : undefined;
+                    const resolved = scope && scopeManager ? scopeManager.resolveVariable(varName, scope) : undefined;
+                    return {
+                        name: varName,
+                        expectedType: resolved?.definitionType || 'Variable',
+                        start: deepestStmtNode.start,
+                        end: deepestStmtNode.end
+                    };
+                }
+
+                if (deepestStmtNode.kind === SyntaxKind.FieldReference ||
+                    (deepestStmtNode.kind === SyntaxKind.Identifier && (deepestStmtNode as IdentifierNode).text.startsWith('#') && !(deepestStmtNode as IdentifierNode).text.startsWith('##')) ||
+                    (deepestStmtNode.kind === SyntaxKind.Identifier && deepestStmtNode.parent?.kind === SyntaxKind.FieldReference)) {
+                    const fieldName = deepestStmtNode.kind === SyntaxKind.FieldReference
+                        ? (deepestStmtNode as FieldReferenceNode).fieldName.text.replace(/^#/, '')
+                        : (deepestStmtNode as IdentifierNode).text.replace(/^#/, '');
+                    return {
+                        name: fieldName,
+                        expectedType: 'Field',
+                        start: deepestStmtNode.start,
+                        end: deepestStmtNode.end
+                    };
+                }
+
+                if (deepestStmtNode.kind === SyntaxKind.FormulaReference ||
+                    (deepestStmtNode.kind === SyntaxKind.Identifier && (deepestStmtNode as IdentifierNode).text.startsWith('@')) ||
+                    (deepestStmtNode.kind === SyntaxKind.Identifier && deepestStmtNode.parent?.kind === SyntaxKind.FormulaReference)) {
+                    const formulaName = deepestStmtNode.kind === SyntaxKind.FormulaReference
+                        ? (deepestStmtNode as FormulaReferenceNode).formulaName.text.replace(/^@+/, '')
+                        : (deepestStmtNode as IdentifierNode).text.replace(/^@+/, '');
+                    return {
+                        name: formulaName,
+                        expectedType: 'Formula',
+                        start: deepestStmtNode.start,
+                        end: deepestStmtNode.end
+                    };
+                }
+
+                if (deepestStmtNode.parent?.kind === SyntaxKind.FunctionCall &&
+                    deepestStmtNode === (deepestStmtNode.parent as FunctionCallNode).functionName) {
+                    const funcName = (deepestStmtNode as IdentifierNode).text.replace(/^\$\$/, '');
+                    if (funcName) {
+                        return {
+                            name: funcName,
+                            expectedType: 'Function',
+                            start: deepestStmtNode.start,
+                            end: deepestStmtNode.end
+                        };
+                    }
+                }
+            }
+
             for (let i = 0; i < stmt.args.length; i++) {
                 const arg = stmt.args[i];
                 if (offset >= arg.start && offset <= arg.end) {
-                    if (arg.kind === SyntaxKind.Identifier) {
-                        const foundText = (arg as IdentifierNode).text;
-                        if (foundText.startsWith('##') || foundText.startsWith('#')) {
-                            const isVariable = foundText.startsWith('##');
-                            const varName = foundText.replace(/^##?/, '');
-                            if (scopeManager && uri) {
-                                const scope = scopeManager.getScopeAt(uri, offset);
-                                if (scope) {
-                                    let resolved;
-                                    if (isVariable) {
-                                        resolved = scopeManager.resolveVariable(varName, scope);
-                                        if (resolved) {
-                                            return {
-                                                name: varName,
-                                                expectedType: resolved.definitionType || 'Variable',
-                                                start: arg.start,
-                                                end: arg.end
-                                            };
-                                        }
-                                    } else {
-                                        // For # (Field references), we don't need to resolve, we just return the expected type
-                                        return {
-                                            name: varName,
-                                            expectedType: 'Field',
-                                            start: arg.start,
-                                            end: arg.end
-                                        };
-                                    }
-                                }
-                            } else if (!isVariable) {
-                                return {
-                                    name: varName,
-                                    expectedType: 'Field',
-                                    start: arg.start,
-                                    end: arg.end
-                                };
-                            }
-                        }
-                    }
-
                     if (scopeManager && stmt.action) {
                         const actionName = stmt.action.text;
                         const actionDef = scopeManager.globalScope.actions.get(normalizeTypeName(actionName));
@@ -280,6 +301,27 @@ export function findReferenceAtOffset(
         let localAttrDef: any = undefined;
 
         const attrNameLower = attr.name.text.toLowerCase();
+        if (attrNameLower === 'option' || attrNameLower === 'switch') {
+            const targetArgIdx = attrNameLower === 'option' ? 0 : 1;
+            const targetArg = attr.value[targetArgIdx];
+            if (targetArg && offset >= targetArg.start && offset <= targetArg.end) {
+                let name = '';
+                if (targetArg.kind === SyntaxKind.List) {
+                    name = (targetArg as any).values.map((v: any) => v.text || v.value || '').join(' ');
+                } else if ('text' in targetArg) {
+                    name = (targetArg as IdentifierNode).text;
+                }
+                name = name.replace(/^["']|["']$/g, '').trim();
+                if (name) {
+                    return {
+                        name,
+                        expectedType: def.type.text,
+                        start: targetArg.start,
+                        end: targetArg.end
+                    };
+                }
+            }
+        }
         if (['add', 'replace', 'delete', 'local'].includes(attrNameLower) && scopeManager) {
             const resolved = resolveModifierChain(attrNameLower, attr.value, def.type.text, def.name?.text || '', scopeManager, offset);
 
@@ -477,6 +519,16 @@ export function findReferenceAtOffset(
                 return {
                     name: formulaName,
                     expectedType: 'Formula',
+                    start: deepestNode.start,
+                    end: deepestNode.end
+                };
+            }
+
+            if (!expectedType && deepestNode.parent?.kind === SyntaxKind.FunctionCall &&
+                deepestNode === (deepestNode.parent as FunctionCallNode).functionName) {
+                return {
+                    name,
+                    expectedType: 'Function',
                     start: deepestNode.start,
                     end: deepestNode.end
                 };

@@ -85,4 +85,12 @@ describe('Workspace Symbols', () => {
         expect(symbols).toHaveLength(1);
         expect(symbols[0].name).toBe('MyReport');
     });
+
+    it('Multi-word query matches separated words in symbol names', async () => {
+        openTdl('[Report: Sales Summary Report]\n[Report: Purchase Register]');
+
+        const symbols = await querySymbols('sales rep');
+        expect(symbols).toHaveLength(1);
+        expect(symbols[0].name).toBe('Sales Summary Report');
+    });
 });

@@ -196,14 +196,16 @@ export function provideModifierValueCompletions(
             items.push(...getSuggestionsForDefinitionType(defTypeName, context.partial, scopeManager, isActive));
         }
     } else if (modName === 'option') {
-        // Option : <Option Name> : <Condition>
+        // Option : <Optional Same-Type Def Name> : <Condition>
         if (context.paramIndex === 0) {
-            items.push(...getSuggestionsForDefinitionType('Option', context.partial, scopeManager, isActive));
+            const defTypeName = currentDef.type.text;
+            items.push(...getSuggestionsForDefinitionType(defTypeName, context.partial, scopeManager, isActive));
         }
     } else if (modName === 'switch') {
-        // Switch : <Case Label> : <Option Name> : <Condition>
+        // Switch : <Case Label> : <Optional Same-Type Def Name> : <Condition>
         if (context.paramIndex === 1) {
-            items.push(...getSuggestionsForDefinitionType('Option', context.partial, scopeManager, isActive));
+            const defTypeName = currentDef.type.text;
+            items.push(...getSuggestionsForDefinitionType(defTypeName, context.partial, scopeManager, isActive));
         }
     }
     return items;

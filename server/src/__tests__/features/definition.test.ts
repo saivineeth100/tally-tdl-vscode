@@ -243,4 +243,31 @@ describe('Definition Service - Location Filtering', () => {
         expect(result[0].uri).toBe('file:///local/Part.tdl');
         expect(result[1].uri).toBe('file:///local/PartModifier.tdl');
     });
+
+    it('should resolve Option, Switch, [@@Include], $$FunctionCall, and procedural expression references', () => {
+        const localScopeMgr = new ScopeManager();
+        const optionRaw = `[Field: MainFld]\n    Option : Alt|Fld : Yes`;
+        const optParsed = parseWithCursor(optionRaw);
+        const optRef = findReferenceAtOffset(optParsed.sourceFile, optParsed.offset, optParsed.text, localScopeMgr);
+        expect(optRef?.name).toBe('AltFld');
+        expect(optRef?.expectedType).toBe('Field');
+
+        const switchRaw = `[Part: MainPart]\n    Switch : Branch1 : Alt|Part : Yes`;
+        const swParsed = parseWithCursor(switchRaw);
+        const swRef = findReferenceAtOffset(swParsed.sourceFile, swParsed.offset, swParsed.text, localScopeMgr);
+        expect(swRef?.name).toBe('AltPart');
+        expect(swRef?.expectedType).toBe('Part');
+
+        const incRaw = `[@@Include: help|ers.tdl]`;
+        const incParsed = parseWithCursor(incRaw);
+        const incRef = findReferenceAtOffset(incParsed.sourceFile, incParsed.offset, incParsed.text, localScopeMgr);
+        expect(incRef?.expectedType).toBe('File');
+        expect(incRef?.name).toBe('helpers.tdl');
+
+        const stmtRaw = `[Function: CallerFn]\n    10 : LOG : $$MyCal|cFn:10`;
+        const stmtParsed = parseWithCursor(stmtRaw);
+        const stmtRef = findReferenceAtOffset(stmtParsed.sourceFile, stmtParsed.offset, stmtParsed.text, localScopeMgr);
+        expect(stmtRef?.name).toBe('MyCalcFn');
+        expect(stmtRef?.expectedType).toBe('Function');
+    });
 });

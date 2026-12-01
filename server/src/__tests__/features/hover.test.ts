@@ -1,10 +1,15 @@
-import { describe, it, expect } from 'vitest';
+/**
+ * Unit & integration tests for Hover formatting, AST symbol resolution, and procedural/system hover.
+ */
+import { describe, it, expect, beforeEach, beforeAll } from 'vitest';
 import { Parser } from '../../core/parser/parser';
-import { createHoverContent, getHoverInfo } from '../../features/hover';
+import { createHoverContent, createFunctionHover, getHoverInfo } from '../../features/hover';
 import { getDefinitionAtOffset } from '../../features/definition';
-import { ScopeManager, ScopeKind } from '../../semantics/scopeManager';
-import { SymbolKind } from 'tally-tdl-shared';
-import { AttributeSymbol, FunctionSymbol } from 'tally-tdl-shared';
+import { ScopeManager } from '../../semantics/scopeManager';
+import { SymbolKind, AttributeSymbol, FunctionSymbol } from 'tally-tdl-shared';
+import { ServerTestHarness } from '../harness/serverTestHarness';
+import { createActionSymbol } from '../harness/testHelpers';
+import { ensureBaseTdlLoaded, populateMetadata } from '../test-setup';
 
 describe('Hover Feature', () => {
 
@@ -285,6 +290,123 @@ describe('Hover Feature', () => {
             expect(result).toBeDefined();
             expect(result?.type).toBe('function_parameter');
             expect(result?.content).toContain('Parameter 1');
+        });
+    });
+
+    describe('Modifiers, Actions, Formulas, Methods, Statements, System items, and Edge Cases', () => {
+        beforeAll(async () => {
+            await ensureBaseTdlLoaded();
+        }, 60000);
+
+        it('formats distinct labels for #, !, !!, and * modifiers and omits $$ on ActionSymbol hover', () => {
+            const modSamples: Array<[string, string]> = [
+                ['[#Field: F1]', 'Modified'],
+                ['[!Field: F2]', 'Optional'],
+                ['[!!Field: F3]', 'Placeholder'],
+                ['[*Field: F4]', 'Re-initialized'],
+            ];
+            for (const [tdl, expectedLabel] of modSamples) {
+                const sf = new Parser(tdl).parse();
+                const content = createHoverContent(sf.definitions[0]);
+                expect(content).toContain(expectedLabel);
+            }
+
+            const actionHover = createFunctionHover(
+                createActionSymbol('SET', [{ ParameterType: 'Target', DataType: 'String', IsMandatory: true, Keywords: ['A', 'B'] }], {
+                    category: 'General',
+                })
+            );
+            expect(actionHover).toContain('SET : Target: String');
+            expect(actionHover).not.toContain('$$SET');
+            expect(actionHover).toContain('Keywords: `A, B`');
+        });
+
+        it('resolves ##Var, #Field, @Formula, @@Formula, $UDF, procedural Action, System items, and incomplete headers', () => {
+            const harness = new ServerTestHarness();
+            populateMetadata(harness);
+
+            const tdl = `[System: Formula]
+    GlobalTaxRate : 18
+
+[System: UDF]
+    CustomTag : String : 1001
+
+[Field: BaseAmtField]
+    Use    : Amount Field
+    Set As : 100
+
+[Variable: TaxVar]
+    Type : Number
+
+[Function: HoverProcFn]
+    Local Formula : LocalRate : 0.18
+    Variable      : TaxVar
+    10 : SET : TaxVar : @@GlobalTaxRate
+    20 : LOG : @LocalRate + #BaseAmtField + $CustomTag + ##SVCurrentDate
+
+[Field: NestedFnField]
+    Set As : $$Round:($$StringLength:"abc"):0
+
+[Field: IncompleteHdr`;
+            const uri = 'file:///hover_full.tdl';
+            harness.files.set(uri, tdl);
+            harness.simulateOpen(uri, 'tdl', tdl);
+            harness.runtime.documentLifecycle.processPendingDocuments();
+
+            const docState = harness.runtime.services.documentStateStore.getOpen(uri)!;
+            const sf = docState.sourceFile;
+            const sm = harness.runtime.services.documentStateStore.getScopeManager(uri);
+
+            // [System: Formula] attribute item hover
+            const sysFormulaHover = getHoverInfo(sf, tdl.indexOf('GlobalTaxRate') + 2, sm, uri);
+            expect(sysFormulaHover?.content).toContain('@@GlobalTaxRate');
+
+            // [System: UDF] attribute item hover
+            const sysUdfHover = getHoverInfo(sf, tdl.indexOf('CustomTag') + 2, sm, uri);
+            expect(sysUdfHover?.content).toContain('$CustomTag');
+
+            // Procedural action SET hover (no $$ prefix)
+            const actionHover = getHoverInfo(sf, tdl.indexOf('10 : SET') + 5, sm, uri);
+            expect(actionHover?.type).toBe('function');
+            expect(actionHover?.content).not.toContain('$$SET');
+
+            // @@GlobalTaxRate formula hover
+            const globalFormulaHover = getHoverInfo(sf, tdl.indexOf('@@GlobalTaxRate') + 4, sm, uri);
+            expect(globalFormulaHover?.content).toContain('@@GlobalTaxRate');
+
+            // @LocalRate formula hover
+            const localFormulaHover = getHoverInfo(sf, tdl.indexOf('@LocalRate') + 2, sm, uri);
+            expect(localFormulaHover?.content).toContain('@LocalRate');
+
+            // #BaseAmtField hover
+            const fieldRefHover = getHoverInfo(sf, tdl.indexOf('#BaseAmtField') + 2, sm, uri);
+            expect(fieldRefHover?.content).toContain('#BaseAmtField');
+
+            // $CustomTag UDF hover
+            const udfRefHover = getHoverInfo(sf, tdl.indexOf('$CustomTag') + 2, sm, uri);
+            expect(udfRefHover?.content).toContain('$CustomTag');
+
+            // ##SVCurrentDate built-in system variable hover
+            const sysVarHover = getHoverInfo(sf, tdl.indexOf('##SVCurrentDate') + 4, sm, uri);
+            expect(sysVarHover?.content).toContain('##SVCurrentDate');
+
+            // Nested $$StringLength function hover
+            const fnHover = getHoverInfo(sf, tdl.indexOf('$$StringLength') + 4, sm, uri);
+            expect(fnHover?.type).toBe('function');
+            expect(fnHover?.content).toContain('$$StringLength');
+
+            // Incomplete definition header must not throw
+            const incompleteHover = getHoverInfo(sf, tdl.indexOf('IncompleteHdr') + 2, sm, uri);
+            expect(incompleteHover?.type).toBe('definition');
+            expect(incompleteHover?.content).toContain('IncompleteHdr');
+
+            // Empty document and offset 0 before definitions return null
+            const emptySf = new Parser('').parse();
+            expect(getHoverInfo(emptySf, 0, sm, uri)).toBeNull();
+            const commentSf = new Parser(';; header\n[Report: R1]').parse();
+            expect(getHoverInfo(commentSf, 0, sm, uri)).toBeNull();
+
+            harness.dispose();
         });
     });
 });

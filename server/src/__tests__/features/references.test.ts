@@ -368,4 +368,27 @@ describe('References Service', () => {
         expect(usages).toHaveLength(1);
         harness.dispose();
     });
+
+    it('should find cross-file [System: Formula] declarations and procedural statement references', async () => {
+        const { harness, targetUri, offset } = setupReferencesHarness({
+            'file:///defs.tdl': `[System: Formula]
+    GlobalTax : 18`,
+            'file:///use.tdl': `[Function: CalcTax]
+    10 : LOG : @@Global|Tax`
+        });
+
+        const refs = await findReferences(
+            harness.runtime.services.documentStateStore,
+            harness.documents,
+            harness.runtime.services.documentLoader,
+            harness.runtime.services.includeGraphManager,
+            targetUri,
+            offset,
+            true
+        );
+
+        expect(refs.some(r => r.uri.endsWith('defs.tdl') && r.range.start.line === 1)).toBe(true);
+        expect(refs.some(r => r.uri.endsWith('use.tdl') && r.range.start.line === 1)).toBe(true);
+        harness.dispose();
+    });
 });

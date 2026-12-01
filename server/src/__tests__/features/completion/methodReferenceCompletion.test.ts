@@ -89,7 +89,23 @@ describe('Method Reference Completion Tests', () => {
         
         const pos = { line: 2, character: 23 }; // after .
         const items = await harness.runtime.completion.complete({ textDocument: { uri: doc.uri }, position: pos });
-        
-        expect(items).toBeDefined();
+
+        const labels = items.items.map(i => i.label);
+        expect(labels).toContain('Amount');
+        expect(labels).toContain('methodName');
+    });
+
+    it('detects context as expression rather than definition_type inside $Coll[1', async () => {
+        const input = `[Report: BracketMethod]\n    Fetch : $Coll[`;
+        harness.simulateOpen('file:///test_bracket.tdl', 'tdl', input);
+        harness.runtime.documentLifecycle.processPendingDocuments();
+        const doc = harness.documents.get('file:///test_bracket.tdl')!;
+
+        const offset = input.indexOf('$Coll[') + '$Coll['.length;
+        const result = await harness.runtime.completion.complete({
+            textDocument: { uri: doc.uri },
+            position: doc.positionAt(offset),
+        });
+        expect(result.items.some(i => i.detail === 'TDL Definition Type')).toBe(false);
     });
 });

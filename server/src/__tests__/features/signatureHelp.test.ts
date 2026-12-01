@@ -91,4 +91,35 @@ describe('Signature Help Service', () => {
         expect(help?.signatures[0].label).toContain('Action: Set:VarName:Value');
         expect(help?.activeParameter).toBe(0);
     });
+
+    it('handles colons/brackets inside string literals, + continuations, and spaced function names', () => {
+        const scopeManager = setupScopeManager();
+        scopeManager.globalScope.functions.set(
+            normalizeTypeName('Sys Info'),
+            createFunctionSymbol('Sys Info', [{ ParameterType: 'Key', DataType: 'String' }], {
+                returnType: 'String'
+            })
+        );
+
+        const strDoc = TextDocument.create(
+            'file:///str.tdl',
+            'tdl',
+            1,
+            'Set as: $$SubString:"a:b(c]":1:'
+        );
+        const strHelp = provideSignatureHelp(strDoc, Position.create(0, strDoc.getText().length), scopeManager);
+        expect(strHelp?.signatures[0].label).toContain('$$SubString');
+        expect(strHelp?.activeParameter).toBe(2);
+
+        const contText = 'Set as: $$SubString: +\n    "Hello":1:';
+        const contDoc = TextDocument.create('file:///cont.tdl', 'tdl', 1, contText);
+        const contHelp = provideSignatureHelp(contDoc, contDoc.positionAt(contText.length), scopeManager);
+        expect(contHelp?.signatures[0].label).toContain('$$SubString');
+        expect(contHelp?.activeParameter).toBe(2);
+
+        const spacedDoc = TextDocument.create('file:///spaced.tdl', 'tdl', 1, 'Set as: $$Sys Info:');
+        const spacedHelp = provideSignatureHelp(spacedDoc, Position.create(0, spacedDoc.getText().length), scopeManager);
+        expect(spacedHelp?.signatures[0].label).toContain('$$Sys Info');
+        expect(spacedHelp?.activeParameter).toBe(0);
+    });
 });

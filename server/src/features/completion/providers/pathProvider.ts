@@ -1,44 +1,52 @@
 import { CompletionItem, CompletionItemKind } from 'vscode-languageserver/node';
-import * as fs from 'fs';
 import * as path from 'path';
 import { URI } from 'vscode-uri';
+import { FileAccess } from '../../../ports/fileAccess';
+import { NodeFileAccess } from '../../../adapters/nodeFileAccess';
+
+export const MAX_PATH_COMPLETIONS = 200;
+const SUPPORTED_TDL_EXTENSIONS = new Set(['.txt', '.tdl', '.xml', '.tdlxml', '.dat']);
 
 export async function provideFilePathCompletions(
     documentUri: string,
     partial: string,
-    workspaceFolders?: string[]
+    workspaceFolders?: string[],
+    fileAccess: FileAccess = new NodeFileAccess(),
+    maxItems: number = MAX_PATH_COMPLETIONS
 ): Promise<CompletionItem[]> {
     const items: CompletionItem[] = [];
+    const seen = new Set<string>();
+
     try {
-        const currentFsPath = URI.parse(documentUri).fsPath;
+        const currentFsPath = fileAccess.canonicalize(URI.parse(documentUri).fsPath);
         const currentDir = path.dirname(currentFsPath);
-        
         const partialPath = partial.replace(/['"]/g, '');
 
         if (workspaceFolders && workspaceFolders.length > 0) {
-            // Suggest all valid files in the workspace, with paths relative to current file
             const allFiles: string[] = [];
-            
+
             async function scanDir(dir: string, depth: number = 0) {
-                if (depth > 5) return; // limit depth
+                if (depth > 5 || allFiles.length >= maxItems * 2) return;
                 try {
-                    const entries = await fs.promises.readdir(dir, { withFileTypes: true });
-                    for (const entry of entries) {
-                        if (entry.name.startsWith('.')) continue;
-                        if (entry.name === 'node_modules') continue;
-                        
-                        const fullPath = path.join(dir, entry.name);
-                        if (entry.isDirectory()) {
+                    const entryNames = await fileAccess.readDirectory(dir);
+                    for (const entryName of entryNames) {
+                        if (entryName.startsWith('.') || entryName === 'node_modules') continue;
+
+                        const fullPath = path.join(dir, entryName);
+                        const stat = await fileAccess.stat(fullPath);
+                        if (!stat) continue;
+
+                        if (stat.isDirectory()) {
                             await scanDir(fullPath, depth + 1);
-                        } else if (entry.isFile()) {
-                            const ext = path.extname(entry.name).toLowerCase();
-                            if (ext === '.txt' || ext === '.tdl' || ext === '.xml' || ext === '.tdlxml' || ext === '.dat') {
+                        } else if (stat.isFile()) {
+                            const ext = path.extname(entryName).toLowerCase();
+                            if (SUPPORTED_TDL_EXTENSIONS.has(ext)) {
                                 allFiles.push(fullPath);
                             }
                         }
                     }
-                } catch (e) {
-                    // Ignore errors
+                } catch {
+                    // Ignore directory read errors during autocomplete
                 }
             }
 
@@ -47,27 +55,29 @@ export async function provideFilePathCompletions(
             }
 
             for (const filePath of allFiles) {
-                if (filePath === currentFsPath) continue; // Skip self
-                
-                let relPath = path.relative(currentDir, filePath);
-                // Convert to forward slashes or backslashes. Standardize on backslashes for TDL, but typically either works.
-                // We'll keep whatever path.relative gives but prefer forward slashes for cross-platform, but TDL is Windows only usually.
-                // Let's use backslashes as it's standard in TDL.
-                relPath = relPath.replace(/\//g, '\\');
-                
-                // If the user typed a partial path, filter
-                if (partialPath === '' || relPath.toLowerCase().includes(partialPath.toLowerCase()) || path.basename(filePath).toLowerCase().includes(partialPath.toLowerCase())) {
+                if (items.length >= maxItems) break;
+                if (fileAccess.canonicalize(filePath) === currentFsPath) continue;
+
+                const relPath = path.relative(currentDir, filePath).replace(/\//g, '\\');
+                const key = relPath.toLowerCase();
+                if (seen.has(key)) continue;
+
+                if (
+                    partialPath === '' ||
+                    key.includes(partialPath.toLowerCase()) ||
+                    path.basename(filePath).toLowerCase().includes(partialPath.toLowerCase())
+                ) {
+                    seen.add(key);
                     items.push({
                         label: path.basename(filePath),
                         kind: CompletionItemKind.File,
                         detail: relPath,
                         insertText: relPath,
-                        sortText: '0_' + path.basename(filePath)
+                        sortText: '0_' + path.basename(filePath).toLowerCase(),
                     });
                 }
             }
         } else {
-            // Fallback to old behavior if no workspace folders
             let searchDir = currentDir;
             let searchPrefix = partialPath;
 
@@ -78,34 +88,38 @@ export async function provideFilePathCompletions(
                 searchDir = path.resolve(currentDir, dirPart);
             }
 
-            if (fs.existsSync(searchDir)) {
-                const entries = await fs.promises.readdir(searchDir, { withFileTypes: true });
-                
-                for (const entry of entries) {
-                    if (searchPrefix === '' || entry.name.toLowerCase().startsWith(searchPrefix.toLowerCase())) {
-                        if (entry.isFile()) {
-                            const ext = path.extname(entry.name).toLowerCase();
-                            if (ext === '.txt' || ext === '.tdl' || ext === '.xml' || ext === '.tdlxml' || ext === '.dat') {
-                                items.push({
-                                    label: entry.name,
-                                    kind: CompletionItemKind.File,
-                                    detail: 'File',
-                                    insertText: entry.name
-                                });
-                            }
-                        } else if (entry.isDirectory()) {
-                            items.push({
-                                label: entry.name,
-                                kind: CompletionItemKind.Folder,
-                                detail: 'Directory',
-                                insertText: entry.name + '\\'
-                            });
-                        }
+            const dirEntries = await fileAccess.readDirectory(searchDir);
+            for (const entryName of dirEntries) {
+                if (items.length >= maxItems) break;
+                if (searchPrefix !== '' && !entryName.toLowerCase().startsWith(searchPrefix.toLowerCase())) {
+                    continue;
+                }
+
+                const fullPath = path.join(searchDir, entryName);
+                const stat = await fileAccess.stat(fullPath);
+                if (!stat) continue;
+
+                if (stat.isFile()) {
+                    const ext = path.extname(entryName).toLowerCase();
+                    if (SUPPORTED_TDL_EXTENSIONS.has(ext)) {
+                        items.push({
+                            label: entryName,
+                            kind: CompletionItemKind.File,
+                            detail: 'File',
+                            insertText: entryName,
+                        });
                     }
+                } else if (stat.isDirectory()) {
+                    items.push({
+                        label: entryName,
+                        kind: CompletionItemKind.Folder,
+                        detail: 'Directory',
+                        insertText: entryName + '\\',
+                    });
                 }
             }
         }
-    } catch (err) {
+    } catch {
         // Ignore fs errors silently for autocomplete
     }
 

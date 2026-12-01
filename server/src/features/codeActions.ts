@@ -2,7 +2,8 @@ import { CodeActionParams, CodeAction, CodeActionKind, TextEdit } from 'vscode-l
 import { DocumentStateStore } from '../services/documentStateStore';
 import { DocumentRepository } from '../ports/documentRepository';
 import { findClosestMatch } from '../utils/stringUtils';
-import { StatementNode, BlockStatementNode, IdentifierNode, LiteralNode, SyntaxKind } from '../core/ast/ast';
+import { StatementNode, IdentifierNode, LiteralNode, SyntaxKind } from '../core/ast/ast';
+import { getChildStatements } from '../core/ast/astQuery';
 import {
     DiagnosticRules,
     LabelSequenceData,
@@ -49,11 +50,9 @@ export function provideCodeActions(
                     function collectStatements(statements: StatementNode[]) {
                         for (const stmt of statements) {
                             allStatements.push(stmt);
-                            if (stmt instanceof BlockStatementNode) {
-                                collectStatements(stmt.statements);
-                                if (stmt.endStatement) {
-                                    allStatements.push(stmt.endStatement);
-                                }
+                            const children = getChildStatements(stmt);
+                            if (children.length > 0) {
+                                collectStatements(children);
                             }
                         }
                     }
@@ -172,6 +171,28 @@ export function provideCodeActions(
         } else if (diagnostic.code === DiagnosticRules.MissingEndStatement.code) {
             const expectedEnd = (diagnostic.data as MissingEndStatementData | undefined)?.expectedEnd;
             if (expectedEnd) {
+                const docText = doc.getText();
+                const eol = docText.includes('\r\n') ? '\r\n' : '\n';
+                const startLineText = doc.getText({
+                    start: { line: diagnostic.range.start.line, character: 0 },
+                    end: { line: diagnostic.range.start.line + 1, character: 0 }
+                });
+                const indentMatch = startLineText.match(/^(\s*)/);
+                const indent = indentMatch ? indentMatch[1] : '    ';
+
+                const endLineTextWithEol = doc.getText({
+                    start: { line: diagnostic.range.end.line, character: 0 },
+                    end: { line: diagnostic.range.end.line + 1, character: 0 }
+                });
+                const endLineLength = endLineTextWithEol.replace(/\r?\n$/, '').length;
+                const insertPos = { line: diagnostic.range.end.line, character: endLineLength };
+
+                // Preserve label sequence when opener line carries a numeric/alpha label
+                const labelMatch = startLineText.trimStart().match(/^([a-zA-Z0-9]+)\s*:/);
+                const endLineContent = labelMatch
+                    ? `${indent}${incrementLabel(labelMatch[1])} : ${expectedEnd}`
+                    : `${indent}${expectedEnd}`;
+
                 actions.push({
                     title: `Insert '${expectedEnd}'`,
                     kind: CodeActionKind.QuickFix,
@@ -179,7 +200,7 @@ export function provideCodeActions(
                     edit: {
                         changes: {
                             [params.textDocument.uri]: [
-                                TextEdit.insert(diagnostic.range.end, `\n\t${expectedEnd}`)
+                                TextEdit.insert(insertPos, `${eol}${endLineContent}`)
                             ]
                         }
                     }

@@ -331,4 +331,13 @@ describe('onTypeFormatting', () => {
         expect(edits[1].newText).toBe('04 :     ENDIF\n');
         expect(edits[2].newText).toBe('05');
     });
+
+    it('should infer numeric label step size and preserve CRLF endings when auto-closing blocks', () => {
+        const doc = createMockDocument('[Function: StepFn]\r\n10 : SET : A : 1\r\n20 : IF : ##Cond\r\n]\r\n');
+        const edits = provideOnTypeFormatting(doc, Position.create(3, 0), '\n', defaultOptions);
+
+        expect(edits).toHaveLength(2);
+        expect(edits[0].newText).toBe('30 :     ');
+        expect(edits[1].newText).toBe('40 : ENDIF\r\n');
+    });
 });

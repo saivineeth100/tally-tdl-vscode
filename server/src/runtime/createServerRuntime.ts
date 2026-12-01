@@ -53,7 +53,7 @@ export function createServerRuntime(dependencies: ServerRuntimeDependencies): Se
 
     const contextResolver = new DocumentContextResolver(dependencies.documents, stateStore, graphManager);
     const documentFeatures = createDocumentFeatures(contextResolver, documentLoader, workspaceLifecycleService.resolveIncludePath.bind(workspaceLifecycleService), documentLifecycle, dependencies.client);
-    const completionService = new CompletionService(stateStore, graphManager, contextResolver, () => workspaceLifecycleService.globalWorkspaceFolders);
+    const completionService = new CompletionService(stateStore, graphManager, contextResolver, () => workspaceLifecycleService.globalWorkspaceFolders, dependencies.files);
     const navigationService = new NavigationService(stateStore, graphManager, dependencies.documents, documentLoader, workspaceLifecycleService.resolveIncludePath.bind(workspaceLifecycleService));
     const customRequestsService = new CustomRequestsService(stateStore, graphManager, dependencies.documents, dependencies.client, workspaceLifecycleService.resolveIncludePath.bind(workspaceLifecycleService));
 

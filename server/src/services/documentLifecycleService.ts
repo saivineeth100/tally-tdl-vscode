@@ -16,6 +16,7 @@ import { DiagnosticPublisher } from '../ports/diagnosticPublisher';
 import { Scheduler } from '../ports/scheduler';
 import { filterDiagnostics } from '../utils/settingsManager';
 import { ProjectContext } from './projectRegistry';
+import { clearSemanticTokenCache } from '../features/semanticTokens/semanticTokens';
 
 /**
  * Manages the lifecycle of documents (open, close, change) and triggers single-AST / multi-project rebuilds.
@@ -86,6 +87,8 @@ export class DocumentLifecycleService {
 
         this.pendingOpenDocuments.delete(uriStr);
         this.stateStore.deleteOpen(normUri);
+        clearSemanticTokenCache(uriStr);
+        clearSemanticTokenCache(normUri);
 
         const owners = this.stateStore.projectRegistry.getOwningProjects(normUri, document.languageId);
 

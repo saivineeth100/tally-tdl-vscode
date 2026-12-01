@@ -1,4 +1,4 @@
-import { WorkspaceEdit, TextEdit, RenameParams, PrepareRenameParams, Range, Position } from 'vscode-languageserver';
+import { WorkspaceEdit, TextEdit, RenameParams, PrepareRenameParams, Range } from 'vscode-languageserver';
 import { TextDocument } from 'vscode-languageserver-textdocument';
 import { DocumentStateStore } from '../services/documentStateStore';
 import { DocumentRepository } from '../ports/documentRepository';
@@ -6,6 +6,24 @@ import { findReferences } from './references';
 import { findReferenceAtOffset } from './definition';
 import { DocumentLoader } from '../services/documentLoader';
 import { IncludeGraphManager } from '../services/includeGraphManager';
+import { stripTdlPrefix } from '../utils/normalizeUtils';
+
+/**
+ * Adjusts a symbol reference range so leading TDL sigils ($$, ##, @@, $, #, @)
+ * are preserved during rename and prepareRename.
+ */
+function adjustRangeForPrefix(doc: TextDocument, range: Range): Range {
+    const startOffset = doc.offsetAt(range.start);
+    const endOffset = doc.offsetAt(range.end);
+    const originalText = doc.getText(range);
+    const { prefix } = stripTdlPrefix(originalText);
+    const prefixLen = prefix.length;
+
+    return {
+        start: doc.positionAt(startOffset + prefixLen),
+        end: doc.positionAt(endOffset)
+    };
+}
 
 export async function renameSymbol(
     params: RenameParams,
@@ -20,13 +38,11 @@ export async function renameSymbol(
 
     const offset = doc.offsetAt(params.position);
     const newName = params.newName;
-    
-    // Validate new name (no spaces if it's a variable, etc. - simple validation)
+
     if (!newName || newName.trim() === '') {
         return null;
     }
 
-    // Get all references including definitions
     const locations = await findReferences(stateStore, docs, documentLoader, includeGraphManager, uri, offset, true);
     if (locations.length === 0) return null;
 
@@ -36,43 +52,17 @@ export async function renameSymbol(
         if (!changes[loc.uri]) {
             changes[loc.uri] = [];
         }
-        
-        // We just replace the exact range with the new name.
-        // `findReferences` handles variables (like #Var) by returning the range 
-        // that corresponds to the name portion. Wait, findReferenceAtOffset returns 
-        // the full range of the identifier, e.g. `#Var`. If we replace `#Var` with `NewVar`, 
-        // we lose the `#`. We need to preserve the prefix if it's a variable.
-        
+
         const locDoc = docs.get(loc.uri);
         if (locDoc) {
-            let startOffset = locDoc.offsetAt(loc.range.start);
-            const endOffset = locDoc.offsetAt(loc.range.end);
-            const originalText = locDoc.getText(loc.range);
-            
-            // Adjust range to skip prefixes, matching exactly what prepareRename highlighted
-            if (originalText.startsWith('$$')) {
-                startOffset += 2;
-            } else if (originalText.startsWith('##')) {
-                startOffset += 2;
-            } else if (originalText.startsWith('#')) {
-                startOffset += 1;
-            } else if (originalText.startsWith('$')) {
-                startOffset += 1;
-            }
-
-            const adjustedRange = {
-                start: locDoc.positionAt(startOffset),
-                end: locDoc.positionAt(endOffset)
-            };
-
-            changes[loc.uri].push(TextEdit.replace(adjustedRange, newName));
+            changes[loc.uri].push(TextEdit.replace(adjustRangeForPrefix(locDoc, loc.range), newName));
         } else {
             // Document not open — use pre-computed ranges where available
             let handled = false;
             const docState = stateStore.get(loc.uri);
             const scopeManager = stateStore.getScopeManager(loc.uri, docState?.document?.languageId);
             const symbols = scopeManager.getSymbolsInDocument(loc.uri);
-            
+
             for (const sym of symbols) {
                 if (sym.selectionRange && sym.range) {
                     if ((sym.range.start.line === loc.range.start.line && sym.range.start.character === loc.range.start.character) ||
@@ -83,27 +73,14 @@ export async function renameSymbol(
                     }
                 }
             }
-            
+
             if (handled) continue;
 
             // Fallback for references: read from disk to preserve prefixes
             try {
                 const closedDoc = await documentLoader.loadDocument(loc.uri);
                 if (closedDoc) {
-                    let startOff = closedDoc.offsetAt(loc.range.start);
-                    const endOff = closedDoc.offsetAt(loc.range.end);
-                const originalText = closedDoc.getText(loc.range);
-
-                if (originalText.startsWith('$$')) startOff += 2;
-                else if (originalText.startsWith('##')) startOff += 2;
-                else if (originalText.startsWith('#')) startOff += 1;
-                else if (originalText.startsWith('$')) startOff += 1;
-
-                const adjustedRange = {
-                    start: closedDoc.positionAt(startOff),
-                    end: closedDoc.positionAt(endOff)
-                };
-                changes[loc.uri].push(TextEdit.replace(adjustedRange, newName));
+                    changes[loc.uri].push(TextEdit.replace(adjustRangeForPrefix(closedDoc, loc.range), newName));
                 }
             } catch (err) {
                 console.warn(`[rename] Error reading file ${loc.uri}: ${err instanceof Error ? err.stack || err.message : String(err)}`);
@@ -139,31 +116,12 @@ export async function prepareRename(
     );
 
     if (refInfo) {
-        // We must ensure the placeholder matches the text in the range perfectly.
-        // If the variable has a prefix like # or $$, we should adjust the range to exclude it.
-        let startOffset = refInfo.start;
-        const endOffset = refInfo.end;
-        
-        const originalText = doc.getText({
-            start: doc.positionAt(startOffset),
-            end: doc.positionAt(endOffset)
-        });
-        
-        if (originalText.startsWith('$$')) {
-            startOffset += 2;
-        } else if (originalText.startsWith('##')) {
-            startOffset += 2;
-        } else if (originalText.startsWith('#')) {
-            startOffset += 1;
-        } else if (originalText.startsWith('$')) {
-            startOffset += 1;
-        }
-
+        const rawRange: Range = {
+            start: doc.positionAt(refInfo.start),
+            end: doc.positionAt(refInfo.end)
+        };
         return {
-            range: {
-                start: doc.positionAt(startOffset),
-                end: doc.positionAt(endOffset)
-            },
+            range: adjustRangeForPrefix(doc, rawRange),
             placeholder: refInfo.name
         };
     }
