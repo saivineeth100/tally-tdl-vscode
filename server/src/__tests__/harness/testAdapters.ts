@@ -149,7 +149,10 @@ export class InMemoryFileAccess implements FileAccess {
     }
 
     canonicalize(filePath: string): string {
-        return path.resolve(filePath).replace(/\\/g, '/');
+        return path
+            .resolve(filePath)
+            .replace(/\\/g, '/')
+            .replace(/^([A-Z]):/, (_, d: string) => `${d.toLowerCase()}:`);
     }
 }
 

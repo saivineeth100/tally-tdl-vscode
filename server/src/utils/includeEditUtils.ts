@@ -1,6 +1,7 @@
 import { TextEdit } from 'vscode-languageserver';
 import { TextDocument } from 'vscode-languageserver-textdocument';
 import { SourceFile } from '../core/ast/ast';
+import { isIncludeDefinitionType } from './normalizeUtils';
 
 /**
  * Computes a non-duplicate `[Include: <relativePath>]` TextEdit placed right after
@@ -18,8 +19,7 @@ export function createIncludeTextEdit(
 
     if (sourceFile?.definitions) {
         for (const def of sourceFile.definitions) {
-            const normType = def.type?.text?.toLowerCase();
-            if (normType === 'include' || normType === 'import') {
+            if (isIncludeDefinitionType(def.type?.text || '')) {
                 const rawName = (def.name?.text || '').replace(/^["']|["']$/g, '').replace(/\\/g, '/').trim().toLowerCase();
                 if (rawName === normTarget) {
                     return undefined;

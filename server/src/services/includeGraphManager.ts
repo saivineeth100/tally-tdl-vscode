@@ -1,6 +1,7 @@
 import { URI } from 'vscode-uri';
 import { SourceFile } from '../core/ast/ast';
 import { normalizeUri } from '../utils/uri';
+import { isIncludeDefinitionType } from '../utils/normalizeUtils';
 import { DocumentStateStore } from './documentStateStore';
 import { ClientGateway } from '../ports/clientGateway';
 import { CustomNotifications } from '../protocol/customProtocol';
@@ -96,12 +97,8 @@ export class IncludeGraphManager {
         const currentFsPath = URI.parse(normUri).fsPath;
 
         for (const def of sourceFile.definitions) {
-            const normalizedType = def.type?.text?.toLowerCase();
-            if ((normalizedType === 'include' || normalizedType === 'import') && def.name) {
-                let includeName = def.name.text;
-                if (includeName.startsWith('"') && includeName.endsWith('"')) {
-                    includeName = includeName.slice(1, -1);
-                }
+            if (isIncludeDefinitionType(def.type?.text || '') && def.name) {
+                let includeName = def.name.text.replace(/^["']|["']$/g, '').trim();
 
                 if (this.resolveIncludePath) {
                     const targetPath = this.resolveIncludePath(currentFsPath, includeName);

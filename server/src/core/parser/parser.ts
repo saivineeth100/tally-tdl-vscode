@@ -69,6 +69,10 @@ export class Parser extends DefinitionsParser {
     return dummyDef.statements;
   }
 
+  public groupStatements(statements: StatementNode[]): StatementNode[] {
+    return this.GroupStatements(statements);
+  }
+
   private parseInternal(sourceFile: SourceFile) {
     const start = 0;
     const end =

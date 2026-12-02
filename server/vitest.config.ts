@@ -1,4 +1,3 @@
-
 import { defineConfig } from 'vitest/config';
 import path from 'path';
 
@@ -18,7 +17,7 @@ export default defineConfig({
             provider: 'v8',
             reporter: ['text', 'lcov'],
             include: ['src/**/*.ts'],
-            exclude: ['src/**/*.test.ts', 'src/test-setup.ts']
+            exclude: ['src/**/*.test.ts', 'src/__tests__/test-setup.ts', 'src/__tests__/harness/**']
         }
     },
 });

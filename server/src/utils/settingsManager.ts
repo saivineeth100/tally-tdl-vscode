@@ -61,26 +61,34 @@ export function getDiagnosticSeverity(code: string): string | undefined {
 }
 
 export function filterDiagnostics(diagnostics: Diagnostic[]): Diagnostic[] {
+    if (!isDiagnosticsEnabled()) return [];
+
     const treatAsError = shouldTreatWarningsAsErrors();
     const hideWarnings = shouldHideWarnings();
+    const filtered: Diagnostic[] = [];
 
-    return isDiagnosticsEnabled() ? diagnostics.filter(d => {
-        if (d.code && typeof d.code === 'string') {
-            const setting = getDiagnosticSeverity(d.code);
-            if (setting === 'none') return false;
-            if (setting === 'error') d.severity = DiagnosticSeverity.Error;
-            if (setting === 'warning') d.severity = DiagnosticSeverity.Warning;
-            if (setting === 'information') d.severity = DiagnosticSeverity.Information;
-            if (setting === 'hint') d.severity = DiagnosticSeverity.Hint;
+    for (const d of diagnostics) {
+        const copy: Diagnostic = { ...d };
+
+        if (copy.code !== undefined && typeof copy.code === 'string') {
+            const setting = getDiagnosticSeverity(copy.code);
+            if (setting === 'none') continue;
+            if (setting === 'error') copy.severity = DiagnosticSeverity.Error;
+            else if (setting === 'warning') copy.severity = DiagnosticSeverity.Warning;
+            else if (setting === 'information') copy.severity = DiagnosticSeverity.Information;
+            else if (setting === 'hint') copy.severity = DiagnosticSeverity.Hint;
         }
 
-        if (d.severity === DiagnosticSeverity.Warning) {
+        if (copy.severity === DiagnosticSeverity.Warning) {
             if (treatAsError) {
-                d.severity = DiagnosticSeverity.Error;
+                copy.severity = DiagnosticSeverity.Error;
             } else if (hideWarnings) {
-                return false;
+                continue;
             }
         }
-        return true;
-    }) : [];
+
+        filtered.push(copy);
+    }
+
+    return filtered;
 }

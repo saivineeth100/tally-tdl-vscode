@@ -57,14 +57,18 @@ export class DocumentLifecycleService {
             return;
         }
 
-        this.updateAstAndScope(document);
+        try {
+            this.updateAstAndScope(document);
+        } catch (err) {
+            logger.error(`[DocumentLifecycle] updateAstAndScope failed for ${uri}: ${err instanceof Error ? err.stack || err.message : String(err)}`);
+        }
 
         const existing = this.rebuildTimers.get(uri);
         if (existing) this.scheduler.clearTimeout(existing);
 
         this.rebuildTimers.set(uri, this.scheduler.setTimeout(() => {
             this.rebuildTimers.delete(uri);
-            this.rebuild(document);
+            void this.rebuild(document);
         }, this.REBUILD_DELAY));
     }
 
@@ -123,8 +127,12 @@ export class DocumentLifecycleService {
     }
 
     public async rebuild(doc: TextDocument): Promise<void> {
-        this.updateAstAndScope(doc);
-        await this.validateAndPublish(doc);
+        try {
+            this.updateAstAndScope(doc);
+            await this.validateAndPublish(doc);
+        } catch (err) {
+            logger.error(`[DocumentLifecycle] rebuild failed for ${doc.uri}: ${err instanceof Error ? err.stack || err.message : String(err)}`);
+        }
     }
 
     private isXmlDoc(doc: TextDocument): boolean {

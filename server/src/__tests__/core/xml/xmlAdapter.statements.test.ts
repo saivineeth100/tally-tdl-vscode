@@ -1,9 +1,13 @@
+/**
+ * Unit tests for XML adapter procedural <ACTION> statements, IF/ENDIF block grouping,
+ * and mixed attribute + statement definitions.
+ */
 import { expect, test, describe } from 'vitest';
 import { parseXmlToAst } from '../../../core/xml/xmlAdapter';
 import { BlockStatementNode, IdentifierNode, LiteralNode, SyntaxKind } from '../../../core/ast/ast';
 
 describe('XML Adapter - Statements', () => {
-    test('should parse simple ACTION statements', () => {
+    test('should parse simple ACTION statements with exact label and action ranges', () => {
         const xml = `<TDLMESSAGE>
             <REPORT NAME="MyReport">
                 <ACTION>01 : Call : MyFunc</ACTION>
@@ -19,14 +23,16 @@ describe('XML Adapter - Statements', () => {
         const labelText = label?.kind === SyntaxKind.Identifier
             ? (label as IdentifierNode).text
             : label?.kind === SyntaxKind.Literal
-                ? String((label as LiteralNode).value)
+                ? String((label as LiteralNode).token.Text)
                 : undefined;
         expect(labelText).toBe('01');
         expect(stmt.action.text).toBe('Call');
-        expect(stmt.args.length).toBeGreaterThan(0);
+        expect(stmt.args).toHaveLength(1);
+        expect(stmt.start).toBeGreaterThanOrEqual(xml.indexOf('<ACTION>'));
+        expect(stmt.end).toBeLessThanOrEqual(xml.indexOf('</ACTION>') + '</ACTION>'.length);
     });
 
-    test('should group IF blocks correctly', () => {
+    test('should group IF blocks correctly with body and ENDIF endStatement', () => {
         const xml = `<TDLMESSAGE>
             <FUNCTION NAME="MyFunc">
                 <ACTION>01 : IF : $$IsEmpty:$$Value</ACTION>
@@ -41,6 +47,7 @@ describe('XML Adapter - Statements', () => {
         const ifStmt = ast.definitions[0].statements[0] as BlockStatementNode;
         expect(ifStmt.action.text.toUpperCase()).toBe('IF');
         expect(ifStmt.statements).toHaveLength(1);
+        expect(ifStmt.endStatement?.action.text.toUpperCase()).toBe('ENDIF');
 
         const innerStmt = ifStmt.statements[0];
         expect(innerStmt.action.text.toUpperCase()).toBe('MSGBOX');
@@ -56,9 +63,11 @@ describe('XML Adapter - Statements', () => {
             </REPORT>
         </TDLMESSAGE>`;
         const ast = parseXmlToAst(xml);
-        
+
         const def = ast.definitions[0];
-        expect(def.attributes.length).toBe(2);
-        expect(def.statements.length).toBe(2);
+        expect(def.attributes).toHaveLength(2);
+        expect(def.attributes.map(a => a.name.text)).toEqual(['USE', 'SET']);
+        expect(def.statements).toHaveLength(2);
+        expect(def.statements.map(s => s.action.text)).toEqual(['Func1', 'Func2']);
     });
 });

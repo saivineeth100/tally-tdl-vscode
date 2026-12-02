@@ -8,6 +8,7 @@ import { TokenKind } from '../lexer/tokenKind';
 import { Parser } from '../parser/parser';
 import { ScopeManager } from '../../semantics/scopeManager/index';
 import { shiftAstOffsets } from '../ast/offsetUtils';
+import { logger } from '../../logger';
 
 function astNodeToText(node: any): string {
     if (!node) return '';
@@ -44,7 +45,10 @@ function astNodeToText(node: any): string {
 
     if (node.kind === SyntaxKind.FormulaReference) {
         const f = astNodeToText(node.formulaName);
-        return node.isGlobal ? `@${f}` : `@@${f}`;
+        if (node.isGlobal) {
+            return f.startsWith('@@') ? f : `@@${f.replace(/^@+/, '')}`;
+        }
+        return f.startsWith('@') && !f.startsWith('@@') ? f : `@${f.replace(/^@+/, '')}`;
     }
 
     if (node.kind === SyntaxKind.FunctionCall) {
@@ -106,9 +110,12 @@ export function parseXmlToAst(xmlText: string, scopeManager?: ScopeManager): Sou
     const definitionWrappers = new Set(['TDLMESSAGE', 'TALLYMESSAGE', 'TDL']);
     const structuralWrappers = new Set(['ENVELOPE', 'HEADER', 'BODY', 'DATA', 'DESC', 'IMPORTDATA', 'EXPORTDATA', 'REQUESTDESC', 'REQUESTDATA', 'STATICVARIABLES']);
     const knownDefTypes = new Set([
-        'FORM', 'PART', 'LINE', 'FIELD', 'MENU', 'REPORT', 'COLLECTION', 
+        'FORM', 'PART', 'LINE', 'FIELD', 'MENU', 'REPORT', 'COLLECTION',
         'BUTTON', 'KEY', 'SYSTEM', 'VARIABLE', 'STYLE', 'BORDER', 'COLOR',
-        'OBJECT', 'FUNCTION', 'RULE', 'RULESET'
+        'OBJECT', 'FUNCTION', 'RULE', 'RULESET',
+        'IMPORTFILE', 'IMPORTOBJECT', 'COMINTERFACE', 'KEYVALUEMAP', 'NAMESET',
+        'NOTIFICATION', 'OBJECTMAP', 'PROGRESSBAR', 'QUERYBOX', 'RESOURCE',
+        'WATERMARK', 'TABLE', 'IMPORT', 'INCLUDE'
     ]);
 
     let insideTdlMessage = 0;
@@ -250,7 +257,7 @@ export function parseXmlToAst(xmlText: string, scopeManager?: ScopeManager): Sou
             activeDefinition.end = parser.position - 3;
             if (activeDefinition.statements.length > 0) {
                 const tempParser = new Parser("");
-                activeDefinition.statements = (tempParser as any).GroupStatements(activeDefinition.statements);
+                activeDefinition.statements = tempParser.groupStatements(activeDefinition.statements);
             }
             sourceFile.definitions.push(activeDefinition);
             activeDefinition = null;
@@ -387,10 +394,20 @@ export function parseXmlToAst(xmlText: string, scopeManager?: ScopeManager): Sou
                 
                 const closeStart = parser.startTagPosition - 4;
                 if (xmlText.substring(closeStart, closeStart + 2) === '</') {
-                    const closeNameStart = closeStart + 2;
-                    const typeToken = new Token(TokenKind.DefinitionTypeToken, closeNameStart, closeNameStart, tagName.length);
-                    typeToken.Text = tagName;
-                    activeDefinition.closeType = new IdentifierNode([typeToken], tagName);
+                    const actualCloseTag = xmlText.substring(closeStart + 2, closeStart + 2 + tagName.length);
+                    if (actualCloseTag.toUpperCase() !== tagName.toUpperCase()) {
+                        sourceFile.errors.push({
+                            code: 'XML_PARSE_ERROR',
+                            message: `Expected closing tag </${tagName}> before end of enclosing element`,
+                            start: Math.max(0, closeStart),
+                            end: Math.min(xmlText.length, Math.max(0, closeStart) + 2)
+                        });
+                    } else {
+                        const closeNameStart = closeStart + 2;
+                        const typeToken = new Token(TokenKind.DefinitionTypeToken, closeNameStart, closeNameStart, tagName.length);
+                        typeToken.Text = tagName;
+                        activeDefinition.closeType = new IdentifierNode([typeToken], tagName);
+                    }
                 }
                 
                 // If it has inner text and no complex objects (e.g. <SYSTEM TYPE="Formulae" NAME="TSPLSmpConfirmTextString"> "Save Ledger ?" </SYSTEM>)
@@ -429,27 +446,64 @@ export function parseXmlToAst(xmlText: string, scopeManager?: ScopeManager): Sou
                 
                 if (activeDefinition.statements.length > 0) {
                     const tempParser = new Parser("");
-                    activeDefinition.statements = (tempParser as any).GroupStatements(activeDefinition.statements);
+                    activeDefinition.statements = tempParser.groupStatements(activeDefinition.statements);
                 }
                 
                 sourceFile.definitions.push(activeDefinition);
                 activeDefinition = null;
+            } else {
+                const errPos = Math.max(0, parser.startTagPosition - 4);
+                sourceFile.errors.push({
+                    code: 'XML_PARSE_ERROR',
+                    message: `Mismatched closing tag </${tagName}>`,
+                    start: errPos,
+                    end: Math.min(xmlText.length, errPos + tagName.length + 3)
+                });
             }
         }
+    };
+
+    parser.onerror = (err) => {
+        const rawPos = typeof parser.position === 'number' ? parser.position - 3 : 0;
+        const start = Math.max(0, Math.min(xmlText.length, rawPos));
+        sourceFile.errors.push({
+            code: 'XML_PARSE_ERROR',
+            message: err?.message || 'Malformed XML syntax',
+            start,
+            end: Math.min(xmlText.length, start + 1)
+        });
+        const saxWithResume = parser as unknown as { error?: Error | null; resume?: () => void };
+        saxWithResume.error = null;
+        saxWithResume.resume?.();
     };
     
     try {
         parser.write('<W>' + xmlText + '</W>').close();
     } catch (e) {
-        // XML might be malformed, but we return whatever we managed to parse
+        const message = e instanceof Error ? e.message : String(e);
+        logger.warn(`[xmlAdapter] Failed while parsing XML document: ${message}`);
+        if (sourceFile.errors.length === 0) {
+            sourceFile.errors.push({
+                code: 'XML_PARSE_ERROR',
+                message,
+                start: 0,
+                end: Math.min(xmlText.length, 1)
+            });
+        }
     }
     
     const finalDef = activeDefinition as DefinitionNode | null;
     if (finalDef) {
         finalDef.end = xmlText.length;
+        sourceFile.errors.push({
+            code: 'XML_PARSE_ERROR',
+            message: `Unclosed <${finalDef.type.text}> tag`,
+            start: finalDef.start,
+            end: Math.min(xmlText.length, finalDef.start + finalDef.type.text.length + 2)
+        });
         if (finalDef.statements.length > 0) {
             const tempParser = new Parser("");
-            finalDef.statements = (tempParser as any).GroupStatements(finalDef.statements);
+            finalDef.statements = tempParser.groupStatements(finalDef.statements);
         }
         sourceFile.definitions.push(finalDef);
     }
@@ -512,8 +566,8 @@ export function parseXmlEnvelopeToPlaygroundState(xmlText: string, scopeManager?
 
     try {
         parser.write(xmlText).close();
-    } catch {
-        // Continue even if envelope tags are partial
+    } catch (e) {
+        logger.warn(`[xmlAdapter] Envelope parse warning: ${e instanceof Error ? e.message : String(e)}`);
     }
 
     if (result.staticVariables.length === 0) {
@@ -585,7 +639,7 @@ interface GenericXmlNode {
     children: GenericXmlNode[];
 }
 
-function parseTallyMessageObjects(xmlText: string): import('tally-tdl-shared').PlaygroundTallyObjectDTO[] {
+export function parseTallyMessageObjects(xmlText: string): import('tally-tdl-shared').PlaygroundTallyObjectDTO[] {
     const objects: import('tally-tdl-shared').PlaygroundTallyObjectDTO[] = [];
     const saxParser = sax.parser(false, { position: true, lowercase: false });
     
@@ -671,8 +725,8 @@ function parseTallyMessageObjects(xmlText: string): import('tally-tdl-shared').P
 
     try {
         saxParser.write(xmlText).close();
-    } catch {
-        // Parse as much as possible
+    } catch (e) {
+        logger.warn(`[xmlAdapter] TALLYMESSAGE parse warning: ${e instanceof Error ? e.message : String(e)}`);
     }
 
     return objects;
