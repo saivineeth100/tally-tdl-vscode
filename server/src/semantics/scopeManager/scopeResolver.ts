@@ -196,11 +196,11 @@ const STRUCTURAL_UI_CHILDREN: Record<string, ReadonlySet<string>> = {
  * Report is always a UI root (never climb above Report into Menu/Button/Key/Field/Collection).
  */
 const STRUCTURAL_UI_PARENTS: Record<string, ReadonlySet<string>> = {
-    field: new Set(['line', 'part', 'form', 'report']),
-    line: new Set(['part', 'form', 'report']),
+    field: new Set(['field', 'line', 'part', 'form', 'report']),
+    line: new Set(['line', 'part', 'form', 'report']),
     part: new Set(['form', 'part', 'line', 'report']), // 'part'/'line' via Explode
-    form: new Set(['report']),
-    report: new Set()
+    form: new Set(['form', 'report']),
+    report: new Set(['report'])
 };
 
 const MAX_UPWARD_TEMPLATE_FANOUT = 30;

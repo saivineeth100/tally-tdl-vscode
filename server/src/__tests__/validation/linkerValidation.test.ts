@@ -58,6 +58,33 @@ describe('Linker & Compiler Alignment Rules (TDL1006, TDL2009, TDL2023-TDL2036)'
         expect(evtErrors[0].message).toContain('IncompleteEvt');
     });
 
+    it('TDL2024: spills optional-parameter condition calls (e.g. NOT $$IsRemoteCompany) before Action keywords in [System: Events]', async () => {
+        const { diagnostics } = await validateLinkerTdl(`[System: Events]
+    TSPL Smp AppStartEvent : System Start  : NOT $$IsRemoteCompany : CALL : AppStartFunc
+    TSPL Smp CmpLoadEvent2 : Load Company  : NOT $$IsRemoteCompany : Call : LoadCmpFunc
+    TSPL Smp CmpLoadEvent3 : Load Company  : NOT $$IsRemoteCompany : Action : Display : If $$IsCmpOwner then "Balance Sheet" else "Ratio Analysis"
+    TSPL Smp CmpCloseEvent : Close Company : $$IsCmpOwner AND NOT ($IsAggregate:Company:##SVCurrentCompany) AND NOT $$IsRemoteCompany : Display : Profit And Loss
+    TSPL Smp AppEndEvent   : System End    : NOT $$IsRemoteCompany : CALL : AppEndFunc
+    IncompleteWithOptArg   : Load Company  : $$IsRemoteCompany : "RemoteCo"
+
+[Function: AppStartFunc]
+    10 : RETURN : True
+
+[Function: LoadCmpFunc]
+    10 : RETURN : True
+
+[Function: AppEndFunc]
+    10 : RETURN : True`);
+
+        const evtErrors = diagnostics.filter(d => d.code === DiagnosticRules.MissingSystemEventAction.code);
+        expect(evtErrors.map(d => d.message)).toEqual([
+            expect.stringContaining('IncompleteWithOptArg')
+        ]);
+
+        const arityErrors = diagnostics.filter(d => d.code === 'TDL020' || d.code === 'TDL021');
+        expect(arityErrors).toHaveLength(0);
+    });
+
     it('TDL2025: flags invalid On: events for enclosing definition scope while permitting valid scoped events', async () => {
         const { diagnostics } = await validateLinkerTdl(`[Report: EventRep]
     On : Form Accept : Yes : Log : "Invalid on Report"
@@ -144,9 +171,15 @@ describe('Linker & Compiler Alignment Rules (TDL1006, TDL2009, TDL2023-TDL2036)'
         expect(emptyWarns.length).toBeGreaterThanOrEqual(3);
     });
 
-    it('TDL2031 vs TDL2015 & TDL2032 vs TDL2002: separates warning vs error severities for System & * reinitializer modifiers', async () => {
+    it('TDL2031 vs TDL2015 & TDL2032 vs TDL2002: allows #/* on Formula/Variable, warns on other System subtypes, and separates * vs # errors', async () => {
         const { diagnostics } = await validateLinkerTdl(`[#System: Formula]
-    F1 : "Ignored mod"
+    F1 : "Allowed modify on Formula"
+
+[*System: Variable]
+    V0 : Number : 1
+
+[#System: UDF]
+    BadUdfMod : String : 5001
 
 [!System: Variables]
     V1 : "Forbidden !"
@@ -163,14 +196,82 @@ describe('Linker & Compiler Alignment Rules (TDL1006, TDL2009, TDL2023-TDL2036)'
         expect(diagnostics.filter(d => d.code === DiagnosticRules.ModifierMissingTarget.code && d.severity === DiagnosticSeverity.Error)).toHaveLength(1);
     });
 
-    it('TDL2035: flags UDF index numbers outside allowed range 1-65535', async () => {
+    it('TDL2035 & TDL2037-TDL2038: validates UDF type, index range (1-9999, 20001-59999), missing segments, and unsupported Repeat flag', async () => {
         const { diagnostics } = await validateLinkerTdl(`[System: UDF]
-    BadZeroUdf  : String : 0
-    BadHugeUdf  : String : 70000
-    ValidRangeUdf : String : 1001`);
+    BadZeroUdf      : String    : 0
+    BadReservedUdf  : String    : 15000
+    BadHugeUdf      : String    : 60000
+    ValidRangeUdf   : String    : 1001
+    ValidAggUdf     : Aggregate : 20005
+    IncompleteUdf   : String
+    RepeatFlagUdf   : Number    : 5002 : Yes`);
 
         const rangeWarns = diagnostics.filter(d => d.code === DiagnosticRules.UdfIndexOutOfRange.code);
-        expect(rangeWarns).toHaveLength(2);
+        expect(rangeWarns).toHaveLength(3);
+
+        const syntaxErrors = diagnostics.filter(d => d.code === DiagnosticRules.InvalidSystemEntrySyntax.code);
+        expect(syntaxErrors).toHaveLength(1);
+        expect(syntaxErrors[0].message).toContain('IncompleteUdf');
+
+        const repeatWarns = diagnostics.filter(d => d.code === DiagnosticRules.UnsupportedUdfRepeatFlag.code);
+        expect(repeatWarns).toHaveLength(1);
+        expect(repeatWarns[0].message).toContain('RepeatFlagUdf');
+    });
+
+    it('System Pass-2 validation: validates [System: Events] scope (TDL2025) & actions, Formula/Variable expressions, Form/Menu Keys, and System ID duplicates (TDL2039)', async () => {
+        const { diagnostics } = await validateLinkerTdl(`[Key: RegisteredKey]
+    Key : Alt + K
+    Action : Refresh TDL
+
+[System: Events]
+    UiOnlyEvt    : Form Accept : Yes : Refresh TDL
+    UnknownActEv : System Start : Yes : NonExistentAct : 1
+    GoodSysEvt   : Timer : Yes : Call : RegisteredFn
+
+[Function: RegisteredFn]
+    10 : RETURN : True
+
+[System: Formula]
+    DupFormula : "A"
+    DupFormula : "B"
+
+[#System: Formula]
+    DupFormula : "Override Allowed"
+
+[System: Variable]
+    Variable      : VOne, VTwo : NotARealType
+    GoodVar       : Number : 42
+    List Variable : TSPL FFE Backup Companies
+    Variable      : TSPL FFE SingleRef
+
+[Variable: TSPL FFE Backup Companies]
+    Variable : Name : String
+
+[Variable: TSPL FFE SingleRef]
+    Variable : Flag : Logical
+
+[System: Form Keys]
+    Keys : RegisteredKey, MissingKeyDef
+
+[System: TDL Names]
+    TDL Names : AppTitle : "First"
+    TDL Names : AppTitle : "DupSysId"
+
+[System: Error Names]
+    Error Names : ErrOne : "First"
+    Error Names : ErrOne : "DupErrorId"
+
+[System: Aggregate Query Map]
+    Aggregate Query Map : MapKey : "Query1"
+    Aggregate Query Map : MapKey : "Query2"`);
+
+        expect(diagnostics.filter(d => d.code === DiagnosticRules.UnknownDefinitionType.code)).toHaveLength(0);
+        expect(diagnostics.filter(d => d.code === DiagnosticRules.InvalidEventForScope.code && d.message.includes('Events'))).toHaveLength(1);
+        expect(diagnostics.filter(d => d.code === DiagnosticRules.UnknownAction.code)).toHaveLength(1);
+        expect(diagnostics.filter(d => d.code === DiagnosticRules.DuplicateDefinition.code)).toHaveLength(1);
+        expect(diagnostics.filter(d => d.code === DiagnosticRules.InvalidDataType.code)).toHaveLength(1);
+        expect(diagnostics.filter(d => d.code === DiagnosticRules.MissingDefinition.code && d.message.includes('MissingKeyDef'))).toHaveLength(1);
+        expect(diagnostics.filter(d => d.code === DiagnosticRules.DuplicateSystemEntry.code)).toHaveLength(3);
     });
 
     it('TDL2036: flags unknown, duplicate file-level, and definition-scoped preprocessor directives', async () => {
@@ -206,5 +307,53 @@ describe('Linker & Compiler Alignment Rules (TDL1006, TDL2009, TDL2023-TDL2036)'
 
         const diags = await validateSourceFile(sourceFile, doc, undefined, scopeManager, undefined, mockIncludeGraph);
         expect(diags.filter(d => d.code === DiagnosticRules.CircularInclude.code)).toHaveLength(1);
+    });
+
+    it('Object Ex & Dotted $ Method paths: avoids false TDL3004 on Access Name and TDL3003 on $(Part, "Part 1"), while validating Ledger.BillAllocations.OpeningBalance', async () => {
+        const { diagnostics } = await validateLinkerTdl(`[Report: Part Object Association]
+    Form         : Part Object Association
+    Fetch Object : Ledger : "Customer" : Name, BillAllocations
+
+[Form: Part Object Association]
+    Parts : Part Object Association Main
+
+[Part: Part Object Association Main]
+    Parts : Part Object Association, New Method SyntaxPart
+
+    [Part: Part Object Association]
+        Lines     : Part Object Association Line
+        Object Ex : (Ledger, "Customer").    ;; comment after trailing dot
+        Access Name : "Part 1"
+
+        [Line: Part Object Association Line]
+            Fields : Part Object Association Fld
+
+            [Field: Part Object Association Fld]
+                Set as : "Associated"
+
+    [Part: New Method SyntaxPart]
+        Lines : New Method Syntax Line
+
+        [Line: New Method Syntax Line]
+            Fields : LedNameFld, PartBillFld, DirectBillFld
+
+            [Field: LedNameFld]
+                Set as : "Customer"
+
+            [Field: PartBillFld]
+                Set as : $(Part, "Part 1").BillAllocations[1].Name
+
+            [Field: DirectBillFld]
+                Set as : $(Ledger, #LedNameFld).BillAllocations[First, $Name="Bill1"].OpeningBalance
+
+[Object Map: CustomerMailMap]
+    Target Object Ex : LedMailingDetails : 1 : ($ApplicableFrom=$LedMailingApplicableFrom)`);
+
+        const schemaWarns = diagnostics.filter(d =>
+            d.code === DiagnosticRules.UnknownSchemaWarning.code ||
+            d.code === DiagnosticRules.UnknownPropertyWarning.code ||
+            d.code === DiagnosticRules.IndexOnNonRepeatedWarning.code
+        );
+        expect(schemaWarns).toEqual([]);
     });
 });

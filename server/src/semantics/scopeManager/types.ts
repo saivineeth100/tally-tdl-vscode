@@ -142,6 +142,7 @@ export interface ModifierContribution {
 }
 
 export const SYSTEM_DEFINITION_NAMES = [
+    'Aggregate Query Map',
     'Error Names',
     'Event',
     'Events',
@@ -162,6 +163,51 @@ export const SYSTEM_DEFINITION_NAMES = [
 ];
 
 export const SYSTEM_DEFINITION_NAMES_LOWER = SYSTEM_DEFINITION_NAMES.map(name => normalizeTypeName(name));
+
+/**
+ * System subtypes (`0x01` Formula, `0x02` Variable) that permit `#` modify / `*` reinitialize header modifiers
+ * (`tdl_lexer_and_scilexer_guide.md` §5.1).
+ */
+export const SYSTEM_MODIFIABLE_SUBTYPES: ReadonlySet<string> = new Set([
+    'formula',
+    'formulae',
+    'formulas',
+    'variable',
+    'variables',
+]);
+
+/** System-scope event keywords (`0x0F–0x18` in `tdl_lexer_and_scilexer_guide.md` §6.4). */
+export const SYSTEM_SCOPE_EVENTS: ReadonlySet<string> = new Set([
+    'systemstart',
+    'systemend',
+    'loadcompany',
+    'closecompany',
+    'timer',
+    'natlangquery',
+    'beforedeleteobject',
+    'afterdeleteobject',
+    'beforecancelobject',
+    'aftercancelobject',
+]);
+
+/** UI / object-scoped `On:` event keywords (`0x01–0x0E` and aliases). */
+export const ALLOWED_ON_EVENTS_BY_DEF: Record<string, ReadonlySet<string>> = {
+    report: new Set(['beforeprint', 'afterprint', 'print', 'beforeexport', 'exportobject', 'afterexport', 'load', 'close', 'endreport']),
+    form: new Set(['formaccept', 'accept', 'reject', 'beforeprint', 'afterprint', 'print', 'beforeexport', 'exportobject', 'afterexport', 'load', 'close', 'focus']),
+    part: new Set(['focus', 'beforeprint', 'afterprint', 'print', 'beforeexport', 'exportobject', 'afterexport', 'load', 'close']),
+    line: new Set(['focus', 'load', 'accept']),
+    field: new Set(['focus', 'accept']),
+    button: new Set(['focus', 'accept']),
+    key: new Set(['focus', 'accept']),
+    menu: new Set(['focus', 'load', 'close', 'accept']),
+    importfile: new Set(['startimport', 'importobject', 'afterimportobject', 'endimport']),
+    importobject: new Set(['startimport', 'importobject', 'afterimportobject', 'endimport']),
+};
+
+export const KNOWN_TDL_EVENTS: ReadonlySet<string> = new Set([
+    ...SYSTEM_SCOPE_EVENTS,
+    ...Object.values(ALLOWED_ON_EVENTS_BY_DEF).flatMap(set => Array.from(set)),
+]);
 
 /**
  * Helper to map TDL definition type string to SymbolKind

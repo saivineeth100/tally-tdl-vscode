@@ -284,4 +284,107 @@ describe('Semantic Colon-Binder (Option A)', () => {
         expect(tooFew.length).toBe(1);
         expect(tooFew[0].message).toContain('$$FilterValue');
     });
+
+    it('spills action keywords after optional-parameter conditions in [System: Events] and On:, while keeping Set as: single-slot optional args bound', async () => {
+        const scopeManager = createTestScopeManager();
+        const tdl = `[System: Events]
+    AppStartEvt : System Start : NOT $$IsRemoteCompany : CALL : AppStartFunc
+    ExplicitCo  : Load Company : $$IsRemoteCompany : "RemoteCo" : Display : Gateway of Tally
+
+[Form: EventForm]
+    On : Focus : NOT $$IsRemoteCompany : CALL : OnFocusFunc
+
+[Field: SingleSlotField]
+    Set as : $$IsRemoteCompany : "RemoteCo"
+
+[Function: AppStartFunc]
+    10 : RETURN : True
+
+[Function: OnFocusFunc]
+    10 : RETURN : True
+`;
+        const uri = 'file:///test-optional-spill.tdl';
+        const sf = new Parser(tdl).parse();
+        scopeManager.buildFileScope(uri, sf);
+
+        const doc = TextDocument.create(uri, 'tdl', 1, tdl);
+        const diagnostics = await validateSourceFile(sf, doc, undefined, scopeManager);
+
+        const appStartAttr = sf.definitions[0].attributes[0];
+        expect(appStartAttr.value.length).toBe(4);
+        expect((appStartAttr.value[0] as IdentifierNode).text).toBe('System Start');
+        const condUnary = appStartAttr.value[1] as UnaryExpressionNode;
+        const isRemoteCall = condUnary.right as FunctionCallNode;
+        expect(isRemoteCall.functionName.text).toBe('IsRemoteCompany');
+        expect(isRemoteCall.arguments).toHaveLength(0);
+        expect((appStartAttr.value[2] as IdentifierNode).text).toBe('CALL');
+        expect((appStartAttr.value[3] as IdentifierNode).text).toBe('AppStartFunc');
+
+        const explicitCoAttr = sf.definitions[0].attributes[1];
+        expect(explicitCoAttr.value.length).toBe(4);
+        const explicitCall = explicitCoAttr.value[1] as FunctionCallNode;
+        expect(explicitCall.arguments).toHaveLength(1);
+        expect((explicitCall.arguments[0] as LiteralNode).value).toBe('RemoteCo');
+        expect((explicitCoAttr.value[2] as IdentifierNode).text).toBe('Display');
+
+        const formOnAttr = sf.definitions[1].attributes[0];
+        expect(formOnAttr.value.length).toBe(4);
+        expect((formOnAttr.value[2] as IdentifierNode).text).toBe('CALL');
+        expect((formOnAttr.value[3] as IdentifierNode).text).toBe('OnFocusFunc');
+
+        const fieldSetAsAttr = sf.definitions[2].attributes[0];
+        expect(fieldSetAsAttr.value.length).toBe(1);
+        const fieldFn = fieldSetAsAttr.value[0] as FunctionCallNode;
+        expect(fieldFn.arguments).toHaveLength(1);
+
+        expect(diagnostics.filter(d => d.code === 'TDL2024' || d.code === 'TDL020' || d.code === 'TDL021')).toEqual([]);
+    });
+
+    it('binds function calls properly across [System: Formula], [System: Variable], [System: TDL Names], and [System: Form Keys]', async () => {
+        const scopeManager = createTestScopeManager();
+        const tdl = `[System: Formula]
+    FmtDateFormula : $$IsEmpty:$$Date:"01-04-2025"
+
+[System: Variable]
+    Variable : InitDate : Date : $$Date:"01-04-2025"
+    ShortVar : String : $$IsRemoteCompany:"CoA"
+
+[System: TDL Names]
+    TDL Names : AppNameId : $$LocaleString:"App"
+
+[System: Form Keys]
+    CommonFormKey : Alt + F1 : Display : SomeFormRep
+
+[Report: SomeFormRep]
+`;
+        const uri = 'file:///test-system-subtypes-binder.tdl';
+        const sf = new Parser(tdl).parse();
+        scopeManager.buildFileScope(uri, sf);
+
+        const doc = TextDocument.create(uri, 'tdl', 1, tdl);
+        const diagnostics = await validateSourceFile(sf, doc, undefined, scopeManager);
+
+        const formulaAttr = sf.definitions[0].attributes[0];
+        expect(formulaAttr.value).toHaveLength(1);
+        const stringFn = formulaAttr.value[0] as FunctionCallNode;
+        expect(stringFn.arguments).toHaveLength(1);
+
+        const explicitVarAttr = sf.definitions[1].attributes[0];
+        expect(explicitVarAttr.value).toHaveLength(3);
+        const initDateFn = explicitVarAttr.value[2] as FunctionCallNode;
+        expect(initDateFn.functionName.text).toBe('Date');
+        expect(initDateFn.arguments).toHaveLength(1);
+
+        const shortVarAttr = sf.definitions[1].attributes[1];
+        expect(shortVarAttr.value).toHaveLength(2);
+        const shortFn = shortVarAttr.value[1] as FunctionCallNode;
+        expect(shortFn.arguments).toHaveLength(1);
+
+        const tdlNameAttr = sf.definitions[2].attributes[0];
+        expect(tdlNameAttr.value).toHaveLength(2);
+        const localeFn = tdlNameAttr.value[1] as FunctionCallNode;
+        expect(localeFn.arguments).toHaveLength(1);
+
+        expect(diagnostics.filter(d => d.code === 'TDL020' || d.code === 'TDL021')).toEqual([]);
+    });
 });

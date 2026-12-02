@@ -5,11 +5,12 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { findReferenceAtOffset } from '../../features/definition';
 import { filterDefinitionLocations } from '../../features/definition/referenceResolver';
-import { SourceFile } from '../../core/ast/ast';
+import { SourceFile, SyntaxKind } from '../../core/ast/ast';
 import { AttributeSymbol, SymbolKind } from 'tally-tdl-shared';
 import { Parser } from '../../core/parser/parser';
 import { ScopeManager } from '../../semantics/scopeManager';
 import { createActionSymbol, createAttributeSymbol, createDefinitionSymbol } from '../harness/testHelpers';
+import { createTestScopeManager } from '../test-setup';
 
 function parseWithCursor(tdl: string): { sourceFile: SourceFile; text: string; offset: number } {
     const cursor = tdl.indexOf('|');
@@ -269,5 +270,48 @@ describe('Definition Service - Location Filtering', () => {
         const stmtRef = findReferenceAtOffset(stmtParsed.sourceFile, stmtParsed.offset, stmtParsed.text, localScopeMgr);
         expect(stmtRef?.name).toBe('MyCalcFn');
         expect(stmtRef?.expectedType).toBe('Function');
+    });
+
+    it('should resolve multi-word definition references containing "in" (Lines, Repeat, Use, Local) without breaking IN(...) operator', () => {
+        const tdl = `[Part: List Var in Rep]
+    Lines  : List Var in Rep Title, List Var in Rep
+    Repeat : List Var in Rep : Ledger
+
+    [Line: List Var in Rep Title]
+        Use   : List Var in Rep
+        Local : Field : List Var in Rep Value : Info : "UDF Value in Ledger"
+
+    [Line: List Var in Rep]
+        Right Fields : List Var in Rep Value
+
+        [Field: List Var in Rep Value]
+            Set as : TypeOfVch IN ("Sales", "Purchase")`;
+
+        const realScopeMgr = createTestScopeManager();
+        const parsed = new Parser(tdl).parse();
+
+        // Lines second item: List Var in Rep
+        const linesOffset = tdl.indexOf(', List Var in Rep') + 6;
+        const linesRef = findReferenceAtOffset(parsed, linesOffset, tdl, realScopeMgr);
+        expect(linesRef?.name).toBe('List Var in Rep');
+        expect(linesRef?.expectedType).toBe('Line');
+
+        // Repeat first slot: List Var in Rep
+        const repeatOffset = tdl.indexOf('Repeat : List Var in Rep') + 12;
+        const repeatRef = findReferenceAtOffset(parsed, repeatOffset, tdl, realScopeMgr);
+        expect(repeatRef?.name).toBe('List Var in Rep');
+        expect(repeatRef?.expectedType).toBe('Line');
+
+        // Use attribute: List Var in Rep
+        const useOffset = tdl.indexOf('Use   : List Var in Rep') + 12;
+        const useRef = findReferenceAtOffset(parsed, useOffset, tdl, realScopeMgr);
+        expect(useRef?.name).toBe('List Var in Rep');
+        expect(useRef?.expectedType).toBe('Line');
+
+        // Field with "in" in Set as expression still preserves IN (...) comparison operator
+        const fieldDef = parsed.definitions.find(d => d.name?.text === 'List Var in Rep Value');
+        expect(fieldDef).toBeDefined();
+        const setAsExpr = fieldDef!.attributes[0].value[0];
+        expect(setAsExpr.kind).toBe(SyntaxKind.BinaryExpression);
     });
 });

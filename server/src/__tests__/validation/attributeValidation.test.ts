@@ -6,7 +6,7 @@ import { SymbolKind } from 'tally-tdl-shared';
 import { validateDefinitionAttributes } from '../../validation';
 import { DiagnosticRules } from '../../diagnostics';
 import { normalizeTypeName } from '../../utils/normalizeUtils';
-import { testScopeManager } from '../../__tests__/test-setup';
+import { testScopeManager, createTestScopeManager, ensureBaseTdlLoaded } from '../../__tests__/test-setup';
 import {
     createAttributeSymbol,
     createDefinitionSymbol,
@@ -651,6 +651,59 @@ describe('Attribute Validation', () => {
             // There shouldn't be any false MissingDefinition or DefinitionNotInScope errors for the valid parts of the chain.
             expect(hasInvalidChainErrors).toBe(false);
         });
+
+        it('should traverse Option and Switch target definitions for nested Local scopes without false TDL2013 errors', async () => {
+            const tdl = `[Form: OptForm]
+    Part : OptHostPart
+    Local : Line : OptScrLine : Local : Field : OptInnerFld : Local : Field : Simple Prompt : Info : "Ok"
+
+[Part: OptHostPart]
+    Option : OptScrPart : Yes
+
+[!Part: OptScrPart]
+    Lines : OptScrLine
+
+[Line: OptScrLine]
+    Fields : OptInnerFld
+
+[Field: OptInnerFld]
+    Fields : Simple Prompt
+
+[Field: Simple Prompt]
+`;
+            const docReal = TextDocument.create('file:///test-option-local.tdl', 'tdl', 1, tdl);
+            const sourceFile = new Parser(tdl).parse();
+
+            const scope = buildFileScope(testScopeManager!, 'file:///test-option-local.tdl', sourceFile);
+            testScopeManager!.indexScope(scope);
+
+            const diagnostics = validateDefinitionAttributes(sourceFile.definitions[0], docReal, testScopeManager!);
+            const errors = diagnostics.filter(d =>
+                d.code === DiagnosticRules.MissingDefinition.code ||
+                d.code === DiagnosticRules.DefinitionNotInScope.code
+            );
+            testScopeManager!.unindexScope(scope);
+
+            expect(errors).toEqual([]);
+        });
+
+        it('should format TDL2013 message with "{type} \'{name}\' is not in scope..." ordering', async () => {
+            const tdl = `[Line: FormatCheckLine]
+    Fields : Short Prompt
+    Local  : Field : Medium Prompt : Set as : "Hello"
+`;
+            const docReal = TextDocument.create('file:///test-tdl2013-msg.tdl', 'tdl', 1, tdl);
+            const sourceFile = new Parser(tdl).parse();
+
+            const scope = buildFileScope(testScopeManager!, 'file:///test-tdl2013-msg.tdl', sourceFile);
+            testScopeManager!.indexScope(scope);
+
+            const diagnostics = validateDefinitionAttributes(sourceFile.definitions[0], docReal, testScopeManager!);
+            const notInScope = diagnostics.find(d => d.code === DiagnosticRules.DefinitionNotInScope.code);
+            testScopeManager!.unindexScope(scope);
+
+            expect(notInScope?.message).toBe("field 'Medium Prompt' is not in scope of current definition.");
+        });
     });
 
     describe('Variable and Variables Definition Validation', () => {
@@ -723,5 +776,31 @@ describe('Attribute Validation', () => {
             const missingDefDiag = diagnostics.find(d => d.code === DiagnosticRules.MissingDefinition.code);
             expect(missingDefDiag).toBeUndefined();
         });
+    });
+
+    describe('Base TDL Option/Switch Scope Integration', () => {
+        it('should resolve nested Local chain through Base TDL Part LV Title Option LV ScrTitle without TDL2013', async () => {
+            await ensureBaseTdlLoaded();
+            const sm = createTestScopeManager('lv-title-base-tdl-test');
+
+            const tdl = `[Form: TransVchReport]
+                Part : LV Title
+                Local: Line : LV Title : Local : Field : LV Title : Local : Field: Simple Prompt : Info : "Ledger"
+                Local: Line : LV Title : Local : Field : LV Title : Local : Field: Name Field : Set as : "Party"
+            `;
+            const docReal = TextDocument.create('file:///test_lv_title.tdl', 'tdl', 1, tdl);
+            const parser = new Parser(tdl);
+            const sourceFile = parser.parse();
+            const scope = buildFileScope(sm, docReal.uri, sourceFile);
+            sm.indexScope(scope);
+
+            const diagnostics = validateDefinitionAttributes(sourceFile.definitions[0], docReal, sm);
+            sm.unindexScope(scope);
+
+            const scopeErrors = diagnostics.filter(
+                d => d.code === DiagnosticRules.DefinitionNotInScope.code || d.code === DiagnosticRules.MissingDefinition.code
+            );
+            expect(scopeErrors).toEqual([]);
+        }, 30000);
     });
 });

@@ -8,26 +8,10 @@ import { areTypesCompatible, inferExpressionType, STRUCTURAL_DEFINITION_TYPES } 
 import { validateFunctionCall, validateBinaryExpression, walkAndValidateExpression } from "./expressionValidation";
 import { DiagnosticRules, createDiagnostic, createDiagnosticWithData, UnknownAttributeData, MissingDefinitionData, DefinitionNotInScopeData, UnknownSchemaPropertyData } from '../diagnostics';
 import { ScopeManager } from '../semantics/scopeManager';
+import { ALLOWED_ON_EVENTS_BY_DEF, KNOWN_TDL_EVENTS } from '../semantics/scopeManager/types';
 import { getExpectedTypeForMenuItem } from '../utils/attributeUtils';
 import { URI } from 'vscode-uri';
 import { isValidDataType, isValidSubType, isValidFormat } from '../utils/dataTypeUtils';
-
-const ALLOWED_ON_EVENTS_BY_DEF: Record<string, ReadonlySet<string>> = {
-    report: new Set(['beforeprint', 'afterprint', 'beforeexport', 'exportobject', 'afterexport', 'load', 'close', 'endreport']),
-    form: new Set(['formaccept', 'accept', 'reject', 'beforeprint', 'afterprint', 'beforeexport', 'exportobject', 'afterexport', 'load', 'close', 'focus']),
-    part: new Set(['focus', 'beforeprint', 'afterprint', 'beforeexport', 'exportobject', 'afterexport', 'load', 'close']),
-    line: new Set(['focus', 'load', 'accept']),
-    field: new Set(['focus', 'accept']),
-    button: new Set(['focus', 'accept']),
-    key: new Set(['focus', 'accept']),
-    menu: new Set(['focus', 'load', 'close', 'accept']),
-    importfile: new Set(['startimport', 'importobject', 'afterimportobject', 'endimport']),
-    importobject: new Set(['startimport', 'importobject', 'afterimportobject', 'endimport']),
-};
-
-const KNOWN_TDL_EVENTS: ReadonlySet<string> = new Set(
-    Object.values(ALLOWED_ON_EVENTS_BY_DEF).flatMap(set => Array.from(set))
-);
 
 export function validateDefinitionAttributes(
     def: DefinitionNode,
@@ -296,8 +280,8 @@ export function validateDefinitionAttributes(
                                             DiagnosticRules.DefinitionNotInScope,
                                             { start: doc.positionAt(tDefNameNode.start), end: doc.positionAt(tDefNameNode.end) },
                                             { type: tDefType, name: tDefName } as DefinitionNotInScopeData,
-                                            tDefType,
-                                            tDefName
+                                            tDefName,
+                                            tDefType
                                         ));
                                         validSoFar = false; // Stop validating deeper if parent is broken
                                     }

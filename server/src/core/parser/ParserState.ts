@@ -162,8 +162,23 @@ export class ParserState {
       return true;
     if (kind >= 700) return true; // DefTypes like Form, Report
     if (kind >= 400 && kind < 500) return true; // Keywords like True, False, And, Or
-    if (kind === TokenKind.WithToken) return true; // Allow everyday word "With" inside multi-word names unless stopped
+    if (kind === TokenKind.WithToken || kind === TokenKind.InToken) return true; // Allow everyday words "With"/"In" inside multi-word names unless stopped
     return false;
+  }
+
+  /**
+   * Peeks the next non-whitespace/non-continuation token after the current token without advancing state.
+   */
+  public PeekNextNonSpaceToken(): Token | undefined {
+    let i = this._currentTokenIndex + 1;
+    while (i < this._tokensLength) {
+      const k = this._tokens[i].Kind;
+      if (k !== TokenKind.SpaceToken && k !== TokenKind.LineContinuationToken) {
+        return this._tokens[i];
+      }
+      i++;
+    }
+    return undefined;
   }
 
   public IsKeywordToken(kind: TokenKind): boolean {

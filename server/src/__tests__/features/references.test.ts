@@ -40,6 +40,7 @@ function setupReferencesHarness(files: Record<string, string>) {
 
     const partAttrs = new Map<string, AttributeSymbol>();
     partAttrs.set('line', createAttributeSymbol('Line', [{ RefersTo: 'Line' }]));
+    partAttrs.set('repeat', createAttributeSymbol('Repeat', [{ RefersTo: 'Line' }, { RefersTo: 'Collection' }]));
     globalScope.attributes.set('part', partAttrs);
 
     const fieldAttrs = new Map<string, AttributeSymbol>();
@@ -389,6 +390,34 @@ describe('References Service', () => {
 
         expect(refs.some(r => r.uri.endsWith('defs.tdl') && r.range.start.line === 1)).toBe(true);
         expect(refs.some(r => r.uri.endsWith('use.tdl') && r.range.start.line === 1)).toBe(true);
+        harness.dispose();
+    });
+
+    it('should find all usages (Lines, Repeat, Use) and declaration for multi-word definitions containing "in"', async () => {
+        const { harness, targetUri, offset } = setupReferencesHarness({
+            'file:///list_var_report.tdl': `[Part: List Var in Rep]
+    Lines  : List Var in Rep Title, List Var in Rep
+    Repeat : List Var in Rep : Ledger
+
+    [Line: List Var in Rep Title]
+        Use : List Var in Rep
+
+    [Line: |List Var in Rep]
+        Fields : Info Field`
+        });
+
+        const refs = await findReferences(
+            harness.runtime.services.documentStateStore,
+            harness.documents,
+            harness.runtime.services.documentLoader,
+            harness.runtime.services.includeGraphManager,
+            targetUri,
+            offset,
+            true
+        );
+
+        const lines = refs.map(r => r.range.start.line).sort((a, b) => a - b);
+        expect(lines).toEqual([1, 2, 5, 7]);
         harness.dispose();
     });
 });

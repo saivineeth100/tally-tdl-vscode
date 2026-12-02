@@ -78,6 +78,43 @@ function getExprText(node: any, sourceText: string): string {
     return '';
 }
 
+function registerStructuralChildEdge(
+    manager: IScopeManager,
+    uri: string,
+    parentId: string,
+    defScope: Scope,
+    ownDefId: string,
+    childType: string,
+    childName: string
+): void {
+    const childId = manager.normalizeScopeId(`${childType}:${childName}`);
+
+    let parents = manager.parentDefinitions.get(childId);
+    if (!parents) {
+        parents = new Set<string>();
+        manager.parentDefinitions.set(childId, parents);
+    }
+    parents.add(parentId);
+    manager.recordGraphContribution?.(uri, 'parentDef', childId, parentId);
+
+    let children = manager.childDefinitions.get(parentId);
+    if (!children) {
+        children = new Set<string>();
+        manager.childDefinitions.set(parentId, children);
+    }
+    children.add(childId);
+
+    if (defScope.kind === ScopeKind.Definition && parentId === ownDefId) {
+        let localStructChildren = defScope.structuralChildren.get(childType);
+        if (!localStructChildren) {
+            localStructChildren = new Set<string>();
+            defScope.structuralChildren.set(childType, localStructChildren);
+        }
+        localStructChildren.add(childName);
+    }
+    manager.recordGraphContribution?.(uri, 'childDef', parentId, childId);
+}
+
 export function buildFileScope(
     manager: IScopeManager,
     uri: string,
@@ -227,38 +264,36 @@ export function buildFileScope(
 
             const targetType = manager.getCanonicalAttributeName(attrNameLower);
             if (targetType) {
-                if (attr.value.length > 0 && attr.value[0].kind === SyntaxKind.Identifier) {
-                    for (const val of attr.value) {
-                        if (val.kind === SyntaxKind.Identifier) {
-                            const childName = (val as IdentifierNode).text;
-                            const childId = manager.normalizeScopeId(`${targetType}:${childName}`);
-
-                            let parents = manager.parentDefinitions.get(childId);
-                            if (!parents) {
-                                parents = new Set<string>();
-                                manager.parentDefinitions.set(childId, parents);
-                            }
-                            parents.add(manager.normalizeScopeId(defId));
-                            manager.recordGraphContribution?.(uri, 'parentDef', childId, manager.normalizeScopeId(defId));
-
-                            let children = manager.childDefinitions.get(manager.normalizeScopeId(defId));
-                            if (!children) {
-                                children = new Set<string>();
-                                manager.childDefinitions.set(manager.normalizeScopeId(defId), children);
-                            }
-                            children.add(childId);
-
-                            if (defScope.kind === ScopeKind.Definition) {
-                                let localStructChildren = defScope.structuralChildren.get(targetType);
-                                if (!localStructChildren) {
-                                    localStructChildren = new Set<string>();
-                                    defScope.structuralChildren.set(targetType, localStructChildren);
-                                }
-                                localStructChildren.add(childName);
-                            }
-                            manager.recordGraphContribution?.(uri, 'childDef', manager.normalizeScopeId(defId), childId);
-                        }
+                for (const val of attr.value) {
+                    if (val.kind === SyntaxKind.Identifier) {
+                        registerStructuralChildEdge(
+                            manager,
+                            uri,
+                            manager.normalizeScopeId(defId),
+                            defScope,
+                            manager.normalizeScopeId(defId),
+                            targetType,
+                            (val as IdentifierNode).text
+                        );
                     }
+                }
+            }
+
+            // Track Option / Switch conditional child definitions (same type as enclosing definition)
+            if ((attrNameLower === 'option' || attrNameLower === 'switch') && def.type?.text) {
+                const targetVal = attrNameLower === 'switch' ? attr.value[1] : attr.value[0];
+                if (targetVal?.kind === SyntaxKind.Identifier) {
+                    const parentTypeNorm = manager.getCanonicalTypeName?.(normalizeTypeName(def.type.text)) || normalizeTypeName(def.type.text);
+                    const normDefId = manager.normalizeScopeId(defId);
+                    registerStructuralChildEdge(
+                        manager,
+                        uri,
+                        normDefId,
+                        defScope,
+                        normDefId,
+                        parentTypeNorm,
+                        (targetVal as IdentifierNode).text
+                    );
                 }
             }
 
@@ -413,13 +448,22 @@ export function buildFileScope(
                 const systemDefName = normalizeTypeName(def.name?.text || '');
                 if (systemDefName === 'variable' || systemDefName === 'variables') {
                     const varName = attr.name.text;
+                    let dataType: string | undefined;
+                    if (
+                        attr.value.length >= 2 &&
+                        attr.value[0].kind === SyntaxKind.Identifier &&
+                        sourceFile.text.substring(attr.value[0].end, attr.value[1].start).includes(':')
+                    ) {
+                        dataType = (attr.value[0] as IdentifierNode).text;
+                    }
                     const symbol: VariableSymbol = {
                         name: varName,
                         kind: SymbolKind.Variable,
                         uri,
                         start: attr.name.start,
                         end: attr.name.end,
-                        definitionType: 'Variable'
+                        definitionType: 'Variable',
+                        dataType
                     };
                     if (manager.registerProjectVariable) {
                         manager.registerProjectVariable(symbol, uri);
@@ -470,16 +514,49 @@ export function buildFileScope(
                         manager.projectScope.udfs.set(normalizeTypeName(udfName), udfSymbol);
                     }
                 } else {
-                    const itemName = attr.name.text;
-                    const itemSym: import('tally-tdl-shared').SymbolInfo = {
-                        name: itemName,
-                        kind: definitionTypeToSymbolKind(systemDefName, manager),
-                        uri,
-                        start: attr.name.start,
-                        end: attr.name.end,
-                        definitionType: def.name?.text || 'System'
+                    const defTypeLabel = def.name?.text || 'System';
+                    const registerItem = (name: string, start: number, end: number) => {
+                        if (!name) return;
+                        manager.registerProjectSystemItem?.(systemDefName, {
+                            name,
+                            kind: definitionTypeToSymbolKind(systemDefName, manager),
+                            uri,
+                            start,
+                            end,
+                            definitionType: defTypeLabel
+                        }, uri);
                     };
-                    manager.registerProjectSystemItem?.(systemDefName, itemSym, uri);
+
+                    if ((systemDefName === 'formkeys' || systemDefName === 'menukeys') && (attrNameLower === 'key' || attrNameLower === 'keys')) {
+                        const flattenKeyNodes = (nodes: typeof attr.value) => {
+                            for (const val of nodes) {
+                                if (val.kind === SyntaxKind.List) {
+                                    flattenKeyNodes((val as import('../../core/ast/ast').ListNode).values);
+                                } else if (val.kind === SyntaxKind.Identifier) {
+                                    registerItem((val as IdentifierNode).text, val.start, val.end);
+                                }
+                            }
+                        };
+                        flattenKeyNodes(attr.value);
+                    } else if (
+                        attr.value.length > 0 &&
+                        (
+                            ((systemDefName === 'tdlname' || systemDefName === 'tdlnames') && ['tdlname', 'tdlnames', 'systemname'].includes(attrNameLower)) ||
+                            (systemDefName === 'platform' && attrNameLower === 'platform') ||
+                            (systemDefName === 'errornames' && ['errornames', 'errorname'].includes(attrNameLower)) ||
+                            (systemDefName === 'aggregatequerymap' && attrNameLower === 'aggregatequerymap')
+                        )
+                    ) {
+                        const idNode = attr.value[0];
+                        const idName = idNode.kind === SyntaxKind.Identifier
+                            ? (idNode as IdentifierNode).text
+                            : idNode.kind === SyntaxKind.Literal
+                                ? String((idNode as import('../../core/ast/ast').LiteralNode).value ?? '')
+                                : attr.name.text;
+                        registerItem(idName, idNode.start, idNode.end);
+                    } else {
+                        registerItem(attr.name.text, attr.name.start, attr.name.end);
+                    }
                 }
             } else if (isFunction && (attrNameLower === 'parameter' || attrNameLower === 'parameters')) {
                 // Parameter: varName : DataType : DefaultValue
@@ -679,9 +756,25 @@ export function buildFileScope(
                 }
             }
 
-            if (!targetTypeLower) continue;
-
             const modifierKind = resolved.modifierKind;
+
+            if ((targetAttrNorm === 'option' || targetAttrNorm === 'switch') && (modifierKind === 'add' || modifierKind === 'local')) {
+                const targetVal = targetAttrNorm === 'switch' ? resolved.values[1] : resolved.values[0];
+                if (targetVal?.kind === SyntaxKind.Identifier) {
+                    const effectiveTypeNorm = manager.getCanonicalTypeName?.(normalizeTypeName(resolved.effectiveDefType)) || normalizeTypeName(resolved.effectiveDefType);
+                    registerStructuralChildEdge(
+                        manager,
+                        uri,
+                        targetParentId,
+                        defScope,
+                        manager.normalizeScopeId(defId),
+                        effectiveTypeNorm,
+                        (targetVal as IdentifierNode).text
+                    );
+                }
+            }
+
+            if (!targetTypeLower) continue;
 
             if (STRUCTURAL_DEFINITION_TYPES.includes(targetTypeLower)) {
                 switch (modifierKind) {
@@ -689,33 +782,15 @@ export function buildFileScope(
                     case 'local': {
                         for (const val of resolved.values) {
                             if (val.kind === SyntaxKind.Identifier) {
-                                const childName = (val as IdentifierNode).text;
-                                const childId = manager.normalizeScopeId(`${targetTypeLower}:${childName}`);
-
-                                let parents = manager.parentDefinitions.get(childId);
-                                if (!parents) {
-                                    parents = new Set<string>();
-                                    manager.parentDefinitions.set(childId, parents);
-                                }
-                                parents.add(targetParentId);
-                                manager.recordGraphContribution?.(uri, 'parentDef', childId, targetParentId);
-
-                                let children = manager.childDefinitions.get(targetParentId);
-                                if (!children) {
-                                    children = new Set<string>();
-                                    manager.childDefinitions.set(targetParentId, children);
-                                }
-                                children.add(childId);
-
-                                if (defScope.kind === ScopeKind.Definition && targetParentId === manager.normalizeScopeId(defId)) {
-                                    let localStructChildren = defScope.structuralChildren.get(targetTypeLower);
-                                    if (!localStructChildren) {
-                                        localStructChildren = new Set<string>();
-                                        defScope.structuralChildren.set(targetTypeLower, localStructChildren);
-                                    }
-                                    localStructChildren.add(childName);
-                                }
-                                manager.recordGraphContribution?.(uri, 'childDef', targetParentId, childId);
+                                registerStructuralChildEdge(
+                                    manager,
+                                    uri,
+                                    targetParentId,
+                                    defScope,
+                                    manager.normalizeScopeId(defId),
+                                    targetTypeLower,
+                                    (val as IdentifierNode).text
+                                );
                             }
                         }
                         break;
@@ -723,23 +798,15 @@ export function buildFileScope(
                     case 'replace': {
                         if (resolved.values.length >= 2 && resolved.values[1].kind === SyntaxKind.Identifier) {
                             const newChildName = (resolved.values[1] as IdentifierNode).text;
-                            const childId = manager.normalizeScopeId(`${targetTypeLower}:${newChildName}`);
-
-                            let parents = manager.parentDefinitions.get(childId);
-                            if (!parents) {
-                                parents = new Set<string>();
-                                manager.parentDefinitions.set(childId, parents);
-                            }
-                            parents.add(targetParentId);
-                            manager.recordGraphContribution?.(uri, 'parentDef', childId, targetParentId);
-
-                            let children = manager.childDefinitions.get(targetParentId);
-                            if (!children) {
-                                children = new Set<string>();
-                                manager.childDefinitions.set(targetParentId, children);
-                            }
-                            children.add(childId);
-                            manager.recordGraphContribution?.(uri, 'childDef', targetParentId, childId);
+                            registerStructuralChildEdge(
+                                manager,
+                                uri,
+                                targetParentId,
+                                defScope,
+                                manager.normalizeScopeId(defId),
+                                targetTypeLower,
+                                newChildName
+                            );
 
                             if (resolved.values[0].kind === SyntaxKind.Identifier) {
                                 const oldChildName = (resolved.values[0] as IdentifierNode).text;
@@ -748,15 +815,6 @@ export function buildFileScope(
                                 if (defScope.kind === ScopeKind.Definition && targetParentId === manager.normalizeScopeId(defId)) {
                                     defScope.structuralChildren.get(targetTypeLower)?.delete(oldChildName);
                                 }
-                            }
-
-                            if (defScope.kind === ScopeKind.Definition && targetParentId === manager.normalizeScopeId(defId)) {
-                                let localStructChildren = defScope.structuralChildren.get(targetTypeLower);
-                                if (!localStructChildren) {
-                                    localStructChildren = new Set<string>();
-                                    defScope.structuralChildren.set(targetTypeLower, localStructChildren);
-                                }
-                                localStructChildren.add(newChildName);
                             }
                         }
                         break;

@@ -497,6 +497,55 @@ export class ExpressionsParser extends ParserState {
     return left;
   }
 
+  protected isAtLineBreak(): boolean {
+    const k = this.CurrentToken.Kind as TokenKind;
+    return (
+      k === TokenKind.LineFeed ||
+      k === TokenKind.CarriageReturn ||
+      k === TokenKind.CarriageReturnLineFeed ||
+      k === TokenKind.EndOfFileToken ||
+      this.HasNewLine(this.PreviousToken, true) ||
+      this.HasNewLine(this.CurrentToken, false)
+    );
+  }
+
+  protected ParseDottedSubscript(): { indexExpr: any; conditionExpr: any } {
+    this.EatToken(); // Eat [
+    const prevInColon = this._inColonArgList;
+    this._inColonArgList = false;
+
+    let indexExpr = undefined;
+    let conditionExpr = undefined;
+
+    try {
+      if (
+        (this.CurrentToken.Kind as TokenKind) !== TokenKind.CommaToken &&
+        (this.CurrentToken.Kind as TokenKind) !== TokenKind.CloseSquareBracketToken
+      ) {
+        indexExpr =
+          this.ParseExpression() ||
+          this.ParseLiteral() ||
+          this.ParseExpressionIdentifier();
+      }
+
+      if ((this.CurrentToken.Kind as TokenKind) === TokenKind.CommaToken) {
+        this.EatToken(); // Eat ,
+        conditionExpr =
+          this.ParseExpression() ||
+          this.ParseLiteral() ||
+          this.ParseExpressionIdentifier();
+      }
+
+      if ((this.CurrentToken.Kind as TokenKind) === TokenKind.CloseSquareBracketToken) {
+        this.EatToken(); // Eat ]
+      }
+    } finally {
+      this._inColonArgList = prevInColon;
+    }
+
+    return { indexExpr, conditionExpr };
+  }
+
   protected ParseDottedObjectPath(
     start: number,
     typeNode: IdentifierNode,
@@ -508,11 +557,37 @@ export class ExpressionsParser extends ParserState {
     while (!this.isAtEnd()) {
       const prevEnd = this.PreviousToken.Start + this.PreviousToken.Length;
 
+      if (
+        pathSpecs.length === 0 &&
+        !methodName &&
+        (this.CurrentToken.Kind as TokenKind) === TokenKind.OpenSquareBracketToken &&
+        prevEnd === this.CurrentToken.Start
+      ) {
+        const { indexExpr, conditionExpr } = this.ParseDottedSubscript();
+        pathSpecs.push({
+          collectionName: typeNode,
+          index: indexExpr,
+          condition: conditionExpr,
+        });
+        continue;
+      }
+
       if ((this.CurrentToken.Kind as TokenKind) === TokenKind.DotToken) {
         if (prevEnd !== this.CurrentToken.Start) break;
 
         this.EatToken(); // Eat .
-        const ident = this.ParseIdentifierWithSpaces(false, false, false);
+        if (this.isAtLineBreak()) break;
+
+        let ident: IdentifierNode | undefined;
+        if (
+          (this.CurrentToken.Kind as TokenKind) === TokenKind.AsteriskToken ||
+          this.CurrentToken.Text === '?'
+        ) {
+          const wildTok = this.EatToken();
+          ident = new IdentifierNode([wildTok], wildTok.Text);
+        } else {
+          ident = this.ParseIdentifierWithSpaces(false, false, false, true);
+        }
         if (!ident) break;
 
         if ((this.CurrentToken.Kind as TokenKind) === TokenKind.OpenSquareBracketToken) {
@@ -522,39 +597,7 @@ export class ExpressionsParser extends ParserState {
             break;
           }
 
-          this.EatToken(); // Eat [
-          const prevInColon = this._inColonArgList;
-          this._inColonArgList = false;
-
-          let indexExpr = undefined;
-          let conditionExpr = undefined;
-
-          try {
-            if (
-              (this.CurrentToken.Kind as TokenKind) !== TokenKind.CommaToken &&
-              (this.CurrentToken.Kind as TokenKind) !== TokenKind.CloseSquareBracketToken
-            ) {
-              indexExpr =
-                this.ParseExpression() ||
-                this.ParseLiteral() ||
-                this.ParseExpressionIdentifier();
-            }
-
-            if ((this.CurrentToken.Kind as TokenKind) === TokenKind.CommaToken) {
-              this.EatToken(); // Eat ,
-              conditionExpr =
-                this.ParseExpression() ||
-                this.ParseLiteral() ||
-                this.ParseExpressionIdentifier();
-            }
-
-            if ((this.CurrentToken.Kind as TokenKind) === TokenKind.CloseSquareBracketToken) {
-              this.EatToken(); // Eat ]
-            }
-          } finally {
-            this._inColonArgList = prevInColon;
-          }
-
+          const { indexExpr, conditionExpr } = this.ParseDottedSubscript();
           pathSpecs.push({
             collectionName: ident,
             index: indexExpr,
@@ -635,16 +678,20 @@ export class ExpressionsParser extends ParserState {
       let idNode: ExpressionNode | LiteralNode | IdentifierNode | undefined = undefined;
 
       try {
+        this.SkipLineContinuations();
         typeNode = this.ParseIdentifierWithSpaces();
 
+        this.SkipLineContinuations();
         if (typeNode && (this.CurrentToken.Kind as TokenKind) === TokenKind.CommaToken) {
           this.EatToken(); // Eat ,
+          this.SkipLineContinuations();
           idNode =
             this.ParseExpression() ||
             this.ParseLiteral() ||
             this.ParseExpressionIdentifier();
         }
 
+        this.SkipLineContinuations();
         if ((this.CurrentToken.Kind as TokenKind) === TokenKind.CloseParenToken) {
           this.EatToken(); // Eat )
         }
@@ -684,32 +731,7 @@ export class ExpressionsParser extends ParserState {
           if ((this.CurrentToken.Kind as TokenKind) === TokenKind.OpenSquareBracketToken) {
             if (prevEnd !== this.CurrentToken.Start) break;
 
-            this.EatToken(); // Eat [
-            const prevInColon = this._inColonArgList;
-            this._inColonArgList = false;
-
-            let indexExpr = undefined;
-            let conditionExpr = undefined;
-
-            try {
-              if (
-                (this.CurrentToken.Kind as TokenKind) !== TokenKind.CommaToken &&
-                (this.CurrentToken.Kind as TokenKind) !== TokenKind.CloseSquareBracketToken
-              ) {
-                indexExpr = this.ParseExpression() || this.ParseLiteral() || this.ParseExpressionIdentifier();
-              }
-
-              if ((this.CurrentToken.Kind as TokenKind) === TokenKind.CommaToken) {
-                this.EatToken(); // Eat ,
-                conditionExpr = this.ParseExpression() || this.ParseLiteral() || this.ParseExpressionIdentifier();
-              }
-
-              if ((this.CurrentToken.Kind as TokenKind) === TokenKind.CloseSquareBracketToken) {
-                this.EatToken(); // Eat ]
-              }
-            } finally {
-              this._inColonArgList = prevInColon;
-            }
+            const { indexExpr, conditionExpr } = this.ParseDottedSubscript();
 
             if (methodName) {
               pathSpecs.push({
@@ -862,9 +884,12 @@ export class ExpressionsParser extends ParserState {
         if (isCommaContext) {
           // Object Context: (Type, Id).Collection[Index, Condition].Method
           const tokenAfterClose = this.FetchCurrentToken();
+          const closePrevEnd = this.PreviousToken ? this.PreviousToken.Start + this.PreviousToken.Length : -1;
           if (
             expr1 &&
             expr1.kind === SyntaxKind.Identifier &&
+            closePrevEnd === tokenAfterClose.Start &&
+            !this.isAtLineBreak() &&
             (tokenAfterClose.Kind === TokenKind.DotToken ||
               tokenAfterClose.Kind === TokenKind.OpenSquareBracketToken)
           ) {
@@ -879,10 +904,13 @@ export class ExpressionsParser extends ParserState {
           const tokens = this._tokens.filter(t => t.Start >= openParenToken.Start && t.Start < endPos);
           return new IdentifierNode(tokens, text);
         } else {
-          let tokenAfterParen = this.FetchCurrentToken();
+          const tokenAfterParen = this.FetchCurrentToken();
+          const parenPrevEnd = this.PreviousToken ? this.PreviousToken.Start + this.PreviousToken.Length : -1;
           if (
-            tokenAfterParen.Kind === TokenKind.DotToken ||
-            tokenAfterParen.Kind === TokenKind.OpenSquareBracketToken
+            parenPrevEnd === tokenAfterParen.Start &&
+            !this.isAtLineBreak() &&
+            (tokenAfterParen.Kind === TokenKind.DotToken ||
+              tokenAfterParen.Kind === TokenKind.OpenSquareBracketToken)
           ) {
              let pathText = "";
              const pathTokens: any[] = [];
@@ -990,13 +1018,18 @@ export class ExpressionsParser extends ParserState {
 
               try {
                 while (this.ConsumeContinuationsIfMatches(k => k === TokenKind.ColonToken)) {
+                  const colonIdx = this._currentTokenIndex;
                   const colonTok = this.EatToken(); // Eat :
                   this.SkipLineContinuations();
 
                   const arg =
-                    this.ParsePrimaryExpression() ||
-                    this.ParseLiteral() ||
-                    this.ParseExpressionIdentifier(true);
+                    (this.CurrentToken.Kind as TokenKind) === TokenKind.IfToken
+                      ? this.ParseConditionalExpression()
+                      : (
+                          this.ParsePrimaryExpression() ||
+                          this.ParseLiteral() ||
+                          this.ParseExpressionIdentifier(true)
+                        );
 
                   if (arg) {
                     funcNode.arguments.push(arg);
@@ -1006,6 +1039,9 @@ export class ExpressionsParser extends ParserState {
                       funcNode.arguments.push(new EmptyNode(colonTok.Start + 1));
                       continue;
                     }
+                    // Restore unconsumed ':' so outer ParseValues sees the separator
+                    this._currentTokenIndex = colonIdx;
+                    this._currentToken = null;
                     break;
                   }
                 }
@@ -1204,6 +1240,14 @@ export class ExpressionsParser extends ParserState {
 
       const currentKind = this.CurrentToken.Kind as TokenKind;
       if (!allowKeywords && stopAtOperators && this.IsExpressionStopToken(currentKind)) {
+        break;
+      }
+      if (
+        !allowKeywords &&
+        currentKind === TokenKind.InToken &&
+        identifierTokens.length > 0 &&
+        this.PeekNextNonSpaceToken()?.Kind === TokenKind.OpenParenToken
+      ) {
         break;
       }
 

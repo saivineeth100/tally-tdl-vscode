@@ -65,7 +65,7 @@ describe('DiagnosticRules Registry Invariants', () => {
         expect(DiagnosticRules.AttributeOutsideDefinition.code).toBe('TDL1006');
         expect(DiagnosticRules.MandatoryParameterAfterOptional.code).toBe('TDL4012');
 
-        for (let codeNum = 2023; codeNum <= 2036; codeNum++) {
+        for (let codeNum = 2023; codeNum <= 2039; codeNum++) {
             const expectedCode = `TDL${codeNum}`;
             expect(Object.values(DiagnosticRules).some(r => r.code === expectedCode)).toBe(true);
         }

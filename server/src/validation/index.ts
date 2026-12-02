@@ -32,6 +32,7 @@ import {
 } from '../core/ast/ast';
 import { getChildStatements } from '../core/ast/astQuery';
 import { BLOCK_ENDERS, BLOCK_OPENERS } from '../utils/blockUtils';
+import { createSystemValidationState, validateSystemDefinition } from './systemValidation';
 
 import { normalizeTypeName } from '../utils/normalizeUtils';
 import { normalizeUri } from '../utils/uri';
@@ -164,6 +165,7 @@ export async function validateSourceFile(
 
     let reportedCircularInclude = false;
     const unsupportedPlaceholderTypes = new Set(['system', 'include', 'import', 'object']);
+    const systemValidationState = createSystemValidationState();
 
     for (const def of sourceFile.definitions) {
         if (def.type) {
@@ -233,68 +235,9 @@ export async function validateSourceFile(
                 }
             }
 
-            // System definitions use a different attribute structure, validate sub-type and entries
+            // System definitions use subtype-specific Pass-2 rules
             if (normalizedType === 'system') {
-                if (def.modifier) {
-                    const modText = def.modifier.Text;
-                    if (modText === '!' || modText === '!!') {
-                        diagnostics.push(createDiagnostic(
-                            DiagnosticRules.InvalidModifierForSystem,
-                            { start: doc.positionAt(def.modifier.Start), end: doc.positionAt(def.modifier.Start + def.modifier.Length) }
-                        ));
-                    } else {
-                        diagnostics.push(createDiagnostic(
-                            DiagnosticRules.IgnoredSystemModifier,
-                            { start: doc.positionAt(def.modifier.Start), end: doc.positionAt(def.modifier.Start + def.modifier.Length) },
-                            modText,
-                            def.name?.text || 'System'
-                        ));
-                    }
-                }
-                const normalizedName = def.name ? normalizeTypeName(def.name.text) : '';
-                if (def.name && !SYSTEM_DEFINITION_NAMES_LOWER.includes(normalizedName)) {
-                    diagnostics.push(createDiagnostic(
-                        DiagnosticRules.UnknownDefinitionType,
-                        { start: doc.positionAt(def.name.start), end: doc.positionAt(def.name.end) },
-                        def.name.text
-                    ));
-                }
-
-                // Validate System entries: empty values (TDL2030), System Events missing action (TDL2024), UDF range (TDL2035)
-                for (const attr of def.attributes || []) {
-                    if (attr.value.length === 0 || attr.value.every(v => v.kind === SyntaxKind.Empty)) {
-                        diagnostics.push(createDiagnostic(
-                            DiagnosticRules.EmptyAttributeValue,
-                            { start: doc.positionAt(attr.name.start), end: doc.positionAt(attr.name.end) },
-                            attr.name.text,
-                            ` in System:${def.name?.text || ''}`
-                        ));
-                        continue;
-                    }
-                    if (normalizedName === 'event' || normalizedName === 'events') {
-                        if (attr.value.length < 3) {
-                            diagnostics.push(createDiagnostic(
-                                DiagnosticRules.MissingSystemEventAction,
-                                { start: doc.positionAt(attr.name.start), end: doc.positionAt(attr.end) },
-                                attr.name.text
-                            ));
-                        }
-                    } else if (normalizedName === 'udf' && attr.value.length >= 2) {
-                        const idxNode = attr.value[1];
-                        if (idxNode.kind === SyntaxKind.Literal) {
-                            const rawVal = (idxNode as { value?: unknown }).value;
-                            const numId = typeof rawVal === 'number' ? rawVal : Number(rawVal);
-                            if (!Number.isInteger(numId) || numId < 1 || numId > 65535) {
-                                diagnostics.push(createDiagnostic(
-                                    DiagnosticRules.UdfIndexOutOfRange,
-                                    { start: doc.positionAt(idxNode.start), end: doc.positionAt(idxNode.end) },
-                                    String(rawVal ?? ''),
-                                    attr.name.text
-                                ));
-                            }
-                        }
-                    }
-                }
+                validateSystemDefinition(def, doc, scopeManager, systemValidationState, diagnostics, projectNodes);
                 continue;
             }
         }
@@ -837,4 +780,4 @@ function formatExpectedBlockEnd(openerAction: string): string {
     return 'End Block';
 }
 
-import { definitionTypeToSymbolKind, SYSTEM_DEFINITION_NAMES_LOWER } from '../semantics/scopeManager/types';
+import { definitionTypeToSymbolKind } from '../semantics/scopeManager/types';

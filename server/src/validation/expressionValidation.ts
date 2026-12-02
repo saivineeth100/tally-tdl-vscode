@@ -276,6 +276,17 @@ export function validateFieldReference(
     }
 }
 
+const UI_OBJECT_CONTEXT_TYPES = new Set([
+    'report',
+    'form',
+    'part',
+    'line',
+    'field',
+    'menu',
+    'interfaceobject',
+    'current',
+]);
+
 export function validateMethodReference(
     node: MethodReferenceNode | ComplexMethodReferenceNode,
     doc: TextDocument,
@@ -303,11 +314,25 @@ export function validateMethodReference(
         let currentSchema = scopeManager.resolveSchema(currentSchemaName);
         
         if (!currentSchema) {
-            diagnostics.push(createDiagnostic(
-                DiagnosticRules.UnknownSchemaWarning,
-                { start: doc.positionAt('primaryObject' in node ? node.primaryObject.type.start : node.objectName!.start), end: doc.positionAt('primaryObject' in node ? node.primaryObject.type.end : node.objectName!.end) },
-                currentSchemaName
-            ));
+            if (UI_OBJECT_CONTEXT_TYPES.has(normalizeTypeName(currentSchemaName))) {
+                for (const spec of node.pathSpecs || []) {
+                    if (spec.index) {
+                        walkAndValidateExpression(spec.index, doc, scopeManager, diagnostics, currentDefinitionScopeId, projectScope);
+                    }
+                    if (spec.condition) {
+                        walkAndValidateExpression(spec.condition, doc, scopeManager, diagnostics, currentDefinitionScopeId, projectScope);
+                    }
+                }
+            } else {
+                diagnostics.push(createDiagnostic(
+                    DiagnosticRules.UnknownSchemaWarning,
+                    { start: doc.positionAt('primaryObject' in node ? node.primaryObject.type.start : node.objectName!.start), end: doc.positionAt('primaryObject' in node ? node.primaryObject.type.end : node.objectName!.end) },
+                    currentSchemaName
+                ));
+            }
+            if (('formula' in node) && node.formula) {
+                walkAndValidateExpression(node.formula, doc, scopeManager, diagnostics, currentDefinitionScopeId, projectScope);
+            }
             return;
         }
 

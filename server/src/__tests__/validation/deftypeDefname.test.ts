@@ -218,8 +218,8 @@ describe('Validation - [deftype:defname]', () => {
         expect(warning?.severity).toBe(DiagnosticSeverity.Warning);
         expect(warning?.message).toContain('InvalidName');
     });
-    it('should flag Error TDL2015 for ! and Warning TDL2031 for #/*/@ modifiers on System definitions', async () => {
-        const tdl = `[#System: Formula]\n[!System: Variable]`;
+    it('should flag Error TDL2015 for ! and Warning TDL2031 for disallowed #/* modifiers on System definitions', async () => {
+        const tdl = `[#System: Formula]\n[*System: Variable]\n[#System: Events]\n[!System: Variable]`;
         const parser = new Parser(tdl);
         const sourceFile = parser.parse();
         const doc = TextDocument.create('test.tdl', 'tally', 1, tdl);
@@ -234,6 +234,7 @@ describe('Validation - [deftype:defname]', () => {
 
         expect(warnings).toHaveLength(1);
         expect(warnings[0].severity).toBe(DiagnosticSeverity.Warning);
+        expect(warnings[0].message).toContain('Events');
     });
     it('should handle incomplete definitions safely', async () => {
         const tdl = `[Report:`;

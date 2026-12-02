@@ -111,6 +111,7 @@ describe('TDL Definitions & System Subtypes Coverage', () => {
     it('exposes all 12 documented System definition sub-types and indexes their entries', () => {
         const documentedSubtypes = [
             'Include',
+            'Aggregate Query Map',
             'Formula',
             'Formulae',
             'Formulas',
@@ -191,5 +192,36 @@ describe('TDL Definitions & System Subtypes Coverage', () => {
         expect(manager.projectScope.systemItems.get('include')?.has('helperfile')).toBe(true);
         expect(manager.projectScope.systemItems.get('udi')?.has('sysudi1')).toBe(true);
         expect(manager.projectScope.systemItems.get('udt')?.has('sysudt1')).toBe(true);
+    });
+
+    it('indexes prefixed System IDs (TDL Names, Platform, Error Names, Aggregate Query Map) and comma-separated Form/Menu Keys', () => {
+        const manager = createTestScopeManager();
+        const tdl = `[System: Form Keys]
+    Keys : FrmKeyA, FrmKeyB
+
+[System: Menu Keys]
+    Key : MenuKeyA
+
+[System: TDL Names]
+    TDL Names : SysTitleId : "Title"
+
+[System: Aggregate Query Map]
+    Aggregate Query Map : StockMap : "Select *"
+
+[System: Error Names]
+    Error Names : ErrBadInput : "Bad input"`;
+
+        const sourceFile = new Parser(tdl).parse();
+        expect(sourceFile.errors).toEqual([]);
+
+        const fileScope = buildFileScope(manager, 'file:///system_prefixed.tdl', sourceFile);
+        manager.indexScope(fileScope);
+
+        expect(manager.projectScope.systemItems.get('formkeys')?.has('frmkeya')).toBe(true);
+        expect(manager.projectScope.systemItems.get('formkeys')?.has('frmkeyb')).toBe(true);
+        expect(manager.projectScope.systemItems.get('menukeys')?.has('menukeya')).toBe(true);
+        expect(manager.projectScope.systemItems.get('tdlnames')?.has('systitleid')).toBe(true);
+        expect(manager.projectScope.systemItems.get('aggregatequerymap')?.has('stockmap')).toBe(true);
+        expect(manager.projectScope.systemItems.get('errornames')?.has('errbadinput')).toBe(true);
     });
 });

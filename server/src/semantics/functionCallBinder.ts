@@ -332,8 +332,9 @@ function resolveEffectiveAttributeTarget(
         }
 
         if (targetAttribute) {
+            const targetAttrNorm = normalizeTypeName(targetAttribute.text);
             const targetAttrs = scopeManager.globalScope.attributes.get(normalizeTypeName(currentScopeDefType));
-            const attrDef = targetAttrs?.get(normalizeTypeName(targetAttribute.text));
+            const attrDef = normalizeEventAttributeDef(targetAttrNorm, targetAttrs?.get(targetAttrNorm));
             let valueStartIndex = targetAttributeIndex + 1;
 
             if (currentModifierKind === 'add' && valueStartIndex < attr.value.length) {
@@ -354,11 +355,144 @@ function resolveEffectiveAttributeTarget(
         return { attrDef: undefined, valueStartIndex: 0 };
     }
 
-    const allowedAttrs = scopeManager.globalScope.attributes.get(normalizeTypeName(defTypeName));
+    const defNorm = normalizeTypeName(defTypeName);
+    if (defNorm === 'system') {
+        const sysKind = normalizeTypeName(def.name?.text || '');
+        return { attrDef: resolveSystemAttributeTarget(sysKind, attrNameLower), valueStartIndex: 0 };
+    }
+
+    const allowedAttrs = scopeManager.globalScope.attributes.get(defNorm);
     return {
-        attrDef: allowedAttrs?.get(attrNameLower),
+        attrDef: normalizeEventAttributeDef(attrNameLower, allowedAttrs?.get(attrNameLower)),
         valueStartIndex: 0
     };
+}
+
+type BinderAttrDef = { parameters?: TDLParameter[] };
+
+function makeParam(
+    ParameterType: TDLParameter['ParameterType'],
+    opts: Partial<Omit<TDLParameter, 'ParameterType'>> = {}
+): TDLParameter {
+    return {
+        ParameterType,
+        IsConstant: false,
+        IsMandatory: false,
+        IsList: false,
+        IsVariableArgument: false,
+        DimensionExpression: false,
+        ...opts,
+    };
+}
+
+/** Synthetic colon-slot layout for [System: Events] / On: <Event> : <Condition?> : <Action> : <ActionParams...> */
+const SYSTEM_EVENTS_ATTR_DEF: BinderAttrDef = {
+    parameters: [
+        makeParam('Identifier', { IsMandatory: true }),
+        makeParam('Value', { DataType: 'Logical' }),
+        makeParam('Keyword', { IsConstant: true, IsMandatory: true }),
+        makeParam('Value', { IsVariableArgument: true }),
+    ],
+};
+
+const SYSTEM_SINGLE_EXPR_ATTR_DEF: BinderAttrDef = {
+    parameters: [makeParam('Value', { IsMandatory: true })],
+};
+
+const SYSTEM_VARIABLE_EXPLICIT_ATTR_DEF: BinderAttrDef = {
+    parameters: [
+        makeParam('Identifier', { IsMandatory: true, IsList: true }),
+        makeParam('Identifier'),
+        makeParam('Value'),
+    ],
+};
+
+const SYSTEM_VARIABLE_SHORTHAND_ATTR_DEF: BinderAttrDef = {
+    parameters: [
+        makeParam('Value', { IsMandatory: true }),
+        makeParam('Value'),
+    ],
+};
+
+const SYSTEM_UDF_ATTR_DEF: BinderAttrDef = {
+    parameters: [
+        makeParam('Identifier', { IsMandatory: true }),
+        makeParam('Value', { DataType: 'Number', IsMandatory: true }),
+        makeParam('Keyword'),
+    ],
+};
+
+const SYSTEM_PREFIXED_PAIR_ATTR_DEF: BinderAttrDef = {
+    parameters: [
+        makeParam('Identifier', { IsMandatory: true }),
+        makeParam('Value'),
+    ],
+};
+
+const SYSTEM_KEYS_LIST_ATTR_DEF: BinderAttrDef = {
+    parameters: [makeParam('Identifier', { IsMandatory: true, IsList: true })],
+};
+
+const SYSTEM_KEY_SHORTHAND_ATTR_DEF: BinderAttrDef = {
+    parameters: [
+        makeParam('Identifier', { IsMandatory: true }),
+        makeParam('Keyword', { IsConstant: true, IsMandatory: true }),
+        makeParam('Value', { IsVariableArgument: true }),
+    ],
+};
+
+const SYSTEM_EXPLICIT_VAR_ATTRS = new Set([
+    'variable', 'variables', 'listvariable', 'listvariables', 'listvar', 'staticvariable',
+]);
+
+const SYSTEM_PREFIXED_SUBTYPE_ATTRS: Record<string, ReadonlySet<string>> = {
+    tdlname: new Set(['tdlname', 'tdlnames', 'systemname']),
+    tdlnames: new Set(['tdlname', 'tdlnames', 'systemname']),
+    platform: new Set(['platform']),
+    errornames: new Set(['errornames', 'errorname']),
+    aggregatequerymap: new Set(['aggregatequerymap']),
+};
+
+function resolveSystemAttributeTarget(sysKind: string, attrNameLower: string): BinderAttrDef | undefined {
+    if (sysKind === 'event' || sysKind === 'events') {
+        return SYSTEM_EVENTS_ATTR_DEF;
+    }
+    if (sysKind === 'formula' || sysKind === 'formulae' || sysKind === 'formulas') {
+        return SYSTEM_SINGLE_EXPR_ATTR_DEF;
+    }
+    if (sysKind === 'variable' || sysKind === 'variables') {
+        return SYSTEM_EXPLICIT_VAR_ATTRS.has(attrNameLower)
+            ? SYSTEM_VARIABLE_EXPLICIT_ATTR_DEF
+            : SYSTEM_VARIABLE_SHORTHAND_ATTR_DEF;
+    }
+    if (sysKind === 'udf') {
+        return SYSTEM_UDF_ATTR_DEF;
+    }
+    if (sysKind === 'formkeys' || sysKind === 'menukeys') {
+        return (attrNameLower === 'key' || attrNameLower === 'keys')
+            ? SYSTEM_KEYS_LIST_ATTR_DEF
+            : SYSTEM_KEY_SHORTHAND_ATTR_DEF;
+    }
+    const prefixSet = SYSTEM_PREFIXED_SUBTYPE_ATTRS[sysKind];
+    if (prefixSet) {
+        return prefixSet.has(attrNameLower)
+            ? SYSTEM_PREFIXED_PAIR_ATTR_DEF
+            : SYSTEM_SINGLE_EXPR_ATTR_DEF;
+    }
+    if (sysKind === 'udi' || sysKind === 'udt' || sysKind === 'include') {
+        return SYSTEM_SINGLE_EXPR_ATTR_DEF;
+    }
+    return undefined;
+}
+
+function normalizeEventAttributeDef(
+    attrNameNorm: string,
+    attrDef: BinderAttrDef | undefined
+): BinderAttrDef | undefined {
+    if (attrNameNorm === 'on' && (!attrDef?.parameters || attrDef.parameters.length <= 1)) {
+        return SYSTEM_EVENTS_ATTR_DEF;
+    }
+    return attrDef;
 }
 
 function packSpilledItems(spilled: Node[]): Node[] {
@@ -661,6 +795,24 @@ function isKnownPrimaryObjectType(ident: IdentifierNode, ctx: BindingContext): b
 }
 
 /**
+ * Checks whether an unparenthesized colon token begins a parent Action slot (e.g. CALL, Display, Action)
+ * rather than being consumed by a trailing optional $$Function parameter.
+ */
+function isOptionalSpillBoundary(node: Node, ctx: BindingContext): boolean {
+    if (node.kind !== SyntaxKind.Identifier) return false;
+    const norm = normalizeTypeName((node as IdentifierNode).text || '');
+    if (!norm) return false;
+    return norm === 'action' || !!ctx.scopeManager.globalScope?.actions?.has(norm);
+}
+
+function finalizeBoundFunctionCall(funcNode: FunctionCallNode, boundArgs: Node[]): void {
+    funcNode.arguments = boundArgs as any[];
+    funcNode.end = boundArgs.length > 0
+        ? boundArgs[boundArgs.length - 1].end
+        : funcNode.functionName.end;
+}
+
+/**
  * Core Tally-faithful colon-binding algorithm (mirrors tdlserver.dll 0x1800a60e0 / 0x1800a552f / 0x1800b384a).
  */
 function rebindFunctionCall(
@@ -749,21 +901,26 @@ function rebindFunctionCall(
     // 1. Non-final parameter slots 0 .. K-2 (tdlserver.dll 0x1800a60e0 while ebx < TotalParameters)
     const nonFinalCount = Math.min(K - 1, incomingArgs.length);
     for (let i = 0; i < nonFinalCount; i++) {
+        if (allowSpill && i >= spec.minParams && isOptionalSpillBoundary(incomingArgs[i], ctx)) {
+            finalizeBoundFunctionCall(funcNode, boundArgs);
+            return incomingArgs.slice(i);
+        }
         rebindExpression(incomingArgs[i], false, ctx);
         boundArgs.push(incomingArgs[i]);
     }
 
     // Fewer args provided than K -> leave as-is for TDL021 check
     if (incomingArgs.length < K) {
-        funcNode.arguments = boundArgs as any[];
-        funcNode.end = boundArgs.length > 0
-            ? boundArgs[boundArgs.length - 1].end
-            : funcNode.functionName.end;
+        finalizeBoundFunctionCall(funcNode, boundArgs);
         return [];
     }
 
     // 2. Final parameter slot K-1 (tdlserver.dll 0x1800a61b1: cmp ebx, TotalParameters -> tail pass-through)
     const finalSlotNode = incomingArgs[K - 1];
+    if (allowSpill && (K - 1) >= spec.minParams && isOptionalSpillBoundary(finalSlotNode, ctx)) {
+        finalizeBoundFunctionCall(funcNode, boundArgs);
+        return incomingArgs.slice(K - 1);
+    }
     const rest = incomingArgs.slice(K);
 
     // Subcase 2a: Unparenthesized nested $$Function in final slot

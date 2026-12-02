@@ -97,17 +97,30 @@ export function validateActionArity(
     diagnostics: Diagnostic[]
 ): void {
     if (!stmt.action) return;
-    const actionName = stmt.action.text;
+    validateActionArgs(stmt.action, stmt.args ?? [], doc, scopeManager, diagnostics);
+}
+
+/**
+ * Validate action keyword and argument count for statements or event entries.
+ */
+export function validateActionArgs(
+    actionNode: import('../core/ast/ast').IdentifierNode,
+    args: readonly unknown[],
+    doc: TextDocument,
+    scopeManager: ScopeManager,
+    diagnostics: Diagnostic[]
+): void {
+    const actionName = actionNode.text;
     const action = scopeManager.resolveAction(actionName, scopeManager.projectScope);
     if (!action || !action.parameters) return;
 
-    const { min, max } = getArityBounds(action.parameters);
-    const actual = stmt.args?.length ?? 0;
+    const { min } = getArityBounds(action.parameters);
+    const actual = args.length;
 
     if (actual < min) {
         diagnostics.push(createDiagnostic(
             DiagnosticRules.MissingParameters,
-            { start: doc.positionAt(stmt.action.start), end: doc.positionAt(stmt.action.end) },
+            { start: doc.positionAt(actionNode.start), end: doc.positionAt(actionNode.end) },
             actionName, min, actual
         ));
     }
