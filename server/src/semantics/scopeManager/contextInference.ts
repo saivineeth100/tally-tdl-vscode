@@ -616,6 +616,88 @@ function findUiParentPath(
     return [...bestPath].reverse();
 }
 
+export interface DeclarativeStepTracker {
+    activeLocalOverrides: Map<string, LocalContextOverride[]>;
+    prevRepeatBindings?: Map<string, string>;
+}
+
+export function createDeclarativeStepTracker(): DeclarativeStepTracker {
+    return {
+        activeLocalOverrides: new Map(),
+        prevRepeatBindings: undefined
+    };
+}
+
+export function applyDeclarativeContextStep(
+    scopeManager: ScopeManager,
+    currId: string,
+    result: InferredRuntimeContext,
+    tracker: DeclarativeStepTracker
+): MergedDefinitionAttributes {
+    const normCurrId = scopeManager.normalizeScopeId(currId);
+    const currType = extractScopeType(normCurrId);
+    const currName = normCurrId.includes(':') ? normCurrId.slice(normCurrId.indexOf(':') + 1) : normCurrId;
+    const currScope = scopeManager.getScopeById(normCurrId);
+
+    if (currScope?.kind === ScopeKind.Definition && (currScope as DefinitionScope).localContextOverrides) {
+        for (const [targetId, override] of (currScope as DefinitionScope).localContextOverrides!.entries()) {
+            const existing = tracker.activeLocalOverrides.get(targetId);
+            tracker.activeLocalOverrides.set(targetId, existing ? [...existing, override] : [override]);
+        }
+    }
+
+    const overridesForCurr = tracker.activeLocalOverrides.get(normCurrId) || [];
+    const attrs = getMergedDefinitionAttributes(scopeManager, normCurrId, overridesForCurr);
+
+    // Apply Repeat binding passed down from parent Part -> Line or Line -> Field
+    if (tracker.prevRepeatBindings) {
+        const boundColl = tracker.prevRepeatBindings.get(normalizeTypeName(currName));
+        if (boundColl) {
+            const collRes = resolveCollectionSchema(scopeManager, boundColl, result.sourceSchemaStack);
+            if (collRes.schemaName) {
+                result.sourceSchemaStack = pushSchemaStack(result.sourceSchemaStack, collRes.schemaName);
+            }
+            if (collRes.collSrcSchema) result.collSrcSchema = collRes.collSrcSchema;
+            for (const c of collRes.computedMethods) result.collectionComputedMethods.add(c);
+        }
+    }
+
+    if (attrs.objectExScope) {
+        result.sourceSchemaStack = resolveSubPathOnStack(scopeManager, result.sourceSchemaStack, attrs.objectExScope);
+    } else if (attrs.objectScope) {
+        if (currType === 'report') {
+            const schema = scopeManager.resolveSchema(attrs.objectScope);
+            result.sourceSchemaStack = [schema?.name || attrs.objectScope];
+        } else {
+            result.sourceSchemaStack = resolveSubPathOnStack(scopeManager, result.sourceSchemaStack, attrs.objectScope);
+        }
+    } else if (attrs.collectionScope) {
+        const collRes = resolveCollectionSchema(scopeManager, attrs.collectionScope, result.sourceSchemaStack);
+        if (collRes.schemaName) {
+            result.sourceSchemaStack = currType === 'report'
+                ? [collRes.schemaName]
+                : pushSchemaStack(result.sourceSchemaStack, collRes.schemaName);
+        }
+        if (collRes.collSrcSchema) result.collSrcSchema = collRes.collSrcSchema;
+        for (const c of collRes.computedMethods) result.collectionComputedMethods.add(c);
+    } else if (currType === 'report' && result.sourceSchemaStack.length === 0) {
+        // TDL Runtime default: [Report] without explicit Object or Collection defaults to Company
+        const companySchema = scopeManager.resolveSchema('Company');
+        if (companySchema) {
+            result.sourceSchemaStack = [companySchema.name];
+        }
+    }
+
+    if (currType === 'report' && result.sourceSchemaStack[0]) {
+        result.reportSchema = result.sourceSchemaStack[0];
+    } else if (currType === 'line' && result.sourceSchemaStack[0]) {
+        result.lineSchema = result.sourceSchemaStack[0];
+    }
+
+    tracker.prevRepeatBindings = attrs.repeatBindings.size > 0 ? attrs.repeatBindings : undefined;
+    return attrs;
+}
+
 /**
  * Infers the declarative Data Object and Interface Object context at a scope.
  * Propagates schemas downward along Report -> Form -> Part -> Line -> Field.
@@ -692,76 +774,10 @@ export function inferDeclarativeDataContext(
     }
 
     const pathIds = findUiParentPath(scopeManager, normDefId);
-    const activeLocalOverrides: Map<string, LocalContextOverride[]> = new Map();
-    let prevRepeatBindings: Map<string, string> | undefined;
-
+    const tracker = createDeclarativeStepTracker();
     const loopEnd = stopBeforeSelf ? Math.max(0, pathIds.length - 1) : pathIds.length;
     for (let i = 0; i < loopEnd; i++) {
-        const currId = pathIds[i];
-        const currType = extractScopeType(currId);
-        const currName = currId.includes(':') ? currId.slice(currId.indexOf(':') + 1) : currId;
-        const currScope = scopeManager.getScopeById(currId);
-
-        if (currScope?.kind === ScopeKind.Definition && (currScope as DefinitionScope).localContextOverrides) {
-            for (const [targetId, override] of (currScope as DefinitionScope).localContextOverrides!.entries()) {
-                let list = activeLocalOverrides.get(targetId);
-                if (!list) {
-                    list = [];
-                    activeLocalOverrides.set(targetId, list);
-                }
-                list.push(override);
-            }
-        }
-
-        const overridesForCurr = activeLocalOverrides.get(currId) || [];
-        const attrs = getMergedDefinitionAttributes(scopeManager, currId, overridesForCurr);
-
-        // Apply Repeat binding passed down from parent Part -> Line or Line -> Field
-        if (prevRepeatBindings) {
-            const boundColl = prevRepeatBindings.get(normalizeTypeName(currName));
-            if (boundColl) {
-                const collRes = resolveCollectionSchema(scopeManager, boundColl, result.sourceSchemaStack);
-                if (collRes.schemaName) {
-                    result.sourceSchemaStack = pushSchemaStack(result.sourceSchemaStack, collRes.schemaName);
-                }
-                if (collRes.collSrcSchema) result.collSrcSchema = collRes.collSrcSchema;
-                for (const c of collRes.computedMethods) result.collectionComputedMethods.add(c);
-            }
-        }
-
-        if (attrs.objectExScope) {
-            result.sourceSchemaStack = resolveSubPathOnStack(scopeManager, result.sourceSchemaStack, attrs.objectExScope);
-        } else if (attrs.objectScope) {
-            if (currType === 'report') {
-                const schema = scopeManager.resolveSchema(attrs.objectScope);
-                result.sourceSchemaStack = [schema?.name || attrs.objectScope];
-            } else {
-                result.sourceSchemaStack = resolveSubPathOnStack(scopeManager, result.sourceSchemaStack, attrs.objectScope);
-            }
-        } else if (attrs.collectionScope) {
-            const collRes = resolveCollectionSchema(scopeManager, attrs.collectionScope, result.sourceSchemaStack);
-            if (collRes.schemaName) {
-                result.sourceSchemaStack = currType === 'report'
-                    ? [collRes.schemaName]
-                    : pushSchemaStack(result.sourceSchemaStack, collRes.schemaName);
-            }
-            if (collRes.collSrcSchema) result.collSrcSchema = collRes.collSrcSchema;
-            for (const c of collRes.computedMethods) result.collectionComputedMethods.add(c);
-        } else if (currType === 'report' && result.sourceSchemaStack.length === 0) {
-            // TDL Runtime default: [Report] without explicit Object or Collection defaults to Company
-            const companySchema = scopeManager.resolveSchema('Company');
-            if (companySchema) {
-                result.sourceSchemaStack = [companySchema.name];
-            }
-        }
-
-        if (currType === 'report' && result.sourceSchemaStack[0]) {
-            result.reportSchema = result.sourceSchemaStack[0];
-        } else if (currType === 'line' && result.sourceSchemaStack[0]) {
-            result.lineSchema = result.sourceSchemaStack[0];
-        }
-
-        prevRepeatBindings = attrs.repeatBindings.size > 0 ? attrs.repeatBindings : undefined;
+        applyDeclarativeContextStep(scopeManager, pathIds[i], result, tracker);
     }
 
     return result;

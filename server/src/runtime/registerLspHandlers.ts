@@ -120,7 +120,7 @@ export function registerLspHandlers(connection: Connection, runtime: ServerRunti
     connection.onRequest(CustomRequests.GetBaseTdlIndex, (params: { uri?: string; projectId?: string }) => runtime.customRequests.getBaseTdlIndex(params));
     connection.onRequest(CustomRequests.GetDocsIndex, () => runtime.customRequests.getDocsIndex());
     connection.onRequest(CustomRequests.GetBaseTdlPreview, (params: { scopeId?: string; uri?: string; projectId?: string }) => runtime.customRequests.getBaseTdlPreview(params || {}));
-    connection.onRequest(CustomRequests.GetGlobalList, (params: { category: 'functions' | 'actions' | 'attributes' | 'basetdl'; subCategory?: string; page?: number; limit?: number; query?: string; uri?: string; projectId?: string }) => runtime.customRequests.getGlobalList(params));
+    connection.onRequest(CustomRequests.GetGlobalList, (params: { category: 'functions' | 'actions' | 'attributes' | 'basetdl'; subCategory?: string; page?: number; limit?: number; query?: string; onlyOverridden?: boolean; uri?: string; projectId?: string }) => runtime.customRequests.getGlobalList(params));
     connection.onNotification(
         CustomNotifications.BuildCustomLibraryCache,
         wrapSafeNotification('BuildCustomLibraryCache', (params: { folderPath: string }) => runtime.customRequests.buildCustomLibraryCache(params))

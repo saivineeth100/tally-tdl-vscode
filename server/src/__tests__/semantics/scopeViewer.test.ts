@@ -262,12 +262,23 @@ describe('ScopeViewerService', () => {
         const menuOffset = doc.offsetAt({ line: 0, character: 3 });
         const menuHierarchy = viewer.getActiveHierarchy(sf, 'file:///nav.tdl', menuOffset, 'downstream');
         expect(menuHierarchy.enclosingDef?.id).toBe('menu:mainmenu');
-        expect(menuHierarchy.structural.some(n => n.id.toLowerCase() === 'report:salesregisterrep')).toBe(true);
+        expect(menuHierarchy.enclosingDef?.isUiDef).toBe(true);
+        expect(menuHierarchy.structural).toHaveLength(1);
+        expect(menuHierarchy.structural[0].id).toBe('menu:mainmenu');
+        expect(menuHierarchy.structural[0].isActive).toBe(true);
+        expect(menuHierarchy.structural[0].isExpanded).toBe(true);
+        expect(menuHierarchy.structural[0].children?.some(n => n.id.toLowerCase() === 'report:salesregisterrep')).toBe(true);
 
         const formOffset = doc.offsetAt({ line: 6, character: 3 });
         const formHierarchy = viewer.getActiveHierarchy(sf, 'file:///nav.tdl', formOffset, 'downstream');
         expect(formHierarchy.enclosingDef?.id).toBe('form:salesregform');
-        expect(formHierarchy.structural.some(n => n.id.toLowerCase() === 'form:childconfigform')).toBe(true);
+        expect(formHierarchy.structural).toHaveLength(1);
+        expect(formHierarchy.structural[0].id).toBe('report:salesregisterrep');
+        expect(formHierarchy.structural[0].isExpanded).toBe(true);
+        const salesFormNode = formHierarchy.structural[0].children?.find(n => n.id === 'form:salesregform');
+        expect(salesFormNode?.isActive).toBe(true);
+        expect(salesFormNode?.isExpanded).toBe(true);
+        expect(salesFormNode?.children?.some(n => n.id.toLowerCase() === 'form:childconfigform')).toBe(true);
     });
 
     it('should compute effective merged attributes across Use, #Modifier, and Local overrides', () => {
@@ -378,6 +389,260 @@ describe('ScopeViewerService', () => {
         const effective = viewer.getEffectiveDefinition('Part:SynthPart');
         expect(effective?.baseSourceAvailable).toBe(false);
         expect(effective?.attributes.some(a => a.name === 'Object' && a.finalValues.includes('Ledger'))).toBe(true);
+    });
+
+    it('returns active file outline when cursor is outside definitions or inside non-UI definitions', () => {
+        const tdl = [
+            ';; Top file comment',
+            '',
+            '[Collection: LedgerColl]',
+            '    Type: Ledger',
+            '    Fetch: Name, ClosingBalance',
+            '',
+            '[Function: ComputeTotal]',
+            '    Variable: Total : Number',
+            '    010 : IF : ##Flag',
+            '    020 :     SET : Total : 10',
+            '    030 : ENDIF',
+            '',
+            '[Report: DummyRep]',
+            '    Title: "Dummy"'
+        ].join('\n');
+
+        const doc = TextDocument.create('file:///outline.tdl', 'tdl', 1, tdl);
+        const sf = new Parser(tdl).parse();
+        buildFileScope(manager, 'file:///outline.tdl', sf);
+
+        // Outside any definition -> all definitions in file, none expanded
+        const outsideOffset = doc.offsetAt({ line: 0, character: 2 });
+        const outsideRes = viewer.getActiveHierarchy(sf, 'file:///outline.tdl', outsideOffset, 'downstream');
+        expect(outsideRes.enclosingDef).toBeUndefined();
+        expect(outsideRes.fileOutline).toHaveLength(3);
+        expect(outsideRes.fileOutline?.map(n => n.name)).toEqual(['LedgerColl', 'ComputeTotal', 'DummyRep']);
+        expect(outsideRes.fileOutline?.every(n => !n.isExpanded && !n.isActive)).toBe(true);
+        expect(outsideRes.fileOutline?.[0].children?.map(c => c.name)).toEqual(['Type', 'Fetch']);
+
+        // Inside non-UI Function nested IF statement -> expands Function and active IF block
+        const insideIfOffset = doc.offsetAt({ line: 9, character: 10 });
+        const funcRes = viewer.getActiveHierarchy(sf, 'file:///outline.tdl', insideIfOffset, 'downstream');
+        expect(funcRes.enclosingDef?.id).toBe('function:computetotal');
+        expect(funcRes.enclosingDef?.isUiDef).toBe(false);
+        expect(funcRes.fileOutline).toHaveLength(3);
+
+        const collOutline = funcRes.fileOutline![0];
+        const fnOutline = funcRes.fileOutline![1];
+        expect(collOutline.isExpanded).toBeUndefined();
+        expect(fnOutline.isActive).toBe(true);
+        expect(fnOutline.isExpanded).toBe(true);
+        const ifNode = fnOutline.children?.find(c => c.kind === 'statement');
+        expect(ifNode?.isExpanded).toBe(true);
+        const setNode = ifNode?.children?.[0];
+        expect(setNode?.isActive).toBe(true);
+    });
+
+    it('renders full Report-to-Field tree and expands only the active branch for Line and Field cursors', () => {
+        const baseTdl = [
+            '[Report: BaseSharedRep]',
+            '    Form: BaseSharedForm',
+            '',
+            '[Form: BaseSharedForm]',
+            '    Part: BaseSharedPart',
+            '',
+            '[Part: BaseSharedPart]',
+            '    Line: BaseSharedLine',
+            '',
+            '[Line: BaseSharedLine]',
+            '    Field: TargetField'
+        ].join('\n');
+
+        const activeTdl = [
+            '[Report: SalesRep]',
+            '    Form: SalesForm',
+            '',
+            '[Form: SalesForm]',
+            '    Part: HeaderPart',
+            '    Part: BodyPart',
+            '',
+            '[Part: HeaderPart]',
+            '    Line: HeaderLine',
+            '',
+            '[Line: HeaderLine]',
+            '    Field: HeaderField',
+            '',
+            '[Part: BodyPart]',
+            '    Line: BodyLine1',
+            '    Line: BodyLine2',
+            '',
+            '[Line: BodyLine1]',
+            '    Field: TargetField',
+            '    Field: AmountField',
+            '',
+            '[Line: BodyLine2]',
+            '    Field: NotesField',
+            '',
+            '[Field: TargetField]',
+            '    Set as: $Name',
+            '',
+            '[Field: AmountField]',
+            '    Set as: $Amount',
+            '',
+            '[Field: HeaderField]',
+            '    Set as: "Header"',
+            '',
+            '[Field: NotesField]',
+            '    Set as: $Narration'
+        ].join('\n');
+
+        buildFileScope(manager, 'basetdl://base/7.0/shared.tdl', new Parser(baseTdl).parse());
+        const doc = TextDocument.create('file:///sales.tdl', 'tdl', 1, activeTdl);
+        const sf = new Parser(activeTdl).parse();
+        buildFileScope(manager, 'file:///sales.tdl', sf);
+
+        // Cursor in [Line: BodyLine1] -> full tree from SalesRep to Fields, BodyLine1 expanded, BodyLine2 & HeaderPart collapsed
+        const lineOffset = doc.offsetAt({ line: 17, character: 4 });
+        const lineRes = viewer.getActiveHierarchy(sf, 'file:///sales.tdl', lineOffset, 'downstream');
+        expect(lineRes.enclosingDef?.id).toBe('line:bodyline1');
+        expect(lineRes.enclosingDef?.isUiDef).toBe(true);
+        expect(lineRes.structural).toHaveLength(1);
+
+        const rep = lineRes.structural[0];
+        expect(rep.id).toBe('report:salesrep');
+        expect(rep.isExpanded).toBe(true);
+        const form = rep.children![0];
+        expect(form.id).toBe('form:salesform');
+        expect(form.isExpanded).toBe(true);
+
+        const headerPart = form.children!.find(c => c.id === 'part:headerpart')!;
+        const bodyPart = form.children!.find(c => c.id === 'part:bodypart')!;
+        expect(headerPart.isExpanded).toBeUndefined();
+        expect(headerPart.children?.[0]?.children?.[0]?.id).toBe('field:headerfield');
+        expect(bodyPart.isExpanded).toBe(true);
+
+        const bodyLine1 = bodyPart.children!.find(c => c.id === 'line:bodyline1')!;
+        const bodyLine2 = bodyPart.children!.find(c => c.id === 'line:bodyline2')!;
+        expect(bodyLine1.isActive).toBe(true);
+        expect(bodyLine1.isExpanded).toBe(true);
+        expect(bodyLine1.children?.map(c => c.id)).toEqual(['field:amountfield', 'field:targetfield']);
+        expect(bodyLine2.isExpanded).toBeUndefined();
+        expect(bodyLine2.children?.map(c => c.id)).toEqual(['field:notesfield']);
+
+        // Cursor in shared [Field: TargetField] -> prefers active-file SalesRep over BaseSharedRep and expands down to TargetField
+        const fieldOffset = doc.offsetAt({ line: 24, character: 4 });
+        const fieldRes = viewer.getActiveHierarchy(sf, 'file:///sales.tdl', fieldOffset, 'downstream');
+        expect(fieldRes.enclosingDef?.id).toBe('field:targetfield');
+        expect(fieldRes.structural).toHaveLength(1);
+        expect(fieldRes.structural[0].id).toBe('report:salesrep');
+
+        const fForm = fieldRes.structural[0].children![0];
+        const fBodyPart = fForm.children!.find(c => c.id === 'part:bodypart')!;
+        const fBodyLine1 = fBodyPart.children!.find(c => c.id === 'line:bodyline1')!;
+        expect(fBodyLine1.isExpanded).toBe(true);
+        const fTarget = fBodyLine1.children!.find(c => c.id === 'field:targetfield')!;
+        expect(fTarget.isActive).toBe(true);
+    });
+
+    it('populates per-node contextSchema and active dataContext for UI hierarchy and Function statements', () => {
+        const voucherSchema: SchemaSymbol = {
+            name: 'Voucher',
+            kind: SymbolKind.Object,
+            definitionType: 'Object',
+            isPrimary: true,
+            uri: 'basetdl://schema/Voucher',
+            start: 0,
+            end: 0,
+            properties: new Map([
+                ['date', { Name: 'Date', IsComplex: false, IsRepeated: false, DataType: 'Date' }],
+                [
+                    'allledgerentries',
+                    {
+                        Name: 'AllLedgerEntries',
+                        IsComplex: true,
+                        IsRepeated: true,
+                        ObjectName: 'LedgerEntry'
+                    }
+                ]
+            ]),
+            complexProperties: new Map([['allledgerentries', 'LedgerEntry']])
+        };
+        const ledgerEntrySchema: SchemaSymbol = {
+            name: 'LedgerEntry',
+            kind: SymbolKind.Object,
+            definitionType: 'Object',
+            isPrimary: false,
+            uri: 'basetdl://schema/LedgerEntry',
+            start: 0,
+            end: 0,
+            properties: new Map([['amount', { Name: 'Amount', IsComplex: false, IsRepeated: false, DataType: 'Amount' }]]),
+            complexProperties: new Map()
+        };
+        manager.globalScope.schemas.set('voucher', voucherSchema);
+        manager.globalScope.schemas.set('ledgerentry', ledgerEntrySchema);
+
+        const tdl = [
+            '[Collection: VouchersColl]',
+            '    Type: Voucher',
+            '',
+            '[Collection: LedEntriesColl]',
+            '    Type: AllLedgerEntries : Voucher',
+            '',
+            '[Report: VchReport]',
+            '    Collection: VouchersColl',
+            '    Form: VchForm',
+            '',
+            '[Form: VchForm]',
+            '    Part: VchPart',
+            '',
+            '[Part: VchPart]',
+            '    Line: VchLine',
+            '    Repeat: VchLine : LedEntriesColl',
+            '',
+            '[Line: VchLine]',
+            '    Field: AmtField',
+            '',
+            '[Field: AmtField]',
+            '    Set as: $Amount',
+            '',
+            '[Function: WalkVouchers]',
+            '    Object: Voucher',
+            '    010 : WALK COLLECTION : LedEntriesColl',
+            '    020 :     SET : MyVal : $Amount',
+            '    030 : END WALK'
+        ].join('\n');
+
+        const doc = TextDocument.create('file:///ctx.tdl', 'tdl', 1, tdl);
+        const sf = new Parser(tdl).parse();
+        buildFileScope(manager, 'file:///ctx.tdl', sf);
+
+        // Cursor in [Field: AmtField]
+        const fieldOffset = doc.offsetAt({ line: 21, character: 6 });
+        const fieldRes = viewer.getActiveHierarchy(sf, 'file:///ctx.tdl', fieldOffset, 'downstream');
+        const rep = fieldRes.structural[0];
+        const form = rep.children![0];
+        const part = form.children![0];
+        const line = part.children![0];
+        const field = line.children![0];
+
+        expect(rep.contextSchema).toBe('Voucher');
+        expect(form.contextSchema).toBe('Voucher');
+        expect(part.contextSchema).toBe('Voucher');
+        expect(line.contextSchema).toBe('LedgerEntry');
+        expect(field.contextSchema).toBe('LedgerEntry');
+        expect(fieldRes.dataContext?.sourceSchemaStack).toEqual(['LedgerEntry', 'Voucher']);
+        expect(fieldRes.dataContext?.items.some(i => i.label === 'Current Object' && i.value === 'LedgerEntry')).toBe(true);
+        expect(fieldRes.dataContext?.items.some(i => i.label === 'Owner Chain' && i.value === 'LedgerEntry → Voucher')).toBe(true);
+        expect(fieldRes.dataContext?.items.some(i => i.label === 'Report Object' && i.value === 'Voucher')).toBe(true);
+
+        // Cursor inside WALK COLLECTION in [Function: WalkVouchers]
+        const stmtOffset = doc.offsetAt({ line: 26, character: 12 });
+        const fnRes = viewer.getActiveHierarchy(sf, 'file:///ctx.tdl', stmtOffset, 'downstream');
+        expect(fnRes.enclosingDef?.isUiDef).toBe(false);
+        expect(fnRes.dataContext?.sourceSchemaStack).toEqual(['LedgerEntry', 'Voucher']);
+        expect(fnRes.dataContext?.items.some(i => i.label === 'Current Object' && i.value === 'LedgerEntry')).toBe(true);
+
+        const fnOutline = fnRes.fileOutline?.find(d => d.name === 'WalkVouchers');
+        expect(fnOutline?.contextSchema).toBe('Voucher');
+        const walkStmt = fnOutline?.children?.find(c => c.kind === 'statement');
+        expect(walkStmt?.contextSchema).toBe('LedgerEntry');
     });
 });
 

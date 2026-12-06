@@ -186,6 +186,23 @@ export const ScopeDetailsView: React.FC<ScopeDetailsViewProps> = ({
   const modifiersBadgeCount = modifiersList.length || details.modifiersCount || 0;
   const isBaseTdl = Boolean(details.uri?.startsWith("basetdl://"));
 
+  const formatFileDisplay = (raw: string): string => {
+    let clean = raw.replace(/^file:(?:file:\/\/\/?)?/i, "").replace(/^file:\/\/\/?/i, "");
+    try {
+      clean = decodeURIComponent(clean);
+    } catch {
+      // keep raw
+    }
+    return clean;
+  };
+
+  const isFileScope = details.kind === "File";
+  const displayName = isFileScope && details.name.includes(":/")
+    ? formatFileDisplay(details.name).split(/[\\/]/).pop() || details.name
+    : details.name;
+  const rawSubId = details.id ? details.id.replace(/^::proj::[^:]+::/, "") : "";
+  const displaySubId = isFileScope ? formatFileDisplay(rawSubId) : rawSubId;
+
   return (
     <div className="scope-details-view">
       {/* Sticky Header */}
@@ -205,7 +222,7 @@ export const ScopeDetailsView: React.FC<ScopeDetailsViewProps> = ({
             )}
             <div style={{ minWidth: 0, flex: 1 }}>
               <div style={{ display: "flex", gap: "8px", alignItems: "center", flexWrap: "wrap" }}>
-                <h1 className="node-title">{details.name}</h1>
+                <h1 className="node-title">{displayName}</h1>
                 <span className="scope-type-pill">
                   {details.definitionType || details.kind}
                 </span>
@@ -224,9 +241,9 @@ export const ScopeDetailsView: React.FC<ScopeDetailsViewProps> = ({
               <div className="node-subtitle">
                 <span>{details.kind} Scope</span>
                 {details.projectName && <span>• {details.projectName}</span>}
-                {details.id && details.id !== details.name && (
+                {displaySubId && displaySubId !== displayName && (
                   <span style={{ fontFamily: "var(--font-mono)", opacity: 0.75 }}>
-                    ({details.id.replace(/^::proj::[^:]+::/, "")})
+                    ({displaySubId})
                   </span>
                 )}
               </div>

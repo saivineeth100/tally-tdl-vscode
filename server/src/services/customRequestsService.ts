@@ -408,6 +408,7 @@ export class CustomRequestsService {
         page?: number;
         limit?: number;
         query?: string;
+        onlyOverridden?: boolean;
         uri?: string;
         projectId?: string;
     }): Promise<PaginatedListDTO<SlimSymbolDTO>> {
@@ -417,7 +418,8 @@ export class CustomRequestsService {
             params.subCategory,
             params.page ?? 1,
             params.limit ?? 50,
-            params.query
+            params.query,
+            params.onlyOverridden
         );
     }
 

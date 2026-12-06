@@ -286,7 +286,8 @@ export class ScopeExplorer {
                                 subCategory: message.subCategory,
                                 page: message.page,
                                 limit: message.limit,
-                                query: message.query
+                                query: message.query,
+                                onlyOverridden: message.onlyOverridden
                             });
                             panel.webview.postMessage({
                                 command: 'globalListResult',

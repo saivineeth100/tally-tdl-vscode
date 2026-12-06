@@ -221,6 +221,29 @@ export interface ExplorerSearchResultDTO {
     elapsedMs: number;
 }
 
+export interface ActiveContextItemDTO {
+    label: string;
+    value: string;
+    schemaName?: string;
+    uri?: string;
+    start?: number;
+    end?: number;
+    icon?: string;
+}
+
+export interface ActiveDataContextDTO {
+    sourceSchemaStack: string[];
+    targetSchemaStack?: string[];
+    reportSchema?: string;
+    lineSchema?: string;
+    collectionName?: string;
+    collSrcSchema?: string;
+    loopCollSchema?: string;
+    accessName?: string;
+    computedMethods?: string[];
+    items: ActiveContextItemDTO[];
+}
+
 export interface ActiveHierarchyNodeDTO {
     id: string;
     name: string;
@@ -233,6 +256,27 @@ export interface ActiveHierarchyNodeDTO {
     hasChildren?: boolean;
     children?: ActiveHierarchyNodeDTO[];
     modifierKind?: string;
+    isActive?: boolean;
+    isExpanded?: boolean;
+    contextSchema?: string;
+    targetSchema?: string;
+}
+
+export interface ActiveFileOutlineNodeDTO {
+    id: string;
+    kind: 'definition' | 'attribute' | 'statement';
+    name: string;
+    definitionType?: string;
+    modifierKind?: string;
+    detail?: string;
+    uri: string;
+    start: number;
+    end: number;
+    isActive?: boolean;
+    isExpanded?: boolean;
+    contextSchema?: string;
+    targetSchema?: string;
+    children?: ActiveFileOutlineNodeDTO[];
 }
 
 export interface ActiveHierarchyDTO {
@@ -243,11 +287,15 @@ export interface ActiveHierarchyDTO {
         uri: string;
         start: number;
         end: number;
+        isUiDef?: boolean;
+        modifierKind?: string;
     };
     direction: 'downstream' | 'upstream';
     structural: ActiveHierarchyNodeDTO[];
     inheritance: ActiveHierarchyNodeDTO[];
     modifiers: ScopeModifierContributorDTO[];
+    fileOutline?: ActiveFileOutlineNodeDTO[];
+    dataContext?: ActiveDataContextDTO;
     projectId?: string;
 }
 

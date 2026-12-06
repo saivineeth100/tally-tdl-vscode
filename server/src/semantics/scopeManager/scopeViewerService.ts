@@ -1,5 +1,16 @@
 import { ScopeManager } from './index';
-import { inferDeclarativeDataContext } from './contextInference';
+import {
+    applyDeclarativeContextStep,
+    cloneRuntimeContext,
+    createDeclarativeStepTracker,
+    DeclarativeStepTracker,
+    getMergedDefinitionAttributes,
+    inferDeclarativeDataContext,
+    InferredRuntimeContext,
+    MergedDefinitionAttributes,
+    ProceduralStatementState,
+    walkProceduralFunctionContexts
+} from './contextInference';
 import { computeEffectiveDefinition, formatExtendedModifierSummary, readAttributesFromAstOrScope } from './effectiveDefinition';
 import {
     Scope, ScopeKind, ScopeNodeDTO, ScopeTreeDTO,
@@ -7,6 +18,9 @@ import {
     hasFunctionsAndActions, hasAttributes, hasSchemas, hasDefinitions, DefinitionScope
 } from './types';
 import {
+    ActiveContextItemDTO,
+    ActiveDataContextDTO,
+    ActiveFileOutlineNodeDTO,
     ActiveHierarchyDTO,
     ActiveHierarchyNodeDTO,
     BaseTdlIndexDTO,
@@ -27,11 +41,36 @@ import {
     SymbolInfo,
     SymbolKind
 } from 'tally-tdl-shared';
-import { SourceFile } from '../../core/ast/ast';
-import { findDefinitionAtOffset } from '../../core/ast/astQuery';
+import {
+    AttributeNode,
+    BlockStatementNode,
+    ComplexObjectNode,
+    DefinitionNode,
+    DoIfNode,
+    IfNode,
+    SourceFile,
+    StatementNode,
+    SwitchNode
+} from '../../core/ast/ast';
+import { findDefinitionAtOffset, getChildStatements } from '../../core/ast/astQuery';
 import { normalizeTypeName } from '../../utils/normalizeUtils';
 
 const PROJ_SCOPE_PREFIX = '::proj::';
+const UI_HIERARCHY_DEF_TYPES = new Set(['report', 'form', 'part', 'line', 'field', 'menu', 'button', 'key']);
+const UI_REPORT_TREE_TYPES = new Set(['report', 'form', 'part', 'line', 'field', 'button', 'key']);
+const UI_TYPE_RANK: Record<string, number> = {
+    menu: 0,
+    report: 1,
+    form: 2,
+    part: 3,
+    line: 4,
+    field: 5,
+    button: 6,
+    key: 7
+};
+const MAX_UI_TREE_DEPTH = 12;
+const MAX_UI_TREE_NODES = 1000;
+const MAX_UI_CHILDREN_PER_NODE = 80;
 
 export function encodeProjectScopeId(projectId: string | undefined, rawScopeId: string): string {
     if (!projectId || !rawScopeId) return rawScopeId;
@@ -1251,33 +1290,61 @@ export class ScopeViewerService {
 
         const defNode = findDefinitionAtOffset(sourceFile, offset);
         if (!defNode || !defNode.type?.text) {
-            return { direction, structural: [], inheritance: [], modifiers: [], projectId };
+            return {
+                direction,
+                structural: [],
+                inheritance: [],
+                modifiers: [],
+                fileOutline: this.buildFileOutline(sourceFile, uri, offset, undefined),
+                projectId
+            };
         }
 
         const defType = defNode.type.text;
+        const canonType = this.manager.getCanonicalTypeName(normalizeTypeName(defType));
+        const isUiDef = UI_HIERARCHY_DEF_TYPES.has(canonType);
         const defName = defNode.name?.text || 'anonymous';
+        const modifierKind = defNode.modifier?.Text;
         const rawId = `${defType}:${defName}`;
         const normId = this.manager.normalizeScopeId(rawId);
 
-        const buildStructuralTree = (id: string, depth: number, visited: Set<string>): ActiveHierarchyNodeDTO[] => {
-            if (depth >= 4) return [];
-            const edges =
-                direction === 'downstream'
-                    ? this.manager.getChildDefinitions(id)
-                    : this.manager.getParentDefinitions(id);
+        if (!isUiDef) {
+            const outlineRes = this.buildFileOutlineWithContext(sourceFile, uri, offset, defNode);
+            return {
+                enclosingDef: {
+                    id: normId,
+                    name: defName,
+                    definitionType: defType,
+                    uri,
+                    start: defNode.start,
+                    end: defNode.end,
+                    isUiDef: false,
+                    modifierKind
+                },
+                direction,
+                structural: [],
+                inheritance: [],
+                modifiers: [],
+                fileOutline: outlineRes.fileOutline,
+                dataContext: outlineRes.dataContext,
+                projectId
+            };
+        }
+
+        const buildUpstreamStructuralTree = (id: string, depth: number, visited: Set<string>): ActiveHierarchyNodeDTO[] => {
+            if (depth >= 8) return [];
+            const edges = this.manager.getParentDefinitions(id);
             if (!edges || edges.size === 0) return [];
 
             // Avoid excessive template fanout in upstream mode by prioritizing project-local parents
             let edgeList = Array.from(edges);
-            if (direction === 'upstream' && edgeList.length > 40) {
+            if (edgeList.length > 40) {
                 const projParents = this.manager.parentDefinitions.get(id);
                 if (projParents && projParents.size > 0) {
                     edgeList = Array.from(projParents);
                 } else {
                     edgeList = edgeList.slice(0, 40);
                 }
-            } else if (edgeList.length > 60) {
-                edgeList = edgeList.slice(0, 60);
             }
 
             const nodes: ActiveHierarchyNodeDTO[] = [];
@@ -1289,10 +1356,11 @@ export class ScopeViewerService {
                 const sc = this.manager.getScopeById(targetId);
                 const def = (sc as DefinitionScope | undefined)?.definition;
                 const parts = targetId.split(':');
-                const tType = def?.definitionType || (parts.length > 1 ? parts[0] : 'Definition');
+                const tType = def?.definitionType || (parts.length > 1 ? this.formatFallbackDefType(parts[0]) : 'Definition');
                 const tName = def?.name || (parts.length > 1 ? parts.slice(1).join(':') : targetId);
                 const tUri = sc?.uri || def?.uri;
-                const children = buildStructuralTree(targetId, depth + 1, nextVisited);
+                const children = buildUpstreamStructuralTree(targetId, depth + 1, nextVisited);
+                const nodeCtx = sc ? inferDeclarativeDataContext(this.manager, sc) : undefined;
 
                 nodes.push({
                     id: targetId,
@@ -1303,13 +1371,26 @@ export class ScopeViewerService {
                     end: sc?.range?.end ?? def?.end,
                     isBaseTdl: Boolean(tUri?.startsWith('basetdl://') || tUri === 'global:metadata'),
                     hasChildren: children.length > 0,
-                    children
+                    children,
+                    contextSchema: nodeCtx?.sourceSchemaStack[0] || undefined
                 });
             }
             return nodes.sort((a, b) => a.definitionType.localeCompare(b.definitionType) || a.name.localeCompare(b.name));
         };
 
-        const structural = buildStructuralTree(normId, 0, new Set([normId]));
+        let structural: ActiveHierarchyNodeDTO[];
+        let dataContext: ActiveDataContextDTO | undefined;
+        if (direction === 'downstream') {
+            const uiRes = this.buildFullUiHierarchy(sourceFile, uri, defNode, normId, canonType);
+            structural = uiRes.structural;
+            dataContext = uiRes.dataContext;
+        } else {
+            structural = buildUpstreamStructuralTree(normId, 0, new Set([normId]));
+            const activeScope = this.manager.getScopeById(normId);
+            const activeCtx = activeScope ? inferDeclarativeDataContext(this.manager, activeScope) : undefined;
+            const activeAttrs = getMergedDefinitionAttributes(this.manager, normId);
+            dataContext = activeCtx ? this.buildActiveDataContext(activeCtx, activeAttrs) : undefined;
+        }
 
         // Inheritance & Variants: multi-level Use, Option/Switch, Collection/SourceCollection
         const inheritance: ActiveHierarchyNodeDTO[] = [];
@@ -1417,14 +1498,629 @@ export class ScopeViewerService {
                 definitionType: defType,
                 uri,
                 start: defNode.start,
-                end: defNode.end
+                end: defNode.end,
+                isUiDef: true,
+                modifierKind
             },
             direction,
             structural,
             inheritance,
             modifiers,
+            dataContext,
             projectId
         };
+    }
+
+    private buildActiveDataContext(
+        ctx: InferredRuntimeContext,
+        attrs?: MergedDefinitionAttributes
+    ): ActiveDataContextDTO | undefined {
+        const items: ActiveContextItemDTO[] = [];
+        const currentSchema = ctx.sourceSchemaStack[0];
+        if (currentSchema) {
+            items.push({
+                label: 'Current Object',
+                value: currentSchema,
+                schemaName: currentSchema,
+                icon: 'symbol-class'
+            });
+        }
+        if (ctx.sourceSchemaStack.length > 1) {
+            items.push({
+                label: 'Owner Chain',
+                value: ctx.sourceSchemaStack.join(' → '),
+                icon: 'layers'
+            });
+        }
+        const targetSchema = ctx.targetSchemaStack[0];
+        if (targetSchema) {
+            items.push({
+                label: 'Target Object',
+                value: targetSchema,
+                schemaName: targetSchema,
+                icon: 'symbol-interface'
+            });
+        }
+
+        const collName = attrs?.collectionScope || ctx.loopCollSchema;
+        if (collName) {
+            const collId = this.manager.normalizeScopeId(`collection:${collName}`);
+            const collScope = this.manager.getScopeById(collId);
+            const collDef = (collScope as DefinitionScope | undefined)?.definition;
+            items.push({
+                label: 'Collection',
+                value: collDef?.name || collName,
+                uri: collScope?.uri || collDef?.uri,
+                start: collScope?.range?.start ?? collDef?.start,
+                end: collScope?.range?.end ?? collDef?.end,
+                icon: 'symbol-array'
+            });
+        }
+        if (ctx.collSrcSchema) {
+            items.push({
+                label: 'Source Collection Schema',
+                value: ctx.collSrcSchema,
+                schemaName: ctx.collSrcSchema,
+                icon: 'database'
+            });
+        }
+        if (ctx.reportSchema && ctx.reportSchema !== currentSchema) {
+            items.push({
+                label: 'Report Object',
+                value: ctx.reportSchema,
+                schemaName: ctx.reportSchema,
+                icon: 'symbol-class'
+            });
+        }
+        if (ctx.lineSchema && ctx.lineSchema !== currentSchema) {
+            items.push({
+                label: 'Line Object',
+                value: ctx.lineSchema,
+                schemaName: ctx.lineSchema,
+                icon: 'symbol-constructor'
+            });
+        }
+        if (attrs?.accessName) {
+            items.push({
+                label: 'Access Name',
+                value: attrs.accessName,
+                icon: 'tag'
+            });
+        }
+
+        const computedMethods = Array.from(ctx.collectionComputedMethods).sort();
+        if (computedMethods.length > 0) {
+            const preview =
+                computedMethods.length > 5
+                    ? `${computedMethods.slice(0, 5).join(', ')} (+${computedMethods.length - 5})`
+                    : computedMethods.join(', ');
+            items.push({
+                label: 'Computed Methods',
+                value: preview,
+                icon: 'symbol-method'
+            });
+        }
+
+        if (items.length === 0) return undefined;
+
+        return {
+            sourceSchemaStack: [...ctx.sourceSchemaStack],
+            targetSchemaStack: ctx.targetSchemaStack.length > 0 ? [...ctx.targetSchemaStack] : undefined,
+            reportSchema: ctx.reportSchema,
+            lineSchema: ctx.lineSchema,
+            collectionName: collName,
+            collSrcSchema: ctx.collSrcSchema,
+            loopCollSchema: ctx.loopCollSchema,
+            accessName: attrs?.accessName,
+            computedMethods: computedMethods.length > 0 ? computedMethods : undefined,
+            items
+        };
+    }
+
+    private formatFallbackDefType(rawType: string): string {
+        if (!rawType) return 'Definition';
+        return this.manager.definitionTypeLabels.get(rawType.toLowerCase()) ||
+            (rawType.charAt(0).toUpperCase() + rawType.slice(1));
+    }
+
+    private extractCanonicalScopeType(scopeId: string): string {
+        const colonIdx = scopeId.indexOf(':');
+        const rawType = colonIdx !== -1 ? scopeId.slice(0, colonIdx) : scopeId;
+        return this.manager.getCanonicalTypeName(normalizeTypeName(rawType));
+    }
+
+    private buildFullUiHierarchy(
+        sourceFile: SourceFile,
+        uri: string,
+        activeDefNode: DefinitionNode,
+        activeNormId: string,
+        activeCanonType: string
+    ): { structural: ActiveHierarchyNodeDTO[]; dataContext?: ActiveDataContextDTO } {
+        const activeFileDefIds = new Set<string>();
+        for (const def of sourceFile.definitions) {
+            if (!def.type?.text) continue;
+            const dName = def.name?.text || 'anonymous';
+            activeFileDefIds.add(this.manager.normalizeScopeId(`${def.type.text}:${dName}`));
+        }
+
+        const activePath = this.findPrimaryUiAncestorPath(activeNormId, activeCanonType, activeFileDefIds);
+        const rootId = activePath[0];
+        const rootType = this.extractCanonicalScopeType(rootId);
+        const allowedChildTypes = rootType === 'menu' ? UI_HIERARCHY_DEF_TYPES : UI_REPORT_TREE_TYPES;
+        const maxDepth = Math.max(MAX_UI_TREE_DEPTH, activePath.length + 4);
+        const budget = { count: 0, limit: MAX_UI_TREE_NODES };
+
+        const rootScope = this.manager.getScopeById(rootId);
+        const rootParentCtx: InferredRuntimeContext = rootScope
+            ? inferDeclarativeDataContext(this.manager, rootScope, true)
+            : {
+                  sourceSchemaStack: [],
+                  targetSchemaStack: [],
+                  collectionComputedMethods: new Set()
+              };
+        const rootTracker = createDeclarativeStepTracker();
+        let activeNodeContext: { ctx: InferredRuntimeContext; attrs: MergedDefinitionAttributes } | undefined;
+
+        const buildNode = (
+            nodeId: string,
+            depth: number,
+            onActivePath: boolean,
+            ancestors: Set<string>,
+            parentCtx: InferredRuntimeContext,
+            parentTracker: DeclarativeStepTracker
+        ): ActiveHierarchyNodeDTO => {
+            budget.count++;
+            const isTargetNode = onActivePath && depth === activePath.length - 1;
+            const nextExpectedId = onActivePath && depth + 1 < activePath.length ? activePath[depth + 1] : undefined;
+
+            const nodeCtx = cloneRuntimeContext(parentCtx);
+            const nodeTracker: DeclarativeStepTracker = {
+                activeLocalOverrides: new Map(parentTracker.activeLocalOverrides),
+                prevRepeatBindings: parentTracker.prevRepeatBindings
+            };
+            const nodeAttrs = applyDeclarativeContextStep(this.manager, nodeId, nodeCtx, nodeTracker);
+            if (isTargetNode) {
+                activeNodeContext = { ctx: nodeCtx, attrs: nodeAttrs };
+            }
+
+            const children: ActiveHierarchyNodeDTO[] = [];
+            if (depth < maxDepth) {
+                const rawEdges = this.manager.getChildDefinitions(nodeId);
+                if (rawEdges && rawEdges.size > 0) {
+                    const candidateIds: string[] = [];
+                    for (const cid of rawEdges) {
+                        const normCid = this.manager.normalizeScopeId(cid);
+                        if (ancestors.has(normCid)) continue;
+                        const childType = this.extractCanonicalScopeType(normCid);
+                        if (!allowedChildTypes.has(childType)) continue;
+                        candidateIds.push(normCid);
+                    }
+
+                    // Order by UI rank then name, and cap fanout while guaranteeing the active branch survives
+                    const ranked = candidateIds.map(cid => {
+                        const cType = this.extractCanonicalScopeType(cid);
+                        const sc = this.manager.getScopeById(cid);
+                        const def = (sc as DefinitionScope | undefined)?.definition;
+                        const parts = cid.split(':');
+                        const cName = def?.name || (parts.length > 1 ? parts.slice(1).join(':') : cid);
+                        return { cid, cType, rank: UI_TYPE_RANK[cType] ?? 99, cName };
+                    });
+                    ranked.sort((a, b) => a.rank - b.rank || a.cName.localeCompare(b.cName));
+
+                    let selected = ranked;
+                    if (ranked.length > MAX_UI_CHILDREN_PER_NODE) {
+                        selected = ranked.slice(0, MAX_UI_CHILDREN_PER_NODE);
+                        if (nextExpectedId && !selected.some(item => item.cid === nextExpectedId)) {
+                            const activeEntry = ranked.find(item => item.cid === nextExpectedId);
+                            if (activeEntry) {
+                                selected[selected.length - 1] = activeEntry;
+                            }
+                        }
+                    }
+
+                    for (const item of selected) {
+                        const childOnActivePath = Boolean(nextExpectedId && item.cid === nextExpectedId);
+                        if (!childOnActivePath && budget.count >= budget.limit) {
+                            continue;
+                        }
+                        const nextAncestors = new Set(ancestors);
+                        nextAncestors.add(item.cid);
+                        children.push(buildNode(item.cid, depth + 1, childOnActivePath, nextAncestors, nodeCtx, nodeTracker));
+                    }
+                }
+            }
+
+            const sc = this.manager.getScopeById(nodeId);
+            const def = (sc as DefinitionScope | undefined)?.definition;
+            const parts = nodeId.split(':');
+            const matchesActiveFallback = nodeId === activeNormId;
+            const tType =
+                def?.definitionType ||
+                (matchesActiveFallback ? activeDefNode.type.text : undefined) ||
+                (parts.length > 1 ? this.formatFallbackDefType(parts[0]) : 'Definition');
+            const tName =
+                def?.name ||
+                (matchesActiveFallback ? (activeDefNode.name?.text || 'anonymous') : undefined) ||
+                (parts.length > 1 ? parts.slice(1).join(':') : nodeId);
+            const tUri = sc?.uri || def?.uri || (matchesActiveFallback ? uri : undefined);
+            const tStart = sc?.range?.start ?? def?.start ?? (matchesActiveFallback ? activeDefNode.start : undefined);
+            const tEnd = sc?.range?.end ?? def?.end ?? (matchesActiveFallback ? activeDefNode.end : undefined);
+
+            const hasChildren = children.length > 0;
+            return {
+                id: nodeId,
+                name: tName,
+                definitionType: tType,
+                uri: tUri,
+                start: tStart,
+                end: tEnd,
+                isBaseTdl: Boolean(tUri?.startsWith('basetdl://') || tUri === 'global:metadata'),
+                hasChildren,
+                children,
+                isActive: isTargetNode || undefined,
+                isExpanded: onActivePath && hasChildren ? true : undefined,
+                contextSchema: nodeCtx.sourceSchemaStack[0] || undefined
+            };
+        };
+
+        const structural = [buildNode(rootId, 0, true, new Set([rootId]), rootParentCtx, rootTracker)];
+        const dataContext = activeNodeContext
+            ? this.buildActiveDataContext(activeNodeContext.ctx, activeNodeContext.attrs)
+            : undefined;
+        return { structural, dataContext };
+    }
+
+    private findPrimaryUiAncestorPath(
+        activeNormId: string,
+        activeCanonType: string,
+        activeFileDefIds: Set<string>
+    ): string[] {
+        const allowedParentTypes = activeCanonType === 'menu' ? new Set(['menu']) : UI_REPORT_TREE_TYPES;
+
+        interface PathState {
+            id: string;
+            path: string[];
+            nonProjEdges: number;
+            nonFileNodes: number;
+        }
+
+        const isBetterReportPath = (a: PathState, b: PathState | undefined): boolean => {
+            if (!b) return true;
+            if (a.nonProjEdges !== b.nonProjEdges) return a.nonProjEdges < b.nonProjEdges;
+            if (a.nonFileNodes !== b.nonFileNodes) return a.nonFileNodes < b.nonFileNodes;
+            if (a.path.length !== b.path.length) return a.path.length < b.path.length;
+            return a.path.join('>') < b.path.join('>');
+        };
+
+        const isBetterFallbackPath = (a: PathState, b: PathState | undefined): boolean => {
+            if (!b) return true;
+            if (a.nonProjEdges !== b.nonProjEdges) return a.nonProjEdges < b.nonProjEdges;
+            if (a.nonFileNodes !== b.nonFileNodes) return a.nonFileNodes < b.nonFileNodes;
+            if (a.path.length !== b.path.length) return a.path.length > b.path.length;
+            return a.path.join('>') < b.path.join('>');
+        };
+
+        const startInFile = activeFileDefIds.has(activeNormId) ? 0 : 1;
+        const queue: PathState[] = [{ id: activeNormId, path: [activeNormId], nonProjEdges: 0, nonFileNodes: startInFile }];
+        const bestCostForNode = new Map<string, number>();
+        let bestReport: PathState | undefined;
+        let bestFallback: PathState = queue[0];
+        let steps = 0;
+
+        while (queue.length > 0 && steps < 250) {
+            steps++;
+            const curr = queue.shift()!;
+            const currType = this.extractCanonicalScopeType(curr.id);
+
+            if (currType === 'report') {
+                if (isBetterReportPath(curr, bestReport)) {
+                    bestReport = curr;
+                }
+            } else if (isBetterFallbackPath(curr, bestFallback)) {
+                bestFallback = curr;
+            }
+
+            if (curr.path.length >= MAX_UI_TREE_DEPTH) continue;
+
+            const candidateSet = new Set<string>();
+            if (currType === 'part') {
+                const explodeOwners = this.manager.getExplodeOwners(curr.id);
+                if (explodeOwners) {
+                    for (const owner of explodeOwners) {
+                        candidateSet.add(this.manager.normalizeScopeId(owner));
+                    }
+                }
+            }
+
+            const allParents = this.manager.getParentDefinitions(curr.id);
+            if (allParents) {
+                for (const pid of allParents) {
+                    candidateSet.add(this.manager.normalizeScopeId(pid));
+                }
+            }
+
+            if (candidateSet.size === 0) continue;
+
+            const projParents = this.manager.parentDefinitions.get(curr.id);
+            const sortedParents = Array.from(candidateSet)
+                .filter(pid => allowedParentTypes.has(this.extractCanonicalScopeType(pid)) && !curr.path.includes(pid))
+                .sort((a, b) => {
+                    const aFile = activeFileDefIds.has(a) ? 0 : 1;
+                    const bFile = activeFileDefIds.has(b) ? 0 : 1;
+                    if (aFile !== bFile) return aFile - bFile;
+                    const aProj = projParents?.has(a) ? 0 : 1;
+                    const bProj = projParents?.has(b) ? 0 : 1;
+                    if (aProj !== bProj) return aProj - bProj;
+                    return a.localeCompare(b);
+                });
+
+            const limitedParents = sortedParents.length > 40 ? sortedParents.slice(0, 40) : sortedParents;
+            for (const pid of limitedParents) {
+                const isProj = Boolean(projParents?.has(pid) || activeFileDefIds.has(pid));
+                const nextNonProj = curr.nonProjEdges + (isProj ? 0 : 1);
+                const nextNonFile = curr.nonFileNodes + (activeFileDefIds.has(pid) ? 0 : 1);
+                const cost = nextNonProj * 100 + nextNonFile * 10 + curr.path.length;
+                const prevCost = bestCostForNode.get(pid);
+                if (prevCost !== undefined && prevCost <= cost) continue;
+                bestCostForNode.set(pid, cost);
+
+                queue.push({
+                    id: pid,
+                    path: [...curr.path, pid],
+                    nonProjEdges: nextNonProj,
+                    nonFileNodes: nextNonFile
+                });
+            }
+        }
+
+        const chosen = bestReport || bestFallback;
+        if (chosen.path.length === 1 && (activeCanonType === 'button' || activeCanonType === 'key')) {
+            const allParents = this.manager.getParentDefinitions(activeNormId);
+            if (allParents) {
+                const projParents = this.manager.parentDefinitions.get(activeNormId);
+                const menuParents = Array.from(allParents)
+                    .map(pid => this.manager.normalizeScopeId(pid))
+                    .filter(pid => this.extractCanonicalScopeType(pid) === 'menu')
+                    .sort((a, b) => {
+                        const aFile = activeFileDefIds.has(a) ? 0 : 1;
+                        const bFile = activeFileDefIds.has(b) ? 0 : 1;
+                        if (aFile !== bFile) return aFile - bFile;
+                        const aProj = projParents?.has(a) ? 0 : 1;
+                        const bProj = projParents?.has(b) ? 0 : 1;
+                        return aProj - bProj || a.localeCompare(b);
+                    });
+                if (menuParents.length > 0) {
+                    return [menuParents[0], activeNormId];
+                }
+            }
+        }
+
+        return [...chosen.path].reverse();
+    }
+
+    private formatPreviewText(raw: string, maxLen = 60): string {
+        const collapsed = raw.replace(/\s+/g, ' ').trim();
+        if (collapsed.length <= maxLen) return collapsed;
+        return `${collapsed.slice(0, maxLen - 3)}...`;
+    }
+
+    private buildAttributeOutlineNode(
+        attr: AttributeNode,
+        uri: string,
+        sourceText: string,
+        isActiveDef: boolean,
+        offset: number
+    ): ActiveFileOutlineNodeDTO {
+        const name = attr.name?.text || 'Attribute';
+        let detail = '';
+        if (attr.colon && attr.colon.Start >= 0 && attr.end > attr.colon.Start + 1) {
+            detail = this.formatPreviewText(sourceText.slice(attr.colon.Start + 1, attr.end));
+        } else if (attr.value.length > 0) {
+            const rawVals = attr.value
+                .map(v => ('text' in v ? v.text : 'value' in v ? String(v.value ?? '') : ''))
+                .filter(Boolean)
+                .join(', ');
+            detail = this.formatPreviewText(rawVals);
+        }
+
+        return {
+            id: `attr:${attr.start}:${attr.end}`,
+            kind: 'attribute',
+            name,
+            detail: detail || undefined,
+            uri,
+            start: attr.start,
+            end: attr.end,
+            isActive: isActiveDef && offset >= attr.start && offset <= attr.end ? true : undefined
+        };
+    }
+
+    private buildComplexObjectOutlineNode(
+        obj: ComplexObjectNode,
+        uri: string,
+        sourceText: string,
+        isActiveDef: boolean,
+        offset: number
+    ): ActiveFileOutlineNodeDTO {
+        const children: ActiveFileOutlineNodeDTO[] = [
+            ...(obj.attributes || []).map(a => this.buildAttributeOutlineNode(a, uri, sourceText, isActiveDef, offset)),
+            ...(obj.complexObjects || []).map(c => this.buildComplexObjectOutlineNode(c, uri, sourceText, isActiveDef, offset))
+        ];
+        const inRange = isActiveDef && offset >= obj.start && offset <= obj.end;
+        const hasActiveChild = children.some(c => c.isActive || c.isExpanded);
+        return {
+            id: `obj:${obj.start}:${obj.end}`,
+            kind: 'attribute',
+            name: obj.name?.text || 'Object',
+            uri,
+            start: obj.start,
+            end: obj.end,
+            isActive: inRange && !hasActiveChild ? true : undefined,
+            isExpanded: (inRange || hasActiveChild) && children.length > 0 ? true : undefined,
+            children: children.length > 0 ? children : undefined
+        };
+    }
+
+    private buildStatementOutlineNode(
+        stmt: StatementNode,
+        uri: string,
+        sourceText: string,
+        isActiveDef: boolean,
+        offset: number,
+        statementContexts?: Map<StatementNode, ProceduralStatementState>
+    ): ActiveFileOutlineNodeDTO {
+        let label = '';
+        if (stmt.label) {
+            if ('text' in stmt.label) label = stmt.label.text;
+            else if ('value' in stmt.label) label = String(stmt.label.value ?? '');
+        }
+        const action = stmt.action?.text || '';
+        const name = label ? `${label} : ${action}` : action || 'Statement';
+
+        let detail = '';
+        if (stmt.args && stmt.args.length > 0 && stmt.action) {
+            const argsStart = stmt.action.end;
+            const argsEnd = stmt.args[stmt.args.length - 1].end;
+            if (argsEnd > argsStart) {
+                detail = this.formatPreviewText(sourceText.slice(argsStart, argsEnd), 50);
+            }
+        }
+
+        const children: ActiveFileOutlineNodeDTO[] = [];
+        if (stmt instanceof BlockStatementNode) {
+            for (const s of stmt.statements || []) {
+                children.push(this.buildStatementOutlineNode(s, uri, sourceText, isActiveDef, offset, statementContexts));
+            }
+            if (stmt instanceof IfNode && stmt.elseStatements && stmt.elseStatements.length > 0) {
+                const elseChildren = stmt.elseStatements.map(s =>
+                    this.buildStatementOutlineNode(s, uri, sourceText, isActiveDef, offset, statementContexts)
+                );
+                const elseStart = elseChildren[0].start;
+                const elseEnd = elseChildren[elseChildren.length - 1].end;
+                const elseInRange = isActiveDef && offset >= elseStart && offset <= elseEnd;
+                const elseHasActiveChild = elseChildren.some(c => c.isActive || c.isExpanded);
+                children.push({
+                    id: `stmt:else:${elseStart}:${elseEnd}`,
+                    kind: 'statement',
+                    name: 'ELSE',
+                    uri,
+                    start: elseStart,
+                    end: elseEnd,
+                    isActive: elseInRange && !elseHasActiveChild ? true : undefined,
+                    isExpanded: elseInRange || elseHasActiveChild ? true : undefined,
+                    children: elseChildren
+                });
+            }
+            if (stmt instanceof SwitchNode) {
+                for (const c of stmt.cases || []) {
+                    children.push(this.buildStatementOutlineNode(c, uri, sourceText, isActiveDef, offset, statementContexts));
+                }
+                if (stmt.defaultCase) {
+                    children.push(this.buildStatementOutlineNode(stmt.defaultCase, uri, sourceText, isActiveDef, offset, statementContexts));
+                }
+            }
+        } else if (stmt instanceof DoIfNode && stmt.actionStatement) {
+            children.push(this.buildStatementOutlineNode(stmt.actionStatement, uri, sourceText, isActiveDef, offset, statementContexts));
+        } else {
+            for (const childStmt of getChildStatements(stmt)) {
+                children.push(this.buildStatementOutlineNode(childStmt, uri, sourceText, isActiveDef, offset, statementContexts));
+            }
+        }
+
+        const inRange = isActiveDef && offset >= stmt.start && offset <= stmt.end;
+        const hasActiveChild = children.some(c => c.isActive || c.isExpanded);
+        const stmtCtx = statementContexts?.get(stmt)?.contextAfter;
+
+        return {
+            id: `stmt:${stmt.start}:${stmt.end}`,
+            kind: 'statement',
+            name,
+            detail: detail || undefined,
+            uri,
+            start: stmt.start,
+            end: stmt.end,
+            isActive: inRange && !hasActiveChild ? true : undefined,
+            isExpanded: (inRange || hasActiveChild) && children.length > 0 ? true : undefined,
+            contextSchema: stmtCtx?.sourceSchemaStack[0] || undefined,
+            targetSchema: stmtCtx?.targetSchemaStack[0] || undefined,
+            children: children.length > 0 ? children : undefined
+        };
+    }
+
+    private buildFileOutline(
+        sourceFile: SourceFile,
+        uri: string,
+        offset: number,
+        activeDefNode: DefinitionNode | undefined
+    ): ActiveFileOutlineNodeDTO[] {
+        return this.buildFileOutlineWithContext(sourceFile, uri, offset, activeDefNode).fileOutline;
+    }
+
+    private buildFileOutlineWithContext(
+        sourceFile: SourceFile,
+        uri: string,
+        offset: number,
+        activeDefNode: DefinitionNode | undefined
+    ): { fileOutline: ActiveFileOutlineNodeDTO[]; dataContext?: ActiveDataContextDTO } {
+        const sourceText = sourceFile.text || '';
+        let activeRuntimeCtx: InferredRuntimeContext | undefined;
+        let activeAttrs: MergedDefinitionAttributes | undefined;
+
+        const fileOutline = sourceFile.definitions.map(def => {
+            const defType = def.type?.text || 'Unknown';
+            const canonType = this.manager.getCanonicalTypeName(normalizeTypeName(defType));
+            const defName = def.name?.text || '<anonymous>';
+            const modifierKind = def.modifier?.Text;
+            const normId = this.manager.normalizeScopeId(`${defType}:${defName}`);
+            const isActiveDef = Boolean(activeDefNode && def.start === activeDefNode.start && def.end === activeDefNode.end);
+
+            const defScope = this.manager.getScopeById(normId);
+            const declCtx = defScope ? inferDeclarativeDataContext(this.manager, defScope) : undefined;
+            let stmtContexts: Map<StatementNode, ProceduralStatementState> | undefined;
+
+            if (isActiveDef) {
+                activeAttrs = getMergedDefinitionAttributes(this.manager, normId);
+                if (canonType === 'function') {
+                    const proc = walkProceduralFunctionContexts(
+                        this.manager,
+                        def,
+                        defScope || this.manager.projectScope,
+                        offset
+                    );
+                    stmtContexts = proc.statementContexts;
+                    activeRuntimeCtx = proc.contextAtOffset;
+                } else {
+                    activeRuntimeCtx = declCtx;
+                }
+            }
+
+            const children: ActiveFileOutlineNodeDTO[] = [
+                ...(def.attributes || []).map(a => this.buildAttributeOutlineNode(a, uri, sourceText, isActiveDef, offset)),
+                ...(def.complexObjects || []).map(c => this.buildComplexObjectOutlineNode(c, uri, sourceText, isActiveDef, offset)),
+                ...(def.statements || []).map(s => this.buildStatementOutlineNode(s, uri, sourceText, isActiveDef, offset, stmtContexts))
+            ];
+
+            return {
+                id: normId,
+                kind: 'definition' as const,
+                name: defName,
+                definitionType: defType,
+                modifierKind,
+                uri,
+                start: def.start,
+                end: def.end,
+                isActive: isActiveDef || undefined,
+                isExpanded: isActiveDef && children.length > 0 ? true : undefined,
+                contextSchema: declCtx?.sourceSchemaStack[0] || undefined,
+                targetSchema: declCtx?.targetSchemaStack[0] || undefined,
+                children: children.length > 0 ? children : undefined
+            };
+        });
+
+        const dataContext = activeRuntimeCtx
+            ? this.buildActiveDataContext(activeRuntimeCtx, activeAttrs)
+            : undefined;
+        return { fileOutline, dataContext };
     }
 
     public getSchemaForContext(uri: string | undefined, offset: number, projectId?: string): ContextSchemaDTO {
@@ -1666,7 +2362,8 @@ export class ScopeViewerService {
         subCategory: string | undefined,
         page = 1,
         limit = 50,
-        query?: string
+        query?: string,
+        onlyOverridden?: boolean
     ): PaginatedListDTO<SlimSymbolDTO> {
         const safePage = Math.max(1, page);
         const safeLimit = Math.max(1, Math.min(limit, 500));
@@ -1750,6 +2447,7 @@ export class ScopeViewerService {
                         this.manager.modifierContributions.has(normDefId) ||
                         this.manager.reinitializedDefinitions.has(normDefId) ||
                         this.manager.extendedModifiers.has(normDefId);
+                    if (onlyOverridden && !hasProjectOverride) continue;
                     items.push({
                         id: `${def.definitionType || targetDefType}:${def.name}`,
                         name: def.name,

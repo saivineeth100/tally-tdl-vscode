@@ -2,6 +2,10 @@
 
 The **Tally XML API Playground** is a powerful visual interface embedded directly inside Visual Studio Code for authoring, testing, and debugging Tally XML requests and TDL export queries.
 
+<p align="center">
+  <img src="../images/showcase/api-playground.gif" alt="Tally XML API Playground Visual Builder and XML Sync" width="840" />
+</p>
+
 ---
 
 ## Key Features
@@ -54,6 +58,10 @@ A curated catalog of production-ready, full XML request envelopes across three p
 - **Live Company Detection**: Select active companies from the dropdown or refresh the running companies list with one click.
 - **Request History**: Review previous executions with timestamp, HTTP status, and elapsed duration.
 - **Tabular Response Viewer**: Inspect XML response payloads as structured interactive tables or raw formatted XML.
+
+<p align="center">
+  <img src="../images/showcase/xml-table-viewer.gif" alt="Tally Response Viewer with Dynamic Variables and Interactive Table" width="840" />
+</p>
 
 ---
 
