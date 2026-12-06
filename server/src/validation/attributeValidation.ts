@@ -7,7 +7,12 @@ import { normalizeUri } from '../utils/uri';
 import { areTypesCompatible, inferExpressionType, STRUCTURAL_DEFINITION_TYPES } from "./validationUtils";
 import { validateFunctionCall, validateBinaryExpression, walkAndValidateExpression } from "./expressionValidation";
 import { DiagnosticRules, createDiagnostic, createDiagnosticWithData, UnknownAttributeData, MissingDefinitionData, DefinitionNotInScopeData, UnknownSchemaPropertyData } from '../diagnostics';
-import { ScopeManager } from '../semantics/scopeManager';
+import {
+    InferredRuntimeContext,
+    ScopeManager,
+    inferDeclarativeDataContext,
+    resolveSchemaMember
+} from '../semantics/scopeManager';
 import { ALLOWED_ON_EVENTS_BY_DEF, KNOWN_TDL_EVENTS } from '../semantics/scopeManager/types';
 import { getExpectedTypeForMenuItem } from '../utils/attributeUtils';
 import { URI } from 'vscode-uri';
@@ -24,8 +29,65 @@ export function validateDefinitionAttributes(
     const DefTypeNorm = normalizeTypeName(defTypeName);
     const allowedAttrs = scopeManager.globalScope.attributes.get(DefTypeNorm);
 
+    // Seed declarative runtime context for expressions, Storage, Fetch, and Object checks
+    const defScopeId = `${defTypeName}:${def.name?.text || ''}`;
+    const defScope = scopeManager.findDefinitionScope(defScopeId);
+    const defContext = defScope ? inferDeclarativeDataContext(scopeManager, defScope) : undefined;
+
+    if (DefTypeNorm === 'collection') {
+        const collectionSchema = defContext?.sourceSchemaStack[0];
+        for (const attr of def.attributes) {
+            if (!attr.name) continue;
+            const attrNameNorm = normalizeTypeName(attr.name.text);
+            for (const valNode of attr.value) {
+                if (valNode.kind === SyntaxKind.Empty) continue;
+                walkAndValidateExpression(
+                    valNode,
+                    doc,
+                    scopeManager,
+                    diagnostics,
+                    defScopeId,
+                    projectNodes,
+                    undefined,
+                    defContext
+                );
+
+                if (collectionSchema && (attrNameNorm === 'fetch' || attrNameNorm === 'nativemethod')) {
+                    if (valNode.kind !== SyntaxKind.Identifier && valNode.kind !== SyntaxKind.Literal) continue;
+                    if (valNode.kind === SyntaxKind.Identifier && (valNode as IdentifierNode).isIncomplete) continue;
+                    const rawText = valNode.kind === SyntaxKind.Identifier
+                        ? (valNode as IdentifierNode).text
+                        : String((valNode as LiteralNode).value);
+                    const cleanVal = rawText.replace(/^["']|["']$/g, '').trim();
+                    if (!cleanVal || cleanVal.includes('*') || cleanVal.startsWith('$') || cleanVal.startsWith('##') || cleanVal.startsWith('@')) {
+                        continue;
+                    }
+                    const segments = cleanVal.split('.').map(s => s.trim()).filter(Boolean);
+                    let currSchema: string | undefined = collectionSchema;
+                    for (let segIdx = 0; segIdx < segments.length; segIdx++) {
+                        if (!currSchema) break;
+                        const seg = segments[segIdx];
+                        const resolved = resolveSchemaMember(scopeManager, currSchema, seg, defContext?.collectionComputedMethods);
+                        if (!resolved) {
+                            const schemaObj = scopeManager.resolveSchema(currSchema);
+                            diagnostics.push(createDiagnostic(
+                                DiagnosticRules.UnknownPropertyWarning,
+                                { start: doc.positionAt(valNode.start), end: doc.positionAt(valNode.end) },
+                                seg,
+                                schemaObj?.name || currSchema
+                            ));
+                            break;
+                        }
+                        currSchema = resolved.targetSchemaName;
+                    }
+                }
+            }
+        }
+        return diagnostics;
+    }
+
     // Skip validation if we don't have metadata for this definition type
-    if (!allowedAttrs || ["collection", "object"].includes(DefTypeNorm)) {
+    if (!allowedAttrs || DefTypeNorm === 'object') {
         return diagnostics;
     }
 
@@ -373,6 +435,10 @@ export function validateDefinitionAttributes(
                         name: targetAttribute,
                         value: mockValue
                     };
+                    const localTargetScope = scopeManager.findDefinitionScope(`${currentScopeDefType}:${currentScopeDefName}`);
+                    const localTargetContext = localTargetScope
+                        ? inferDeclarativeDataContext(scopeManager, localTargetScope)
+                        : defContext;
                     validateAttributeParameters(
                         mockAttr,
                         targetAttrs.get(targetAttrNameLower)!,
@@ -382,7 +448,8 @@ export function validateDefinitionAttributes(
                         currentScopeDefType,
                         currentScopeDefName,
                         projectNodes,
-                        `${defTypeName}:${def.name?.text || ''}`
+                        `${defTypeName}:${def.name?.text || ''}`,
+                        localTargetContext
                     );
                 }
             }
@@ -505,7 +572,9 @@ export function validateDefinitionAttributes(
                 scopeManager,
                 defTypeName,
                 def.name?.text || '',
-                projectNodes
+                projectNodes,
+                undefined,
+                defContext
             );
         }
     }
@@ -522,7 +591,8 @@ export function validateAttributeParameters(
     defTypeName: string,
     defName: string,
     projectNodes?: Set<string>,
-    enclosingScopeId?: string
+    enclosingScopeId?: string,
+    runtimeContext?: InferredRuntimeContext
 ) {
     const isMenuItemList = attrDef.type?.toLowerCase() === 'menu item list' && normalizeTypeName(attr.name.text) !== 'indent';
 
@@ -662,7 +732,9 @@ export function validateAttributeParameters(
             scopeManager,
             diagnostics,
             enclosingScopeId || (defTypeName + ':' + defName),
-            projectNodes
+            projectNodes,
+            undefined,
+            runtimeContext
         );
 
         // If it's another expression (binary/unary), we skip keyword/logical validation for the node itself
@@ -683,6 +755,25 @@ export function validateAttributeParameters(
 
         const cleanValue = paramValue.replace(/^["']|["']$/g, '');
         if (!cleanValue) continue;
+
+        const normDefTypeForAttr = normalizeTypeName(defTypeName);
+        const normAttrNameForParam = normalizeTypeName(attr.name.text);
+
+        // Context-aware [Field] Storage : <PropName> validation against enclosing Data Object schema
+        if (normDefTypeForAttr === 'field' && normAttrNameForParam === 'storage' && currentParamIndex === 0) {
+            if (!(paramNode.kind === SyntaxKind.Identifier && (paramNode as IdentifierNode).isIncomplete)) {
+                const schemaName = runtimeContext?.sourceSchemaStack[0];
+                if (schemaName && !resolveSchemaMember(scopeManager, schemaName, cleanValue, runtimeContext?.collectionComputedMethods)) {
+                    const schemaObj = scopeManager.resolveSchema(schemaName);
+                    diagnostics.push(createDiagnostic(
+                        DiagnosticRules.UnknownPropertyWarning,
+                        { start: doc.positionAt(paramNode.start), end: doc.positionAt(paramNode.end) },
+                        cleanValue,
+                        schemaObj?.name || schemaName
+                    ));
+                }
+            }
+        }
 
         // Action Validation (if it's not a Keyword ParameterType but still DataType is Action)
         if (paramDef.KeywordSet) {
@@ -758,6 +849,32 @@ export function validateAttributeParameters(
                 const defs = scopeManager.resolveDefinition(cleanValue, refersToType, currentScope, projectNodes);
                 if (defs && defs.length > 0) {
                     resolvedDef = defs[0];
+                }
+            }
+
+            if (normAttrNameForParam === 'object' && currentParamIndex === 0 && ['part', 'line', 'field'].includes(normDefTypeForAttr)) {
+                if (scopeManager.resolveSchema(cleanValue)) {
+                    continue;
+                }
+                if (normDefTypeForAttr === 'part' || normDefTypeForAttr === 'line') {
+                    const targetScope = scopeManager.findDefinitionScope(`${defTypeName}:${defName}`);
+                    const parentCtx = targetScope ? inferDeclarativeDataContext(scopeManager, targetScope, true) : undefined;
+                    const parentSchema = parentCtx?.sourceSchemaStack[0];
+                    if (parentSchema) {
+                        if (resolveSchemaMember(scopeManager, parentSchema, cleanValue, parentCtx?.collectionComputedMethods)) {
+                            continue;
+                        }
+                        if (!resolvedDef) {
+                            const parentSchemaObj = scopeManager.resolveSchema(parentSchema);
+                            diagnostics.push(createDiagnostic(
+                                DiagnosticRules.UnknownSubCollectionProperty,
+                                { start: startPos, end: endPos },
+                                cleanValue,
+                                parentSchemaObj?.name || parentSchema
+                            ));
+                            continue;
+                        }
+                    }
                 }
             }
 

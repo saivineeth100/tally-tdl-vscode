@@ -5,7 +5,9 @@ import {
     ComplexMethodReferenceNode,
     ConditionalExpressionNode,
     FunctionCallNode,
+    IdentifierNode,
     ListNode,
+    LiteralNode,
     MethodReferenceNode,
     Node,
     SyntaxKind,
@@ -15,8 +17,32 @@ import { TokenKind } from '../core/lexer/tokenKind';
 import { normalizeTypeName } from '../utils/normalizeUtils';
 import { areTypesCompatible, inferExpressionType } from "./validationUtils";
 import { DiagnosticRules, createDiagnostic } from '../diagnostics';
-import { ScopeManager, getFieldsInScope } from '../semantics/scopeManager';
+import {
+    InferredRuntimeContext,
+    ScopeManager,
+    applyFunctionCallArgumentContext,
+    cloneRuntimeContext,
+    getFieldsInScope,
+    inferDeclarativeDataContext,
+    resolveAccessNameScopes,
+    resolveSchemaMember
+} from '../semantics/scopeManager';
+import { Scope } from '../semantics/scopeManager/types';
 import { validateFunctionArity } from "./arityValidation";
+
+function getStaticExprText(node: Node | undefined): string | undefined {
+    if (!node) return undefined;
+    if (node.kind === SyntaxKind.Literal) {
+        const val = (node as LiteralNode).value;
+        return val !== undefined ? String(val).replace(/^["']|["']$/g, '').trim() : undefined;
+    }
+    if (node.kind === SyntaxKind.Identifier) {
+        const id = node as IdentifierNode;
+        if (id.isIncomplete) return undefined;
+        return id.text.replace(/^["']|["']$/g, '').trim();
+    }
+    return undefined;
+}
 
 /**
  * Recursively walk an expression AST node and validate any nested functions or field references.
@@ -28,16 +54,45 @@ export function walkAndValidateExpression(
     diagnostics: Diagnostic[],
     currentDefinitionScopeId: string,
     projectScope?: Set<string>,
-    expectedType?: string
+    expectedType?: string,
+    runtimeContext?: InferredRuntimeContext
 ) {
     if (!node) return;
 
     if (node.kind === SyntaxKind.FunctionCall) {
         const funcNode = node as FunctionCallNode;
+        const funcName = funcNode.functionName?.text?.replace(/^\$\$/, '');
+        const normFnName = funcName ? normalizeTypeName(funcName) : '';
+
+        if ((normFnName === 'accessobj' || normFnName === 'objectof') && funcNode.arguments && funcNode.arguments.length >= 1) {
+            const arg0Text = getStaticExprText(funcNode.arguments[0]);
+            const normArg0 = arg0Text ? normalizeTypeName(arg0Text) : '';
+            if (arg0Text && normArg0 !== 'part' && normArg0 !== 'line') {
+                diagnostics.push(createDiagnostic(
+                    DiagnosticRules.InvalidAccessNameTargetType,
+                    { start: doc.positionAt(funcNode.arguments[0].start), end: doc.positionAt(funcNode.arguments[0].end) },
+                    arg0Text
+                ));
+            } else if ((normArg0 === 'part' || normArg0 === 'line') && funcNode.arguments.length >= 2) {
+                const arg1Text = getStaticExprText(funcNode.arguments[1]);
+                if (arg1Text) {
+                    const targets = resolveAccessNameScopes(scopeManager, normArg0, arg1Text, runtimeContext?.interfaceScope);
+                    if (targets.length === 0) {
+                        const canonType = scopeManager.getCanonicalTypeName(normArg0) || arg0Text!;
+                        diagnostics.push(createDiagnostic(
+                            DiagnosticRules.UnknownAccessName,
+                            { start: doc.positionAt(funcNode.arguments[1].start), end: doc.positionAt(funcNode.arguments[1].end) },
+                            canonType,
+                            arg1Text
+                        ));
+                    }
+                }
+            }
+        }
+
         validateFunctionCall(funcNode, expectedType, doc, scopeManager, diagnostics, projectScope, false);
 
         if (funcNode.arguments && funcNode.arguments.length > 0) {
-            const funcName = funcNode.functionName?.text?.replace(/^\$\$/, '');
             const currentScope = scopeManager.getScopeAt(doc.uri, funcNode.start) || scopeManager.projectScope;
             const func = funcName ? scopeManager.resolveFunction(funcName, currentScope, projectScope) : undefined;
             const params = func?.parameters;
@@ -48,6 +103,9 @@ export function walkAndValidateExpression(
                 const paramDef = params
                     ? (params[i] ?? (lastParam?.IsVariableArgument ? lastParam : undefined))
                     : undefined;
+                const argContext = runtimeContext
+                    ? applyFunctionCallArgumentContext(scopeManager, funcNode, i, runtimeContext)
+                    : undefined;
                 walkAndValidateExpression(
                     arg,
                     doc,
@@ -55,38 +113,54 @@ export function walkAndValidateExpression(
                     diagnostics,
                     currentDefinitionScopeId,
                     projectScope,
-                    paramDef?.DataType
+                    paramDef?.DataType,
+                    argContext
                 );
             }
         }
     } else if (node.kind === SyntaxKind.List) {
         const list = node as ListNode;
         for (const item of list.values || []) {
-            walkAndValidateExpression(item, doc, scopeManager, diagnostics, currentDefinitionScopeId, projectScope);
+            walkAndValidateExpression(item, doc, scopeManager, diagnostics, currentDefinitionScopeId, projectScope, undefined, runtimeContext);
         }
     } else if (node.kind === SyntaxKind.FieldReference) {
-        validateFieldReference(node as import('../core/ast/ast').FieldReferenceNode, doc, scopeManager, diagnostics, currentDefinitionScopeId);
+        validateFieldReference(
+            node as import('../core/ast/ast').FieldReferenceNode,
+            doc,
+            scopeManager,
+            diagnostics,
+            currentDefinitionScopeId,
+            runtimeContext?.interfaceScope
+        );
     } else if (node.kind === SyntaxKind.VariableReference) {
         // Can add variable validation here in the future
     } else if (node.kind === SyntaxKind.MethodReference) {
-        validateMethodReference(node as MethodReferenceNode | ComplexMethodReferenceNode, doc, scopeManager, diagnostics, currentDefinitionScopeId, projectScope);
+        validateMethodReference(
+            node as MethodReferenceNode | ComplexMethodReferenceNode,
+            doc,
+            scopeManager,
+            diagnostics,
+            currentDefinitionScopeId,
+            projectScope,
+            runtimeContext
+        );
     } else if (node.kind === SyntaxKind.ConditionalExpression) {
         const condExpr = node as ConditionalExpressionNode;
-        walkAndValidateExpression(condExpr.condition, doc, scopeManager, diagnostics, currentDefinitionScopeId, projectScope, 'Logical');
-        walkAndValidateExpression(condExpr.thenBranch, doc, scopeManager, diagnostics, currentDefinitionScopeId, projectScope, expectedType);
+        walkAndValidateExpression(condExpr.condition, doc, scopeManager, diagnostics, currentDefinitionScopeId, projectScope, 'Logical', runtimeContext);
+        walkAndValidateExpression(condExpr.thenBranch, doc, scopeManager, diagnostics, currentDefinitionScopeId, projectScope, expectedType, runtimeContext);
         if (condExpr.elseBranch) {
-            walkAndValidateExpression(condExpr.elseBranch, doc, scopeManager, diagnostics, currentDefinitionScopeId, projectScope, expectedType);
+            walkAndValidateExpression(condExpr.elseBranch, doc, scopeManager, diagnostics, currentDefinitionScopeId, projectScope, expectedType, runtimeContext);
         }
     }
 
     if ('operator' in node && 'left' in node && 'right' in node) {
         const binExpr = node as BinaryExpressionNode;
-        walkAndValidateExpression(binExpr.left, doc, scopeManager, diagnostics, currentDefinitionScopeId, projectScope);
-        walkAndValidateExpression(binExpr.right, doc, scopeManager, diagnostics, currentDefinitionScopeId, projectScope);
+        walkAndValidateExpression(binExpr.left, doc, scopeManager, diagnostics, currentDefinitionScopeId, projectScope, undefined, runtimeContext);
+        walkAndValidateExpression(binExpr.right, doc, scopeManager, diagnostics, currentDefinitionScopeId, projectScope, undefined, runtimeContext);
     } else if ('operator' in node && !('left' in node) && 'right' in node) {
         const unExpr = node as UnaryExpressionNode;
         if (unExpr.right) {
-            walkAndValidateExpression(unExpr.right, doc, scopeManager, diagnostics, currentDefinitionScopeId, projectScope);
+            walkAndValidateExpression(unExpr.right, doc, scopeManager, diagnostics, currentDefinitionScopeId, projectScope, undefined, runtimeContext);
         }
     }
 }
@@ -247,14 +321,13 @@ export function validateFieldReference(
     doc: TextDocument,
     scopeManager: ScopeManager,
     diagnostics: Diagnostic[],
-    currentDefinitionScopeId: string
+    currentDefinitionScopeId: string,
+    interfaceScopeOverride?: Scope
 ) {
     if (!fieldNode.fieldName || !fieldNode.fieldName.text) return;
     const fieldName = fieldNode.fieldName.text;
 
-    // Use our new getFieldsInScope helper
-    // To do this we need a minimal ResolutionContext
-    const scope = scopeManager.findDefinitionScope(currentDefinitionScopeId);
+    const scope = interfaceScopeOverride ?? scopeManager.findDefinitionScope(currentDefinitionScopeId);
     if (!scope) return;
 
     const inScopeFields = getFieldsInScope({
@@ -287,141 +360,227 @@ const UI_OBJECT_CONTEXT_TYPES = new Set([
     'current',
 ]);
 
+function walkPathSpecWithoutSchema(
+    pathSpecs: import('../core/ast/ast').PathSpec[] | undefined,
+    doc: TextDocument,
+    scopeManager: ScopeManager,
+    diagnostics: Diagnostic[],
+    currentDefinitionScopeId: string,
+    projectScope: Set<string> | undefined,
+    outerContext: InferredRuntimeContext | undefined
+): void {
+    for (const spec of pathSpecs || []) {
+        if (spec.index) {
+            walkAndValidateExpression(spec.index, doc, scopeManager, diagnostics, currentDefinitionScopeId, projectScope, undefined, outerContext);
+        }
+        if (spec.condition) {
+            walkAndValidateExpression(spec.condition, doc, scopeManager, diagnostics, currentDefinitionScopeId, projectScope, undefined, outerContext);
+        }
+    }
+}
+
+function validatePathSpecsAndTerminalMethod(
+    startSchemaName: string | undefined,
+    computedMethods: ReadonlySet<string> | undefined,
+    node: MethodReferenceNode | ComplexMethodReferenceNode,
+    doc: TextDocument,
+    scopeManager: ScopeManager,
+    diagnostics: Diagnostic[],
+    currentDefinitionScopeId: string,
+    projectScope: Set<string> | undefined,
+    outerContext: InferredRuntimeContext | undefined
+): void {
+    let currentSchemaName = startSchemaName;
+
+    if (node.pathSpecs) {
+        for (const spec of node.pathSpecs) {
+            const collectionNameText = spec.collectionName.text;
+            let nextSchemaName: string | undefined;
+
+            if (currentSchemaName && !spec.collectionName.isIncomplete && collectionNameText) {
+                const resolved = resolveSchemaMember(scopeManager, currentSchemaName, collectionNameText, computedMethods);
+                if (!resolved) {
+                    const schema = scopeManager.resolveSchema(currentSchemaName);
+                    diagnostics.push(createDiagnostic(
+                        DiagnosticRules.UnknownPropertyWarning,
+                        { start: doc.positionAt(spec.collectionName.start), end: doc.positionAt(spec.collectionName.end) },
+                        collectionNameText,
+                        schema?.name || currentSchemaName
+                    ));
+                    currentSchemaName = undefined;
+                } else {
+                    const isRepeated = !!(resolved.prop?.IsRepeated || (resolved.prop as { isRepeated?: boolean } | undefined)?.isRepeated);
+                    if (spec.index && resolved.prop && !isRepeated) {
+                        diagnostics.push(createDiagnostic(
+                            DiagnosticRules.IndexOnNonRepeatedWarning,
+                            { start: doc.positionAt(spec.collectionName.start), end: doc.positionAt(spec.collectionName.end) },
+                            collectionNameText
+                        ));
+                    }
+                    nextSchemaName = resolved.targetSchemaName;
+                }
+            }
+
+            if (spec.index) {
+                walkAndValidateExpression(spec.index, doc, scopeManager, diagnostics, currentDefinitionScopeId, projectScope, undefined, outerContext);
+            }
+            if (spec.condition) {
+                let conditionCtx = outerContext;
+                if (nextSchemaName) {
+                    conditionCtx = outerContext
+                        ? cloneRuntimeContext(outerContext)
+                        : { sourceSchemaStack: [], targetSchemaStack: [], collectionComputedMethods: new Set() };
+                    conditionCtx.sourceSchemaStack = [nextSchemaName, ...(outerContext?.sourceSchemaStack || [])];
+                }
+                walkAndValidateExpression(spec.condition, doc, scopeManager, diagnostics, currentDefinitionScopeId, projectScope, undefined, conditionCtx);
+            }
+
+            if (currentSchemaName !== undefined) {
+                currentSchemaName = nextSchemaName;
+            }
+        }
+    }
+
+    if (node.methodName && currentSchemaName) {
+        const methodText = node.methodName.text;
+        const isWildcard = 'isWildcard' in node && node.isWildcard;
+        if (!node.methodName.isIncomplete && !isWildcard && methodText && methodText !== '*') {
+            const resolved = resolveSchemaMember(scopeManager, currentSchemaName, methodText, computedMethods);
+            if (!resolved) {
+                const schema = scopeManager.resolveSchema(currentSchemaName);
+                diagnostics.push(createDiagnostic(
+                    DiagnosticRules.UnknownPropertyWarning,
+                    { start: doc.positionAt(node.methodName.start), end: doc.positionAt(node.methodName.end) },
+                    methodText,
+                    schema?.name || currentSchemaName
+                ));
+            }
+        }
+    }
+}
+
 export function validateMethodReference(
     node: MethodReferenceNode | ComplexMethodReferenceNode,
     doc: TextDocument,
     scopeManager: ScopeManager,
     diagnostics: Diagnostic[],
     currentDefinitionScopeId: string,
-    projectScope?: Set<string>
+    projectScope?: Set<string>,
+    runtimeContext?: InferredRuntimeContext
 ) {
-    let currentSchemaName: string | undefined;
+    const defScope = !runtimeContext ? scopeManager.findDefinitionScope(currentDefinitionScopeId) : undefined;
+    const effectiveContext = runtimeContext ?? (defScope ? inferDeclarativeDataContext(scopeManager, defScope) : undefined);
+
+    let explicitSchemaName: string | undefined;
 
     if ('primaryObject' in node) {
-        // ComplexMethodReferenceNode
-        currentSchemaName = node.primaryObject.type?.text;
-        
-        // Also validate the identifier expression
+        explicitSchemaName = node.primaryObject.type?.text;
         if (node.primaryObject.identifier) {
-            walkAndValidateExpression(node.primaryObject.identifier, doc, scopeManager, diagnostics, currentDefinitionScopeId, projectScope);
+            walkAndValidateExpression(
+                node.primaryObject.identifier,
+                doc,
+                scopeManager,
+                diagnostics,
+                currentDefinitionScopeId,
+                projectScope,
+                undefined,
+                effectiveContext
+            );
         }
     } else if (node.objectName) {
-        // Reference access
-        currentSchemaName = node.objectName.text;
+        explicitSchemaName = node.objectName.text;
     }
 
-    if (currentSchemaName) {
-        let currentSchema = scopeManager.resolveSchema(currentSchemaName);
-        
+    if (explicitSchemaName) {
+        const normExplicit = normalizeTypeName(explicitSchemaName);
+        const currentSchema = scopeManager.resolveSchema(explicitSchemaName);
+
         if (!currentSchema) {
-            if (UI_OBJECT_CONTEXT_TYPES.has(normalizeTypeName(currentSchemaName))) {
-                for (const spec of node.pathSpecs || []) {
-                    if (spec.index) {
-                        walkAndValidateExpression(spec.index, doc, scopeManager, diagnostics, currentDefinitionScopeId, projectScope);
+            if (UI_OBJECT_CONTEXT_TYPES.has(normExplicit)) {
+                if ('primaryObject' in node && (normExplicit === 'part' || normExplicit === 'line')) {
+                    const accessText = getStaticExprText(node.primaryObject.identifier);
+                    if (accessText) {
+                        const targets = resolveAccessNameScopes(scopeManager, normExplicit, accessText, effectiveContext?.interfaceScope);
+                        if (targets.length === 0) {
+                            const canonType = scopeManager.getCanonicalTypeName(normExplicit) || explicitSchemaName;
+                            diagnostics.push(createDiagnostic(
+                                DiagnosticRules.UnknownAccessName,
+                                { start: doc.positionAt(node.primaryObject.identifier.start), end: doc.positionAt(node.primaryObject.identifier.end) },
+                                canonType,
+                                accessText
+                            ));
+                            walkPathSpecWithoutSchema(node.pathSpecs, doc, scopeManager, diagnostics, currentDefinitionScopeId, projectScope, effectiveContext);
+                        } else {
+                            const targetCtx = inferDeclarativeDataContext(scopeManager, targets[0]);
+                            const mergedComputed = new Set([
+                                ...(effectiveContext?.collectionComputedMethods || []),
+                                ...targetCtx.collectionComputedMethods
+                            ]);
+                            validatePathSpecsAndTerminalMethod(
+                                targetCtx.sourceSchemaStack[0],
+                                mergedComputed,
+                                node,
+                                doc,
+                                scopeManager,
+                                diagnostics,
+                                currentDefinitionScopeId,
+                                projectScope,
+                                effectiveContext
+                            );
+                        }
+                    } else {
+                        walkPathSpecWithoutSchema(node.pathSpecs, doc, scopeManager, diagnostics, currentDefinitionScopeId, projectScope, effectiveContext);
                     }
-                    if (spec.condition) {
-                        walkAndValidateExpression(spec.condition, doc, scopeManager, diagnostics, currentDefinitionScopeId, projectScope);
-                    }
+                } else {
+                    walkPathSpecWithoutSchema(node.pathSpecs, doc, scopeManager, diagnostics, currentDefinitionScopeId, projectScope, effectiveContext);
                 }
             } else {
+                const targetSpan = 'primaryObject' in node ? node.primaryObject.type : node.objectName!;
                 diagnostics.push(createDiagnostic(
                     DiagnosticRules.UnknownSchemaWarning,
-                    { start: doc.positionAt('primaryObject' in node ? node.primaryObject.type.start : node.objectName!.start), end: doc.positionAt('primaryObject' in node ? node.primaryObject.type.end : node.objectName!.end) },
-                    currentSchemaName
+                    { start: doc.positionAt(targetSpan.start), end: doc.positionAt(targetSpan.end) },
+                    explicitSchemaName
                 ));
+                walkPathSpecWithoutSchema(node.pathSpecs, doc, scopeManager, diagnostics, currentDefinitionScopeId, projectScope, effectiveContext);
             }
-            if (('formula' in node) && node.formula) {
-                walkAndValidateExpression(node.formula, doc, scopeManager, diagnostics, currentDefinitionScopeId, projectScope);
-            }
-            return;
+        } else {
+            validatePathSpecsAndTerminalMethod(
+                currentSchema.name,
+                effectiveContext?.collectionComputedMethods,
+                node,
+                doc,
+                scopeManager,
+                diagnostics,
+                currentDefinitionScopeId,
+                projectScope,
+                effectiveContext
+            );
         }
-
-        if (node.pathSpecs) {
-            for (const spec of node.pathSpecs) {
-                const collectionNameText = spec.collectionName.text;
-                
-                // Validate index access
-                let isRepeated = false;
-                let prop: any = undefined;
-                if (currentSchema.properties) {
-                    for (const p of currentSchema.properties.values()) {
-                        if (normalizeTypeName(p.Name || (p as any).name) === normalizeTypeName(collectionNameText)) {
-                            prop = p;
-                            break;
-                        }
-                    }
-                }
-                
-                if (!prop) {
-                    diagnostics.push(createDiagnostic(
-                        DiagnosticRules.UnknownPropertyWarning,
-                        { start: doc.positionAt(spec.collectionName.start), end: doc.positionAt(spec.collectionName.end) },
-                        collectionNameText,
-                        currentSchema.name
-                    ));
-                    return; // Stop validating path if broken
-                }
-                
-                isRepeated = !!(prop.IsRepeated || prop.isRepeated);
-
-                if (spec.index && !isRepeated) {
-                    diagnostics.push(createDiagnostic(
-                        DiagnosticRules.IndexOnNonRepeatedWarning,
-                        { start: doc.positionAt(spec.collectionName.start), end: doc.positionAt(spec.collectionName.end) },
-                        collectionNameText
-                    ));
-                }
-
-                if (spec.index) {
-                    walkAndValidateExpression(spec.index, doc, scopeManager, diagnostics, currentDefinitionScopeId, projectScope);
-                }
-                if (spec.condition) {
-                    walkAndValidateExpression(spec.condition, doc, scopeManager, diagnostics, currentDefinitionScopeId, projectScope);
-                }
-
-                let nestedSchemaName: string | undefined = undefined;
-                if (currentSchema.complexProperties) {
-                    for (const [key, val] of currentSchema.complexProperties.entries()) {
-                        if (normalizeTypeName(key) === normalizeTypeName(collectionNameText) || 
-                            normalizeTypeName(key) === normalizeTypeName(collectionNameText + 'list')) {
-                            nestedSchemaName = val;
-                            break;
-                        }
-                    }
-                }
-                
-                if (nestedSchemaName) {
-                    currentSchema = scopeManager.resolveSchema(nestedSchemaName);
-                    if (!currentSchema) {
-                        break;
-                    }
-                }
-            }
+    } else if (!('primaryObject' in node)) {
+        // Contextual bare method reference: $Method, $.Prop, $..Prop, _$Prop, $SubColl[1].Prop
+        const stack = effectiveContext?.sourceSchemaStack || [];
+        let stackIndex = 0;
+        if (node.ancestorDepth && node.ancestorDepth > 0) {
+            stackIndex = node.ancestorDepth;
+        } else if (node.relativeDepth && node.relativeDepth > 1) {
+            stackIndex = node.relativeDepth - 1;
         }
+        const activeSchema = stackIndex < stack.length ? stack[stackIndex] : undefined;
 
-        if (node.methodName && currentSchema) {
-            const methodText = node.methodName.text;
-            let prop: any = undefined;
-            if (currentSchema.properties) {
-                for (const p of currentSchema.properties.values()) {
-                    if (normalizeTypeName(p.Name || (p as any).name) === normalizeTypeName(methodText)) {
-                        prop = p;
-                        break;
-                    }
-                }
-            }
-            if (!prop) {
-                diagnostics.push(createDiagnostic(
-                    DiagnosticRules.UnknownPropertyWarning,
-                    { start: doc.positionAt(node.methodName.start), end: doc.positionAt(node.methodName.end) },
-                    methodText,
-                    currentSchema.name
-                ));
-            }
-        }
+        validatePathSpecsAndTerminalMethod(
+            activeSchema,
+            effectiveContext?.collectionComputedMethods,
+            node,
+            doc,
+            scopeManager,
+            diagnostics,
+            currentDefinitionScopeId,
+            projectScope,
+            effectiveContext
+        );
     }
 
     if (('formula' in node) && node.formula) {
-        walkAndValidateExpression(node.formula, doc, scopeManager, diagnostics, currentDefinitionScopeId, projectScope);
+        walkAndValidateExpression(node.formula, doc, scopeManager, diagnostics, currentDefinitionScopeId, projectScope, undefined, effectiveContext);
     }
 }

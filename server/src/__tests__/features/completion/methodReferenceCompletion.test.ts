@@ -81,13 +81,14 @@ describe('Method Reference Completion Tests', () => {
     it('Completion for nested property path after $Method.|', async () => {
         const input = `
         [Report: complex]
+        Object: Ledger
         Set As: $Bills.
         `;
         harness.simulateOpen('file:///test.tdl', 'tdl', input);
         harness.runtime.documentLifecycle.processPendingDocuments();
         const doc = harness.documents.get('file:///test.tdl')!;
         
-        const pos = { line: 2, character: 23 }; // after .
+        const pos = { line: 3, character: 23 }; // after .
         const items = await harness.runtime.completion.complete({ textDocument: { uri: doc.uri }, position: pos });
 
         const labels = items.items.map(i => i.label);

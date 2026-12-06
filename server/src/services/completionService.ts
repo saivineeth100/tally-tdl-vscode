@@ -6,7 +6,14 @@ import { detectCompletionContext, detectXmlCompletionContext, findDefinitionAtCu
 import { buildFunctionDocumentation, buildAttributeDocumentation } from '../features/completion/utils';
 import { provideDefinitionTypeCompletions, getSuggestionsForDefinitionType } from '../features/completion/providers/definitionProvider';
 import { provideFunctionCompletions, getFunctionSuggestions } from '../features/completion/providers/functionProvider';
-import { provideVariableCompletions, provideFormulaCompletions, provideFieldReferenceCompletions } from '../features/completion/providers/variableProvider';
+import {
+    provideVariableCompletions,
+    provideFormulaCompletions,
+    provideFieldReferenceCompletions,
+    provideMethodCompletions,
+    provideAccessNameCompletions
+} from '../features/completion/providers/variableProvider';
+import { walkProceduralFunctionContexts } from '../semantics/scopeManager';
 import { provideXmlSchemaAttributeCompletions, provideSchemaTypeCompletions, provideXmlAttributeValueCompletions, provideMethodPropertyCompletions } from '../features/completion/providers/xmlProvider';
 import { provideAttributeCompletions, provideAttributeValueCompletions } from '../features/completion/providers/attributeProvider';
 import { provideModifierValueCompletions } from '../features/completion/providers/modifierProvider';
@@ -152,7 +159,35 @@ export class CompletionService {
                 break;
 
             case 'field_reference':
-                items.push(...provideFieldReferenceCompletions(this.stateStore, params.textDocument.uri, offset, context.partial));
+                items.push(...provideFieldReferenceCompletions(
+                    this.stateStore,
+                    params.textDocument.uri,
+                    offset,
+                    context.partial,
+                    context.textBefore || textBefore,
+                    currentDef
+                ));
+                break;
+
+            case 'method':
+                items.push(...provideMethodCompletions(
+                    scopeManager,
+                    params.textDocument.uri,
+                    offset,
+                    context.partial,
+                    context.textBefore || textBefore,
+                    currentDef
+                ));
+                break;
+
+            case 'access_name':
+                items.push(...provideAccessNameCompletions(
+                    scopeManager,
+                    params.textDocument.uri,
+                    offset,
+                    context.accessObjType || 'Part',
+                    context.partial
+                ));
                 break;
 
             case 'formula': // Legacy
@@ -170,7 +205,14 @@ export class CompletionService {
                 break;
 
             case 'method_property':
-                items.push(...provideMethodPropertyCompletions(scopeManager, context.partial, currentDef));
+                items.push(...provideMethodPropertyCompletions(
+                    scopeManager,
+                    context.partial,
+                    currentDef,
+                    params.textDocument.uri,
+                    offset,
+                    context.textBefore || textBefore
+                ));
                 break;
 
             case 'attribute':
@@ -249,6 +291,74 @@ export class CompletionService {
             case 'function_action_parameter':
                 if (currentDef && context.actionName && context.paramIndex !== undefined) {
                     const actionName = context.actionName.toLowerCase();
+                    const actionNorm = normalizeTypeName(context.actionName);
+                    const fnScope = scopeManager.getScopeAt(params.textDocument.uri, offset) || scopeManager.projectScope;
+                    const { contextAtOffset } = walkProceduralFunctionContexts(scopeManager, currentDef, fnScope, offset);
+                    const lowerPartial = context.partial.toLowerCase();
+
+                    if (context.paramIndex === 0) {
+                        if (actionNorm === 'newobject') {
+                            for (const schemaName of scopeManager.getAllPrimarySchemas()) {
+                                const schemaSym = scopeManager.resolveSchema(schemaName);
+                                const displayName = schemaSym?.name || schemaName;
+                                if (lowerPartial === '' || displayName.toLowerCase().includes(lowerPartial)) {
+                                    items.push({
+                                        label: displayName,
+                                        kind: CompletionItemKind.Class,
+                                        detail: 'Primary Schema Object',
+                                        insertText: displayName,
+                                        sortText: '0_' + displayName.toLowerCase()
+                                    });
+                                }
+                            }
+                        } else if (actionNorm === 'setvalue') {
+                            const tgtSchemaName = contextAtOffset.targetSchemaStack[0];
+                            const tgtSchema = tgtSchemaName ? scopeManager.resolveSchema(tgtSchemaName) : undefined;
+                            if (tgtSchema) {
+                                for (const prop of tgtSchema.properties.values()) {
+                                    if (lowerPartial === '' || prop.Name.toLowerCase().includes(lowerPartial)) {
+                                        items.push({
+                                            label: prop.Name,
+                                            kind: CompletionItemKind.Field,
+                                            detail: `${tgtSchema.name}.${prop.Name} (${prop.DataType || 'String'})`,
+                                            insertText: prop.Name,
+                                            sortText: '0_' + prop.Name.toLowerCase()
+                                        });
+                                    }
+                                }
+                            }
+                        } else if (actionNorm === 'insertcollectionobject' || actionNorm === 'settarget' || actionNorm === 'setobject') {
+                            const stack = actionNorm === 'setobject'
+                                ? contextAtOffset.sourceSchemaStack
+                                : contextAtOffset.targetSchemaStack;
+                            if ((actionNorm === 'settarget' || actionNorm === 'setobject') && stack.length > 1) {
+                                if (lowerPartial === '' || '..'.includes(lowerPartial)) {
+                                    items.push({
+                                        label: '..',
+                                        kind: CompletionItemKind.Keyword,
+                                        detail: `Pop to parent object (${stack[1]})`,
+                                        insertText: '..',
+                                        sortText: '0_..'
+                                    });
+                                }
+                            }
+                            const activeSchema = stack[0] ? scopeManager.resolveSchema(stack[0]) : undefined;
+                            if (activeSchema?.complexProperties) {
+                                for (const [propKey, subSchema] of activeSchema.complexProperties.entries()) {
+                                    if (lowerPartial === '' || propKey.toLowerCase().includes(lowerPartial)) {
+                                        items.push({
+                                            label: propKey,
+                                            kind: CompletionItemKind.Property,
+                                            detail: `${activeSchema.name}.${propKey} -> ${subSchema}`,
+                                            insertText: propKey,
+                                            sortText: '0_' + propKey.toLowerCase()
+                                        });
+                                    }
+                                }
+                            }
+                        }
+                    }
+
                     const actionDef = Array.from(scopeManager.globalScope.actions.values()).find(a => 
                         a.name.toLowerCase() === actionName || 
                         (a.aliases && a.aliases.toLowerCase().split(',').map((al: string) => al.trim()).includes(actionName))

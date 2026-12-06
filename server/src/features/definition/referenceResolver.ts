@@ -1,5 +1,25 @@
-import { SourceFile, SyntaxKind, IdentifierNode, LiteralNode, FunctionCallNode, VariableReferenceNode, FieldReferenceNode, FormulaReferenceNode } from '../../core/ast/ast';
-import { ScopeManager } from '../../semantics/scopeManager';
+import {
+    ComplexMethodReferenceNode,
+    DefinitionNode,
+    FieldReferenceNode,
+    FormulaReferenceNode,
+    FunctionCallNode,
+    IdentifierNode,
+    LiteralNode,
+    MethodReferenceNode,
+    Node,
+    SourceFile,
+    SyntaxKind,
+    VariableReferenceNode
+} from '../../core/ast/ast';
+import {
+    ScopeManager,
+    inferContextAtNode,
+    inferDeclarativeDataContext,
+    resolveAccessNameScopes,
+    resolveSchemaMember,
+    walkProceduralFunctionContexts
+} from '../../semantics/scopeManager';
 import { getExpectedTypeForMenuItem } from '../../utils/attributeUtils';
 import { normalizeTypeName, isIncludeDefinitionType } from '../../utils/normalizeUtils';
 import { findDefinitionAtOffset, findAttributeAtOffset, findStatementAtOffset, findNodeAtOffset } from '../../core/ast/astQuery';
@@ -110,6 +130,154 @@ export function getExpectedTypeForAttribute(attrName: string, scopeManager?: Sco
  * @param uri Document URI
  * @returns ReferenceInfo if a reference is found, undefined otherwise
  */
+function extractStaticNodeText(node: Node | undefined): string | undefined {
+    if (!node) return undefined;
+    if (node.kind === SyntaxKind.Literal) {
+        return String((node as LiteralNode).value ?? '').replace(/^["']|["']$/g, '').trim();
+    }
+    if (node.kind === SyntaxKind.Identifier) {
+        return (node as IdentifierNode).text.replace(/^["']|["']$/g, '').trim();
+    }
+    return undefined;
+}
+
+function resolveContextualReference(
+    deepestNode: Node,
+    rootNodes: Node[],
+    offset: number,
+    def: DefinitionNode,
+    scopeManager: ScopeManager | undefined,
+    uri: string | undefined,
+    isSetValueTarget: boolean = false
+): ReferenceInfo | undefined {
+    if (!scopeManager || !uri) return undefined;
+    const scope = scopeManager.getScopeAt(uri, offset);
+    if (!scope) return undefined;
+
+    if (deepestNode.parent?.kind === SyntaxKind.FunctionCall) {
+        const fnCall = deepestNode.parent as FunctionCallNode;
+        const fnNorm = normalizeTypeName(fnCall.functionName?.text?.replace(/^\$\$/, '') || '');
+        if ((fnNorm === 'accessobj' || fnNorm === 'objectof') && fnCall.arguments[1] === deepestNode) {
+            const defType = extractStaticNodeText(fnCall.arguments[0]);
+            const accessName = extractStaticNodeText(deepestNode);
+            const normDefType = defType ? normalizeTypeName(defType) : '';
+            if ((normDefType === 'part' || normDefType === 'line') && accessName) {
+                const canonType = normDefType === 'part' ? 'Part' : 'Line';
+                return {
+                    name: accessName,
+                    expectedType: `AccessName:${canonType}`,
+                    start: deepestNode.start,
+                    end: deepestNode.end
+                };
+            }
+        }
+    }
+
+    if (deepestNode.parent?.kind === SyntaxKind.MethodReference && 'primaryObject' in deepestNode.parent) {
+        const complexRef = deepestNode.parent as ComplexMethodReferenceNode;
+        if (complexRef.primaryObject.identifier === deepestNode) {
+            const defType = complexRef.primaryObject.type?.text;
+            const normDefType = defType ? normalizeTypeName(defType) : '';
+            const accessName = extractStaticNodeText(deepestNode);
+            if ((normDefType === 'part' || normDefType === 'line') && accessName) {
+                const canonType = normDefType === 'part' ? 'Part' : 'Line';
+                return {
+                    name: accessName,
+                    expectedType: `AccessName:${canonType}`,
+                    start: deepestNode.start,
+                    end: deepestNode.end
+                };
+            }
+        }
+    }
+
+    const baseCtx = normalizeTypeName(def.type.text) === 'function' && def.statements
+        ? walkProceduralFunctionContexts(scopeManager, def, scope, offset).contextAtOffset
+        : inferDeclarativeDataContext(scopeManager, scope);
+    const nodeCtx = inferContextAtNode(scopeManager, def, rootNodes, deepestNode, baseCtx);
+
+    if (isSetValueTarget && deepestNode.kind === SyntaxKind.Identifier) {
+        const targetSchema = nodeCtx.targetSchemaStack[0];
+        if (targetSchema) {
+            return {
+                name: (deepestNode as IdentifierNode).text,
+                expectedType: `SchemaProperty:${targetSchema}`,
+                start: deepestNode.start,
+                end: deepestNode.end
+            };
+        }
+    }
+
+    const methodRefNode: MethodReferenceNode | ComplexMethodReferenceNode | undefined =
+        deepestNode.kind === SyntaxKind.MethodReference
+            ? (deepestNode as MethodReferenceNode | ComplexMethodReferenceNode)
+            : (deepestNode.parent?.kind === SyntaxKind.MethodReference
+                ? (deepestNode.parent as MethodReferenceNode | ComplexMethodReferenceNode)
+                : undefined);
+
+    if (methodRefNode) {
+        let startSchema: string | undefined;
+        let computedMethods = nodeCtx.collectionComputedMethods;
+
+        if ('primaryObject' in methodRefNode) {
+            const primType = methodRefNode.primaryObject.type?.text || '';
+            const normPrim = normalizeTypeName(primType);
+            if (normPrim === 'part' || normPrim === 'line') {
+                const acc = extractStaticNodeText(methodRefNode.primaryObject.identifier);
+                if (acc) {
+                    const targets = resolveAccessNameScopes(scopeManager, normPrim, acc, nodeCtx.interfaceScope || scope);
+                    if (targets.length > 0) {
+                        const tCtx = inferDeclarativeDataContext(scopeManager, targets[0]);
+                        startSchema = tCtx.sourceSchemaStack[0];
+                        computedMethods = tCtx.collectionComputedMethods;
+                    }
+                }
+            } else {
+                startSchema = scopeManager.resolveSchema(primType)?.name;
+            }
+        } else if (methodRefNode.objectName) {
+            startSchema = scopeManager.resolveSchema(methodRefNode.objectName.text)?.name;
+        } else {
+            const stack = nodeCtx.sourceSchemaStack || [];
+            let stackIdx = 0;
+            if (methodRefNode.ancestorDepth && methodRefNode.ancestorDepth > 0) {
+                stackIdx = methodRefNode.ancestorDepth;
+            } else if (methodRefNode.relativeDepth && methodRefNode.relativeDepth > 1) {
+                stackIdx = methodRefNode.relativeDepth - 1;
+            }
+            startSchema = stackIdx < stack.length ? stack[stackIdx] : undefined;
+        }
+
+        if (startSchema) {
+            let currSchema: string | undefined = startSchema;
+            for (const spec of methodRefNode.pathSpecs || []) {
+                if (!currSchema) break;
+                if (spec.collectionName === deepestNode) {
+                    return {
+                        name: spec.collectionName.text,
+                        expectedType: `SchemaProperty:${currSchema}`,
+                        start: spec.collectionName.start,
+                        end: spec.collectionName.end
+                    };
+                }
+                const step = resolveSchemaMember(scopeManager, currSchema, spec.collectionName.text, computedMethods);
+                currSchema = step?.targetSchemaName;
+            }
+
+            if (currSchema && methodRefNode.methodName?.text) {
+                return {
+                    name: methodRefNode.methodName.text,
+                    expectedType: `SchemaProperty:${currSchema}`,
+                    start: methodRefNode.methodName.start,
+                    end: methodRefNode.methodName.end
+                };
+            }
+        }
+    }
+
+    return undefined;
+}
+
 export function findReferenceAtOffset(
     sourceFile: SourceFile,
     offset: number,
@@ -194,9 +362,28 @@ export function findReferenceAtOffset(
     if (def.statements) {
         const stmt = findStatementAtOffset(def, offset);
         if (stmt) {
-            // Check expression AST nodes inside statement arguments (handles ##Var, #Field, @Formula, $$Func, nested binary ops)
+            // Check expression AST nodes inside statement arguments (handles ##Var, #Field, @Formula, $$Func, $Method, AccessName, nested binary ops)
             const deepestStmtNode = findNodeAtOffset(stmt.args, offset);
             if (deepestStmtNode) {
+                const isSetValueTarget = !!(
+                    stmt.action &&
+                    normalizeTypeName(stmt.action.text) === 'setvalue' &&
+                    stmt.args[0] &&
+                    offset >= stmt.args[0].start &&
+                    offset <= stmt.args[0].end
+                );
+                const contextualStmtRef = resolveContextualReference(
+                    deepestStmtNode,
+                    stmt.args,
+                    offset,
+                    def,
+                    scopeManager,
+                    uri,
+                    isSetValueTarget
+                );
+                if (contextualStmtRef) {
+                    return contextualStmtRef;
+                }
                 if (deepestStmtNode.kind === SyntaxKind.VariableReference ||
                     (deepestStmtNode.kind === SyntaxKind.Identifier && (deepestStmtNode as IdentifierNode).text.startsWith('##')) ||
                     (deepestStmtNode.kind === SyntaxKind.Identifier && deepestStmtNode.parent?.kind === SyntaxKind.VariableReference)) {
@@ -458,12 +645,24 @@ export function findReferenceAtOffset(
             expectedType = def.type.text;
         }
 
+        // [Field] Storage : <PropOrUdf> resolves against enclosing Data Object schema or UDFs
+        if (!expectedType && normalizeTypeName(def.type.text) === 'field' && attrNameLower === 'storage' && paramIndex === 0) {
+            const scope = scopeManager && uri ? scopeManager.getScopeAt(uri, offset) : undefined;
+            const declCtx = scope && scopeManager ? inferDeclarativeDataContext(scopeManager, scope) : undefined;
+            expectedType = declCtx?.sourceSchemaStack[0] ? `SchemaProperty:${declCtx.sourceSchemaStack[0]}` : 'UDF';
+        }
+
         if (foundValueNode) {
             // Find the deepest node at this offset, in case foundValueNode is a complex expression
             // DO NOT drill down if it's a ListNode, because ListNodes represent space-separated multi-word identifiers!
             let deepestNode = foundValueNode;
             if (foundValueNode.kind !== SyntaxKind.List) {
                 deepestNode = findNodeAtOffset([foundValueNode], offset) || foundValueNode;
+            }
+
+            const contextualAttrRef = resolveContextualReference(deepestNode, attr.value, offset, def, scopeManager, uri, false);
+            if (contextualAttrRef) {
+                return contextualAttrRef;
             }
 
             let name: string = '';

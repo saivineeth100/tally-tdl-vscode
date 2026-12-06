@@ -31,6 +31,8 @@ export async function buildCustomLibraryCache(folderPath: string): Promise<strin
         useInheritance: scopeManager.useInheritance,
         inUseInheritance: scopeManager.inUseInheritance,
         modifierContributions: scopeManager.modifierContributions,
+        accessNames: scopeManager.accessNames,
+        explodeOwners: scopeManager.explodeOwners,
         fileMap: scopeManager.fileMap,
         definitionTypeLabels: scopeManager.definitionTypeLabels
     };

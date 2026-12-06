@@ -28,6 +28,8 @@ export interface ScopeNodeDTO {
     usedDefinitions?: string[];
     objectScope?: string;
     collectionScope?: string;
+    accessName?: string;
+    inferredObjectScope?: string;
     symbolGroups: { kind: string, count: number }[];
     children: ScopeNodeDTO[];
     hasChildren?: boolean;
@@ -89,6 +91,8 @@ export interface ScopeDetailsDTO {
     definitionType?: string;
     objectScope?: string;
     collectionScope?: string;
+    accessName?: string;
+    inferredObjectScope?: string;
     structuralParents?: string[];
     childrenByType: Record<string, ScopeDetailChild[]>;
     variables: ScopeDetailVariable[];

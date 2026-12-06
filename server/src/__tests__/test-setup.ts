@@ -119,5 +119,8 @@ export function populateMetadata(harness: MetadataTargetHost) {
     targetStore.baseChildDefinitions = testGlobalStore.baseChildDefinitions;
     targetStore.baseUseInheritance = testGlobalStore.baseUseInheritance;
     targetStore.baseInUseInheritance = testGlobalStore.baseInUseInheritance;
+    targetStore.baseAccessNames = testGlobalStore.baseAccessNames;
+    targetStore.baseExplodeOwners = testGlobalStore.baseExplodeOwners;
+    targetStore.baseObjectExtensions = testGlobalStore.baseObjectExtensions;
     targetStore.baseModifierContributions = testGlobalStore.baseModifierContributions;
 }

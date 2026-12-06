@@ -202,6 +202,7 @@ async function buildCacheForVersion(version: string, baseTdlDir?: string, skipSa
 
         // Preserve Base TDL [Function: ...] symbols (parameters & returnType) before clearing metadata functions
         const baseFunctions = new Map(scopeManager.projectScope.functions);
+        const baseObjectExtensions = new Map(scopeManager.projectScope.objectExtensions);
 
         // Clear projectScope to save space and avoid duplication
         // We do NOT clear scopeIndex anymore, as we replaced its entries with lightweight scopes above
@@ -210,6 +211,7 @@ async function buildCacheForVersion(version: string, baseTdlDir?: string, skipSa
         scopeManager.projectScope.functions.clear();
         scopeManager.projectScope.udfs.clear();
         scopeManager.projectScope.systemItems.clear();
+        scopeManager.projectScope.objectExtensions.clear();
         
         // Replace projectScope's referenceIndex with a fresh one so the massive Map isn't serialized twice!
         const { ReferenceIndex } = require('../semantics/symbols/referenceIndex');
@@ -238,7 +240,7 @@ async function buildCacheForVersion(version: string, baseTdlDir?: string, skipSa
         scopeManager.keywordSets?.clear();
         scopeManager.definitionTypeLabels?.clear();
 
-        // Serialize basetdl cache using compact v2 format + Brotli compression
+        // Serialize basetdl cache using compact v3 format + Brotli compression
         console.time("Serializing Base TDL Cache");
         const basetdlCacheFile = path.join(dataPath, `${version}_basetdl.bin`);
         console.log(`Serializing Base TDL ScopeManager to ${basetdlCacheFile}...`);
@@ -249,6 +251,9 @@ async function buildCacheForVersion(version: string, baseTdlDir?: string, skipSa
             parentDefinitions: scopeManager.parentDefinitions,
             useInheritance: scopeManager.useInheritance,
             inUseInheritance: scopeManager.inUseInheritance,
+            accessNames: scopeManager.accessNames,
+            explodeOwners: scopeManager.explodeOwners,
+            objectExtensions: baseObjectExtensions,
             scopeIndex: scopeManager.scopeIndex,
             modifierContributions: scopeManager.modifierContributions
         });

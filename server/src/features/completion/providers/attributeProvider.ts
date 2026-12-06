@@ -1,6 +1,10 @@
 import { CompletionItem, CompletionItemKind } from 'vscode-languageserver/node';
 import { DefinitionNode, SyntaxKind, IdentifierNode, LiteralNode, ListNode } from '../../../core/ast/ast';
-import { ScopeManager } from '../../../semantics/scopeManager/index';
+import {
+    inferDeclarativeDataContext,
+    resolveCollectionSchema,
+    ScopeManager
+} from '../../../semantics/scopeManager/index';
 import { normalizeTypeName, normalizeXMLTypeName } from '../../../utils/normalizeUtils';
 import { getFunctionSuggestions } from './functionProvider';
 import { getSuggestionsForDefinitionType } from './definitionProvider';
@@ -77,24 +81,26 @@ export function provideAttributeValueCompletions(
 
     if (isObjectField) {
         let objectScopeName: string | undefined;
-        if (currentScope && 'objectScope' in currentScope) {
-            objectScopeName = (currentScope as any).objectScope;
+        if (currentScope) {
+            const ctx = inferDeclarativeDataContext(scopeManager, currentScope);
+            objectScopeName = ctx.sourceSchemaStack[0];
         }
 
         if (!objectScopeName && currentDef && currentDef.attributes) {
             for (const a of currentDef.attributes) {
                 const aName = (a.name?.text || '').toLowerCase().trim();
-                if (aName === 'type' || aName === 'object') {
+                if ((normalizedDefType === 'collection' && aName === 'type') || aName === 'object') {
                     if (a.value && Array.isArray(a.value) && a.value.length > 0) {
                         objectScopeName = (a.value[0] as any).text || (a.value[0] as any).name?.text || '';
                     }
+                } else if (normalizedDefType === 'collection' && aName === 'source collection') {
+                    const srcName = (a.value?.[0] as any)?.text || (a.value?.[0] as any)?.name?.text || '';
+                    if (srcName) {
+                        const res = resolveCollectionSchema(scopeManager, srcName);
+                        objectScopeName = res.schemaName;
+                    }
                 }
             }
-        }
-
-        // Fallback default for collection if none specified
-        if (!objectScopeName && normalizedDefType === 'collection') {
-            objectScopeName = 'Ledger';
         }
 
         if (objectScopeName) {
@@ -235,6 +241,26 @@ export function provideAttributeValueCompletions(
         }
     } else if (normalizedAttr === 'object') {
         const addedObjects = new Set<string>();
+        if (currentScope && (normalizedDefType === 'part' || normalizedDefType === 'line' || normalizedDefType === 'field')) {
+            const parentCtx = inferDeclarativeDataContext(scopeManager, currentScope);
+            const activeSchemaName = parentCtx.sourceSchemaStack[0];
+            const activeSchema = activeSchemaName ? scopeManager.resolveSchema(activeSchemaName) : undefined;
+            if (activeSchema?.complexProperties) {
+                for (const [propKey, targetSchema] of activeSchema.complexProperties.entries()) {
+                    const lowerProp = propKey.toLowerCase();
+                    if (!addedObjects.has(lowerProp) && (context.partial === '' || lowerProp.includes(context.partial.toLowerCase()))) {
+                        addedObjects.add(lowerProp);
+                        items.push({
+                            label: propKey,
+                            kind: CompletionItemKind.Property,
+                            detail: `Sub-Object of ${activeSchema.name} (${targetSchema})`,
+                            insertText: propKey,
+                            sortText: '0_' + lowerProp
+                        });
+                    }
+                }
+            }
+        }
         const addObjects = (defs: Map<string, Map<string, import('tally-tdl-shared').DefinitionSymbol>>) => {
             const objects = defs.get('object');
             if (objects) {

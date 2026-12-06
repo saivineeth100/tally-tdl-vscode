@@ -4,7 +4,7 @@ import { DefinitionNode, SourceFile } from '../../core/ast/ast';
  * Context for completion
  */
 export interface CompletionContext {
-    type: 'schema_type' | 'definition_type' | 'definition_name' | 'attribute' | 'attribute_value' | 'function' | 'variable' | 'formula' | 'local_formula' | 'global_formula' | 'field' | 'field_reference' | 'function_action' | 'function_action_parameter' | 'modifier_value' | 'xml_schema_attribute' | 'directive_file_level' | 'directive_def_level' | 'method_schema' | 'method_property' | 'unknown';
+    type: 'schema_type' | 'definition_type' | 'definition_name' | 'attribute' | 'attribute_value' | 'function' | 'variable' | 'formula' | 'local_formula' | 'global_formula' | 'field' | 'field_reference' | 'function_action' | 'function_action_parameter' | 'modifier_value' | 'xml_schema_attribute' | 'directive_file_level' | 'directive_def_level' | 'method' | 'method_schema' | 'method_property' | 'access_name' | 'unknown';
     partial: string;
     hasModifier: boolean;
     modifier?: string;
@@ -19,6 +19,8 @@ export interface CompletionContext {
     directiveName?: string;
     hasTrailingColon?: boolean;
     valueParts?: string[];
+    accessObjType?: string;
+    textBefore?: string;
 }
 
 /**
@@ -148,6 +150,21 @@ export function detectCompletionContext(
         if (!afterDollar.includes(':')) {
             return { type: 'function', partial: afterDollar.trim(), hasModifier: false };
         }
+        const fnColons = afterDollar.split(':');
+        const fnNameLower = fnColons[0].trim().toLowerCase();
+        if ((fnNameLower === 'accessobj' || fnNameLower === 'objectof') && fnColons.length === 3) {
+            const targetDefType = fnColons[1].trim();
+            const accessPartial = fnColons[2].trim().replace(/^["']|["']$/g, '').trim();
+            if (['part', 'line'].includes(targetDefType.toLowerCase()) && !/[#$@]/.test(accessPartial)) {
+                return {
+                    type: 'access_name',
+                    accessObjType: targetDefType,
+                    partial: accessPartial,
+                    hasModifier: false,
+                    textBefore
+                };
+            }
+        }
     }
 
     // 1.5. Check for $ (method reference or reference access)
@@ -158,38 +175,50 @@ export function detectCompletionContext(
             const afterDollar = trimmed.slice(singleDollarIdx + 1);
             
             if (afterDollar.startsWith('(')) {
-                // Complex method: $(Schema, ...).path
+                // Complex method: $(Schema, ...).path or $(Part|Line, "AccessName").path
                 const content = afterDollar.slice(1);
                 const closeParen = content.indexOf(')');
                 if (closeParen === -1) {
-                    // Typing schema inside $(...
                     const parts = content.split(',');
                     if (parts.length === 1) {
-                        return { type: 'method_schema', partial: parts[0].trim(), hasModifier: false };
+                        return { type: 'method_schema', partial: parts[0].trim(), hasModifier: false, textBefore };
+                    } else if (parts.length === 2 && ['part', 'line'].includes(parts[0].trim().toLowerCase()) && !/[#$@]/.test(parts[1])) {
+                        return {
+                            type: 'access_name',
+                            accessObjType: parts[0].trim(),
+                            partial: parts[1].trim().replace(/^["']|["']$/g, '').trim(),
+                            hasModifier: false,
+                            textBefore
+                        };
                     }
                 } else {
-                    // Typing properties after $(...).
                     const afterParens = content.slice(closeParen + 1);
                     if (afterParens.startsWith('.')) {
-                        return { type: 'method_property', partial: trimmed.slice(singleDollarIdx), hasModifier: false };
+                        return { type: 'method_property', partial: trimmed.slice(singleDollarIdx), hasModifier: false, textBefore };
                     }
                 }
             } else {
-                // Dotted path or Reference Access: $Method.path or $Method:Schema:Formula
+                // Dotted path, relative method ($. / $.. / _$), bare $Method, or Reference Access ($Method:Schema:Formula)
                 const colons = afterDollar.split(':');
                 if (colons.length === 2) {
-                    // $Method : Schema
-                    return { type: 'method_schema', partial: colons[1].trim(), hasModifier: false };
+                    return { type: 'method_schema', partial: colons[1].trim(), hasModifier: false, textBefore };
                 } else if (colons.length > 2) {
-                    // $Method : Schema : Formula
-                    // We let this fall through to formula/variable logic by acting as if it's normal text,
-                    // but wait, formula/variable logic searches backward for ## or @. It will find it.
-                    // But if they are just typing a field reference (no prefix), we should fall back to field_reference?
-                    // Let's just return formula context to trigger variable/field suggestions.
-                    return { type: 'formula', partial: colons[2].trim(), hasModifier: false };
-                } else if (afterDollar.includes('.')) {
-                    // $Method.path
-                    return { type: 'method_property', partial: trimmed.slice(singleDollarIdx), hasModifier: false };
+                    return { type: 'formula', partial: colons[2].trim(), hasModifier: false, textBefore };
+                } else if (!/[+\-*/=<>()[\],"']/.test(afterDollar)) {
+                    const dotMatch = afterDollar.match(/^(\.+)(.*)$/);
+                    if (dotMatch) {
+                        if (dotMatch[2].includes('.')) {
+                            return { type: 'method_property', partial: trimmed.slice(singleDollarIdx), hasModifier: false, textBefore };
+                        }
+                        return { type: 'method', partial: afterDollar.trim(), hasModifier: false, textBefore };
+                    }
+                    if (afterDollar.includes('.')) {
+                        return { type: 'method_property', partial: trimmed.slice(singleDollarIdx), hasModifier: false, textBefore };
+                    }
+                    const beforeSingle = trimmed.slice(0, singleDollarIdx);
+                    const ancMatch = beforeSingle.match(/(_+)$/);
+                    const ancPrefix = ancMatch ? ancMatch[1] + '$' : '';
+                    return { type: 'method', partial: ancPrefix + afterDollar.trim(), hasModifier: false, textBefore };
                 }
             }
         }
@@ -213,8 +242,8 @@ export function detectCompletionContext(
         // Ensure it's not part of ##
         if (singleHashIdx === 0 || trimmed[singleHashIdx - 1] !== '#') {
             const afterHash = trimmed.slice(singleHashIdx + 1);
-            if (!afterHash.includes(':')) {
-                return { type: 'field_reference', partial: afterHash.trim(), hasModifier: false };
+            if (!afterHash.includes(':') && !/[+\-*/=<>()[\],"']/.test(afterHash)) {
+                return { type: 'field_reference', partial: afterHash.trim(), hasModifier: false, textBefore };
             }
         }
     }

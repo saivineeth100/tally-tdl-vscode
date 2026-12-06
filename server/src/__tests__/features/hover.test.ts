@@ -408,5 +408,47 @@ describe('Hover Feature', () => {
 
             harness.dispose();
         });
+
+        it('shows inferred schema and Access Name details on contextual hover', () => {
+            const harness = new ServerTestHarness();
+            populateMetadata(harness);
+            const tdl = `
+[Collection: HoverLedgers]
+    Type: Ledger
+
+[Part: HoverLedPart]
+    Access Name: "CustomerHoverP"
+    Object: Ledger
+    Repeat: HoverLedLine : HoverLedgers
+
+[Line: HoverLedLine]
+    Field: HoverLedFld, HoverAccFld
+
+[Field: HoverLedFld]
+    Set as: $OpeningBalance
+
+[Field: HoverAccFld]
+    Set as: $(Part, "CustomerHoverP").OpeningBalance
+`;
+            const uri = 'file:///hover_ctx.tdl';
+            harness.files.set(uri, tdl);
+            harness.simulateOpen(uri, 'tdl', tdl);
+            harness.runtime.documentLifecycle.processPendingDocuments();
+
+            const docState = harness.runtime.services.documentStateStore.getOpen(uri)!;
+            const sf = docState.sourceFile;
+            const sm = harness.runtime.services.documentStateStore.getScopeManager(uri);
+
+            const methodHover = getHoverInfo(sf, tdl.indexOf('$OpeningBalance') + 4, sm, uri);
+            expect(methodHover?.content).toContain('OpeningBalance');
+            expect(methodHover?.content).toContain('Ledger');
+
+            const accessHover = getHoverInfo(sf, tdl.lastIndexOf('"CustomerHoverP"') + 4, sm, uri);
+            expect(accessHover?.content).toContain('CustomerHoverP');
+            expect(accessHover?.content).toContain('Part:HoverLedPart');
+            expect(accessHover?.content).toContain('Ledger');
+
+            harness.dispose();
+        });
     });
 });

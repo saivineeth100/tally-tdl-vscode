@@ -1,6 +1,12 @@
 import { CompletionItem, CompletionItemKind, MarkupKind } from 'vscode-languageserver/node';
 import { normalizeTypeName } from '../../../utils/normalizeUtils';
-import { ScopeManager } from '../../../semantics/scopeManager';
+import {
+    inferContextFromTextBeforeCursor,
+    inferDeclarativeDataContext,
+    resolveAccessNameScopes,
+    resolveSchemaMember,
+    ScopeManager
+} from '../../../semantics/scopeManager';
 
 export function provideXmlSchemaAttributeCompletions(
     scopeManager: ScopeManager,
@@ -229,25 +235,54 @@ export function provideSchemaTypeCompletions(scopeManager: ScopeManager, partial
 }
 
 /**
- * Provides schema property and complex child object completions after `$Method.` or `$(Schema, ...).Path.`.
+ * Provides schema property and complex child object completions after `$Method.`, `$..Method.`,
+ * `$(Schema, ...).Path.`, or `$(Part|Line, "AccessName").Path.`.
  */
 export function provideMethodPropertyCompletions(
     scopeManager: ScopeManager,
     partial: string,
-    currentDef?: DefinitionNode
+    currentDef?: DefinitionNode,
+    uri: string = '',
+    offset: number = 0,
+    textBefore: string = ''
 ): CompletionItem[] {
     const items: CompletionItem[] = [];
     const seen = new Set<string>();
 
-    const complexMatch = partial.match(/^\$\(\s*([^,)]+)[^)]*\)\.?(.*)$/);
+    const complexMatch = partial.match(/^\$\(\s*([^,)]+)(?:,\s*([^)]*))?\)\.?(.*)$/);
     const stepsRaw: string[] = [];
     let currentSchemaName: string | undefined;
+    const initialScope = uri ? scopeManager.getScopeAt(uri, offset) : undefined;
 
     if (complexMatch) {
-        currentSchemaName = complexMatch[1].trim();
-        stepsRaw.push(...complexMatch[2].split('.'));
+        const typeArg = complexMatch[1].trim();
+        const idArg = (complexMatch[2] || '').replace(/^["']|["']$/g, '').trim();
+        stepsRaw.push(...complexMatch[3].split('.'));
+
+        const normType = normalizeTypeName(typeArg);
+        if ((normType === 'part' || normType === 'line') && idArg) {
+            const accessScopes = resolveAccessNameScopes(scopeManager, typeArg, idArg, initialScope);
+            if (accessScopes.length > 0) {
+                const targetCtx = inferDeclarativeDataContext(scopeManager, accessScopes[0]);
+                currentSchemaName = targetCtx.sourceSchemaStack[0];
+            }
+        } else {
+            currentSchemaName = typeArg;
+        }
     } else {
-        const clean = partial.replace(/^\$+\s*/, '');
+        let clean = partial.replace(/^_*\$+\s*/, '');
+        let pops = 0;
+        const ancMatch = partial.match(/^(_+)\$/);
+        if (ancMatch) {
+            pops = ancMatch[1].length;
+        } else {
+            const dotPrefix = clean.match(/^(\.+)(.*)$/);
+            if (dotPrefix) {
+                pops = dotPrefix[1].length >= 2 ? dotPrefix[1].length - 1 : 0;
+                clean = dotPrefix[2];
+            }
+        }
+
         const parts = clean.split('.');
         const headStep = parts[0]?.replace(/\[[^\]]*\]$/, '').trim();
         if (parts.length <= 1 || !headStep) {
@@ -255,36 +290,22 @@ export function provideMethodPropertyCompletions(
         }
         stepsRaw.push(...parts.slice(1));
 
-        // 1. Check currentDef's Type / Object context
-        if (currentDef) {
-            const typeAttr = currentDef.attributes?.find(a => ['type', 'object'].includes(normalizeTypeName(a.name?.text || '')));
-            const candidateType = typeAttr?.value?.[0]?.kind === 3 ? (typeAttr.value[0] as { text?: string }).text : undefined;
-            if (candidateType) {
-                const candidateSchema = scopeManager.resolveSchema(candidateType);
-                const headNorm = normalizeTypeName(headStep).replace(/\.list$/, '');
-                const matchingComplex = candidateSchema && Array.from(candidateSchema.complexProperties?.keys() || [])
-                    .find(k => normalizeTypeName(k).replace(/\.list$/, '') === headNorm);
-                if (matchingComplex && candidateSchema) {
-                    currentSchemaName = candidateSchema.complexProperties.get(matchingComplex);
-                }
+        const runtimeCtx = uri
+            ? inferContextFromTextBeforeCursor(scopeManager, uri, offset, textBefore, currentDef)
+            : { sourceSchemaStack: [] as string[], targetSchemaStack: [] as string[], collectionComputedMethods: new Set<string>() };
+        const stack = pops > 0 ? runtimeCtx.sourceSchemaStack.slice(pops) : runtimeCtx.sourceSchemaStack;
+
+        if (stack.length > 0) {
+            const member = resolveSchemaMember(scopeManager, stack[0], headStep);
+            if (member?.targetSchemaName) {
+                currentSchemaName = member.targetSchemaName;
             }
         }
 
-        // 2. Fallback: search known schemas or complex properties matching `headStep` (e.g., `$Bills.`)
         if (!currentSchemaName) {
             const directSchema = scopeManager.resolveSchema(headStep);
             if (directSchema) {
                 currentSchemaName = directSchema.name;
-            } else {
-                const headNorm = normalizeTypeName(headStep).replace(/\.list$/, '');
-                for (const schema of scopeManager.globalScope.schemas.values()) {
-                    const complexKey = Array.from(schema.complexProperties?.keys() || [])
-                        .find(k => normalizeTypeName(k).replace(/\.list$/, '') === headNorm);
-                    if (complexKey) {
-                        currentSchemaName = schema.complexProperties.get(complexKey);
-                        break;
-                    }
-                }
             }
         }
     }
@@ -300,13 +321,12 @@ export function provideMethodPropertyCompletions(
         if (!currentSchema) break;
         const cleanStep = normalizeTypeName(step.replace(/\[[^\]]*\]$/, '')).replace(/\.list$/, '');
         if (!cleanStep) continue;
-        const complexKey = Array.from(currentSchema.complexProperties?.keys() || [])
-            .find(k => normalizeTypeName(k).replace(/\.list$/, '') === cleanStep);
-        if (!complexKey) {
+        const member = resolveSchemaMember(scopeManager, currentSchema.name, cleanStep);
+        if (!member?.targetSchemaName) {
             currentSchema = undefined;
             break;
         }
-        currentSchema = scopeManager.resolveSchema(currentSchema.complexProperties.get(complexKey)!);
+        currentSchema = scopeManager.resolveSchema(member.targetSchemaName);
     }
 
     if (!currentSchema) {

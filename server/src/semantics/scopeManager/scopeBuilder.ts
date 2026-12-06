@@ -7,7 +7,9 @@ import {
     ForNode,
     IfNode,
     LiteralNode,
-    InUseDirectiveNode
+    InUseDirectiveNode,
+    ComplexMethodReferenceNode,
+    MethodReferenceNode
 } from '../../core/ast/ast';
 import {
     SymbolKind,
@@ -20,7 +22,7 @@ import {
     TDLParameter,
     TDLSchemaProperty
 } from 'tally-tdl-shared';
-import { Scope, ScopeKind, ObjectExtensionContribution, definitionTypeToSymbolKind } from './types';
+import { Scope, ScopeKind, ObjectExtensionContribution, LocalContextOverride, definitionTypeToSymbolKind } from './types';
 import { normalizeTypeName } from '../../utils/normalizeUtils';
 import { resolveModifierChain } from '../../utils/modifierUtils';
 import { STRUCTURAL_DEFINITION_TYPES } from '../../validation/validationUtils';
@@ -36,6 +38,8 @@ export interface IScopeManager {
     inUseInheritance: Map<string, Set<string>>;
     includedFiles: Set<string>;
     nameIndex: Map<string, DefinitionSymbol[]>;
+    accessNames?: Map<string, Set<string>>;
+    explodeOwners?: Map<string, Set<string>>;
 
     createFileScope(id: string, parent: import('./types').ProjectScope, range: import('./types').OffsetRange, uri: string): import('./types').FileScope;
     createDefinitionScope(id: string, parent: Scope, range: import('./types').OffsetRange, uri: string): import('./types').DefinitionScope;
@@ -46,6 +50,8 @@ export interface IScopeManager {
     registerModifierContribution?(contribution: import('./types').ModifierContribution): void;
     registerReinitializedDefinition?(defId: string, uri: string): void;
     registerStructuralRemoval?(uri: string, parentDefId: string, childDefId: string): void;
+    registerAccessName?(uri: string, defTypeNorm: string, accessName: string, defId: string): void;
+    registerExplodeOwner?(uri: string, partName: string, lineDefId: string): void;
     registerProjectVariable?(symbol: VariableSymbol, uri: string): void;
     registerProjectFormula?(symbol: FormulaSymbol, uri: string): void;
     registerProjectFunction?(symbol: FunctionSymbol, uri: string): void;
@@ -55,7 +61,7 @@ export interface IScopeManager {
     registerObjectExtension?(ext: ObjectExtensionContribution, uri: string): void;
     recordGraphContribution?: (
         uri: string,
-        type: 'parentDef' | 'childDef' | 'useInherit' | 'inUseInherit' | 'include' | 'modifier',
+        type: 'parentDef' | 'childDef' | 'useInherit' | 'inUseInherit' | 'include' | 'modifier' | 'accessName' | 'explodeOwner',
         key1: string,
         key2?: string
     ) => void;
@@ -76,6 +82,212 @@ function getExprText(node: any, sourceText: string): string {
         return sourceText.substring(node.start, node.end).trim();
     }
     return '';
+}
+
+function stripQuotes(text: string): string {
+    return text.replace(/^["']|["']$/g, '').trim();
+}
+
+function extractObjectExPath(node: any, sourceText: string): string | undefined {
+    if (!node) return undefined;
+    if (node instanceof ComplexMethodReferenceNode) {
+        const primary = node.primaryObject?.type?.text?.trim();
+        if (!primary) return undefined;
+        const steps = (node.pathSpecs || []).map(p => p.collectionName?.text).filter(Boolean);
+        if (node.methodName?.text) {
+            steps.push(node.methodName.text);
+        }
+        return steps.length > 0 ? `${primary}.${steps.join('.')}` : primary;
+    }
+    if (node instanceof MethodReferenceNode) {
+        const steps = (node.pathSpecs || []).map(p => p.collectionName?.text).filter(Boolean);
+        if (node.methodName?.text) steps.push(node.methodName.text);
+        const path = steps.join('.');
+        return node.objectName?.text ? `${node.objectName.text}${path ? '.' + path : ''}` : path || undefined;
+    }
+    const raw = getExprText(node, sourceText);
+    const parenMatch = raw.match(/^\(\s*([^,)]+)[^)]*\)(?:\.(.*))?$/);
+    if (parenMatch) {
+        const primary = stripQuotes(parenMatch[1]);
+        const rest = parenMatch[2]?.trim().replace(/\.$/, '');
+        return rest ? `${primary}.${rest}` : primary;
+    }
+    return stripQuotes(raw) || undefined;
+}
+
+function applyContextAttributeToTarget(
+    target: import('./types').DefinitionScope | import('./types').FunctionScope | LocalContextOverride,
+    attrNameLower: string,
+    values: any[],
+    sourceText: string,
+    ownerTypeLower: string,
+    manager: IScopeManager,
+    uri: string,
+    defScope: Scope,
+    ownDefId: string,
+    targetParentId: string,
+    isLocalOverride: boolean
+): boolean {
+    if (!values || values.length === 0) return false;
+    const defOrOverride = ('kind' in target && target.kind === ScopeKind.Function) ? undefined : target;
+
+    if (attrNameLower === 'accessname') {
+        if (ownerTypeLower === 'part' || ownerTypeLower === 'line') {
+            const accessVal = stripQuotes(getExprText(values[0], sourceText));
+            if (accessVal && !accessVal.startsWith('$') && !accessVal.startsWith('@') && !accessVal.startsWith('#')) {
+                if (defOrOverride) defOrOverride.accessName = accessVal;
+                if (!isLocalOverride) {
+                    manager.registerAccessName?.(uri, ownerTypeLower, accessVal, targetParentId);
+                }
+            }
+        }
+        return true;
+    }
+
+    if (attrNameLower === 'collection' || attrNameLower === 'collections') {
+        if (values[0].kind === SyntaxKind.Identifier) {
+            target.collectionScope = (values[0] as IdentifierNode).text;
+        }
+        return true;
+    }
+
+    if (attrNameLower === 'type') {
+        if (ownerTypeLower === 'collection') {
+            const primaryOrSub = stripQuotes(getExprText(values[0], sourceText));
+            if (primaryOrSub) {
+                target.objectScope = primaryOrSub;
+            }
+            if (values.length >= 2) {
+                const textBetween = sourceText.substring(values[0].end, values[1].start);
+                if (textBetween.includes(':')) {
+                    const parentObj = stripQuotes(getExprText(values[1], sourceText));
+                    if (parentObj && defOrOverride) {
+                        defOrOverride.parentObjectScope = parentObj;
+                    }
+                }
+            }
+        }
+        return true;
+    }
+
+    if (attrNameLower === 'object' || attrNameLower === 'objects') {
+        if (values[0] instanceof ComplexMethodReferenceNode || /^\(\s*[^,)]+/.test(getExprText(values[0], sourceText))) {
+            const exPath = extractObjectExPath(values[0], sourceText);
+            if (exPath && defOrOverride) defOrOverride.objectExScope = exPath;
+        } else {
+            const objText = stripQuotes(getExprText(values[0], sourceText));
+            if (objText) target.objectScope = objText;
+        }
+        return true;
+    }
+
+    if (attrNameLower === 'objectex' || attrNameLower === 'alterobjectex') {
+        const exPath = extractObjectExPath(values[0], sourceText);
+        if (exPath && defOrOverride) {
+            defOrOverride.objectExScope = exPath;
+        }
+        return true;
+    }
+
+    if (attrNameLower === 'targetobject' || attrNameLower === 'targetobjectex') {
+        const tgtObj = stripQuotes(getExprText(values[0], sourceText));
+        if (tgtObj && defOrOverride) {
+            defOrOverride.targetObjectScope = tgtObj;
+        }
+        return true;
+    }
+
+    if (attrNameLower === 'table' || attrNameLower === 'tables') {
+        const tblName = stripQuotes(getExprText(values[0], sourceText));
+        if (tblName && defOrOverride) {
+            defOrOverride.tableCollection = tblName;
+        }
+        return true;
+    }
+
+    if (attrNameLower === 'storage') {
+        const storageName = stripQuotes(getExprText(values[0], sourceText));
+        if (storageName && defOrOverride) {
+            defOrOverride.storageName = storageName;
+        }
+        return true;
+    }
+
+    if (attrNameLower === 'repeat') {
+        if (ownerTypeLower === 'part' && values[0].kind === SyntaxKind.Identifier) {
+            const lineName = (values[0] as IdentifierNode).text;
+            registerStructuralChildEdge(manager, uri, targetParentId, defScope, ownDefId, 'line', lineName);
+            if (values.length >= 2 && defOrOverride) {
+                const collName = stripQuotes(getExprText(values[1], sourceText));
+                if (collName) {
+                    if (!defOrOverride.repeatBindings) defOrOverride.repeatBindings = new Map<string, string>();
+                    defOrOverride.repeatBindings.set(normalizeTypeName(lineName), collName);
+                }
+            }
+        } else if (ownerTypeLower === 'line' && values[0].kind === SyntaxKind.Identifier) {
+            const fieldName = (values[0] as IdentifierNode).text;
+            registerStructuralChildEdge(manager, uri, targetParentId, defScope, ownDefId, 'field', fieldName);
+            if (values.length >= 2 && defOrOverride) {
+                const collName = stripQuotes(getExprText(values[1], sourceText));
+                if (collName) {
+                    if (!defOrOverride.repeatBindings) defOrOverride.repeatBindings = new Map<string, string>();
+                    defOrOverride.repeatBindings.set(normalizeTypeName(fieldName), collName);
+                }
+            }
+        }
+        return true;
+    }
+
+    if (attrNameLower === 'explode' || attrNameLower === 'explosions') {
+        if (ownerTypeLower === 'line' && values[0].kind === SyntaxKind.Identifier) {
+            const partName = (values[0] as IdentifierNode).text;
+            registerStructuralChildEdge(manager, uri, targetParentId, defScope, ownDefId, 'part', partName);
+            if ('kind' in target && target.kind === ScopeKind.Definition) {
+                if (!target.explodeTargets) target.explodeTargets = [];
+                const normPartId = manager.normalizeScopeId(`part:${partName}`);
+                if (!target.explodeTargets.includes(normPartId)) {
+                    target.explodeTargets.push(normPartId);
+                }
+            }
+            if (!isLocalOverride) {
+                manager.registerExplodeOwner?.(uri, partName, targetParentId);
+            }
+        }
+        return true;
+    }
+
+    if (attrNameLower === 'sourcecollection' && 'kind' in target && target.kind === ScopeKind.Definition) {
+        if (!target.sourceCollections) target.sourceCollections = [];
+        for (const v of values) {
+            const srcColl = stripQuotes(getExprText(v, sourceText));
+            if (srcColl && !target.sourceCollections.includes(srcColl)) {
+                target.sourceCollections.push(srcColl);
+            }
+        }
+        return true;
+    }
+
+    if (attrNameLower === 'walk' && 'kind' in target && target.kind === ScopeKind.Definition) {
+        if (!target.walkPaths) target.walkPaths = [];
+        for (const v of values) {
+            const walkPath = stripQuotes(getExprText(v, sourceText));
+            if (walkPath && !target.walkPaths.includes(walkPath)) {
+                target.walkPaths.push(walkPath);
+            }
+        }
+        return true;
+    }
+
+    if (attrNameLower === 'walkex' && 'kind' in target && target.kind === ScopeKind.Definition) {
+        if (!target.walkExCollections) target.walkExCollections = [];
+        const walkExColl = stripQuotes(getExprText(values[0], sourceText));
+        if (walkExColl && !target.walkExCollections.includes(walkExColl)) {
+            target.walkExCollections.push(walkExColl);
+        }
+        return true;
+    }
+
+    return false;
 }
 
 function registerStructuralChildEdge(
@@ -356,18 +568,23 @@ export function buildFileScope(
                         End: attr.end
                     });
                 }
-            } else if (attrNameLower === 'collection') {
-                if (attr.value.length > 0 && attr.value[0].kind === SyntaxKind.Identifier) {
-                    if (defScope.kind === ScopeKind.Definition || defScope.kind === ScopeKind.Function) {
-                        defScope.collectionScope = (attr.value[0] as IdentifierNode).text;
-                    }
-                }
-            } else if (attrNameLower === 'type') {
-                if (attr.value.length > 0 && attr.value[0].kind === SyntaxKind.Identifier) {
-                    if (defScope.kind === ScopeKind.Definition || defScope.kind === ScopeKind.Function) {
-                        defScope.objectScope = (attr.value[0] as IdentifierNode).text;
-                    }
-                }
+            } else if (
+                (defScope.kind === ScopeKind.Definition || defScope.kind === ScopeKind.Function) &&
+                applyContextAttributeToTarget(
+                    defScope,
+                    attrNameLower,
+                    attr.value,
+                    sourceFile.text,
+                    defTypeLower,
+                    manager,
+                    uri,
+                    defScope,
+                    manager.normalizeScopeId(defId),
+                    manager.normalizeScopeId(defId),
+                    false
+                )
+            ) {
+                // Context attribute recorded via applyContextAttributeToTarget
             } else if (attrNameLower === 'fetch') {
                 if (attr.value.length > 0 && defScope.kind === ScopeKind.Definition) {
                     if (!defScope.fetchedFields) defScope.fetchedFields = new Set<string>();
@@ -757,6 +974,48 @@ export function buildFileScope(
             }
 
             const modifierKind = resolved.modifierKind;
+            const normOwnDefId = manager.normalizeScopeId(defId);
+            const effectiveDefTypeNorm = manager.getCanonicalTypeName?.(normalizeTypeName(resolved.effectiveDefType)) || normalizeTypeName(resolved.effectiveDefType);
+
+            if (modifierKind === 'add' || modifierKind === 'local') {
+                if (targetParentId === normOwnDefId && (defScope.kind === ScopeKind.Definition || defScope.kind === ScopeKind.Function)) {
+                    applyContextAttributeToTarget(
+                        defScope,
+                        targetAttrNorm,
+                        resolved.values,
+                        sourceFile.text,
+                        effectiveDefTypeNorm,
+                        manager,
+                        uri,
+                        defScope,
+                        normOwnDefId,
+                        targetParentId,
+                        false
+                    );
+                } else if (defScope.kind === ScopeKind.Definition) {
+                    if (!defScope.localContextOverrides) {
+                        defScope.localContextOverrides = new Map<string, LocalContextOverride>();
+                    }
+                    let overrideEntry = defScope.localContextOverrides.get(targetParentId);
+                    if (!overrideEntry) {
+                        overrideEntry = {};
+                        defScope.localContextOverrides.set(targetParentId, overrideEntry);
+                    }
+                    applyContextAttributeToTarget(
+                        overrideEntry,
+                        targetAttrNorm,
+                        resolved.values,
+                        sourceFile.text,
+                        effectiveDefTypeNorm,
+                        manager,
+                        uri,
+                        defScope,
+                        normOwnDefId,
+                        targetParentId,
+                        true
+                    );
+                }
+            }
 
             if ((targetAttrNorm === 'option' || targetAttrNorm === 'switch') && (modifierKind === 'add' || modifierKind === 'local')) {
                 const targetVal = targetAttrNorm === 'switch' ? resolved.values[1] : resolved.values[0];
@@ -771,6 +1030,85 @@ export function buildFileScope(
                         effectiveTypeNorm,
                         (targetVal as IdentifierNode).text
                     );
+                }
+            }
+
+            if (targetAttrNorm === 'fetch' && defScope.kind === ScopeKind.Definition) {
+                switch (modifierKind) {
+                    case 'add':
+                    case 'local': {
+                        if (!defScope.fetchedFields) defScope.fetchedFields = new Set<string>();
+                        for (const v of resolved.values) {
+                            if (v.kind === SyntaxKind.Identifier) {
+                                defScope.fetchedFields.add((v as IdentifierNode).text.toLowerCase());
+                            } else if (v.kind === SyntaxKind.Literal) {
+                                const literalNode = v as LiteralNode;
+                                const textVal = literalNode.value !== undefined ? String(literalNode.value) : literalNode.token.Text;
+                                defScope.fetchedFields.add(textVal.toLowerCase());
+                            }
+                        }
+                        break;
+                    }
+                    case 'delete': {
+                        if (defScope.fetchedFields) {
+                            for (const v of resolved.values) {
+                                if (v.kind === SyntaxKind.Identifier) {
+                                    defScope.fetchedFields.delete((v as IdentifierNode).text.toLowerCase());
+                                } else if (v.kind === SyntaxKind.Literal) {
+                                    const literalNode = v as LiteralNode;
+                                    const textVal = literalNode.value !== undefined ? String(literalNode.value) : literalNode.token.Text;
+                                    defScope.fetchedFields.delete(textVal.toLowerCase());
+                                }
+                            }
+                        }
+                        break;
+                    }
+                    case 'replace': {
+                        if (resolved.values.length >= 2) {
+                            const oldText = stripQuotes(getExprText(resolved.values[0], sourceFile.text)).toLowerCase();
+                            const newText = stripQuotes(getExprText(resolved.values[1], sourceFile.text)).toLowerCase();
+                            if (defScope.fetchedFields && oldText) {
+                                defScope.fetchedFields.delete(oldText);
+                            }
+                            if (newText) {
+                                if (!defScope.fetchedFields) defScope.fetchedFields = new Set<string>();
+                                defScope.fetchedFields.add(newText);
+                            }
+                        }
+                        break;
+                    }
+                }
+            } else if ((targetAttrNorm === 'compute' || targetAttrNorm === 'aggrcompute') && defScope.kind === ScopeKind.Definition) {
+                if (modifierKind === 'add' || modifierKind === 'local') {
+                    if (resolved.values.length > 0 && resolved.values[0].kind === SyntaxKind.Identifier) {
+                        if (!defScope.computedFields) defScope.computedFields = new Set<string>();
+                        defScope.computedFields.add((resolved.values[0] as IdentifierNode).text.toLowerCase());
+                    }
+                } else if (modifierKind === 'delete' && defScope.computedFields) {
+                    if (resolved.values.length > 0 && resolved.values[0].kind === SyntaxKind.Identifier) {
+                        defScope.computedFields.delete((resolved.values[0] as IdentifierNode).text.toLowerCase());
+                    }
+                }
+            } else if (targetAttrNorm === 'repeat' && modifierKind === 'replace' && effectiveDefTypeNorm === 'part') {
+                if (resolved.values.length >= 2 && resolved.values[1].kind === SyntaxKind.Identifier) {
+                    const newLine = (resolved.values[1] as IdentifierNode).text;
+                    registerStructuralChildEdge(manager, uri, targetParentId, defScope, normOwnDefId, 'line', newLine);
+                    if (resolved.values.length >= 3 && targetParentId === normOwnDefId && defScope.kind === ScopeKind.Definition) {
+                        const collName = stripQuotes(getExprText(resolved.values[2], sourceFile.text));
+                        if (collName) {
+                            if (!defScope.repeatBindings) defScope.repeatBindings = new Map<string, string>();
+                            defScope.repeatBindings.set(normalizeTypeName(newLine), collName);
+                        }
+                    }
+                    if (resolved.values[0].kind === SyntaxKind.Identifier) {
+                        const oldLine = (resolved.values[0] as IdentifierNode).text;
+                        manager.registerStructuralRemoval?.(uri, targetParentId, manager.normalizeScopeId(`line:${oldLine}`));
+                    }
+                }
+            } else if (targetAttrNorm === 'explode' && modifierKind === 'delete' && effectiveDefTypeNorm === 'line') {
+                if (resolved.values.length >= 1 && resolved.values[0].kind === SyntaxKind.Identifier) {
+                    const oldPart = (resolved.values[0] as IdentifierNode).text;
+                    manager.registerStructuralRemoval?.(uri, targetParentId, manager.normalizeScopeId(`part:${oldPart}`));
                 }
             }
 
@@ -830,64 +1168,6 @@ export function buildFileScope(
                             }
                         }
                         break;
-                    }
-                }
-            } else if (targetTypeLower === 'fetch') {
-                if (defScope.kind === ScopeKind.Definition) {
-                    switch (modifierKind) {
-                        case 'add':
-                        case 'local': {
-                            if (!defScope.fetchedFields) defScope.fetchedFields = new Set<string>();
-                            for (const v of resolved.values) {
-                                if (v.kind === SyntaxKind.Identifier) {
-                                    defScope.fetchedFields.add((v as IdentifierNode).text.toLowerCase());
-                                } else if (v.kind === SyntaxKind.Literal) {
-                                    const literalNode = v as any;
-                                    const textVal = literalNode.value !== undefined ? String(literalNode.value) : literalNode.token.Text;
-                                    defScope.fetchedFields.add(textVal.toLowerCase());
-                                }
-                            }
-                            break;
-                        }
-                        case 'delete': {
-                            if (defScope.fetchedFields) {
-                                for (const v of resolved.values) {
-                                    if (v.kind === SyntaxKind.Identifier) {
-                                        defScope.fetchedFields.delete((v as IdentifierNode).text.toLowerCase());
-                                    } else if (v.kind === SyntaxKind.Literal) {
-                                        const literalNode = v as any;
-                                        const textVal = literalNode.value !== undefined ? String(literalNode.value) : literalNode.token.Text;
-                                        defScope.fetchedFields.delete(textVal.toLowerCase());
-                                    }
-                                }
-                            }
-                            break;
-                        }
-                        case 'replace': {
-                            if (resolved.values.length >= 2) {
-                                const oldVal = resolved.values[0];
-                                const newVal = resolved.values[1];
-
-                                let oldText = '';
-                                if (oldVal.kind === SyntaxKind.Identifier) oldText = (oldVal as IdentifierNode).text.toLowerCase();
-                                else if (oldVal.kind === SyntaxKind.Literal)
-                                    oldText = String((oldVal as any).value !== undefined ? (oldVal as any).value : (oldVal as any).token.Text).toLowerCase();
-
-                                let newText = '';
-                                if (newVal.kind === SyntaxKind.Identifier) newText = (newVal as IdentifierNode).text.toLowerCase();
-                                else if (newVal.kind === SyntaxKind.Literal)
-                                    newText = String((newVal as any).value !== undefined ? (newVal as any).value : (newVal as any).token.Text).toLowerCase();
-
-                                if (defScope.fetchedFields && oldText) {
-                                    defScope.fetchedFields.delete(oldText);
-                                }
-                                if (newText) {
-                                    if (!defScope.fetchedFields) defScope.fetchedFields = new Set<string>();
-                                    defScope.fetchedFields.add(newText);
-                                }
-                            }
-                            break;
-                        }
                     }
                 }
             }

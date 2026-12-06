@@ -10,7 +10,8 @@ import { AttributeSymbol, SymbolKind } from 'tally-tdl-shared';
 import { Parser } from '../../core/parser/parser';
 import { ScopeManager } from '../../semantics/scopeManager';
 import { createActionSymbol, createAttributeSymbol, createDefinitionSymbol } from '../harness/testHelpers';
-import { createTestScopeManager } from '../test-setup';
+import { createTestScopeManager, populateMetadata } from '../test-setup';
+import { ServerTestHarness } from '../harness/serverTestHarness';
 
 function parseWithCursor(tdl: string): { sourceFile: SourceFile; text: string; offset: number } {
     const cursor = tdl.indexOf('|');
@@ -313,5 +314,52 @@ describe('Definition Service - Location Filtering', () => {
         expect(fieldDef).toBeDefined();
         const setAsExpr = fieldDef!.attributes[0].value[0];
         expect(setAsExpr.kind).toBe(SyntaxKind.BinaryExpression);
+    });
+
+    it('should resolve AccessName and contextual SchemaProperty references for Go-to-Definition', () => {
+        const harness = new ServerTestHarness();
+        populateMetadata(harness);
+        const tdl = `
+[#Object: Ledger]
+    MyLedExtProp: String
+
+[Part: TargetLedPart]
+    Access Name: "LedAccessName"
+    Object: Ledger
+    Line: TargetLedLine
+
+[Line: TargetLedLine]
+    Field: ExtReaderFld
+
+[Field: ExtReaderFld]
+    Set as: $MyLedExtProp
+
+[Field: AccessCallerFld]
+    Set as: $(Part, "LedAccessName").MyLedExtProp
+`;
+        const uri = 'file:///def_ctx.tdl';
+        harness.files.set(uri, tdl);
+        harness.simulateOpen(uri, 'tdl', tdl);
+        harness.runtime.documentLifecycle.processPendingDocuments();
+
+        const docState = harness.runtime.services.documentStateStore.getOpen(uri)!;
+        const sf = docState.sourceFile;
+        const sm = harness.runtime.services.documentStateStore.getScopeManager(uri);
+        const scope = sm.getScopeAt(uri, tdl.lastIndexOf('"LedAccessName"'))!;
+
+        const accRef = findReferenceAtOffset(sf, tdl.lastIndexOf('"LedAccessName"') + 3, tdl, sm, uri);
+        expect(accRef?.name).toBe('LedAccessName');
+        expect(accRef?.expectedType).toBe('AccessName:Part');
+        const resolvedAcc = sm.resolveTarget(accRef!.name, accRef!.expectedType, scope);
+        expect(Array.isArray(resolvedAcc)).toBe(true);
+        expect(resolvedAcc[0].name).toBe('TargetLedPart');
+
+        const extRef = findReferenceAtOffset(sf, tdl.indexOf('$MyLedExtProp') + 3, tdl, sm, uri);
+        expect(extRef?.name).toBe('MyLedExtProp');
+        expect(extRef?.expectedType).toBe('SchemaProperty:Ledger');
+        const resolvedProp = sm.resolveTarget(extRef!.name, extRef!.expectedType, scope);
+        expect(resolvedProp?.name).toBe('MyLedExtProp');
+
+        harness.dispose();
     });
 });

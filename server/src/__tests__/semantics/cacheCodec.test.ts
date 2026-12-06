@@ -250,6 +250,9 @@ describe('cacheCodec', () => {
             ]),
             useInheritance: new Map([['report:samplereport', new Set(['report:templatereport'])]]),
             inUseInheritance: new Map([['report:templatereport', new Set(['report:samplereport'])]]),
+            accessNames: new Map([['part:mainpart', new Set(['part:samplepart'])]]),
+            explodeOwners: new Map([['part:detailpart', new Set(['line:sampleline'])]]),
+            objectExtensions: new Map(),
             scopeIndex: new Map<string, Map<string, Scope[]>>([
                 ['report', new Map([['samplereport', [reportScope]]])],
                 ['form', new Map([['sampleform', [formScope]]])],
@@ -259,7 +262,7 @@ describe('cacheCodec', () => {
         };
 
         const snapshot = compactBaseTdlCache(input);
-        expect(snapshot.v).toBe(2);
+        expect(snapshot.v).toBe(3);
         expect(snapshot.uris).toEqual([reportUri, formUri, fnUri]);
         // Symmetric parent edge omitted, asymmetric extra preserved
         expect(snapshot.extraParentDefinitions?.get('form:sampleform')).toBeUndefined();
@@ -310,33 +313,21 @@ describe('cacheCodec', () => {
         expect(hydrated.udfs.get('mybaseudf')).toEqual(globalUdf);
         expect(hydrated.systemItems.get('key')?.get('mykey')).toEqual(sysItem);
         expect(hydrated.baseModifierContributions.get('report:samplereport')?.[0].uri).toBe(formUri);
+        expect(hydrated.baseAccessNames.get('part:mainpart')).toEqual(new Set(['part:samplepart']));
+        expect(hydrated.baseExplodeOwners.get('part:detailpart')).toEqual(new Set(['line:sampleline']));
     });
 
-    it('hydrates legacy v1 Base TDL payloads gracefully', () => {
-        const legacyRef = new ReferenceIndex();
-        legacyRef.identifierToUris.set('foo', new Set(['basetdl://legacy/foo.tdl']));
+    it('rejects unsupported legacy cache payloads', () => {
         const legacyPayload = {
-            globalScope: {
-                definitions: new Map(),
-                variables: new Map(),
-                formulas: new Map(),
-                functions: new Map(),
-                udfs: new Map(),
-                systemItems: new Map(),
-                referenceIndex: legacyRef
-            },
-            childDefinitions: new Map([['a:b', new Set(['c:d'])]]),
-            parentDefinitions: new Map([['c:d', new Set(['a:b'])]]),
+            v: 2,
+            childDefinitions: new Map(),
             useInheritance: new Map(),
             inUseInheritance: new Map(),
-            nameIndex: new Map(),
             scopeIndex: new Map(),
-            modifierContributions: new Map()
+            modifierContributions: new Map(),
+            globalScope: {}
         };
 
-        const hydrated = hydrateBaseTdlCache(legacyPayload);
-        expect(hydrated.baseChildDefinitions.get('a:b')).toEqual(new Set(['c:d']));
-        expect(hydrated.baseParentDefinitions.get('c:d')).toEqual(new Set(['a:b']));
-        expect(hydrated.referenceIndex?.getCandidateUris('foo')).toEqual(new Set(['basetdl://legacy/foo.tdl']));
+        expect(() => hydrateBaseTdlCache(legacyPayload)).toThrow(/Unsupported Base TDL cache format version/);
     });
 });

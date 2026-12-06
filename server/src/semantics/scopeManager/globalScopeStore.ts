@@ -38,6 +38,8 @@ export interface ExternalLibraryLayer {
     useInheritance: Map<string, Set<string>>;
     inUseInheritance: Map<string, Set<string>>;
     modifierContributions: Map<string, ModifierContribution[]>;
+    accessNames: Map<string, Set<string>>;
+    explodeOwners: Map<string, Set<string>>;
     fileMap: Map<string, Scope>;
     definitionTypeLabels: Map<string, string>;
 }
@@ -62,6 +64,9 @@ export class GlobalScopeStore {
     public baseUseInheritance = new Map<string, Set<string>>();
     public baseInUseInheritance = new Map<string, Set<string>>();
     public baseModifierContributions = new Map<string, ModifierContribution[]>();
+    public baseAccessNames = new Map<string, Set<string>>();
+    public baseExplodeOwners = new Map<string, Set<string>>();
+    public baseObjectExtensions = new Map<string, ObjectExtensionContribution[]>();
 
     // Global external library layers (swappable without reloading 7.0_basetdl.bin)
     public externalLibraryLayers: ExternalLibraryLayer[] = [];
@@ -107,6 +112,9 @@ export class GlobalScopeStore {
         this.baseUseInheritance.clear();
         this.baseInUseInheritance.clear();
         this.baseModifierContributions.clear();
+        this.baseAccessNames.clear();
+        this.baseExplodeOwners.clear();
+        this.baseObjectExtensions.clear();
     }
 
     public clearAllMetadataAndBase(): void {

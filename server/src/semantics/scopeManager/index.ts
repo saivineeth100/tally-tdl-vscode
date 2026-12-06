@@ -52,6 +52,7 @@ export * from './types';
 export * from './globalScopeStore';
 export * from './scopeBuilder';
 export * from './scopeResolver';
+export * from './contextInference';
 
 export interface UriGraphContribution {
     parentDefs: Set<string>;
@@ -72,6 +73,8 @@ export interface UriGraphContribution {
     schemas: Set<string>;
     systemItems: Set<string>; // `${subType}::${key}`
     objectExtensions: Set<string>;
+    accessNames: Set<string>;
+    explodeOwners: Set<string>;
 }
 
 /**
@@ -138,6 +141,8 @@ export class ScopeManager implements IScopeManager, IScopeResolverState {
     public childDefinitions = new Map<string, Set<string>>();
     public useInheritance = new Map<string, Set<string>>();
     public inUseInheritance = new Map<string, Set<string>>();
+    public accessNames = new Map<string, Set<string>>();
+    public explodeOwners = new Map<string, Set<string>>();
 
     // Project-local graph removals (from Delete / Replace on inherited or global definitions)
     public removedParentDefinitions = new Map<string, Set<string>>();
@@ -391,7 +396,9 @@ export class ScopeManager implements IScopeManager, IScopeResolverState {
                 udfs: new Set<string>(),
                 schemas: new Set<string>(),
                 systemItems: new Set<string>(),
-                objectExtensions: new Set<string>()
+                objectExtensions: new Set<string>(),
+                accessNames: new Set<string>(),
+                explodeOwners: new Set<string>()
             };
             this.uriGraphContributions.set(uri, contrib);
         }
@@ -564,6 +571,8 @@ export class ScopeManager implements IScopeManager, IScopeResolverState {
             deleteEdgePairs(this.removedChildDefinitions, contributions.removedChildDefs);
             deleteEdgePairs(this.removedUseInheritance, contributions.removedUseInherit);
             deleteEdgePairs(this.removedInUseInheritance, contributions.removedInUseInherit);
+            deleteEdgePairs(this.accessNames, contributions.accessNames);
+            deleteEdgePairs(this.explodeOwners, contributions.explodeOwners);
 
             for (const defId of contributions.reinitializedDefs) {
                 this.reinitializedDefinitions.delete(defId);
@@ -683,9 +692,34 @@ export class ScopeManager implements IScopeManager, IScopeResolverState {
         this.effectiveSchemaCache.clear();
     }
 
+    public registerAccessName(uri: string, defTypeNorm: string, accessName: string, defId: string): void {
+        const normType = this.getCanonicalTypeName(normalizeTypeName(defTypeNorm));
+        const accessKey = `${normType}:${normalizeTypeName(accessName)}`;
+        const normDefId = this.normalizeScopeId(defId);
+        let targets = this.accessNames.get(accessKey);
+        if (!targets) {
+            targets = new Set<string>();
+            this.accessNames.set(accessKey, targets);
+        }
+        targets.add(normDefId);
+        this.recordGraphContribution(uri, 'accessName', accessKey, normDefId);
+    }
+
+    public registerExplodeOwner(uri: string, partName: string, lineDefId: string): void {
+        const partKey = this.normalizeScopeId(`part:${partName}`);
+        const normLineId = this.normalizeScopeId(lineDefId);
+        let owners = this.explodeOwners.get(partKey);
+        if (!owners) {
+            owners = new Set<string>();
+            this.explodeOwners.set(partKey, owners);
+        }
+        owners.add(normLineId);
+        this.recordGraphContribution(uri, 'explodeOwner', partKey, normLineId);
+    }
+
     public recordGraphContribution(
         uri: string,
-        type: 'parentDef' | 'childDef' | 'useInherit' | 'inUseInherit' | 'include' | 'modifier',
+        type: 'parentDef' | 'childDef' | 'useInherit' | 'inUseInherit' | 'include' | 'modifier' | 'accessName' | 'explodeOwner',
         key1: string,
         key2?: string
     ): void {
@@ -696,6 +730,8 @@ export class ScopeManager implements IScopeManager, IScopeResolverState {
         if (type === 'inUseInherit' && key2) contrib.inUseInherit.add(`${key1}::${key2}`);
         if (type === 'include') contrib.includes.add(key1);
         if (type === 'modifier') contrib.modifiers.add(key1);
+        if (type === 'accessName' && key2) contrib.accessNames.add(`${key1}::${key2}`);
+        if (type === 'explodeOwner' && key2) contrib.explodeOwners.add(`${key1}::${key2}`);
     }
 
     buildFileScope(uri: string, sourceFile: SourceFile, isWorkspace: boolean = false): Scope {
@@ -941,6 +977,94 @@ export class ScopeManager implements IScopeManager, IScopeResolverState {
         );
     }
 
+    public getAccessNameTargets(defType: string, accessName: string): Set<string> | undefined {
+        const normType = this.getCanonicalTypeName(normalizeTypeName(defType));
+        const accessKey = `${normType}:${normalizeTypeName(accessName)}`;
+        const merged = new Set<string>();
+
+        const baseSet = this.globalStore.baseAccessNames.get(accessKey);
+        if (baseSet) {
+            for (const id of baseSet) {
+                if (!this.reinitializedDefinitions.has(id)) {
+                    merged.add(id);
+                }
+            }
+        }
+        for (const layer of this.getAllExternalLayers()) {
+            const extSet = layer.accessNames.get(accessKey);
+            if (extSet) {
+                for (const id of extSet) merged.add(id);
+            }
+        }
+        const projSet = this.accessNames.get(accessKey);
+        if (projSet) {
+            for (const id of projSet) merged.add(id);
+        }
+        return merged.size > 0 ? merged : undefined;
+    }
+
+    public getAllAccessNames(defType?: string): Array<{ defType: string; accessName: string; defIds: string[] }> {
+        const filterType = defType ? this.getCanonicalTypeName(normalizeTypeName(defType)) : undefined;
+        const grouped = new Map<string, { defType: string; accessName: string; defIds: Set<string> }>();
+
+        const collectFromMap = (map: Map<string, Set<string>>) => {
+            for (const [accessKey, ids] of map.entries()) {
+                const sep = accessKey.indexOf(':');
+                if (sep === -1) continue;
+                const entryType = accessKey.slice(0, sep);
+                if (filterType && entryType !== filterType) continue;
+                let bucket = grouped.get(accessKey);
+                if (!bucket) {
+                    let displayAccess = accessKey.slice(sep + 1);
+                    for (const defId of ids) {
+                        const scope = this.getScopeById(defId);
+                        if (scope?.kind === ScopeKind.Definition && (scope as DefinitionScope).accessName) {
+                            displayAccess = (scope as DefinitionScope).accessName!;
+                            break;
+                        }
+                    }
+                    bucket = { defType: entryType, accessName: displayAccess, defIds: new Set<string>() };
+                    grouped.set(accessKey, bucket);
+                }
+                for (const defId of ids) {
+                    bucket.defIds.add(defId);
+                }
+            }
+        };
+
+        collectFromMap(this.accessNames);
+        for (const layer of this.getAllExternalLayers()) {
+            collectFromMap(layer.accessNames);
+        }
+        collectFromMap(this.globalStore.baseAccessNames);
+
+        return Array.from(grouped.values()).map(entry => ({
+            defType: entry.defType,
+            accessName: entry.accessName,
+            defIds: Array.from(entry.defIds)
+        }));
+    }
+
+    public getExplodeOwners(partDefId: string): Set<string> | undefined {
+        const normPartId = this.normalizeScopeId(partDefId);
+        const merged = new Set<string>();
+        const baseSet = this.globalStore.baseExplodeOwners.get(normPartId);
+        if (baseSet) {
+            for (const id of baseSet) merged.add(id);
+        }
+        for (const layer of this.getAllExternalLayers()) {
+            const extSet = layer.explodeOwners.get(normPartId);
+            if (extSet) {
+                for (const id of extSet) merged.add(id);
+            }
+        }
+        const projSet = this.explodeOwners.get(normPartId);
+        if (projSet) {
+            for (const id of projSet) merged.add(id);
+        }
+        return merged.size > 0 ? merged : undefined;
+    }
+
     private static readonly EMPTY_MODIFIERS: ModifierContribution[] = [];
 
     public getModifierContributions(defId: string): ModifierContribution[] {
@@ -1019,6 +1143,8 @@ export class ScopeManager implements IScopeManager, IScopeResolverState {
             visitedObjNames.add(objKey);
 
             const extsForKey: ObjectExtensionContribution[] = [];
+            const baseExts = this.globalStore.baseObjectExtensions.get(objKey);
+            if (baseExts) extsForKey.push(...baseExts);
             // Reverse loop external layers so global ext applies before project ext
             for (let i = layers.length - 1; i >= 0; i--) {
                 const extList = layers[i].objectExtensions.get(objKey);
@@ -1423,6 +1549,44 @@ export class ScopeManager implements IScopeManager, IScopeResolverState {
 
     public resolveTarget(name: string, expectedType: string, initialScope: Scope, projectScope?: Set<string>, callerContext?: ResolutionContext): any {
         const expectedTypeLower = expectedType.toLowerCase();
+        if (expectedTypeLower.startsWith('accessname:')) {
+            const targetDefType = expectedType.slice('accessname:'.length).trim() || 'Part';
+            const targets = this.getAccessNameTargets(targetDefType, name);
+            if (targets && targets.size > 0) {
+                const defs: DefinitionSymbol[] = [];
+                for (const defId of targets) {
+                    const scope = this.getScopeById(defId);
+                    if (scope && (scope.kind === ScopeKind.Definition || scope.kind === ScopeKind.Function) && (scope as DefinitionScope).definition) {
+                        const def = (scope as DefinitionScope).definition!;
+                        if (!projectScope || def.uri.startsWith('basetdl://') || projectScope.has(normalizeUri(def.uri))) {
+                            defs.push(def);
+                        }
+                    }
+                }
+                if (defs.length > 0) return defs;
+            }
+            return this.resolveDefinition(name, targetDefType, initialScope, projectScope, callerContext);
+        }
+        if (expectedTypeLower.startsWith('schemaproperty:')) {
+            const schemaName = expectedType.slice('schemaproperty:'.length).trim();
+            const schema = this.resolveSchema(schemaName, initialScope, projectScope, callerContext);
+            if (schema) {
+                const normProp = normalizeTypeName(name);
+                for (const prop of schema.properties.values()) {
+                    if (normalizeTypeName(prop.Name) === normProp && prop.Uri && prop.Start !== undefined && prop.End !== undefined) {
+                        return {
+                            name: prop.Name,
+                            kind: prop.UdfId !== undefined ? SymbolKind.UDF : SymbolKind.Field,
+                            uri: prop.Uri,
+                            start: prop.Start,
+                            end: prop.End,
+                            definitionType: prop.IsExtension ? 'ObjectExtension' : 'SchemaProperty'
+                        };
+                    }
+                }
+            }
+            return this.resolveUdf(name);
+        }
         switch (expectedTypeLower) {
             case 'variable':
             case 'method':

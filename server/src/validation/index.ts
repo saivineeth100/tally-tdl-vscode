@@ -4,13 +4,16 @@ import {
     SourceFile,
     SyntaxKind,
     IdentifierNode,
+    LiteralNode,
     FunctionCallNode,
     BinaryExpressionNode,
     UnaryExpressionNode,
     ConditionalExpressionNode,
     VariableReferenceNode,
+    MethodReferenceNode,
     ListNode,
     Node,
+    StatementNode,
     BreakNode,
     ContinueNode,
     ReturnNode,
@@ -31,12 +34,19 @@ import {
     DefTypeDirectiveNode,
 } from '../core/ast/ast';
 import { getChildStatements } from '../core/ast/astQuery';
-import { BLOCK_ENDERS, BLOCK_OPENERS } from '../utils/blockUtils';
+import { BLOCK_ENDERS, BLOCK_OPENERS, getSetTargetDotsCount } from '../utils/blockUtils';
 import { createSystemValidationState, validateSystemDefinition } from './systemValidation';
 
 import { normalizeTypeName } from '../utils/normalizeUtils';
 import { normalizeUri } from '../utils/uri';
-import { ScopeManager } from '../semantics/scopeManager';
+import {
+    ScopeManager,
+    cloneRuntimeContext,
+    inferDeclarativeDataContext,
+    resolveCollectionSchema,
+    resolveSchemaMember,
+    walkProceduralFunctionContexts
+} from '../semantics/scopeManager';
 import { bindSourceFileCalls } from '../semantics/functionCallBinder';
 import { validateLabelSequences } from './sequenceValidator';
 import { validateDefinitionAttributes, validateSchemaObject } from "./attributeValidation";
@@ -514,6 +524,14 @@ export async function validateSourceFile(
             const scope = scopeManager.getScopeAt(doc.uri, def.start);
             if (scope) {
                 const loopIterators = new Set<string>();
+                const defScopeIdForProc = `${def.type?.text || ''}:${def.name?.text || ''}`;
+                const normDefTypeForProc = normalizeTypeName(def.type?.text || '');
+                const proceduralContexts = normDefTypeForProc === 'function' && def.statements
+                    ? walkProceduralFunctionContexts(scopeManager, def, scope)
+                    : undefined;
+                const defRuntimeContext = proceduralContexts
+                    ? undefined
+                    : inferDeclarativeDataContext(scopeManager, scope);
                 const checkVariable = (node: Node) => {
                     if (!node) return;
                     if (node.kind === SyntaxKind.VariableReference) {
@@ -666,16 +684,134 @@ export async function validateSourceFile(
                         }
                     }
 
-                    const defScopeId = `${def.type?.text || ''}:${def.name?.text || ''}`;
+                    const defScopeId = defScopeIdForProc;
+                    const stmtState = proceduralContexts?.statementContexts.get(stmt as StatementNode);
+                    const stmtCtx = stmtState?.contextBefore ?? defRuntimeContext;
+                    const actionNorm = stmt.action ? normalizeTypeName(stmt.action.text) : '';
+
+                    if (proceduralContexts && stmt.args && stmt.args.length > 0) {
+                        const firstArg = stmt.args[0];
+                        const getStaticArg = (n: Node | undefined): string | undefined => {
+                            if (!n) return undefined;
+                            if (n.kind === SyntaxKind.Literal) {
+                                return String((n as LiteralNode).value ?? '').replace(/^["']|["']$/g, '').trim();
+                            }
+                            if (n.kind === SyntaxKind.Identifier) {
+                                const id = n as IdentifierNode;
+                                if (id.isIncomplete) return undefined;
+                                return id.text.replace(/^["']|["']$/g, '').trim();
+                            }
+                            return undefined;
+                        };
+                        const firstText = getStaticArg(firstArg);
+                        const isDynamicArg = firstText
+                            ? (firstText.startsWith('$') || firstText.startsWith('#') || firstText.startsWith('@'))
+                            : false;
+
+                        if (actionNorm === 'newobject' && firstText && !isDynamicArg) {
+                            if (!scopeManager.resolveSchema(firstText)) {
+                                diagnostics.push(createDiagnostic(
+                                    DiagnosticRules.UnknownSchemaWarning,
+                                    { start: doc.positionAt(firstArg.start), end: doc.positionAt(firstArg.end) },
+                                    firstText
+                                ));
+                            }
+                        } else if (actionNorm === 'insertcollectionobject' && firstText && !isDynamicArg && stmtCtx && stmtCtx.targetSchemaStack.length > 0) {
+                            const targetSchema = stmtCtx.targetSchemaStack[0];
+                            const hasMember = resolveSchemaMember(scopeManager, targetSchema, firstText, stmtCtx.collectionComputedMethods);
+                            const hasCollection = resolveCollectionSchema(scopeManager, firstText, stmtCtx.targetSchemaStack).schemaName;
+                            if (!hasMember && !hasCollection) {
+                                const schemaObj = scopeManager.resolveSchema(targetSchema);
+                                diagnostics.push(createDiagnostic(
+                                    DiagnosticRules.UnknownSubCollectionProperty,
+                                    { start: doc.positionAt(firstArg.start), end: doc.positionAt(firstArg.end) },
+                                    firstText,
+                                    schemaObj?.name || targetSchema
+                                ));
+                            }
+                        } else if (actionNorm === 'settarget') {
+                            const dotsCount = getSetTargetDotsCount(stmt as StatementNode);
+                            if (dotsCount >= 2) {
+                                const pops = dotsCount - 1;
+                                if (!stmtCtx || pops >= stmtCtx.targetSchemaStack.length) {
+                                    diagnostics.push(createDiagnostic(
+                                        DiagnosticRules.InvalidTargetContextPop,
+                                        { start: doc.positionAt(firstArg.start), end: doc.positionAt(firstArg.end) }
+                                    ));
+                                }
+                            } else if (dotsCount === 0 && firstText && !isDynamicArg && stmtCtx && stmtCtx.targetSchemaStack.length > 0) {
+                                const normFirst = normalizeTypeName(firstText);
+                                if (!['primary', 'new', 'owner', 'baseowner', 'current'].includes(normFirst) && !scopeManager.resolveSchema(firstText)) {
+                                    const firstSeg = firstText.split('.')[0]?.trim();
+                                    const targetSchema = stmtCtx.targetSchemaStack[0];
+                                    if (firstSeg && !resolveSchemaMember(scopeManager, targetSchema, firstSeg, stmtCtx.collectionComputedMethods)) {
+                                        const schemaObj = scopeManager.resolveSchema(targetSchema);
+                                        diagnostics.push(createDiagnostic(
+                                            DiagnosticRules.UnknownSubCollectionProperty,
+                                            { start: doc.positionAt(firstArg.start), end: doc.positionAt(firstArg.end) },
+                                            firstSeg,
+                                            schemaObj?.name || targetSchema
+                                        ));
+                                    }
+                                }
+                            }
+                        } else if (actionNorm === 'setvalue' && stmtCtx && stmtCtx.targetSchemaStack.length > 0) {
+                            const targetSchema = stmtCtx.targetSchemaStack[0];
+                            if (firstText && !isDynamicArg && firstArg.kind === SyntaxKind.Identifier) {
+                                if (!resolveSchemaMember(scopeManager, targetSchema, firstText, stmtCtx.collectionComputedMethods)) {
+                                    const schemaObj = scopeManager.resolveSchema(targetSchema);
+                                    diagnostics.push(createDiagnostic(
+                                        DiagnosticRules.UnknownPropertyWarning,
+                                        { start: doc.positionAt(firstArg.start), end: doc.positionAt(firstArg.end) },
+                                        firstText,
+                                        schemaObj?.name || targetSchema
+                                    ));
+                                }
+                            }
+                        } else if (actionNorm === 'modifyobject' && firstText && !isDynamicArg && firstArg.kind === SyntaxKind.Identifier && stmtCtx && stmtCtx.targetSchemaStack.length > 0) {
+                            const segments = firstText.split('.').map(s => s.trim()).filter(Boolean);
+                            let currSchema: string | undefined = stmtCtx.targetSchemaStack[0];
+                            for (const seg of segments) {
+                                if (!currSchema) break;
+                                const resolved = resolveSchemaMember(scopeManager, currSchema, seg, stmtCtx.collectionComputedMethods);
+                                if (!resolved) {
+                                    const schemaObj = scopeManager.resolveSchema(currSchema);
+                                    diagnostics.push(createDiagnostic(
+                                        DiagnosticRules.UnknownPropertyWarning,
+                                        { start: doc.positionAt(firstArg.start), end: doc.positionAt(firstArg.end) },
+                                        seg,
+                                        schemaObj?.name || currSchema
+                                    ));
+                                    break;
+                                }
+                                currSchema = resolved.targetSchemaName;
+                            }
+                        }
+                    }
+
                     if (stmt instanceof DoIfNode) {
                         if (stmt.condition) {
                             checkVariable(stmt.condition);
-                            walkAndValidateExpression(stmt.condition, doc, scopeManager, diagnostics, defScopeId, projectNodes);
+                            walkAndValidateExpression(stmt.condition, doc, scopeManager, diagnostics, defScopeId, projectNodes, undefined, stmtCtx);
                         }
                     } else if (stmt.args) {
-                        for (const arg of stmt.args) {
+                        for (let argIdx = 0; argIdx < stmt.args.length; argIdx++) {
+                            const arg = stmt.args[argIdx];
                             checkVariable(arg);
-                            walkAndValidateExpression(arg, doc, scopeManager, diagnostics, defScopeId, projectNodes);
+                            let argCtx = stmtCtx;
+                            if (
+                                argIdx === 0 &&
+                                (actionNorm === 'setvalue' || actionNorm === 'modifyobject') &&
+                                stmtCtx &&
+                                stmtCtx.targetSchemaStack.length > 0 &&
+                                arg.kind === SyntaxKind.MethodReference &&
+                                !('primaryObject' in arg) &&
+                                !(arg as MethodReferenceNode).objectName
+                            ) {
+                                argCtx = cloneRuntimeContext(stmtCtx);
+                                argCtx.sourceSchemaStack = [...stmtCtx.targetSchemaStack];
+                            }
+                            walkAndValidateExpression(arg, doc, scopeManager, diagnostics, defScopeId, projectNodes, undefined, argCtx);
                         }
                     }
 

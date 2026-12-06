@@ -272,12 +272,28 @@ export class Parser extends DefinitionsParser {
       const value = (node as any)[key];
       if (Array.isArray(value)) {
         for (const item of value) {
-          if (item && typeof item === "object" && "kind" in item) {
-            children.push(item);
+          if (item && typeof item === "object") {
+            if ("kind" in item) {
+              children.push(item);
+            } else {
+              for (const subVal of Object.values(item)) {
+                if (subVal && typeof subVal === "object" && "kind" in subVal) {
+                  children.push(subVal as Node);
+                }
+              }
+            }
           }
         }
-      } else if (value && typeof value === "object" && "kind" in value) {
-        children.push(value);
+      } else if (value && typeof value === "object") {
+        if ("kind" in value) {
+          children.push(value);
+        } else if (key === "primaryObject") {
+          for (const subVal of Object.values(value)) {
+            if (subVal && typeof subVal === "object" && "kind" in subVal) {
+              children.push(subVal as Node);
+            }
+          }
+        }
       }
     }
     return children;

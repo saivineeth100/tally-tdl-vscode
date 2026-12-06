@@ -14,13 +14,14 @@ import {
     DefinitionScope,
     FunctionScope,
     ModifierContribution,
+    ObjectExtensionContribution,
     OffsetRange,
     Scope,
     ScopeKind
 } from './scopeManager/types';
 
 const BROTLI_MAGIC = Buffer.from('TBR1', 'ascii');
-const CACHE_FORMAT_VERSION = 2;
+const CACHE_FORMAT_VERSION = 3;
 
 const EMPTY_MAP = new Map<never, never>();
 const EMPTY_SET = new Set<never>();
@@ -40,6 +41,9 @@ export interface BaseTdlCacheInput {
     parentDefinitions?: Map<string, Set<string>>;
     useInheritance: Map<string, Set<string>>;
     inUseInheritance: Map<string, Set<string>>;
+    accessNames: Map<string, Set<string>>;
+    explodeOwners: Map<string, Set<string>>;
+    objectExtensions: Map<string, ObjectExtensionContribution[]>;
     scopeIndex: Map<string, Map<string, Scope[]>>;
     modifierContributions: Map<string, ModifierContribution[]>;
     nameIndex?: Map<string, DefinitionSymbol[]>;
@@ -78,6 +82,9 @@ export interface CompactBaseTdlSnapshot {
     extraParentDefinitions?: Map<string, Set<string>>;
     useInheritance: Map<string, Set<string>>;
     inUseInheritance: Map<string, Set<string>>;
+    accessNames: Map<string, Set<string>>;
+    explodeOwners: Map<string, Set<string>>;
+    objectExtensions: Map<string, ObjectExtensionContribution[]>;
     scopeIndex: Map<string, Map<string, CompactScopeRecord[]>>;
     modifierContributions: Map<string, CompactModifierRecord[]>;
     globalScope: {
@@ -101,6 +108,9 @@ export interface HydratedBaseTdlResult {
     baseParentDefinitions: Map<string, Set<string>>;
     baseUseInheritance: Map<string, Set<string>>;
     baseInUseInheritance: Map<string, Set<string>>;
+    baseAccessNames: Map<string, Set<string>>;
+    baseExplodeOwners: Map<string, Set<string>>;
+    baseObjectExtensions: Map<string, ObjectExtensionContribution[]>;
     baseNameIndex: Map<string, DefinitionSymbol[]>;
     baseScopeIndex: Map<string, Map<string, Scope[]>>;
     baseModifierContributions: Map<string, ModifierContribution[]>;
@@ -343,6 +353,9 @@ export function compactBaseTdlCache(source: BaseTdlCacheInput): CompactBaseTdlSn
         ...(extraParentDefinitions.size > 0 ? { extraParentDefinitions } : {}),
         useInheritance: source.useInheritance,
         inUseInheritance: source.inUseInheritance,
+        accessNames: source.accessNames,
+        explodeOwners: source.explodeOwners,
+        objectExtensions: source.objectExtensions,
         scopeIndex: compactScopeIndex,
         modifierContributions: compactModifiers,
         globalScope: {
@@ -463,34 +476,12 @@ function rebuildParentDefinitions(
 }
 
 /**
- * Hydrates either a legacy (v1) or compact (v2) Base TDL cache payload into full runtime structures.
+ * Hydrates a v3 Base TDL cache payload into full runtime structures.
  */
 export function hydrateBaseTdlCache(deserialized: unknown): HydratedBaseTdlResult {
     const raw = deserialized as Record<string, unknown> | undefined;
     if (!raw || raw.v !== CACHE_FORMAT_VERSION) {
-        const legacy = (raw || {}) as any;
-        const legacyGlobal = legacy.globalScope || legacy.globalStore?.globalScope || {};
-        let referenceIndex: ReferenceIndex | undefined;
-        if (legacyGlobal.referenceIndex) {
-            referenceIndex = new ReferenceIndex();
-            referenceIndex.identifierToUris = legacyGlobal.referenceIndex.identifierToUris;
-        }
-        return {
-            definitions: legacyGlobal.definitions || new Map(),
-            variables: legacyGlobal.variables || new Map(),
-            formulas: legacyGlobal.formulas || new Map(),
-            functions: legacyGlobal.functions || new Map(),
-            udfs: legacyGlobal.udfs || new Map(),
-            systemItems: legacyGlobal.systemItems || new Map(),
-            referenceIndex,
-            baseChildDefinitions: legacy.baseChildDefinitions || legacy.childDefinitions || new Map(),
-            baseParentDefinitions: legacy.baseParentDefinitions || legacy.parentDefinitions || new Map(),
-            baseUseInheritance: legacy.baseUseInheritance || legacy.useInheritance || new Map(),
-            baseInUseInheritance: legacy.baseInUseInheritance || legacy.inUseInheritance || new Map(),
-            baseNameIndex: legacy.baseNameIndex || legacy.nameIndex || new Map(),
-            baseScopeIndex: legacy.baseScopeIndex || legacy.scopeIndex || new Map(),
-            baseModifierContributions: legacy.baseModifierContributions || legacy.modifierContributions || new Map()
-        };
+        throw new Error(`Unsupported Base TDL cache format version: ${String(raw?.v ?? 'unknown')}. Expected v${CACHE_FORMAT_VERSION}. Rebuild cache with buildVersionCache.`);
     }
 
     const snap = raw as unknown as CompactBaseTdlSnapshot;
@@ -579,8 +570,11 @@ export function hydrateBaseTdlCache(deserialized: unknown): HydratedBaseTdlResul
         systemItems,
         baseChildDefinitions,
         baseParentDefinitions,
-        baseUseInheritance: snap.useInheritance || new Map(),
-        baseInUseInheritance: snap.inUseInheritance || new Map(),
+        baseUseInheritance: snap.useInheritance,
+        baseInUseInheritance: snap.inUseInheritance,
+        baseAccessNames: snap.accessNames,
+        baseExplodeOwners: snap.explodeOwners,
+        baseObjectExtensions: snap.objectExtensions,
         baseNameIndex: new Map(),
         baseScopeIndex,
         baseModifierContributions

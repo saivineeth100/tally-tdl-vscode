@@ -61,6 +61,8 @@ function createEmptyExternalLibraryLayer(id: string): ExternalLibraryLayer {
         useInheritance: new Map(),
         inUseInheritance: new Map(),
         modifierContributions: new Map(),
+        accessNames: new Map(),
+        explodeOwners: new Map(),
         fileMap: new Map(),
         definitionTypeLabels: new Map()
     };
@@ -82,86 +84,85 @@ export async function loadMetadata(
     const metaBinPath = path.join(basePath, `${version}_metadata.bin`);
     const baseBinPath = path.join(basePath, `${version}_basetdl.bin`);
 
-    const oldBinPath = path.join(basePath, `${version}.bin`);
-    const hasNewBins = fs.existsSync(metaBinPath) && (!loadBaseTdl || fs.existsSync(baseBinPath));
-    const hasOldBin = fs.existsSync(oldBinPath);
+    const hasBins = fs.existsSync(metaBinPath) && (!loadBaseTdl || fs.existsSync(baseBinPath));
 
-    if (!forceRebuild && (hasNewBins || hasOldBin)) {
+    if (!forceRebuild && hasBins) {
         try {
             logger.info(`[Cache] Loading cache for version ${version}...`);
 
-            if (hasNewBins) {
-                logger.debug(`[Cache] Loading metadata from ${version}_metadata.bin...`);
-                const metaBuffer = await fsasync.readFile(metaBinPath);
-                const metaDeserialized = deserializeCacheBuffer(metaBuffer) as any;
-                const metaGlobal = metaDeserialized.globalScope || metaDeserialized.globalStore?.globalScope;
+            logger.debug(`[Cache] Loading metadata from ${version}_metadata.bin...`);
+            const metaBuffer = await fsasync.readFile(metaBinPath);
+            const metaDeserialized = deserializeCacheBuffer(metaBuffer) as any;
+            const metaGlobal = metaDeserialized.globalScope || metaDeserialized.globalStore?.globalScope;
 
-                if (metaGlobal) {
-                    globalStore.globalScope.functions = metaGlobal.functions || new Map();
-                    globalStore.globalScope.actions = metaGlobal.actions || new Map();
-                    globalStore.globalScope.schemas = metaGlobal.schemas || new Map();
-                    globalStore.globalScope.schemaAliases = metaGlobal.schemaAliases || new Map();
-                    globalStore.globalScope.attributes = metaGlobal.attributes || new Map();
-                    globalStore.globalScope.interchangeableTypesMap = metaGlobal.interchangeableTypesMap || new Map();
-                    globalStore.globalScope.interchangeableAttributesMap = metaGlobal.interchangeableAttributesMap || new Map();
-                    globalStore.globalScope.interchangeableTypesAliasesMap = metaGlobal.interchangeableTypesAliasesMap || new Map();
+            if (metaGlobal) {
+                globalStore.globalScope.functions = metaGlobal.functions || new Map();
+                globalStore.globalScope.actions = metaGlobal.actions || new Map();
+                globalStore.globalScope.schemas = metaGlobal.schemas || new Map();
+                globalStore.globalScope.schemaAliases = metaGlobal.schemaAliases || new Map();
+                globalStore.globalScope.attributes = metaGlobal.attributes || new Map();
+                globalStore.globalScope.interchangeableTypesMap = metaGlobal.interchangeableTypesMap || new Map();
+                globalStore.globalScope.interchangeableAttributesMap = metaGlobal.interchangeableAttributesMap || new Map();
+                globalStore.globalScope.interchangeableTypesAliasesMap = metaGlobal.interchangeableTypesAliasesMap || new Map();
+            }
+
+            globalStore.keywordSets = metaDeserialized.keywordSets || metaDeserialized.globalStore?.keywordSets || new Map();
+            globalStore.primarySchemaNames = metaDeserialized.primarySchemaNames || metaDeserialized.globalStore?.primarySchemaNames || [];
+            globalStore.definitionTypeLabels = metaDeserialized.definitionTypeLabels || metaDeserialized.globalStore?.definitionTypeLabels || new Map();
+
+            if (loadBaseTdl) {
+                logger.debug(`[Cache] Loading base TDL structures from ${version}_basetdl.bin...`);
+                const baseBuffer = await fsasync.readFile(baseBinPath);
+                const baseDeserialized = deserializeCacheBuffer(baseBuffer);
+                const hydrated = hydrateBaseTdlCache(baseDeserialized);
+
+                globalStore.globalScope.definitions = hydrated.definitions;
+                globalStore.globalScope.variables = hydrated.variables;
+                globalStore.globalScope.formulas = hydrated.formulas;
+                globalStore.globalScope.udfs = hydrated.udfs;
+                globalStore.globalScope.systemItems = hydrated.systemItems;
+
+                for (const [fnKey, fnSym] of hydrated.functions.entries()) {
+                    if (!globalStore.globalScope.functions.has(fnKey)) {
+                        globalStore.globalScope.functions.set(fnKey, fnSym);
+                    }
                 }
 
-                globalStore.keywordSets = metaDeserialized.keywordSets || metaDeserialized.globalStore?.keywordSets || new Map();
-                globalStore.primarySchemaNames = metaDeserialized.primarySchemaNames || metaDeserialized.globalStore?.primarySchemaNames || [];
-                globalStore.definitionTypeLabels = metaDeserialized.definitionTypeLabels || metaDeserialized.globalStore?.definitionTypeLabels || new Map();
+                if (hydrated.referenceIndex) {
+                    globalStore.globalScope.referenceIndex = hydrated.referenceIndex;
+                }
 
-                if (loadBaseTdl) {
-                    logger.debug(`[Cache] Loading base TDL structures from ${version}_basetdl.bin...`);
-                    const baseBuffer = await fsasync.readFile(baseBinPath);
-                    const baseDeserialized = deserializeCacheBuffer(baseBuffer);
-                    const hydrated = hydrateBaseTdlCache(baseDeserialized);
+                globalStore.baseChildDefinitions = hydrated.baseChildDefinitions;
+                globalStore.baseParentDefinitions = hydrated.baseParentDefinitions;
+                globalStore.baseUseInheritance = hydrated.baseUseInheritance;
+                globalStore.baseInUseInheritance = hydrated.baseInUseInheritance;
+                globalStore.baseAccessNames = hydrated.baseAccessNames;
+                globalStore.baseExplodeOwners = hydrated.baseExplodeOwners;
+                globalStore.baseObjectExtensions = hydrated.baseObjectExtensions;
+                globalStore.baseNameIndex = hydrated.baseNameIndex;
+                globalStore.baseScopeIndex = hydrated.baseScopeIndex;
+                globalStore.baseModifierContributions = hydrated.baseModifierContributions;
 
-                    globalStore.globalScope.definitions = hydrated.definitions;
-                    globalStore.globalScope.variables = hydrated.variables;
-                    globalStore.globalScope.formulas = hydrated.formulas;
-                    globalStore.globalScope.udfs = hydrated.udfs;
-                    globalStore.globalScope.systemItems = hydrated.systemItems;
-
-                    for (const [fnKey, fnSym] of hydrated.functions.entries()) {
-                        if (!globalStore.globalScope.functions.has(fnKey)) {
-                            globalStore.globalScope.functions.set(fnKey, fnSym);
-                        }
-                    }
-
-                    if (hydrated.referenceIndex) {
-                        globalStore.globalScope.referenceIndex = hydrated.referenceIndex;
-                    }
-
-                    globalStore.baseChildDefinitions = hydrated.baseChildDefinitions;
-                    globalStore.baseParentDefinitions = hydrated.baseParentDefinitions;
-                    globalStore.baseUseInheritance = hydrated.baseUseInheritance;
-                    globalStore.baseInUseInheritance = hydrated.baseInUseInheritance;
-                    globalStore.baseNameIndex = hydrated.baseNameIndex;
-                    globalStore.baseScopeIndex = hydrated.baseScopeIndex;
-                    globalStore.baseModifierContributions = hydrated.baseModifierContributions;
-
-                    // Extract Base TDL user functions ([Function: ...]) so expression/arity/completion find them in globalScopeStore
-                    const baseFunctionScopes = globalStore.baseScopeIndex.get('function');
-                    if (baseFunctionScopes) {
-                        for (const [fnKey, syms] of baseFunctionScopes.entries()) {
-                            for (const sym of syms) {
-                                if ((sym.kind === ScopeKind.Function || sym.kind === ScopeKind.Definition) && (sym as FunctionScope).definition) {
-                                    const fnDef = (sym as FunctionScope).definition as FunctionSymbol;
-                                    if (!globalStore.globalScope.functions.has(fnKey)) {
-                                        globalStore.globalScope.functions.set(fnKey, fnDef);
-                                    }
+                // Extract Base TDL user functions ([Function: ...]) so expression/arity/completion find them in globalScopeStore
+                const baseFunctionScopes = globalStore.baseScopeIndex.get('function');
+                if (baseFunctionScopes) {
+                    for (const [fnKey, syms] of baseFunctionScopes.entries()) {
+                        for (const sym of syms) {
+                            if ((sym.kind === ScopeKind.Function || sym.kind === ScopeKind.Definition) && (sym as FunctionScope).definition) {
+                                const fnDef = (sym as FunctionScope).definition as FunctionSymbol;
+                                if (!globalStore.globalScope.functions.has(fnKey)) {
+                                    globalStore.globalScope.functions.set(fnKey, fnDef);
                                 }
                             }
                         }
                     }
-
-                    let baseCount = 0;
-                    for (const typeMap of globalStore.baseScopeIndex.values()) {
-                        baseCount += typeMap.size;
-                    }
-                    logger.debug(`[Cache] base TDL structures loaded - ${baseCount} symbols`);
                 }
+
+                let baseCount = 0;
+                for (const typeMap of globalStore.baseScopeIndex.values()) {
+                    baseCount += typeMap.size;
+                }
+                logger.debug(`[Cache] base TDL structures loaded - ${baseCount} symbols`);
             }
 
             ensureHardcodedActions(globalStore);
@@ -286,6 +287,8 @@ function deserializeExternalLibraryLayer(id: string, deserialized: any): Externa
     mergeSetMap(deserialized.parentDefinitions, layer.parentDefinitions);
     mergeSetMap(deserialized.useInheritance, layer.useInheritance);
     mergeSetMap(deserialized.inUseInheritance, layer.inUseInheritance);
+    mergeSetMap(deserialized.accessNames, layer.accessNames);
+    mergeSetMap(deserialized.explodeOwners, layer.explodeOwners);
 
     if (deserialized.modifierContributions) {
         for (const [key, contributions] of deserialized.modifierContributions.entries()) {

@@ -1,4 +1,5 @@
 import { ScopeManager } from './index';
+import { inferDeclarativeDataContext } from './contextInference';
 import { 
     Scope, ScopeKind, ScopeNodeDTO, ScopeTreeDTO, 
     PaginatedSymbolsDTO, ScopeDetailsDTO, ScopeDetailVariable, ScopeDetailFormula, ScopeDetailChild,
@@ -107,6 +108,7 @@ export class ScopeViewerService {
         let computedFields: string[] = [];
         let objectScope: string | undefined;
         let collectionScope: string | undefined;
+        let accessName: string | undefined;
 
         if (target.kind === ScopeKind.Definition) {
             const defNode = target as DefinitionScope;
@@ -114,11 +116,14 @@ export class ScopeViewerService {
             if (defNode.computedFields) computedFields = Array.from(defNode.computedFields);
             objectScope = defNode.objectScope;
             collectionScope = defNode.collectionScope;
+            accessName = defNode.accessName;
         } else if (target.kind === ScopeKind.Function) {
             const fnNode = target as any;
             objectScope = fnNode.objectScope;
             collectionScope = fnNode.collectionScope;
         }
+
+        const inferredObjectScope = inferDeclarativeDataContext(this.manager, target).sourceSchemaStack[0];
 
         // 4. Parents & Uses & Modifiers
         const parentIds = this.manager.getParentDefinitions(idLower) || this.manager.getParentDefinitions(nameLower);
@@ -216,6 +221,8 @@ export class ScopeViewerService {
             definitionType,
             objectScope,
             collectionScope,
+            accessName,
+            inferredObjectScope,
             structuralParents,
             childrenByType,
             variables,
@@ -306,10 +313,16 @@ export class ScopeViewerService {
 
         let objectScope: string | undefined;
         let collectionScope: string | undefined;
+        let accessName: string | undefined;
+        let inferredObjectScope: string | undefined;
         if (node.kind === ScopeKind.Definition) {
             const defNode = node as DefinitionScope;
             objectScope = defNode.objectScope;
             collectionScope = defNode.collectionScope;
+            accessName = defNode.accessName;
+            inferredObjectScope = inferDeclarativeDataContext(this.manager, node).sourceSchemaStack[0];
+        } else if (node.kind === ScopeKind.Function) {
+            inferredObjectScope = inferDeclarativeDataContext(this.manager, node).sourceSchemaStack[0];
         }
 
         const displayName =
@@ -327,6 +340,8 @@ export class ScopeViewerService {
             usedDefinitions,
             objectScope,
             collectionScope,
+            accessName,
+            inferredObjectScope,
             symbolGroups,
             children,
             hasChildren

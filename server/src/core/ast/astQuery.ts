@@ -176,6 +176,9 @@ export function findNodeAtOffset(nodes: Node[], offset: number): Node | undefine
             }
             if (m.pathSpecs) {
                 for (const spec of m.pathSpecs) {
+                    if (spec.collectionName && offset >= spec.collectionName.start && offset <= spec.collectionName.end) {
+                        return spec.collectionName;
+                    }
                     if (spec.index) {
                         const deeper = findNodeAtOffset([spec.index], offset);
                         if (deeper) return deeper;

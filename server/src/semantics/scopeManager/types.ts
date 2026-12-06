@@ -85,13 +85,37 @@ export interface FileScope extends BaseScope {
     kind: ScopeKind.File;
 }
 
+export interface LocalContextOverride {
+    accessName?: string;
+    objectScope?: string;
+    parentObjectScope?: string;
+    objectExScope?: string;
+    targetObjectScope?: string;
+    collectionScope?: string;
+    tableCollection?: string;
+    storageName?: string;
+    repeatBindings?: Map<string, string>;
+}
+
 export interface DefinitionScope extends BaseScope {
     kind: ScopeKind.Definition;
     definition?: DefinitionSymbol;
     structuralChildren: Map<string, Set<string>>;
     uses: Set<string>;
+    accessName?: string;
     objectScope?: string;
+    parentObjectScope?: string;
+    objectExScope?: string;
+    targetObjectScope?: string;
     collectionScope?: string;
+    sourceCollections?: string[];
+    walkPaths?: string[];
+    walkExCollections?: string[];
+    tableCollection?: string;
+    storageName?: string;
+    repeatBindings?: Map<string, string>;
+    explodeTargets?: string[];
+    localContextOverrides?: Map<string, LocalContextOverride>;
     computedFields?: Set<string>;
     fetchedFields?: Set<string>;
 }

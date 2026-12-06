@@ -2,13 +2,26 @@ import {
     SourceFile,
     SyntaxKind,
     IdentifierNode,
+    LiteralNode,
+    FunctionCallNode,
     VariableReferenceNode,
     FieldReferenceNode,
     FormulaReferenceNode,
     MethodReferenceNode,
+    ComplexMethodReferenceNode,
     Node
 } from '../../core/ast/ast';
-import { ScopeManager, Scope, getFieldsInScope } from '../../semantics/scopeManager';
+import {
+    InferredRuntimeContext,
+    ScopeManager,
+    Scope,
+    getFieldsInScope,
+    inferContextAtNode,
+    inferDeclarativeDataContext,
+    resolveAccessNameScopes,
+    resolveSchemaMember,
+    walkProceduralFunctionContexts
+} from '../../semantics/scopeManager';
 import { normalizeTypeName } from '../../utils/normalizeUtils';
 import { findFunctionCallAtOffset } from './astResolver';
 import { findDefinitionAtOffset, findNodeAtOffset, findAttributeAtOffset, findStatementAtOffset } from '../../core/ast/astQuery';
@@ -28,13 +41,107 @@ export interface HoverResult {
 export * from './formatters';
 export * from './astResolver';
 
+function extractStaticText(node: Node | undefined): string | undefined {
+    if (!node) return undefined;
+    if (node.kind === SyntaxKind.Literal) {
+        return String((node as LiteralNode).value ?? '').replace(/^["']|["']$/g, '').trim();
+    }
+    if (node.kind === SyntaxKind.Identifier) {
+        return (node as IdentifierNode).text.replace(/^["']|["']$/g, '').trim();
+    }
+    return undefined;
+}
+
+function formatSchemaMemberHover(
+    displayPrefix: string,
+    memberName: string,
+    currSchema: string,
+    scopeManager: ScopeManager,
+    computedMethods?: ReadonlySet<string>
+): HoverResult | null {
+    const resolved = resolveSchemaMember(scopeManager, currSchema, memberName, computedMethods);
+    if (!resolved) {
+        return null;
+    }
+
+    const canonicalSchema = resolved.schema?.name || currSchema;
+    const lines: string[] = [`**${escapeMarkdown(displayPrefix + memberName)}**`, ''];
+    lines.push(`*Schema:* \`${canonicalSchema}\``);
+
+    if (resolved.udf) {
+        const typeStr = resolved.udf.dataType ? `\n*Data Type:* \`${resolved.udf.dataType}\`` : '';
+        lines.push(`*Type:* User Defined Field (UDF)${typeStr}`);
+        lines.push(`*Source:* ${resolved.udf.uri}`);
+    } else if (resolved.isComputed) {
+        lines.push('*Type:* Computed Collection Method');
+    } else {
+        if (resolved.prop?.DataType) {
+            lines.push(`*Data Type:* \`${resolved.prop.DataType}\``);
+        }
+        if (resolved.targetSchemaName) {
+            lines.push(`*Sub-Object Schema:* \`${resolved.targetSchemaName}\``);
+        }
+        if (resolved.prop?.IsRepeated) {
+            lines.push('*Repeated:* Yes');
+        }
+    }
+
+    return {
+        type: 'attribute',
+        content: lines.join('\n')
+    };
+}
+
 function resolveReferenceHover(
     rawNode: Node,
     scopeManager: ScopeManager,
     scope: Scope,
     uri: string,
-    projectScope?: Set<string>
+    projectScope?: Set<string>,
+    runtimeContext?: InferredRuntimeContext,
+    isSetValueTarget: boolean = false
 ): HoverResult | null {
+    // 1. Access Name hover inside $$AccessObj / $$ObjectOf / $(Part|Line, "AccessName")
+    if (rawNode.parent?.kind === SyntaxKind.FunctionCall) {
+        const fnCall = rawNode.parent as FunctionCallNode;
+        const fnNorm = normalizeTypeName(fnCall.functionName?.text?.replace(/^\$\$/, '') || '');
+        if ((fnNorm === 'accessobj' || fnNorm === 'objectof') && fnCall.arguments[1] === rawNode) {
+            const defType = extractStaticText(fnCall.arguments[0]);
+            const accessName = extractStaticText(rawNode);
+            if (defType && accessName) {
+                const targets = resolveAccessNameScopes(scopeManager, defType, accessName, runtimeContext?.interfaceScope || scope);
+                if (targets.length > 0) {
+                    const targetCtx = inferDeclarativeDataContext(scopeManager, targets[0]);
+                    const canonType = normalizeTypeName(defType) === 'part' ? 'Part' : 'Line';
+                    return {
+                        type: 'definition',
+                        content: `**${escapeMarkdown(canonType)} Access Name: "${escapeMarkdown(accessName)}"**\n\n*Target:* \`${targets[0].id}\`\n*Resolved Schema:* \`${targetCtx.sourceSchemaStack[0] || 'None'}\``
+                    };
+                }
+            }
+        }
+    }
+
+    if (rawNode.parent?.kind === SyntaxKind.MethodReference && 'primaryObject' in rawNode.parent) {
+        const complexRef = rawNode.parent as ComplexMethodReferenceNode;
+        if (complexRef.primaryObject.identifier === rawNode) {
+            const defType = complexRef.primaryObject.type?.text;
+            const normType = defType ? normalizeTypeName(defType) : '';
+            const accessName = extractStaticText(rawNode);
+            if ((normType === 'part' || normType === 'line') && accessName) {
+                const targets = resolveAccessNameScopes(scopeManager, normType, accessName, runtimeContext?.interfaceScope || scope);
+                if (targets.length > 0) {
+                    const targetCtx = inferDeclarativeDataContext(scopeManager, targets[0]);
+                    const canonType = normType === 'part' ? 'Part' : 'Line';
+                    return {
+                        type: 'definition',
+                        content: `**${escapeMarkdown(canonType)} Access Name: "${escapeMarkdown(accessName)}"**\n\n*Target:* \`${targets[0].id}\`\n*Resolved Schema:* \`${targetCtx.sourceSchemaStack[0] || 'None'}\``
+                    };
+                }
+            }
+        }
+    }
+
     const parentKind = rawNode.parent?.kind;
     const node = (rawNode.kind === SyntaxKind.Identifier && rawNode.parent && (
         parentKind === SyntaxKind.MethodReference ||
@@ -74,7 +181,7 @@ function resolveReferenceHover(
 
         const inScopeFields = getFieldsInScope({
             state: scopeManager,
-            initialScope: scope,
+            initialScope: runtimeContext?.interfaceScope || scope,
             visitedScopes: new Set()
         }, scopeManager.globalScope, scopeManager.projectScope);
 
@@ -116,14 +223,93 @@ function resolveReferenceHover(
     }
 
     if (
+        isSetValueTarget &&
+        rawNode.kind === SyntaxKind.Identifier &&
+        runtimeContext?.targetSchemaStack[0]
+    ) {
+        const hover = formatSchemaMemberHover(
+            '',
+            (rawNode as IdentifierNode).text,
+            runtimeContext.targetSchemaStack[0],
+            scopeManager,
+            runtimeContext.collectionComputedMethods
+        );
+        if (hover) return hover;
+    }
+
+    if (
         node.kind === SyntaxKind.MethodReference ||
         (node.kind === SyntaxKind.Identifier && (node as IdentifierNode).text.startsWith('$') && !(node as IdentifierNode).text.startsWith('$$'))
     ) {
+        let startSchema: string | undefined;
+        let computedMethods = runtimeContext?.collectionComputedMethods;
+        let displayPrefix = '$';
+
+        if (node.kind === SyntaxKind.MethodReference) {
+            const mRef = node as MethodReferenceNode | ComplexMethodReferenceNode;
+            if ('primaryObject' in mRef) {
+                const primType = mRef.primaryObject.type?.text || '';
+                const normPrim = normalizeTypeName(primType);
+                if (normPrim === 'part' || normPrim === 'line') {
+                    const acc = extractStaticText(mRef.primaryObject.identifier);
+                    if (acc) {
+                        const targets = resolveAccessNameScopes(scopeManager, normPrim, acc, runtimeContext?.interfaceScope || scope);
+                        if (targets.length > 0) {
+                            const tCtx = inferDeclarativeDataContext(scopeManager, targets[0]);
+                            startSchema = tCtx.sourceSchemaStack[0];
+                            computedMethods = tCtx.collectionComputedMethods;
+                        }
+                    }
+                } else {
+                    startSchema = scopeManager.resolveSchema(primType)?.name;
+                }
+            } else {
+                if (mRef.objectName) {
+                    startSchema = scopeManager.resolveSchema(mRef.objectName.text)?.name;
+                } else {
+                    const stack = runtimeContext?.sourceSchemaStack || [];
+                    let stackIdx = 0;
+                    if (mRef.ancestorDepth && mRef.ancestorDepth > 0) {
+                        stackIdx = mRef.ancestorDepth;
+                        displayPrefix = '_$'.repeat(1);
+                    } else if (mRef.relativeDepth && mRef.relativeDepth > 1) {
+                        stackIdx = mRef.relativeDepth - 1;
+                        displayPrefix = '$' + '.'.repeat(mRef.relativeDepth);
+                    }
+                    startSchema = stackIdx < stack.length ? stack[stackIdx] : undefined;
+                }
+            }
+
+            if (startSchema) {
+                let currSchema: string | undefined = startSchema;
+                for (const spec of mRef.pathSpecs || []) {
+                    if (!currSchema) break;
+                    if (spec.collectionName === rawNode) {
+                        const segHover = formatSchemaMemberHover('$', spec.collectionName.text, currSchema, scopeManager, computedMethods);
+                        if (segHover) return segHover;
+                        break;
+                    }
+                    const step = resolveSchemaMember(scopeManager, currSchema, spec.collectionName.text, computedMethods);
+                    currSchema = step?.targetSchemaName;
+                }
+
+                if (currSchema && mRef.methodName?.text) {
+                    const termHover = formatSchemaMemberHover(displayPrefix, mRef.methodName.text, currSchema, scopeManager, computedMethods);
+                    if (termHover) return termHover;
+                }
+            }
+        }
+
         const methodText = node.kind === SyntaxKind.MethodReference
             ? (node as MethodReferenceNode).methodName?.text || ''
             : (node as IdentifierNode).text;
-        const cleanName = methodText.replace(/^_?\$/, '');
+        const cleanName = methodText.replace(/^_?\$+\.*/, '');
         if (!cleanName) return null;
+
+        if (node.kind === SyntaxKind.Identifier && runtimeContext?.sourceSchemaStack[0]) {
+            const directHover = formatSchemaMemberHover('$', cleanName, runtimeContext.sourceSchemaStack[0], scopeManager, computedMethods);
+            if (directHover) return directHover;
+        }
 
         const udf = scopeManager.resolveUdf(cleanName);
         if (udf) {
@@ -170,6 +356,7 @@ export function getHoverInfo(
 
     if (scopeManager && uri && scope) {
         let searchNodes: Node[] = [];
+        let isSetValueTarget = false;
         const attr = findAttributeAtOffset(def, offset);
         if (attr) {
             searchNodes = attr.value;
@@ -177,13 +364,26 @@ export function getHoverInfo(
             const stmt = findStatementAtOffset(def, offset);
             if (stmt) {
                 searchNodes = stmt.args;
+                if (
+                    stmt.action &&
+                    normalizeTypeName(stmt.action.text) === 'setvalue' &&
+                    stmt.args[0] &&
+                    offset >= stmt.args[0].start &&
+                    offset <= stmt.args[0].end
+                ) {
+                    isSetValueTarget = true;
+                }
             }
         }
 
         if (searchNodes.length > 0) {
             const node = findNodeAtOffset(searchNodes, offset);
             if (node) {
-                const refHover = resolveReferenceHover(node, scopeManager, scope, uri, projectScope);
+                const baseCtx = normalizeTypeName(def.type.text) === 'function' && def.statements
+                    ? walkProceduralFunctionContexts(scopeManager, def, scope, offset).contextAtOffset
+                    : inferDeclarativeDataContext(scopeManager, scope);
+                const nodeCtx = inferContextAtNode(scopeManager, def, searchNodes, node, baseCtx);
+                const refHover = resolveReferenceHover(node, scopeManager, scope, uri, projectScope, nodeCtx, isSetValueTarget);
                 if (refHover) {
                     return refHover;
                 }
