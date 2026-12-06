@@ -1,161 +1,183 @@
-import React, { useState } from "react";
-import { vscode } from '../utils/vscode';
+import React, { useMemo, useState } from "react";
+import { vscode } from "../utils/vscode";
 import { ScopeNode } from "../types";
+import {
+  FlattenedTreeRow,
+  NormalizedTreeState,
+  flattenVisibleTree,
+  normalizeScopeRoots
+} from "../utils/normalizedTreeStore";
+import { VirtualList } from "./common/VirtualList";
 
 interface ScopeTreeProps {
-  data: ScopeNode;
+  data?: ScopeNode;
+  treeState?: NormalizedTreeState;
   onSelectNode: (node: any, path: string[]) => void;
+  height?: number | string;
 }
 
-const TreeNode: React.FC<{
-  node: ScopeNode;
-  depth: number;
-  isOpen: boolean;
-  parentPath: string[];
-  parentScopeId?: string;
-  onSelectNode: (node: any, path: string[]) => void;
-  isSymbolGroup?: boolean;
-  symbolCount?: number;
-}> = ({ node, depth, isOpen: defaultOpen, parentPath, parentScopeId, onSelectNode, isSymbolGroup, symbolCount }) => {
-  const [isOpen, setIsOpen] = useState(defaultOpen);
-  
-  const currentId = isSymbolGroup ? node.kind : (node.id || node.name || "Unknown");
-  const displayName = isSymbolGroup ? currentId : (node.name || currentId);
-  const currentPath = [...parentPath, displayName];
-  
-  // Use node.hasChildren if available, otherwise fallback to checking actual children length
-  const hasChildren = node.hasChildren || (node.children && node.children.length > 0) || (node.symbolGroups && node.symbolGroups.length > 0);
+function formatNodeDisplay(row: FlattenedTreeRow) {
+  const { node, isSymbolGroup } = row;
+  const currentId = isSymbolGroup ? node.kind : node.id || node.name || "Unknown";
+  const displayName = isSymbolGroup ? currentId : node.name || currentId;
 
-  const handleClick = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    
-    if (hasChildren) {
-      const willOpen = !isOpen;
-      setIsOpen(willOpen);
-      
-      // If we are opening, and we don't have children data loaded yet, fetch it!
-      if (willOpen && node.hasChildren && !node._childrenLoaded) {
-        vscode.postMessage({
-          command: "getChildren",
-          scopeId: currentId
-        });
-      }
-    }
-    
-    if (isSymbolGroup && parentScopeId) {
-      window.location.hash = `#${parentScopeId}/${node.kind}`;
-      onSelectNode({ _type: 'symbol-group', kind: node.kind, scopeId: parentScopeId }, currentPath);
-    } else if (node.kind === 'AttributesCategory' || node.kind === 'SchemasCategory') {
-      window.location.hash = `#${node.id}/${node.kind}`;
-      onSelectNode({ _type: 'symbol-group', kind: node.kind, scopeId: node.id }, currentPath);
-    } else if (node.kind === 'Structural Hierarchy' || node.kind === 'DefinitionsCategory' || node.kind === 'FilesCategory' || node.kind === 'Folder') {
-      // These are just grouping folders, no need to navigate to them
-    } else {
-      window.location.hash = `#${node.id}`;
-      onSelectNode({ _type: 'scope', scopeId: node.id }, currentPath);
-    }
-  };
+  let displayNodeKind = node.kind || "";
+  if (displayNodeKind.endsWith("Category")) displayNodeKind = displayNodeKind.replace("Category", "");
 
-  const renderChildren = () => {
-    if (!isOpen) return null;
-    
-    let childrenElements: React.ReactNode[] = [];
-    
-    if (node.children) {
-      childrenElements = childrenElements.concat(
-        node.children.map((child: ScopeNode, idx: number) => (
-          <TreeNode 
-            key={`child-${idx}`} 
-            node={child} 
-            depth={depth + 1} 
-            isOpen={false} 
-            parentPath={currentPath} 
-            parentScopeId={currentId}
-            onSelectNode={onSelectNode} 
-          />
-        ))
-      );
-    }
-
-    if (node.symbolGroups) {
-      const sortedGroups = [...node.symbolGroups].sort((a: any, b: any) => a.kind.localeCompare(b.kind));
-      childrenElements = childrenElements.concat(
-        sortedGroups.map((group: any, idx: number) => (
-          <TreeNode 
-            key={`group-${idx}`} 
-            node={group} 
-            depth={depth + 1} 
-            isOpen={false} 
-            parentPath={currentPath} 
-            parentScopeId={currentId}
-            onSelectNode={onSelectNode}
-            isSymbolGroup={true}
-            symbolCount={group.count}
-          />
-        ))
-      );
-    }
-    
-    // If it's supposed to have children but they haven't been loaded yet, show loading indicator
-    if (node.hasChildren && !node._childrenLoaded) {
-       childrenElements.push(
-         <div key="loading" style={{ padding: '4px 16px', fontSize: 12, color: 'var(--muted-text)', fontStyle: 'italic', marginLeft: (depth + 1) * 16 }}>
-           Loading...
-         </div>
-       );
-    }
-    
-    return (
-      <div className={`tree-children ${isOpen ? 'open' : ''}`}>
-        {childrenElements}
-      </div>
-    );
-  };
-
-  let displayNodeKind = node.kind || '';
-  if (displayNodeKind.endsWith('Category')) displayNodeKind = displayNodeKind.replace('Category', '');
-  
   let displayNodeId = displayName;
-  if (displayNodeId.endsWith('_Attributes')) displayNodeId = 'Attributes';
-  if (displayNodeId.endsWith('_Schemas')) displayNodeId = 'Schemas';
-  if (displayNodeId.endsWith('_Definitions')) displayNodeId = 'Definitions';
-  if (displayNodeId.endsWith('_Structural')) displayNodeId = 'Structural Hierarchy';
-  if (displayNodeId.endsWith('_Files')) displayNodeId = 'Files';
-  
+  if (displayNodeId.endsWith("_Attributes")) displayNodeId = "Attributes";
+  if (displayNodeId.endsWith("_Schemas")) displayNodeId = "Schemas";
+  if (displayNodeId.endsWith("_Definitions")) displayNodeId = "Definitions";
+  if (displayNodeId.endsWith("_Structural")) displayNodeId = "Structural Hierarchy";
+  if (displayNodeId.endsWith("_Files")) displayNodeId = "Files";
+
   if (isSymbolGroup) {
-    if (displayNodeId.startsWith('Attribute_')) displayNodeId = displayNodeId.substring(10);
-    if (displayNodeId.startsWith('Schema_')) displayNodeId = displayNodeId.substring(7);
+    if (displayNodeId.startsWith("Attribute_")) displayNodeId = displayNodeId.substring(10);
+    if (displayNodeId.startsWith("Schema_")) displayNodeId = displayNodeId.substring(7);
   }
 
-  const showBadge = displayNodeKind && displayNodeKind.toLowerCase() !== displayNodeId.toLowerCase() && !isSymbolGroup;
+  const showBadge =
+    Boolean(displayNodeKind) &&
+    displayNodeKind.toLowerCase() !== displayNodeId.toLowerCase() &&
+    !isSymbolGroup &&
+    !row.isLoadingRow;
+
+  return { currentId, displayNodeId, displayNodeKind, showBadge };
+}
+
+const ScopeTree: React.FC<ScopeTreeProps> = ({ data, treeState, onSelectNode, height = '100%' }) => {
+  const [expandedIds, setExpandedIds] = useState<Set<string>>(() => new Set());
+  const [selectedKey, setSelectedKey] = useState<string>("");
+
+  const effectiveState = useMemo<NormalizedTreeState | null>(() => {
+    if (treeState) return treeState;
+    if (data) return normalizeScopeRoots([data]);
+    return null;
+  }, [treeState, data]);
+
+  const rows = useMemo(() => {
+    if (!effectiveState) return [];
+    return flattenVisibleTree(effectiveState, expandedIds);
+  }, [effectiveState, expandedIds]);
+
+  if (!effectiveState || rows.length === 0) return null;
+
+  const handleRowClick = (row: FlattenedTreeRow) => {
+    if (row.isLoadingRow) return;
+    const { node, isSymbolGroup, parentScopeId } = row;
+    const currentId = isSymbolGroup ? node.kind : node.id || node.name || "Unknown";
+    const hasChildren =
+      !isSymbolGroup &&
+      (node.hasChildren ||
+        (node.childIds && node.childIds.length > 0) ||
+        (node.children && node.children.length > 0) ||
+        (node.symbolGroups && node.symbolGroups.length > 0));
+
+    if (hasChildren) {
+      setExpandedIds(prev => {
+        const next = new Set(prev);
+        if (next.has(currentId)) {
+          next.delete(currentId);
+        } else {
+          next.add(currentId);
+          if (node.hasChildren && !node._childrenLoaded) {
+            vscode.postMessage({
+              command: "getChildren",
+              scopeId: currentId
+            });
+          }
+        }
+        return next;
+      });
+    }
+
+    setSelectedKey(row.rowKey);
+
+    if (isSymbolGroup && parentScopeId) {
+      window.location.hash = `#${encodeURIComponent(parentScopeId)}/${encodeURIComponent(node.kind)}`;
+      onSelectNode({ _type: "symbol-group", kind: node.kind, scopeId: parentScopeId }, [
+        parentScopeId,
+        node.kind
+      ]);
+    } else if (node.kind === "AttributesCategory" || node.kind === "SchemasCategory") {
+      window.location.hash = `#${encodeURIComponent(node.id)}/${encodeURIComponent(node.kind)}`;
+      onSelectNode({ _type: "symbol-group", kind: node.kind, scopeId: node.id }, [node.id]);
+    } else if (
+      node.kind === "Structural Hierarchy" ||
+      node.kind === "DefinitionsCategory" ||
+      node.kind === "FilesCategory" ||
+      node.kind === "Folder"
+    ) {
+      // Folder container only expands/collapses
+    } else {
+      window.location.hash = `#${encodeURIComponent(node.id)}`;
+      onSelectNode({ _type: "scope", scopeId: node.id, projectId: node.projectId }, [
+        node.name || node.id
+      ]);
+    }
+  };
 
   return (
-    <div className="tree-node">
-      <div 
-        className={`tree-item ${isOpen ? 'open' : ''} ${isSymbolGroup ? 'symbol-group' : ''}`} 
-        onClick={handleClick}
-        data-type={isSymbolGroup ? 'symbol-group' : 'scope'}
-      >
-        {Array.from({ length: depth }).map((_, i) => (
-          <span key={i} className="indent" />
-        ))}
-        <span className={`caret ${hasChildren ? "has-children" : ""}`}>
-          {hasChildren ? (isOpen ? "▼" : "▶") : ""}
-        </span>
-        <span className="node-label" style={{ color: isSymbolGroup ? '#c586c0' : 'inherit' }}>
-          {displayNodeId}
-        </span>
-        {showBadge && <span className="badge">{displayNodeKind}</span>}
-        {isSymbolGroup && <span className="badge">{symbolCount}</span>}
-      </div>
-      {renderChildren()}
-    </div>
-  );
-};
+    <VirtualList
+      items={rows}
+      estimateSize={30}
+      height={height}
+      getItemKey={row => row.rowKey}
+      renderItem={row => {
+        if (row.isLoadingRow) {
+          return (
+            <div
+              style={{
+                padding: "4px 16px",
+                fontSize: 12,
+                color: "var(--muted-text)",
+                fontStyle: "italic",
+                paddingLeft: (row.depth + 1) * 16
+              }}
+            >
+              Loading...
+            </div>
+          );
+        }
 
-const ScopeTree: React.FC<ScopeTreeProps> = ({ data, onSelectNode }) => {
-  if (!data) return null;
-  return <TreeNode node={data} depth={0} isOpen={false} parentPath={[]} parentScopeId={data.id || 'global'} onSelectNode={onSelectNode} />;
+        const { node, depth, isSymbolGroup, symbolCount } = row;
+        const { currentId, displayNodeId, displayNodeKind, showBadge } = formatNodeDisplay(row);
+        const isOpen = expandedIds.has(currentId);
+        const hasChildren =
+          !isSymbolGroup &&
+          (node.hasChildren ||
+            (node.childIds && node.childIds.length > 0) ||
+            (node.children && node.children.length > 0) ||
+            (node.symbolGroups && node.symbolGroups.length > 0));
+
+        return (
+          <div
+            className={`tree-item ${isOpen ? "open" : ""} ${isSymbolGroup ? "symbol-group" : ""} ${
+              selectedKey === row.rowKey ? "selected" : ""
+            }`}
+            onClick={() => handleRowClick(row)}
+            data-type={isSymbolGroup ? "symbol-group" : "scope"}
+            style={{ paddingLeft: `${8 + depth * 14}px` }}
+          >
+            <span className={`caret ${hasChildren ? "has-children" : ""}`}>
+              {hasChildren ? (
+                <span
+                  className={`codicon ${isOpen ? "codicon-chevron-down" : "codicon-chevron-right"}`}
+                  style={{ fontSize: 12 }}
+                  aria-hidden="true"
+                />
+              ) : null}
+            </span>
+            <span className="node-label">
+              {displayNodeId}
+            </span>
+            {showBadge && <span className="badge">{displayNodeKind}</span>}
+            {isSymbolGroup && <span className="badge">{symbolCount}</span>}
+          </div>
+        );
+      }}
+    />
+  );
 };
 
 export default ScopeTree;

@@ -77,6 +77,7 @@ export interface SymbolInfo {
 
 export interface FunctionSymbol extends SymbolInfo {
     description?: string;
+    category?: string;
     parameters: TDLParameter[];
     returnType?: string;
     aliases?: string;

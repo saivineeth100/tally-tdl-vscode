@@ -22,7 +22,7 @@ import {
     TDLParameter,
     TDLSchemaProperty
 } from 'tally-tdl-shared';
-import { Scope, ScopeKind, ObjectExtensionContribution, LocalContextOverride, definitionTypeToSymbolKind } from './types';
+import { Scope, ScopeKind, ObjectExtensionContribution, LocalContextOverride, ExtendedModifierContributor, definitionTypeToSymbolKind } from './types';
 import { normalizeTypeName } from '../../utils/normalizeUtils';
 import { resolveModifierChain } from '../../utils/modifierUtils';
 import { STRUCTURAL_DEFINITION_TYPES } from '../../validation/validationUtils';
@@ -48,7 +48,9 @@ export interface IScopeManager {
     removeFileScope(uri: string, onlyIfTracked?: boolean): void;
     findDefinitionScope(id: string): Scope | undefined;
     registerModifierContribution?(contribution: import('./types').ModifierContribution): void;
+    registerExtendedModifierContributor?(contributor: ExtendedModifierContributor): void;
     registerReinitializedDefinition?(defId: string, uri: string): void;
+    scopeVersion?: number;
     registerStructuralRemoval?(uri: string, parentDefId: string, childDefId: string): void;
     registerAccessName?(uri: string, defTypeNorm: string, accessName: string, defId: string): void;
     registerExplodeOwner?(uri: string, partName: string, lineDefId: string): void;
@@ -87,6 +89,31 @@ function getExprText(node: any, sourceText: string): string {
 function stripQuotes(text: string): string {
     return text.replace(/^["']|["']$/g, '').trim();
 }
+
+function splitColonSlots(values: any[], sourceText: string): any[][] {
+    if (!values || values.length === 0) return [];
+    const slots: any[][] = [[]];
+    for (let i = 0; i < values.length; i++) {
+        if (i > 0 && sourceText) {
+            const prev = values[i - 1];
+            const curr = values[i];
+            if (prev?.end !== undefined && curr?.start !== undefined) {
+                const between = sourceText.substring(prev.end, curr.start);
+                if (between.includes(':')) {
+                    slots.push([]);
+                }
+            }
+        }
+        slots[slots.length - 1].push(values[i]);
+    }
+    return slots;
+}
+
+const MENU_REPORT_ACTIONS = new Set([
+    'display', 'alter', 'create', 'execute', 'print', 'export',
+    'displayex', 'alterex', 'createex', 'displaycollection',
+    'exportreport', 'printreport', 'mailreport'
+]);
 
 function extractObjectExPath(node: any, sourceText: string): string | undefined {
     if (!node) return undefined;
@@ -365,6 +392,13 @@ export function buildFileScope(
         if (modifierChar === '*') {
             // [*] Reinitialize: replaces base definition within this project only
             manager.registerReinitializedDefinition?.(defId, uri);
+            manager.registerExtendedModifierContributor?.({
+                targetDefinitionId: defId,
+                modifierKind: '*',
+                uri,
+                range: { start: def.start, end: def.end },
+                sourceDefinitionId: defId
+            });
             defScope = isFunction
                 ? manager.createFunctionScope(defId, fileScope, { start: def.start, end: def.end }, uri)
                 : manager.createDefinitionScope(defId, fileScope, { start: def.start, end: def.end }, uri);
@@ -469,14 +503,17 @@ export function buildFileScope(
         // PASS 1: Regular attributes
         for (const attr of def.attributes || []) {
             const attrNameLower = attr.name.text.toLowerCase().replace(/\s+/g, '');
-            if (['add', 'replace', 'delete', 'local'].includes(attrNameLower)) {
+            if (['add', 'replace', 'delete', 'change', 'local'].includes(attrNameLower)) {
                 deferredModifierAttributes.push(attr);
                 continue;
             }
 
             const targetType = manager.getCanonicalAttributeName(attrNameLower);
             if (targetType) {
-                for (const val of attr.value) {
+                const valueNodes = (attrNameLower === 'subform' || attrNameLower === 'subforms')
+                    ? attr.value.slice(0, 1)
+                    : attr.value;
+                for (const val of valueNodes) {
                     if (val.kind === SyntaxKind.Identifier) {
                         registerStructuralChildEdge(
                             manager,
@@ -491,12 +528,32 @@ export function buildFileScope(
                 }
             }
 
+            // Track Menu -> Report / Menu -> Menu routing edges via Item / Key Item
+            if (defTypeLower === 'menu' && (attrNameLower === 'item' || attrNameLower === 'keyitem')) {
+                const slots = splitColonSlots(attr.value, sourceFile.text);
+                const actionSlotIdx = attrNameLower === 'keyitem' ? 2 : 1;
+                const actionNode = slots[actionSlotIdx]?.[0];
+                const targetNode = slots[actionSlotIdx + 1]?.[0];
+                if (actionNode && targetNode) {
+                    const actionNorm = normalizeTypeName(getExprText(actionNode, sourceFile.text));
+                    const targetName = stripQuotes(getExprText(targetNode, sourceFile.text));
+                    if (targetName && targetNode.kind === SyntaxKind.Identifier) {
+                        if (actionNorm === 'menu') {
+                            registerStructuralChildEdge(manager, uri, manager.normalizeScopeId(defId), defScope, manager.normalizeScopeId(defId), 'menu', targetName);
+                        } else if (MENU_REPORT_ACTIONS.has(actionNorm)) {
+                            registerStructuralChildEdge(manager, uri, manager.normalizeScopeId(defId), defScope, manager.normalizeScopeId(defId), 'report', targetName);
+                        }
+                    }
+                }
+            }
+
             // Track Option / Switch conditional child definitions (same type as enclosing definition)
             if ((attrNameLower === 'option' || attrNameLower === 'switch') && def.type?.text) {
                 const targetVal = attrNameLower === 'switch' ? attr.value[1] : attr.value[0];
                 if (targetVal?.kind === SyntaxKind.Identifier) {
                     const parentTypeNorm = manager.getCanonicalTypeName?.(normalizeTypeName(def.type.text)) || normalizeTypeName(def.type.text);
                     const normDefId = manager.normalizeScopeId(defId);
+                    const childName = (targetVal as IdentifierNode).text;
                     registerStructuralChildEdge(
                         manager,
                         uri,
@@ -504,8 +561,30 @@ export function buildFileScope(
                         defScope,
                         normDefId,
                         parentTypeNorm,
-                        (targetVal as IdentifierNode).text
+                        childName
                     );
+                    const condNode = attrNameLower === 'switch' ? attr.value[2] : attr.value[1];
+                    const condText = condNode ? getExprText(condNode, sourceFile.text) : undefined;
+                    const variantKind: 'Option' | 'Switch' = attrNameLower === 'switch' ? 'Switch' : 'Option';
+                    const childId = manager.normalizeScopeId(`${parentTypeNorm}:${childName}`);
+                    manager.registerExtendedModifierContributor?.({
+                        targetDefinitionId: normDefId,
+                        modifierKind: variantKind,
+                        uri,
+                        range: { start: attr.start, end: attr.end },
+                        condition: condText,
+                        sourceDefinitionId: normDefId,
+                        targetName: childName
+                    });
+                    manager.registerExtendedModifierContributor?.({
+                        targetDefinitionId: childId,
+                        modifierKind: variantKind,
+                        uri,
+                        range: { start: attr.start, end: attr.end },
+                        condition: condText,
+                        sourceDefinitionId: defId,
+                        targetName: childName
+                    });
                 }
             }
 
@@ -905,7 +984,7 @@ export function buildFileScope(
             }
         }
 
-        // PASS 2: Modifier attributes (Add, Replace, Delete, Local)
+        // PASS 2: Modifier attributes (Add, Replace, Delete, Change, Local)
         for (const attr of deferredModifierAttributes) {
             const attrNameLower = attr.name.text.toLowerCase().replace(/\s+/g, '');
             const resolved = resolveModifierChain(attrNameLower, attr.value, def.type?.text || 'Def', def.name?.text || 'anonymous', manager);
@@ -919,6 +998,17 @@ export function buildFileScope(
                 targetParentId === manager.normalizeScopeId(defId)
                     ? defScope
                     : manager.findDefinitionScope(targetParentId);
+
+            if (attrNameLower === 'local' || targetParentId !== manager.normalizeScopeId(defId)) {
+                manager.registerExtendedModifierContributor?.({
+                    targetDefinitionId: targetParentId,
+                    modifierKind: 'Local',
+                    uri,
+                    range: { start: attr.start, end: attr.end },
+                    sourceDefinitionId: defId,
+                    targetName: resolved.targetAttribute.text
+                });
+            }
 
             // Handle Object modifier attributes (Add/Replace/Delete on Storage, Collection, Local Formula)
             if (isObject && objectExt) {
@@ -1063,7 +1153,8 @@ export function buildFileScope(
                         }
                         break;
                     }
-                    case 'replace': {
+                    case 'replace':
+                    case 'change': {
                         if (resolved.values.length >= 2) {
                             const oldText = stripQuotes(getExprText(resolved.values[0], sourceFile.text)).toLowerCase();
                             const newText = stripQuotes(getExprText(resolved.values[1], sourceFile.text)).toLowerCase();
@@ -1133,7 +1224,8 @@ export function buildFileScope(
                         }
                         break;
                     }
-                    case 'replace': {
+                    case 'replace':
+                    case 'change': {
                         if (resolved.values.length >= 2 && resolved.values[1].kind === SyntaxKind.Identifier) {
                             const newChildName = (resolved.values[1] as IdentifierNode).text;
                             registerStructuralChildEdge(
@@ -1239,6 +1331,9 @@ export function buildFileScope(
     }
 
     manager.indexScope(fileScope);
+    if (typeof manager.scopeVersion === 'number') {
+        manager.scopeVersion++;
+    }
     return fileScope;
 }
 

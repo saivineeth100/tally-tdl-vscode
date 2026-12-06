@@ -124,6 +124,7 @@ export class DocumentLifecycleService {
             this.diagnosticPublisher.publish(uriStr, []);
         }
         this.graphManager.notifyActiveUrisChanged();
+        this.graphManager.scheduleScopeDidChange(normUri);
     }
 
     public async rebuild(doc: TextDocument): Promise<void> {
@@ -189,6 +190,7 @@ export class DocumentLifecycleService {
 
         const t2 = Date.now();
         logger.trace(`[Perf] updateAstAndScope ${path.basename(doc.uri)}: Total=${t2 - t0}ms (Parse=${t1 - t0}ms, Sym/Scope=${t2 - t1}ms)`);
+        this.graphManager.scheduleScopeDidChange(normUri, owners[0]?.id);
     }
 
     private async syncProjectMembership(normUri: string, sourceFile: SourceFile, owners: ProjectContext[], isXml: boolean): Promise<void> {

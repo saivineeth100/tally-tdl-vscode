@@ -15,7 +15,9 @@ import {
     Selection,
     StatusBarAlignment,
     StatusBarItem,
-    TextEditor
+    TextEditor,
+    MarkdownString,
+    Hover
 } from 'vscode';
 import { LanguageClient, LanguageClientOptions, TransportKind } from 'vscode-languageclient/node';
 import type { ProjectSummaryDTO } from 'tally-tdl-shared';
@@ -23,19 +25,39 @@ import { TdlFileDecorationProvider } from './features/fileDecorations';
 import { cleanupTempFiles } from './services/tallyClient';
 import { updatePanelVariables } from './features/xmlVariables';
 import { registerCommands } from './features/commands';
+import { HierarchyTreeProvider } from './features/hierarchyTreeProvider';
+import { SchemaTreeProvider } from './features/schemaTreeProvider';
+import { ScopeExplorer } from './features/scopeExplorer';
+import { trackActiveEditor } from './utils/navigation';
 
 class BaseTDLDocumentProvider implements TextDocumentContentProvider {
     onDidChangeEmitter = new EventEmitter<Uri>();
     onDidChange = this.onDidChangeEmitter.event;
 
-    provideTextDocumentContent(): string {
-        return `/* 
+    constructor(private readonly getClient: () => LanguageClient | undefined) {}
+
+    async provideTextDocumentContent(uri: Uri): Promise<string> {
+        const client = this.getClient();
+        const params = new URLSearchParams(uri.query || '');
+        const scopeId = params.get('scopeId') || undefined;
+        if (client) {
+            try {
+                const res = await client.sendRequest<{ text: string }>('tdl/getBaseTdlPreview', {
+                    uri: uri.with({ query: '' }).toString(),
+                    scopeId
+                });
+                if (res && res.text) {
+                    return res.text;
+                }
+            } catch {
+                // Fall back to static explanation below
+            }
+        }
+        return `/*
  * This is a Base TDL definition.
- * 
- * The source file is physically located in the Tally installation directory.
- * It is loaded directly into the TDL cache for lightning-fast autocomplete and validation.
- * 
- * We do not load the source code here to reduce the memory footprint of the extension.
+ *
+ * The definition is indexed in the Base TDL binary cache (7.0_basetdl.bin)
+ * for fast lookup, inheritance analysis, and validation.
  */
 `;
     }
@@ -48,7 +70,10 @@ let projectStatusBar: StatusBarItem | undefined;
 
 export function activate(context: ExtensionContext) {
     context.subscriptions.push(
-        workspace.registerTextDocumentContentProvider('basetdl', new BaseTDLDocumentProvider())
+        workspace.registerTextDocumentContentProvider(
+            'basetdl',
+            new BaseTDLDocumentProvider(() => sharedClient)
+        )
     );
 
     const module = context.asAbsolutePath(path.join('dist', 'server.js'));
@@ -74,6 +99,33 @@ export function activate(context: ExtensionContext) {
         outputChannel,
         synchronize: {
             configurationSection: 'tallyTDL'
+        },
+        middleware: {
+            provideHover: async (document, position, token, next) => {
+                const hover = await next(document, position, token);
+                if (!hover) return hover;
+                const markTrusted = (item: any) => {
+                    if (item instanceof MarkdownString) {
+                        item.isTrusted = { enabledCommands: ['tally-tdl.openInExplorer'] };
+                        return item;
+                    }
+                    if (typeof item === 'string') {
+                        const md = new MarkdownString(item);
+                        md.isTrusted = { enabledCommands: ['tally-tdl.openInExplorer'] };
+                        return md;
+                    }
+                    if (item && typeof item === 'object' && 'value' in item) {
+                        const md = new MarkdownString(String(item.value));
+                        md.isTrusted = { enabledCommands: ['tally-tdl.openInExplorer'] };
+                        return md;
+                    }
+                    return item;
+                };
+                if (Array.isArray(hover.contents)) {
+                    return new Hover(hover.contents.map(markTrusted), hover.range);
+                }
+                return new Hover(markTrusted(hover.contents), hover.range);
+            }
         }
     };
 
@@ -96,6 +148,23 @@ export function activate(context: ExtensionContext) {
 
     tdlDecorationProvider = new TdlFileDecorationProvider(sharedClient);
     context.subscriptions.push(window.registerFileDecorationProvider(tdlDecorationProvider));
+
+    const hierarchyProvider = new HierarchyTreeProvider(() => sharedClient);
+    const schemaProvider = new SchemaTreeProvider(() => sharedClient);
+
+    const hierarchyView = window.createTreeView('tally-tdl.hierarchyView', {
+        treeDataProvider: hierarchyProvider,
+        showCollapseAll: true
+    });
+    hierarchyProvider.attachView(hierarchyView);
+
+    const schemaView = window.createTreeView('tally-tdl.schemaView', {
+        treeDataProvider: schemaProvider,
+        showCollapseAll: true
+    });
+    schemaProvider.attachView(schemaView);
+
+    context.subscriptions.push(hierarchyView, schemaView, hierarchyProvider, schemaProvider);
 
     projectStatusBar = window.createStatusBarItem(StatusBarAlignment.Right, 100);
     projectStatusBar.command = 'tally-tdl.selectActiveProject';
@@ -130,9 +199,15 @@ export function activate(context: ExtensionContext) {
         }
     };
 
+    trackActiveEditor(window.activeTextEditor);
+
     clientReadyPromise = sharedClient
         .start()
-        .then(() => updateProjectStatusBar(window.activeTextEditor))
+        .then(async () => {
+            await updateProjectStatusBar(window.activeTextEditor);
+            hierarchyProvider.scheduleRefreshFromEditor(window.activeTextEditor, true);
+            schemaProvider.scheduleContextUpdate(window.activeTextEditor, true);
+        })
         .catch((err: unknown) => {
             outputChannel.appendLine(`[Error] Client failed to start: ${err}`);
         });
@@ -148,13 +223,26 @@ export function activate(context: ExtensionContext) {
             }
         }),
         window.onDidChangeActiveTextEditor(editor => {
+            trackActiveEditor(editor);
             if (editor && editor.document.languageId === 'xml') {
                 updatePanelVariables(editor.document, context);
             }
             void updateProjectStatusBar(editor);
+            hierarchyProvider.scheduleRefreshFromEditor(editor, true);
+            schemaProvider.scheduleContextUpdate(editor, true);
+        }),
+        window.onDidChangeTextEditorSelection(e => {
+            trackActiveEditor(e.textEditor);
+            hierarchyProvider.scheduleRefreshFromEditor(e.textEditor);
+            schemaProvider.scheduleContextUpdate(e.textEditor);
         }),
         sharedClient.onNotification('tdl/activeUrisChanged', () => {
             void updateProjectStatusBar(window.activeTextEditor);
+        }),
+        sharedClient.onNotification('tdl/scopeDidChange', () => {
+            void hierarchyProvider.refresh(true);
+            void schemaProvider.refresh();
+            void ScopeExplorer.notifyScopeDidChange();
         })
     );
 
@@ -164,6 +252,9 @@ export function activate(context: ExtensionContext) {
         await clientReadyPromise;
         window.showInformationMessage('Tally TDL Language Server restarted.');
         await updateProjectStatusBar(window.activeTextEditor);
+        await hierarchyProvider.refresh(true);
+        await schemaProvider.refresh();
+        await ScopeExplorer.notifyScopeDidChange();
     };
 
     registerCommands(
@@ -171,7 +262,12 @@ export function activate(context: ExtensionContext) {
         outputChannel,
         () => sharedClient,
         restartServer,
-        () => updateProjectStatusBar(window.activeTextEditor)
+        async () => {
+            await updateProjectStatusBar(window.activeTextEditor);
+            await hierarchyProvider.refresh(true);
+            await ScopeExplorer.notifyScopeDidChange();
+        },
+        { hierarchy: hierarchyProvider, schema: schemaProvider }
     );
 }
 

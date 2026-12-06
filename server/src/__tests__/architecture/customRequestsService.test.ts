@@ -3,7 +3,7 @@
  * global symbol resolution, TDL-to-XML conversion, playground suggestions, schema property inspection,
  * and Tally XML envelope parsing.
  */
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { ServerTestHarness } from '../harness/serverTestHarness';
 import { populateMetadata } from '../test-setup';
 import { normalizeUri } from '../../utils/uri';
@@ -79,7 +79,7 @@ describe('CustomRequestsService', () => {
 
         const cr = harness.runtime.customRequests;
         const resolved = await cr.resolveGlobalSymbol({ uri, name: 'XmlReport', expectedType: 'Report' });
-        expect(resolved.some(r => r.name === 'XmlReport')).toBe(true);
+        expect(resolved.locations.some(r => r.name === 'XmlReport')).toBe(true);
 
         const xml = await cr.convertToXml({ uri });
         expect(xml).toContain('<REPORT NAME="XmlReport"');
@@ -106,5 +106,41 @@ describe('CustomRequestsService', () => {
 
         const props = await cr.getSchemaProperties({ schemaType: 'Ledger', uri });
         expect(props.length).toBeGreaterThan(0);
+    });
+
+    it('supports ::proj:: isolation, explorer indices, uri fallback, and debounced scopeDidChange emission', async () => {
+        const uriA = normalizeUri('file:///d:/projA/appA.tdl');
+        const tdlA = `[Report: ProjAReport]\n    Form: ProjAForm\n\n[Form: ProjAForm]\n    Part: ProjAPart`;
+        harness.simulateOpen(uriA, 'tdl', tdlA);
+        harness.runtime.documentLifecycle.processPendingDocuments();
+
+        const cr = harness.runtime.customRequests;
+        const idx = await cr.getProjectIndex({});
+        expect(idx.summaryCounts.definitions).toBeGreaterThanOrEqual(2);
+
+        const docsIdx = await cr.getDocsIndex();
+        expect(docsIdx.functions.totalCount).toBeGreaterThan(0);
+
+        const scopedId = `::proj::${encodeURIComponent(idx.projectId)}::Report:ProjAReport`;
+        const details = await cr.getScopeDetails({ scopeId: scopedId });
+        expect(details?.name).toBe('ProjAReport');
+        expect(details?.projectId).toBe(idx.projectId);
+
+        const effective = await cr.getEffectiveDefinition({ scopeId: scopedId });
+        expect(effective?.name).toBe('ProjAReport');
+
+        vi.useFakeTimers();
+        try {
+            harness.client.notifications.length = 0;
+            harness.simulateChange(uriA, `${tdlA}\n    Title: "Updated"`);
+            harness.runtime.documentLifecycle.processPendingDocuments();
+            vi.advanceTimersByTime(350);
+
+            expect(
+                harness.client.notifications.some(n => n.method === 'tdl/scopeDidChange')
+            ).toBe(true);
+        } finally {
+            vi.useRealTimers();
+        }
     });
 });

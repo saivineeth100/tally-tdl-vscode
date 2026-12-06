@@ -37,6 +37,26 @@
     --danger-bg: rgba(244, 135, 113, 0.12);
     --danger-border: rgba(244, 135, 113, 0.3);
 
+    /* Semantic Explorer / Syntax Tokens (Dark Default) */
+    --tone-symbol: #75beff;
+    --tone-symbol-bg: rgba(117, 190, 255, 0.14);
+    --tone-symbol-border: rgba(117, 190, 255, 0.3);
+    --tone-type: #4ec9b0;
+    --tone-type-bg: rgba(78, 201, 176, 0.14);
+    --tone-type-border: rgba(78, 201, 176, 0.3);
+    --tone-accent: #d2a8ff;
+    --tone-accent-bg: rgba(210, 168, 255, 0.14);
+    --tone-accent-border: rgba(210, 168, 255, 0.3);
+    --tone-string: #ce9178;
+    --tone-string-bg: rgba(206, 145, 120, 0.14);
+    --tone-string-border: rgba(206, 145, 120, 0.3);
+    --tone-keyword: #dcdcaa;
+    --tone-keyword-bg: rgba(220, 220, 170, 0.14);
+    --tone-keyword-border: rgba(220, 220, 170, 0.3);
+    --explorer-focus-border: var(--vscode-focusBorder, var(--link-color));
+    --explorer-row-border: rgba(255, 255, 255, 0.06);
+    --explorer-dropdown-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+
     /* Glassmorphism */
     --glass-bg: var(--surface-card);
     --glass-border: var(--surface-card-border);
@@ -85,6 +105,25 @@ body.vscode-light {
     --danger-fg: #cf222e;
     --danger-bg: rgba(207, 34, 46, 0.08);
     --danger-border: rgba(207, 34, 46, 0.25);
+
+    --tone-symbol: #0550ae;
+    --tone-symbol-bg: rgba(5, 80, 174, 0.08);
+    --tone-symbol-border: rgba(5, 80, 174, 0.24);
+    --tone-type: #0a6c5a;
+    --tone-type-bg: rgba(10, 108, 90, 0.09);
+    --tone-type-border: rgba(10, 108, 90, 0.24);
+    --tone-accent: #7c3aed;
+    --tone-accent-bg: rgba(124, 58, 237, 0.08);
+    --tone-accent-border: rgba(124, 58, 237, 0.22);
+    --tone-string: #9a5b13;
+    --tone-string-bg: rgba(154, 91, 19, 0.09);
+    --tone-string-border: rgba(154, 91, 19, 0.24);
+    --tone-keyword: #5a32a3;
+    --tone-keyword-bg: rgba(90, 50, 163, 0.08);
+    --tone-keyword-border: rgba(90, 50, 163, 0.22);
+    --explorer-focus-border: var(--vscode-focusBorder, #0969da);
+    --explorer-row-border: #eaeef2;
+    --explorer-dropdown-shadow: 0 10px 28px rgba(31, 35, 40, 0.16);
 }
 
 /* Dark Theme Overrides (VS Code sets .vscode-dark on body) */
@@ -112,6 +151,25 @@ body.vscode-dark {
     --danger-fg: #f48771;
     --danger-bg: rgba(244, 135, 113, 0.14);
     --danger-border: rgba(244, 135, 113, 0.35);
+
+    --tone-symbol: #75beff;
+    --tone-symbol-bg: rgba(117, 190, 255, 0.14);
+    --tone-symbol-border: rgba(117, 190, 255, 0.3);
+    --tone-type: #4ec9b0;
+    --tone-type-bg: rgba(78, 201, 176, 0.14);
+    --tone-type-border: rgba(78, 201, 176, 0.3);
+    --tone-accent: #d2a8ff;
+    --tone-accent-bg: rgba(210, 168, 255, 0.14);
+    --tone-accent-border: rgba(210, 168, 255, 0.3);
+    --tone-string: #ce9178;
+    --tone-string-bg: rgba(206, 145, 120, 0.14);
+    --tone-string-border: rgba(206, 145, 120, 0.3);
+    --tone-keyword: #dcdcaa;
+    --tone-keyword-bg: rgba(220, 220, 170, 0.14);
+    --tone-keyword-border: rgba(220, 220, 170, 0.3);
+    --explorer-focus-border: var(--vscode-focusBorder, var(--link-color));
+    --explorer-row-border: rgba(255, 255, 255, 0.06);
+    --explorer-dropdown-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
 }
 
 body {

@@ -252,18 +252,59 @@ describe('cacheCodec', () => {
             inUseInheritance: new Map([['report:templatereport', new Set(['report:samplereport'])]]),
             accessNames: new Map([['part:mainpart', new Set(['part:samplepart'])]]),
             explodeOwners: new Map([['part:detailpart', new Set(['line:sampleline'])]]),
-            objectExtensions: new Map(),
+            objectExtensions: new Map([
+                ['ledger', [{
+                    targetObjectName: 'ledger',
+                    originalObjectName: 'Ledger',
+                    uri: reportUri,
+                    isModifier: true,
+                    modifierKind: '#',
+                    storages: new Map([['customtag', {
+                        Name: 'CustomTag',
+                        IsComplex: false,
+                        IsRepeated: false,
+                        DataType: 'String',
+                        IsExtension: true,
+                        Uri: reportUri,
+                        Start: 70,
+                        End: 95
+                    }]]),
+                    collections: new Map(),
+                    methods: new Map(),
+                    variables: new Map(),
+                    uses: new Set(),
+                    deletedMembers: new Set()
+                }]]
+            ]),
             scopeIndex: new Map<string, Map<string, Scope[]>>([
                 ['report', new Map([['samplereport', [reportScope]]])],
                 ['form', new Map([['sampleform', [formScope]]])],
                 ['function', new Map([['samplefn', [fnScope]]])]
             ]),
-            modifierContributions: new Map([['report:samplereport', [modContribution]]])
+            modifierContributions: new Map([['report:samplereport', [modContribution]]]),
+            extendedModifiers: new Map([
+                ['report:samplereport', [{
+                    targetDefinitionId: 'report:samplereport',
+                    modifierKind: 'Option',
+                    uri: reportUri,
+                    range: { start: 40, end: 65 },
+                    sourceDefinitionId: 'report:samplereport',
+                    targetName: 'AltReport',
+                    condition: '##Flag'
+                }]]
+            ])
         };
 
         const snapshot = compactBaseTdlCache(input);
-        expect(snapshot.v).toBe(3);
+        expect(snapshot.v).toBe(5);
         expect(snapshot.uris).toEqual([reportUri, formUri, fnUri]);
+        // Compact extendedModifiers & objectExtensions strip redundant fields
+        const snapExtMod = snapshot.extendedModifiers?.get('report:samplereport')?.[0];
+        expect(snapExtMod).toEqual({ k: 'Option', u: 0, s: 40, e: 65, n: 'AltReport', c: '##Flag' });
+        const snapObjExt = snapshot.objectExtensions.get('ledger')?.[0];
+        expect(snapObjExt?.m).toBe(true);
+        expect(snapObjExt?.c).toBeUndefined();
+        expect(snapObjExt?.dm).toBeUndefined();
         // Symmetric parent edge omitted, asymmetric extra preserved
         expect(snapshot.extraParentDefinitions?.get('form:sampleform')).toBeUndefined();
         expect(snapshot.extraParentDefinitions?.get('field:orphan')).toEqual(new Set(['line:asymmetricparent']));
@@ -315,19 +356,30 @@ describe('cacheCodec', () => {
         expect(hydrated.baseModifierContributions.get('report:samplereport')?.[0].uri).toBe(formUri);
         expect(hydrated.baseAccessNames.get('part:mainpart')).toEqual(new Set(['part:samplepart']));
         expect(hydrated.baseExplodeOwners.get('part:detailpart')).toEqual(new Set(['line:sampleline']));
+        const hydratedObjExt = hydrated.baseObjectExtensions.get('ledger')?.[0];
+        expect(hydratedObjExt?.uri).toBe(reportUri);
+        expect(hydratedObjExt?.originalObjectName).toBe('Ledger');
+        expect(hydratedObjExt?.storages.get('customtag')?.Uri).toBe(reportUri);
+        expect(hydratedObjExt?.collections.size).toBe(0);
+        const hydratedExtMod = hydrated.baseExtendedModifiers.get('report:samplereport')?.[0];
+        expect(hydratedExtMod?.targetDefinitionId).toBe('report:samplereport');
+        expect(hydratedExtMod?.targetName).toBe('AltReport');
+        expect(hydratedExtMod?.condition).toBe('##Flag');
     });
 
-    it('rejects unsupported legacy cache payloads', () => {
-        const legacyPayload = {
-            v: 2,
-            childDefinitions: new Map(),
-            useInheritance: new Map(),
-            inUseInheritance: new Map(),
-            scopeIndex: new Map(),
-            modifierContributions: new Map(),
-            globalScope: {}
-        };
+    it('rejects unsupported legacy cache payloads (v2, v3, v4)', () => {
+        for (const oldVersion of [2, 3, 4]) {
+            const legacyPayload = {
+                v: oldVersion,
+                childDefinitions: new Map(),
+                useInheritance: new Map(),
+                inUseInheritance: new Map(),
+                scopeIndex: new Map(),
+                modifierContributions: new Map(),
+                globalScope: {}
+            };
 
-        expect(() => hydrateBaseTdlCache(legacyPayload)).toThrow(/Unsupported Base TDL cache format version/);
+            expect(() => hydrateBaseTdlCache(legacyPayload)).toThrow(/Unsupported Base TDL cache format version/);
+        }
     });
 });

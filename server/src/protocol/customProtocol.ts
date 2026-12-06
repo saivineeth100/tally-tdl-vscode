@@ -14,10 +14,21 @@ export namespace CustomRequests {
     export const ParseEnvelopeXml = "tdl/parseEnvelopeXml";
     export const GetProjectsForUri = "tdl/getProjectsForUri";
     export const SetActiveProjectForUri = "tdl/setActiveProjectForUri";
+    export const SearchExplorer = "tdl/searchExplorer";
+    export const GetActiveHierarchy = "tdl/getActiveHierarchy";
+    export const GetEffectiveDefinition = "tdl/getEffectiveDefinition";
+    export const GetSchemaForContext = "tdl/getSchemaForContext";
+    export const GetSchemaPropertiesPaginated = "tdl/getSchemaPropertiesPaginated";
+    export const GetProjectIndex = "tdl/getProjectIndex";
+    export const GetBaseTdlIndex = "tdl/getBaseTdlIndex";
+    export const GetDocsIndex = "tdl/getDocsIndex";
+    export const GetBaseTdlPreview = "tdl/getBaseTdlPreview";
+    export const GetGlobalList = "tdl/getGlobalList";
 }
 
 export namespace CustomNotifications {
     export const BuildCustomLibraryCache = "tdl/buildCustomLibraryCache";
     export const ActiveUrisChanged = "tdl/activeUrisChanged";
     export const ActiveProjectChanged = "tdl/activeProjectChanged";
+    export const ScopeDidChange = "tdl/scopeDidChange";
 }

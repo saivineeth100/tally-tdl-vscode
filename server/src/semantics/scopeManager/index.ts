@@ -17,6 +17,7 @@ import {
     ScopeKind,
     OffsetRange,
     ModifierContribution,
+    ExtendedModifierContributor,
     ObjectExtensionContribution,
     GlobalScope,
     ProjectScope,
@@ -66,6 +67,7 @@ export interface UriGraphContribution {
     reinitializedDefs: Set<string>;
     includes: Set<string>;
     modifiers: Set<string>;
+    extendedModifiers: Set<string>;
     variables: Set<string>;
     formulas: Set<string>;
     functions: Set<string>;
@@ -166,6 +168,8 @@ export class ScopeManager implements IScopeManager, IScopeResolverState {
 
     // Project-local modifier contributions indexed by target definition ID
     public modifierContributions = new Map<string, ModifierContribution[]>();
+    public extendedModifiers = new Map<string, ExtendedModifierContributor[]>();
+    public scopeVersion = 0;
 
     // Folder/project-scoped external libraries (loaded only for this project)
     public projectExternalLayers: ExternalLibraryLayer[] = [];
@@ -181,6 +185,7 @@ export class ScopeManager implements IScopeManager, IScopeResolverState {
         this.projectExternalLayers = layers;
         this.effectiveSchemaCache.clear();
         this.definitionsInScopeCache.clear();
+        this.scopeVersion++;
     }
 
     public getAllExternalLayers(): ExternalLibraryLayer[] {
@@ -390,6 +395,7 @@ export class ScopeManager implements IScopeManager, IScopeResolverState {
                 reinitializedDefs: new Set<string>(),
                 includes: new Set<string>(),
                 modifiers: new Set<string>(),
+                extendedModifiers: new Set<string>(),
                 variables: new Set<string>(),
                 formulas: new Set<string>(),
                 functions: new Set<string>(),
@@ -591,6 +597,17 @@ export class ScopeManager implements IScopeManager, IScopeResolverState {
                     }
                 }
             }
+            for (const targetDefId of contributions.extendedModifiers) {
+                const existing = this.extendedModifiers.get(targetDefId);
+                if (existing) {
+                    const filtered = existing.filter(c => normalizeUri(c.uri).toLowerCase() !== lowerUri);
+                    if (filtered.length > 0) {
+                        this.extendedModifiers.set(targetDefId, filtered);
+                    } else {
+                        this.extendedModifiers.delete(targetDefId);
+                    }
+                }
+            }
             if (contributions.udfs.size > 0 || contributions.schemas.size > 0 || contributions.objectExtensions.size > 0) {
                 schemaAffected = true;
             }
@@ -600,6 +617,7 @@ export class ScopeManager implements IScopeManager, IScopeResolverState {
         if (schemaAffected) {
             this.effectiveSchemaCache.clear();
         }
+        this.scopeVersion++;
     }
 
     public registerModifierContribution(contribution: ModifierContribution): void {
@@ -608,6 +626,14 @@ export class ScopeManager implements IScopeManager, IScopeResolverState {
         existing.push(contribution);
         this.modifierContributions.set(key, existing);
         this.recordGraphContribution(normalizeUri(contribution.uri), 'modifier', key);
+    }
+
+    public registerExtendedModifierContributor(contributor: ExtendedModifierContributor): void {
+        const key = this.normalizeScopeId(contributor.targetDefinitionId);
+        const existing = this.extendedModifiers.get(key) || [];
+        existing.push({ ...contributor, targetDefinitionId: key });
+        this.extendedModifiers.set(key, existing);
+        this.ensureUriContribution(normalizeUri(contributor.uri)).extendedModifiers.add(key);
     }
 
     public registerReinitializedDefinition(defId: string, uri: string): void {
@@ -735,7 +761,9 @@ export class ScopeManager implements IScopeManager, IScopeResolverState {
     }
 
     buildFileScope(uri: string, sourceFile: SourceFile, isWorkspace: boolean = false): Scope {
-        return buildFileScope(this, uri, sourceFile, undefined, isWorkspace ? this.workspaceScope : this.projectScope);
+        const result = buildFileScope(this, uri, sourceFile, undefined, isWorkspace ? this.workspaceScope : this.projectScope);
+        this.scopeVersion++;
+        return result;
     }
 
     public isFileWorkspaceScope(uri: string): boolean {
@@ -1096,6 +1124,82 @@ export class ScopeManager implements IScopeManager, IScopeResolverState {
 
         if (projMods) results.push(...projMods);
 
+        return results;
+    }
+
+    public getAllModifierContributors(defId: string): ExtendedModifierContributor[] {
+        const normId = this.normalizeScopeId(defId);
+        const results: ExtendedModifierContributor[] = [];
+        const seen = new Set<string>();
+
+        const pushUnique = (entry: ExtendedModifierContributor) => {
+            const key = `${entry.modifierKind}::${entry.uri}::${entry.range.start}::${entry.targetDefinitionId}::${entry.summary || ''}`;
+            if (seen.has(key)) return;
+            seen.add(key);
+            results.push(entry);
+        };
+
+        const baseMods = this.globalStore.baseModifierContributions.get(normId);
+        if (baseMods) {
+            for (const m of baseMods) {
+                pushUnique({
+                    targetDefinitionId: normId,
+                    modifierKind: m.modifierKind,
+                    uri: m.uri,
+                    range: m.range,
+                    summary: `${m.modifierKind} modifier`
+                });
+            }
+        }
+        const baseExt = this.globalStore.baseExtendedModifiers.get(normId);
+        if (baseExt) {
+            for (const e of baseExt) pushUnique(e);
+        }
+
+        const projMods = this.modifierContributions.get(normId);
+        if (projMods) {
+            for (const m of projMods) {
+                pushUnique({
+                    targetDefinitionId: normId,
+                    modifierKind: m.modifierKind,
+                    uri: m.uri,
+                    range: m.range,
+                    summary: `${m.modifierKind} modifier`
+                });
+            }
+        }
+
+        const projExt = this.extendedModifiers.get(normId);
+        if (projExt) {
+            for (const e of projExt) pushUnique(e);
+        }
+
+        return results;
+    }
+
+    public getAllProjectModifierContributors(): ExtendedModifierContributor[] {
+        const results: ExtendedModifierContributor[] = [];
+        const seen = new Set<string>();
+        const pushUnique = (entry: ExtendedModifierContributor) => {
+            const key = `${entry.modifierKind}::${entry.uri}::${entry.range.start}::${entry.targetDefinitionId}`;
+            if (seen.has(key)) return;
+            seen.add(key);
+            results.push(entry);
+        };
+        for (const [targetId, list] of this.modifierContributions.entries()) {
+            for (const m of list) {
+                pushUnique({
+                    targetDefinitionId: targetId,
+                    modifierKind: m.modifierKind,
+                    uri: m.uri,
+                    range: m.range,
+                    summary: `${m.modifierKind} modifier`
+                });
+            }
+        }
+        for (const list of this.extendedModifiers.values()) {
+            for (const e of list) pushUnique(e);
+        }
         return results;
     }
 

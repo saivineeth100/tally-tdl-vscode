@@ -732,7 +732,7 @@ describe('ScopeManager', () => {
             // Search by Definition Type (Form)
             const result2 = manager.viewer.getSymbolsPaginated('global', 'AttributesCategory', 1, 10, 'form');
             expect(result2.symbols.length).toBe(1);
-            expect(result2.symbols[0].name).toBe('form');
+            expect(result2.symbols[0].name).toBe('Form');
 
             // Search within attribute_report
             const result3 = manager.viewer.getSymbolsPaginated('global', 'attribute_report', 1, 10, 'Format');

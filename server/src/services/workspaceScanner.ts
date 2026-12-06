@@ -185,6 +185,7 @@ export class WorkspaceScanner {
         const openDocs = Array.from(this.stateStore.getAllDocs()).map(([uri, state]) => ({ uri, ...state }));
         this.revalidateAll(openDocs).catch(e => logger.error(`Revalidation failed: ${e}`));
         this.graphManager.notifyActiveUrisChanged();
+        this.graphManager.scheduleScopeDidChange();
 
         if (this.onScanComplete) {
             this.onScanComplete();

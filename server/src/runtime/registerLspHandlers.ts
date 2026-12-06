@@ -98,19 +98,29 @@ export function registerLspHandlers(connection: Connection, runtime: ServerRunti
     }
 
     // 5. Custom Requests (TDL -> XML, Scope Viewer, etc.)
-    connection.onRequest(CustomRequests.GetScopeTreeDebug, (params: { uri: string }) => runtime.customRequests.getScopeTreeDebug(params));
-    connection.onRequest(CustomRequests.GetScopeChildren, (params: { uri: string, scopeId: string }) => runtime.customRequests.getScopeChildren(params));
-    connection.onRequest(CustomRequests.GetScopeNode, (params: { uri: string, scopeId: string }) => runtime.customRequests.getScopeNode(params));
-    connection.onRequest(CustomRequests.GetScopeSymbols, (params: { uri: string, scopeId: string, kind: string, page: number, limit: number, query?: string }) => runtime.customRequests.getScopeSymbols(params));
-    connection.onRequest(CustomRequests.GetScopeDetails, (params: { uri: string, scopeId: string }) => runtime.customRequests.getScopeDetails(params));
-    connection.onRequest(CustomRequests.ResolveGlobalSymbol, (params: { uri: string, name: string, expectedType: string }) => runtime.customRequests.resolveGlobalSymbol(params));
+    connection.onRequest(CustomRequests.GetScopeTreeDebug, (params: { uri?: string }) => runtime.customRequests.getScopeTreeDebug(params || {}));
+    connection.onRequest(CustomRequests.GetScopeChildren, (params: { uri?: string, scopeId: string, projectId?: string }) => runtime.customRequests.getScopeChildren(params));
+    connection.onRequest(CustomRequests.GetScopeNode, (params: { uri?: string, scopeId: string, projectId?: string }) => runtime.customRequests.getScopeNode(params));
+    connection.onRequest(CustomRequests.GetScopeSymbols, (params: { uri?: string, scopeId: string, kind: string, page: number, limit: number, query?: string, projectId?: string }) => runtime.customRequests.getScopeSymbols(params));
+    connection.onRequest(CustomRequests.GetScopeDetails, (params: { uri?: string, scopeId: string, projectId?: string }) => runtime.customRequests.getScopeDetails(params));
+    connection.onRequest(CustomRequests.ResolveGlobalSymbol, (params: { uri?: string, projectId?: string, name: string, expectedType: string }) => runtime.customRequests.resolveGlobalSymbol(params));
     connection.onRequest(CustomRequests.ConvertToXml, (params: { uri: string }) => runtime.customRequests.convertToXml(params));
     connection.onRequest(CustomRequests.GetPlaygroundSuggestions, (params: import('tally-tdl-shared').PlaygroundSuggestionQueryDTO) => runtime.customRequests.getPlaygroundSuggestions(params));
     connection.onRequest(CustomRequests.GetAttributesForDefType, (params: { defType: string; uri?: string; projectId?: string }) => runtime.customRequests.getAttributesForDefType(params));
     connection.onRequest(CustomRequests.GetSchemaProperties, (params: { schemaType: string; uri?: string; projectId?: string }) => runtime.customRequests.getSchemaProperties(params));
     connection.onRequest(CustomRequests.ParseEnvelopeXml, (params: { xml: string; uri?: string; projectId?: string }) => runtime.customRequests.parseEnvelopeXml(params));
-    connection.onRequest(CustomRequests.GetProjectsForUri, (params: { uri: string }) => runtime.customRequests.getProjectsForUri(params));
+    connection.onRequest(CustomRequests.GetProjectsForUri, (params: { uri?: string }) => runtime.customRequests.getProjectsForUri(params || {}));
     connection.onRequest(CustomRequests.SetActiveProjectForUri, (params: { uri: string; projectId: string }) => runtime.customRequests.setActiveProjectForUri(params));
+    connection.onRequest(CustomRequests.SearchExplorer, (params: import('tally-tdl-shared').ExplorerSearchQueryDTO) => runtime.customRequests.searchExplorer(params));
+    connection.onRequest(CustomRequests.GetActiveHierarchy, (params: { uri: string; position: { line: number; character: number }; direction?: 'downstream' | 'upstream'; projectId?: string }) => runtime.customRequests.getActiveHierarchy(params));
+    connection.onRequest(CustomRequests.GetEffectiveDefinition, (params: { uri?: string; projectId?: string; scopeId: string }) => runtime.customRequests.getEffectiveDefinition(params));
+    connection.onRequest(CustomRequests.GetSchemaForContext, (params: { uri?: string; position?: { line: number; character: number }; projectId?: string }) => runtime.customRequests.getSchemaForContext(params || {}));
+    connection.onRequest(CustomRequests.GetSchemaPropertiesPaginated, (params: { schemaName: string; page?: number; limit?: number; query?: string; uri?: string; projectId?: string }) => runtime.customRequests.getSchemaPropertiesPaginated(params));
+    connection.onRequest(CustomRequests.GetProjectIndex, (params: { uri?: string; projectId?: string }) => runtime.customRequests.getProjectIndex(params || {}));
+    connection.onRequest(CustomRequests.GetBaseTdlIndex, (params: { uri?: string; projectId?: string }) => runtime.customRequests.getBaseTdlIndex(params));
+    connection.onRequest(CustomRequests.GetDocsIndex, () => runtime.customRequests.getDocsIndex());
+    connection.onRequest(CustomRequests.GetBaseTdlPreview, (params: { scopeId?: string; uri?: string; projectId?: string }) => runtime.customRequests.getBaseTdlPreview(params || {}));
+    connection.onRequest(CustomRequests.GetGlobalList, (params: { category: 'functions' | 'actions' | 'attributes' | 'basetdl'; subCategory?: string; page?: number; limit?: number; query?: string; uri?: string; projectId?: string }) => runtime.customRequests.getGlobalList(params));
     connection.onNotification(
         CustomNotifications.BuildCustomLibraryCache,
         wrapSafeNotification('BuildCustomLibraryCache', (params: { folderPath: string }) => runtime.customRequests.buildCustomLibraryCache(params))

@@ -103,7 +103,57 @@
             },
             {
                 "command": "tally-tdl.showScopeTree",
-                "title": "Tally TDL: Show Scope Tree"
+                "title": "Tally TDL: Open Tally Explorer & Reference",
+                "icon": "$(telescope)"
+            },
+            {
+                "command": "tally-tdl.openInExplorer",
+                "title": "Tally TDL: Open in Tally Explorer",
+                "icon": "$(telescope)"
+            },
+            {
+                "command": "tally-tdl.insertAtCursor",
+                "title": "Tally TDL: Insert at Cursor"
+            },
+            {
+                "command": "tally-tdl.generateModifierStub",
+                "title": "Tally TDL: Generate #Modifier Stub",
+                "icon": "$(add)"
+            },
+            {
+                "command": "tally-tdl.hierarchyToggleDirection",
+                "title": "Toggle Upstream / Downstream Hierarchy",
+                "icon": "$(arrow-swap)"
+            },
+            {
+                "command": "tally-tdl.hierarchyToggleFollowCursor",
+                "title": "Toggle Follow Cursor",
+                "icon": "$(eye)"
+            },
+            {
+                "command": "tally-tdl.hierarchyFindReferences",
+                "title": "Find All References",
+                "icon": "$(references)"
+            },
+            {
+                "command": "tally-tdl.schemaInsertMethodPath",
+                "title": "Insert $MethodPath at Cursor",
+                "icon": "$(insert)"
+            },
+            {
+                "command": "tally-tdl.schemaCopyXmlTag",
+                "title": "Copy XML Tag",
+                "icon": "$(copy)"
+            },
+            {
+                "command": "tally-tdl.schemaFilter",
+                "title": "Filter Schemas",
+                "icon": "$(filter)"
+            },
+            {
+                "command": "tally-tdl.refreshSidebarViews",
+                "title": "Refresh Tally Views",
+                "icon": "$(refresh)"
             },
             {
                 "command": "tally-tdl.buildCustomLibraryCache",
@@ -120,7 +170,87 @@
                 "icon": "$(beaker)"
             }
         ],
+        "viewsContainers": {
+            "activitybar": [
+                {
+                    "id": "tally-tdl-explorer",
+                    "title": "Tally TDL",
+                    "icon": "images/tally-explorer-icon.svg"
+                }
+            ]
+        },
+        "views": {
+            "tally-tdl-explorer": [
+                {
+                    "id": "tally-tdl.hierarchyView",
+                    "name": "Active Definition Hierarchy"
+                },
+                {
+                    "id": "tally-tdl.schemaView",
+                    "name": "Schema Explorer"
+                }
+            ]
+        },
         "menus": {
+            "view/title": [
+                {
+                    "command": "tally-tdl.hierarchyToggleDirection",
+                    "when": "view == tally-tdl.hierarchyView",
+                    "group": "navigation"
+                },
+                {
+                    "command": "tally-tdl.hierarchyToggleFollowCursor",
+                    "when": "view == tally-tdl.hierarchyView",
+                    "group": "navigation@2"
+                },
+                {
+                    "command": "tally-tdl.showScopeTree",
+                    "when": "view == tally-tdl.hierarchyView || view == tally-tdl.schemaView",
+                    "group": "navigation@3"
+                },
+                {
+                    "command": "tally-tdl.schemaFilter",
+                    "when": "view == tally-tdl.schemaView",
+                    "group": "navigation"
+                },
+                {
+                    "command": "tally-tdl.refreshSidebarViews",
+                    "when": "view == tally-tdl.hierarchyView || view == tally-tdl.schemaView",
+                    "group": "navigation@4"
+                }
+            ],
+            "view/item/context": [
+                {
+                    "command": "tally-tdl.openInExplorer",
+                    "when": "view == tally-tdl.hierarchyView && viewItem == hierarchyNode",
+                    "group": "navigation"
+                },
+                {
+                    "command": "tally-tdl.generateModifierStub",
+                    "when": "view == tally-tdl.hierarchyView && viewItem == hierarchyNode",
+                    "group": "navigation@2"
+                },
+                {
+                    "command": "tally-tdl.hierarchyFindReferences",
+                    "when": "view == tally-tdl.hierarchyView && viewItem == hierarchyNode",
+                    "group": "navigation@3"
+                },
+                {
+                    "command": "tally-tdl.schemaInsertMethodPath",
+                    "when": "view == tally-tdl.schemaView && (viewItem == schemaProp || viewItem == schemaComplexProp)",
+                    "group": "inline"
+                },
+                {
+                    "command": "tally-tdl.schemaCopyXmlTag",
+                    "when": "view == tally-tdl.schemaView && (viewItem == schemaProp || viewItem == schemaComplexProp)",
+                    "group": "inline@2"
+                },
+                {
+                    "command": "tally-tdl.openInExplorer",
+                    "when": "view == tally-tdl.schemaView && (viewItem == schemaRoot || viewItem == schemaComplexProp)",
+                    "group": "navigation"
+                }
+            ],
             "editor/title/run": [
                 {
                     "when": "resourceLangId == tdl",
@@ -470,6 +600,11 @@
                     "type": "boolean",
                     "default": false,
                     "description": "Also align colons in multi-colon chains (e.g., Local : Field : Default : ...)."
+                },
+                "tallyTDL.explorer.showDebugTab": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Show the developer-only raw ScopeManager Debug tab in Tally Explorer & Reference."
                 }
             }
         },

@@ -112,7 +112,8 @@ async function buildCacheForVersion(version: string, baseTdlDir?: string, skipSa
         globalScope: scopeManager.globalScope,
         keywordSets: scopeManager.keywordSets,
         primarySchemaNames: scopeManager.primarySchemaNames,
-        definitionTypeLabels: scopeManager.definitionTypeLabels
+        definitionTypeLabels: scopeManager.definitionTypeLabels,
+        definitionTypeMeta: scopeManager.globalStore.definitionTypeMeta
     });
     fs.writeFileSync(metadataCacheFile, metaBuffer);
     console.timeEnd("Serializing Metadata Cache");
@@ -255,7 +256,8 @@ async function buildCacheForVersion(version: string, baseTdlDir?: string, skipSa
             explodeOwners: scopeManager.explodeOwners,
             objectExtensions: baseObjectExtensions,
             scopeIndex: scopeManager.scopeIndex,
-            modifierContributions: scopeManager.modifierContributions
+            modifierContributions: scopeManager.modifierContributions,
+            extendedModifiers: scopeManager.extendedModifiers
         });
         const baseBuffer = serializeCacheBuffer(compactPayload);
         fs.writeFileSync(basetdlCacheFile, baseBuffer);

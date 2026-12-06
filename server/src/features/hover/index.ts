@@ -52,6 +52,11 @@ function extractStaticText(node: Node | undefined): string | undefined {
     return undefined;
 }
 
+function makeExplorerHoverLink(label: string, payload: Record<string, unknown>): string {
+    const encoded = encodeURIComponent(JSON.stringify([payload]));
+    return `\n\n[$(telescope) ${label}](command:tally-tdl.openInExplorer?${encoded})`;
+}
+
 function formatSchemaMemberHover(
     displayPrefix: string,
     memberName: string,
@@ -88,7 +93,7 @@ function formatSchemaMemberHover(
 
     return {
         type: 'attribute',
-        content: lines.join('\n')
+        content: lines.join('\n') + makeExplorerHoverLink(`Open ${canonicalSchema} Schema`, { tab: 'schemas', schemaName: canonicalSchema, query: memberName })
     };
 }
 
@@ -401,7 +406,7 @@ export function getHoverInfo(
                     if (funcInfo.onFuncName) {
                         return {
                             type: 'function',
-                            content: createFunctionHover(func)
+                            content: createFunctionHover(func) + makeExplorerHoverLink('Open in Tally Explorer', { tab: 'docs', category: 'functions', query: func.name })
                         };
                     }
                     if (funcInfo.paramIndex >= 0 && func.parameters) {
@@ -426,9 +431,22 @@ export function getHoverInfo(
             ? def.closeBracket.Start + def.closeBracket.Length
             : (def.name?.end ?? def.type?.end ?? def.openBracket.Start + def.openBracket.Length);
         if (offset >= def.openBracket.Start && offset <= headerEnd) {
+            const defType = def.type?.text || 'Definition';
+            const defName = def.name?.text || '';
+            const scopeId = defName ? `${defType}:${defName}` : undefined;
+            const resolvedScope = scopeId && scopeManager ? scopeManager.getScopeById(scopeId) : undefined;
+            const isBase = Boolean(resolvedScope?.uri?.startsWith('basetdl://'));
+            const link = scopeId
+                ? makeExplorerHoverLink('Open in Tally Explorer', {
+                      tab: isBase ? 'basetdl' : 'project',
+                      scopeId,
+                      defType,
+                      name: defName
+                  })
+                : '';
             return {
                 type: 'definition',
-                content: createHoverContent(def, scopeManager, uri)
+                content: createHoverContent(def, scopeManager, uri) + link
             };
         }
     }
@@ -472,7 +490,7 @@ export function getHoverInfo(
                 if (attrDef) {
                     return {
                         type: 'attribute',
-                        content: createAttributeHover(attrDef)
+                        content: createAttributeHover(attrDef) + makeExplorerHoverLink('Open Attribute Docs', { tab: 'docs', category: 'attributes', defType: def.type.text, query: attrDef.name })
                     };
                 }
                 return {
@@ -503,7 +521,7 @@ export function getHoverInfo(
                 if (actionDef) {
                     return {
                         type: 'function',
-                        content: createFunctionHover(actionDef)
+                        content: createFunctionHover(actionDef) + makeExplorerHoverLink('Open Action Docs', { tab: 'docs', category: 'actions', query: actionDef.name })
                     };
                 }
                 return {

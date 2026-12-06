@@ -9,7 +9,7 @@ export interface ModifierChainResult {
     /** The effective definition name (or the original def name) */
     effectiveDefName: string;
     /** The modifier kind if found */
-    modifierKind?: 'add' | 'replace' | 'delete' | 'local';
+    modifierKind?: 'add' | 'replace' | 'delete' | 'change' | 'local';
     /** The target attribute being modified */
     targetAttribute?: IdentifierNode;
     /** The metadata for the target attribute */
@@ -30,7 +30,7 @@ export interface ModifierChainResult {
     cursorIndexInValues?: number;
 }
 
-const MODIFIER_KEYWORDS = ['add', 'replace', 'delete', 'local'];
+const MODIFIER_KEYWORDS = ['add', 'replace', 'delete', 'change', 'local'];
 const POSITION_MODIFIERS = ['before', 'after', 'at beginning', 'at end'];
 
 /**
@@ -62,7 +62,7 @@ export function resolveModifierChain(
         return result;
     }
 
-    result.modifierKind = attrNameLower as 'add' | 'replace' | 'delete' | 'local';
+    result.modifierKind = attrNameLower as 'add' | 'replace' | 'delete' | 'change' | 'local';
 
     let currentIndex = 0;
     
@@ -136,7 +136,7 @@ export function resolveModifierChain(
                     isAttribute = true;
                     // We found the target attribute! Check if it's ANOTHER modifier
                     if (MODIFIER_KEYWORDS.includes(nodeTextLower)) {
-                        result.modifierKind = nodeTextLower as 'add' | 'replace' | 'delete' | 'local';
+                        result.modifierKind = nodeTextLower as 'add' | 'replace' | 'delete' | 'change' | 'local';
                         if (offset !== undefined && offset >= node.start && offset <= node.end) {
                             result.cursorSegment = 'modifierKeyword';
                         }
@@ -159,7 +159,8 @@ export function resolveModifierChain(
     switch (result.modifierKind) {
         case 'add':
         case 'replace':
-        case 'delete': {
+        case 'delete':
+        case 'change': {
             // If we came from Local, we might have skipped the modifier keyword but not read the target yet
             if (!result.targetAttribute && currentIndex < attrValue.length) {
                 const node = attrValue[currentIndex];

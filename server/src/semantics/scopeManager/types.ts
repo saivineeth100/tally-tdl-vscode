@@ -97,6 +97,30 @@ export interface LocalContextOverride {
     repeatBindings?: Map<string, string>;
 }
 
+export interface SnapshotAttributeRecord {
+    name: string;
+    rawValue: string;
+    modifierKind?: 'add' | 'replace' | 'delete' | 'change' | 'local';
+    targetType?: string;
+    targetName?: string;
+    positionModifier?: string;
+    positionReference?: string;
+    values?: string[];
+    start?: number;
+    end?: number;
+}
+
+export interface ExtendedModifierContributor {
+    targetDefinitionId: string;
+    modifierKind: '#' | '*' | '!' | 'Option' | 'Switch' | 'Local';
+    uri: string;
+    range: OffsetRange;
+    condition?: string;
+    sourceDefinitionId?: string;
+    targetName?: string;
+    summary?: string;
+}
+
 export interface DefinitionScope extends BaseScope {
     kind: ScopeKind.Definition;
     definition?: DefinitionSymbol;

@@ -109,6 +109,7 @@ export async function loadMetadata(
             globalStore.keywordSets = metaDeserialized.keywordSets || metaDeserialized.globalStore?.keywordSets || new Map();
             globalStore.primarySchemaNames = metaDeserialized.primarySchemaNames || metaDeserialized.globalStore?.primarySchemaNames || [];
             globalStore.definitionTypeLabels = metaDeserialized.definitionTypeLabels || metaDeserialized.globalStore?.definitionTypeLabels || new Map();
+            globalStore.definitionTypeMeta = metaDeserialized.definitionTypeMeta || metaDeserialized.globalStore?.definitionTypeMeta || new Map();
 
             if (loadBaseTdl) {
                 logger.debug(`[Cache] Loading base TDL structures from ${version}_basetdl.bin...`);
@@ -142,6 +143,7 @@ export async function loadMetadata(
                 globalStore.baseNameIndex = hydrated.baseNameIndex;
                 globalStore.baseScopeIndex = hydrated.baseScopeIndex;
                 globalStore.baseModifierContributions = hydrated.baseModifierContributions;
+                globalStore.baseExtendedModifiers = hydrated.baseExtendedModifiers;
 
                 // Extract Base TDL user functions ([Function: ...]) so expression/arity/completion find them in globalScopeStore
                 const baseFunctionScopes = globalStore.baseScopeIndex.get('function');
@@ -369,6 +371,21 @@ async function loadDefinitionAliases(versionPath: string, manager: MetadataTarge
                     manager.globalScope.interchangeableTypesAliasesMap.set(canonicalType, [canonicalType]);
                 }
                 manager.definitionTypeLabels.set(canonicalType, defType);
+                if (manager instanceof GlobalScopeStore) {
+                    manager.definitionTypeMeta.set(canonicalType, {
+                        name: defType,
+                        description: defMetaData[defType].desc,
+                        category: meta?.Category,
+                        aliases: meta?.Aliases
+                    });
+                } else {
+                    manager.globalStore.definitionTypeMeta.set(canonicalType, {
+                        name: defType,
+                        description: defMetaData[defType].desc,
+                        category: meta?.Category,
+                        aliases: meta?.Aliases
+                    });
+                }
             }
         }
     }
@@ -408,6 +425,7 @@ async function loadFunctions(versionPath: string, manager: MetadataTarget) {
 
         const functions = await loadJsonSafe<any>(path.join(functionsPath, functionFile));
         if (functions) {
+            const fallbackCategory = functionFile.replace('.json', '');
             for (const funcName of Object.keys(functions)) {
                 const json = functions[funcName];
                 const symbol: FunctionSymbol = {
@@ -416,6 +434,8 @@ async function loadFunctions(versionPath: string, manager: MetadataTarget) {
                     uri: 'global:metadata',
                     start: 0, end: 0,
                     definitionType: 'Function',
+                    description: json.Description,
+                    category: json.Meta?.Category || fallbackCategory,
                     parameters: (json.Parameters || []).map((p: any) => parseParameter(p)),
                     returnType: json.Meta?.["Return Type"],
                     aliases: json.Meta?.Aliases
@@ -435,16 +455,18 @@ async function loadFunctions(versionPath: string, manager: MetadataTarget) {
 }
 
 function initializeListFunctions(manager: MetadataTarget) {
-    const listFuncs: any[] = [
+    const listFuncs: FunctionSymbol[] = [
         {
             name: '$$ListKey',
             kind: SymbolKind.Function,
             uri: 'global:metadata',
             start: 0, end: 0,
             definitionType: 'Function',
+            category: 'Variable',
+            description: 'Returns the key at a given index in a List Variable.',
             parameters: [
-                { ParameterType: 'Variable', DataType: 'String' },
-                { ParameterType: 'Index', DataType: 'Number' }
+                { ParameterType: 'Variable', DataType: 'String', IsConstant: false, IsMandatory: true, IsList: false, IsVariableArgument: false, DimensionExpression: false },
+                { ParameterType: 'Index', DataType: 'Number', IsConstant: false, IsMandatory: true, IsList: false, IsVariableArgument: false, DimensionExpression: false }
             ],
             returnType: 'String'
         },
@@ -454,9 +476,11 @@ function initializeListFunctions(manager: MetadataTarget) {
             uri: 'global:metadata',
             start: 0, end: 0,
             definitionType: 'Function',
+            category: 'Variable',
+            description: 'Returns the 1-based index of a key in a List Variable.',
             parameters: [
-                { ParameterType: 'Variable', DataType: 'String' },
-                { ParameterType: 'Key', DataType: 'String' }
+                { ParameterType: 'Variable', DataType: 'String', IsConstant: false, IsMandatory: true, IsList: false, IsVariableArgument: false, DimensionExpression: false },
+                { ParameterType: 'Key', DataType: 'String', IsConstant: false, IsMandatory: true, IsList: false, IsVariableArgument: false, DimensionExpression: false }
             ],
             returnType: 'Number'
         },
@@ -466,8 +490,10 @@ function initializeListFunctions(manager: MetadataTarget) {
             uri: 'global:metadata',
             start: 0, end: 0,
             definitionType: 'Function',
+            category: 'Variable',
+            description: 'Returns the number of elements in a List Variable.',
             parameters: [
-                { ParameterType: 'Variable', DataType: 'String' }
+                { ParameterType: 'Variable', DataType: 'String', IsConstant: false, IsMandatory: true, IsList: false, IsVariableArgument: false, DimensionExpression: false }
             ],
             returnType: 'Number'
         },
@@ -477,9 +503,11 @@ function initializeListFunctions(manager: MetadataTarget) {
             uri: 'global:metadata',
             start: 0, end: 0,
             definitionType: 'Function',
+            category: 'Variable',
+            description: 'Checks whether a given key exists in a List Variable.',
             parameters: [
-                { ParameterType: 'Variable', DataType: 'String' },
-                { ParameterType: 'Key', DataType: 'String' }
+                { ParameterType: 'Variable', DataType: 'String', IsConstant: false, IsMandatory: true, IsList: false, IsVariableArgument: false, DimensionExpression: false },
+                { ParameterType: 'Key', DataType: 'String', IsConstant: false, IsMandatory: true, IsList: false, IsVariableArgument: false, DimensionExpression: false }
             ],
             returnType: 'Logical'
         },
@@ -489,11 +517,13 @@ function initializeListFunctions(manager: MetadataTarget) {
             uri: 'global:metadata',
             start: 0, end: 0,
             definitionType: 'Function',
+            category: 'Variable',
+            description: 'Checks whether a value exists at an index or member in a List Variable.',
             parameters: [
-                { ParameterType: 'Variable', DataType: 'String' },
-                { ParameterType: 'Index', DataType: 'Number' },
-                { ParameterType: 'Value', DataType: 'String' },
-                { ParameterType: 'Member', DataType: 'String' }
+                { ParameterType: 'Variable', DataType: 'String', IsConstant: false, IsMandatory: true, IsList: false, IsVariableArgument: false, DimensionExpression: false },
+                { ParameterType: 'Index', DataType: 'Number', IsConstant: false, IsMandatory: true, IsList: false, IsVariableArgument: false, DimensionExpression: false },
+                { ParameterType: 'Value', DataType: 'String', IsConstant: false, IsMandatory: true, IsList: false, IsVariableArgument: false, DimensionExpression: false },
+                { ParameterType: 'Member', DataType: 'String', IsConstant: false, IsMandatory: false, IsList: false, IsVariableArgument: false, DimensionExpression: false }
             ],
             returnType: 'Logical'
         },
@@ -503,10 +533,12 @@ function initializeListFunctions(manager: MetadataTarget) {
             uri: 'global:metadata',
             start: 0, end: 0,
             definitionType: 'Function',
+            category: 'Variable',
+            description: 'Returns the value corresponding to a key or member in a List Variable.',
             parameters: [
-                { ParameterType: 'Variable', DataType: 'String' },
-                { ParameterType: 'Key', DataType: 'String' },
-                { ParameterType: 'Member', DataType: 'String' }
+                { ParameterType: 'Variable', DataType: 'String', IsConstant: false, IsMandatory: true, IsList: false, IsVariableArgument: false, DimensionExpression: false },
+                { ParameterType: 'Key', DataType: 'String', IsConstant: false, IsMandatory: true, IsList: false, IsVariableArgument: false, DimensionExpression: false },
+                { ParameterType: 'Member', DataType: 'String', IsConstant: false, IsMandatory: false, IsList: false, IsVariableArgument: false, DimensionExpression: false }
             ],
             returnType: 'Any'
         },
@@ -516,10 +548,12 @@ function initializeListFunctions(manager: MetadataTarget) {
             uri: 'global:metadata',
             start: 0, end: 0,
             definitionType: 'Function',
+            category: 'Variable',
+            description: 'Returns the value at a given numeric index in a List Variable.',
             parameters: [
-                { ParameterType: 'Variable', DataType: 'String' },
-                { ParameterType: 'Index', DataType: 'Number' },
-                { ParameterType: 'Member', DataType: 'String' }
+                { ParameterType: 'Variable', DataType: 'String', IsConstant: false, IsMandatory: true, IsList: false, IsVariableArgument: false, DimensionExpression: false },
+                { ParameterType: 'Index', DataType: 'Number', IsConstant: false, IsMandatory: true, IsList: false, IsVariableArgument: false, DimensionExpression: false },
+                { ParameterType: 'Member', DataType: 'String', IsConstant: false, IsMandatory: false, IsList: false, IsVariableArgument: false, DimensionExpression: false }
             ],
             returnType: 'Any'
         }
@@ -632,7 +666,7 @@ async function loadDefinitionAttributes(versionPath: string, manager: MetadataTa
 
     const definitionFiles = await fsasync.readdir(definitionsPath);
     for (const definitionFile of definitionFiles) {
-        if (definitionFile == "index.json" || definitionFile === "AllDefinitions.json" || !definitionFile.endsWith('.json')) continue;
+        if (definitionFile == "index.json" || definitionFile === "AllDefinitions.json" || definitionFile === "Definition.json" || !definitionFile.endsWith('.json')) continue;
 
         const defType = definitionFile.replace('.json', '');
         const definitionsData = await loadJsonSafe<any>(path.join(definitionsPath, definitionFile));
@@ -812,6 +846,7 @@ async function loadSchemas(versionPath: string, manager: MetadataTarget) {
 
 function parseParameter(json: any): TDLParameter {
     return {
+        Description: json.Description,
         ParameterType: json["Parameter Type"],
         IsConstant: json["Is Constant"] === "Yes",
         DataType: (json.Datatype || json.DataType || '').trim(),

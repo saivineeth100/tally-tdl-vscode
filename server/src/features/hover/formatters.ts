@@ -161,7 +161,7 @@ export function createFunctionHover(func: FunctionSymbol | ActionSymbol): string
         return pStr;
     });
 
-    const isAction = 'category' in func || 'mode' in func || func.definitionType?.toLowerCase() === 'action';
+    const isAction = 'mode' in func || func.definitionType?.toLowerCase() === 'action';
     const sig = isAction
         ? `${func.name}${paramStrings.length > 0 ? ' : ' + paramStrings.join(' : ') : ''}`
         : `$$${func.name}(${paramStrings.join(', ')})${func.returnType ? ': ' + func.returnType : ''}`;

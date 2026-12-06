@@ -1,5 +1,5 @@
 import * as path from 'path';
-import { ExtensionContext, window, workspace, commands, Uri, OutputChannel, Location, Position, Range } from 'vscode';
+import { ExtensionContext, window, workspace, commands, Uri, OutputChannel, Location, Position, Range, SnippetString, env } from 'vscode';
 import { LanguageClient } from 'vscode-languageclient/node';
 import type { ProjectSummaryDTO } from 'tally-tdl-shared';
 import { spawn } from 'child_process';
@@ -7,16 +7,25 @@ import { setupTallyPath, setupOdbcPort } from './onboarding';
 import { ResponsePanel } from './responsePanel';
 import { extractVariables, substituteVariables } from '../utils/templateEngine';
 import { sendXmlRequest, checkTallyRunning, launchTallyAndWait } from '../services/tallyClient';
-import { ScopeExplorer } from './scopeExplorer';
+import { ScopeExplorer, ExplorerFocusTarget } from './scopeExplorer';
 import { ApiPlaygroundPanel, parseEnvelopeXml } from './apiPlayground';
 import { getStoredVariables, updatePanelVariables } from './xmlVariables';
+import { getTargetTextEditor, openTdlLocation, TdlNavigationTarget } from '../utils/navigation';
+import type { HierarchyTreeProvider, HierarchyTreeItem } from './hierarchyTreeProvider';
+import type { SchemaTreeProvider, SchemaTreeItem } from './schemaTreeProvider';
+
+export interface SidebarProviders {
+    hierarchy?: HierarchyTreeProvider;
+    schema?: SchemaTreeProvider;
+}
 
 export function registerCommands(
     context: ExtensionContext,
     outputChannel: OutputChannel,
     getClient: () => LanguageClient | undefined,
     restartServer: () => Promise<void>,
-    onActiveProjectChanged?: () => Promise<void> | void
+    onActiveProjectChanged?: () => Promise<void> | void,
+    sidebarProviders?: SidebarProviders
 ) {
     context.subscriptions.push(
         commands.registerCommand('tally-tdl.runCurrentFile', () => {
@@ -58,17 +67,159 @@ export function registerCommands(
         }),
 
         commands.registerCommand('tally-tdl.showScopeTree', async () => {
-            const editor = window.activeTextEditor;
-            if (!editor) {
-                window.showErrorMessage('No active editor found.');
+            const uri = getTargetTextEditor()?.document.uri.toString();
+            const client = getClient();
+            if (!client) {
+                window.showErrorMessage('TDL Language Server is not running.');
                 return;
             }
+            await ScopeExplorer.show(client, uri, context);
+        }),
 
-            const uri = editor.document.uri.toString();
+        commands.registerCommand('tally-tdl.openInExplorer', async (arg?: ExplorerFocusTarget | HierarchyTreeItem | SchemaTreeItem | string) => {
             const client = getClient();
-            if (client) {
-                await ScopeExplorer.show(client, uri, context);
+            if (!client) {
+                window.showErrorMessage('TDL Language Server is not running.');
+                return;
             }
+            const uri = getTargetTextEditor()?.document.uri.toString();
+            let focus: ExplorerFocusTarget | undefined;
+            if (typeof arg === 'string') {
+                focus = { scopeId: arg };
+            } else if (arg && 'nodeData' in arg && arg.nodeData) {
+                focus = {
+                    tab: arg.nodeData.isBaseTdl ? 'basetdl' : 'project',
+                    scopeId: arg.nodeData.id,
+                    defType: arg.nodeData.definitionType,
+                    name: arg.nodeData.name
+                };
+            } else if (arg && 'schemaName' in arg && arg.schemaName) {
+                focus = {
+                    tab: 'schemas',
+                    schemaName: arg.schemaName
+                };
+            } else if (arg && typeof arg === 'object') {
+                focus = arg as ExplorerFocusTarget;
+            }
+            await ScopeExplorer.show(client, uri, context, focus);
+        }),
+
+        commands.registerCommand('tally-tdl.navigateToTarget', async (target?: TdlNavigationTarget) => {
+            if (target) {
+                await openTdlLocation(target);
+            }
+        }),
+
+        commands.registerCommand('tally-tdl.insertAtCursor', async (arg?: string | { text?: string; isSnippet?: boolean }) => {
+            const text = typeof arg === 'string' ? arg : arg?.text;
+            const isSnippet = typeof arg === 'object' ? Boolean(arg?.isSnippet) : false;
+            if (!text) return;
+
+            let editor = getTargetTextEditor();
+            if (!editor) {
+                const doc = await workspace.openTextDocument({ content: '', language: 'tdl' });
+                editor = await window.showTextDocument(doc);
+            }
+            if (isSnippet) {
+                await editor.insertSnippet(new SnippetString(text));
+            } else {
+                await editor.edit(editBuilder => {
+                    editBuilder.replace(editor!.selection, text);
+                });
+            }
+            await window.showTextDocument(editor.document, editor.viewColumn);
+        }),
+
+        commands.registerCommand('tally-tdl.generateModifierStub', async (arg?: any) => {
+            let defType = 'Report';
+            let name = 'TargetName';
+            let modifierKind: '#' | '*' = '#';
+
+            if (arg && 'nodeData' in arg && arg.nodeData) {
+                defType = arg.nodeData.definitionType || 'Report';
+                name = arg.nodeData.name || 'TargetName';
+            } else if (arg && typeof arg === 'object') {
+                defType = arg.definitionType || defType;
+                name = arg.name || name;
+                if (arg.modifierKind === '*') modifierKind = '*';
+            }
+
+            const snippetText = `[${modifierKind}${defType}: ${name}]\n\t$0\n`;
+            let editor = getTargetTextEditor();
+            if (!editor) {
+                const doc = await workspace.openTextDocument({ content: '', language: 'tdl' });
+                editor = await window.showTextDocument(doc);
+            }
+            const lastLine = editor.document.lineCount > 0 ? editor.document.lineAt(editor.document.lineCount - 1) : undefined;
+            const insertPos = editor.selection.active;
+            const prefix = insertPos.character === 0 && lastLine && insertPos.line === lastLine.lineNumber && lastLine.text.length > 0 ? '\n\n' : '';
+            await editor.insertSnippet(new SnippetString(`${prefix}${snippetText}`), insertPos);
+            await window.showTextDocument(editor.document, editor.viewColumn);
+        }),
+
+        commands.registerCommand('tally-tdl.hierarchyToggleDirection', () => {
+            sidebarProviders?.hierarchy?.toggleDirection();
+        }),
+
+        commands.registerCommand('tally-tdl.hierarchyToggleFollowCursor', () => {
+            sidebarProviders?.hierarchy?.toggleFollowCursor();
+        }),
+
+        commands.registerCommand('tally-tdl.hierarchyFindReferences', async (item?: HierarchyTreeItem) => {
+            const uriStr = item?.nodeData?.uri;
+            const start = item?.nodeData?.start;
+            if (!uriStr || start === undefined || uriStr.startsWith('basetdl://')) {
+                window.showInformationMessage('Find References is available for workspace definitions.');
+                return;
+            }
+            const uri = Uri.parse(uriStr);
+            const doc = await workspace.openTextDocument(uri);
+            const pos = doc.positionAt(start);
+            await window.showTextDocument(doc, { selection: new Range(pos, pos) });
+            await commands.executeCommand('editor.action.referenceSearch.trigger');
+        }),
+
+        commands.registerCommand('tally-tdl.schemaInsertMethodPath', async (item?: SchemaTreeItem) => {
+            if (!item || !item.methodPathSegments || item.methodPathSegments.length === 0) return;
+            const methodPath = `$${item.methodPathSegments.join('.')}`;
+            await commands.executeCommand('tally-tdl.insertAtCursor', { text: methodPath, isSnippet: false });
+        }),
+
+        commands.registerCommand('tally-tdl.schemaCopyXmlTag', async (item?: SchemaTreeItem) => {
+            if (!item || !item.propData) return;
+            const raw = item.propData.name.trim().toUpperCase().replace(/\s+/g, '');
+            const tagName = item.propData.isRepeated && !raw.endsWith('.LIST') ? `${raw}.LIST` : raw;
+            const xmlTag = `<${tagName}>`;
+            await env.clipboard.writeText(xmlTag);
+            window.setStatusBarMessage(`Copied XML tag: ${xmlTag}`, 2500);
+        }),
+
+        commands.registerCommand('tally-tdl.schemaFilter', async () => {
+            const current = sidebarProviders?.schema?.getFilterQuery() || '';
+            const input = await window.showInputBox({
+                prompt: 'Filter schemas by name (leave empty to show all)',
+                value: current,
+                placeHolder: 'e.g. Voucher, Ledger, StockItem'
+            });
+            if (input !== undefined) {
+                await sidebarProviders?.schema?.setFilterQuery(input);
+            }
+        }),
+
+        commands.registerCommand('tally-tdl.schemaLoadMore', async (item?: SchemaTreeItem) => {
+            if (!item || !sidebarProviders?.schema) return;
+            if (item.targetSchemaForMore && item.schemaName && item.nextPage) {
+                await sidebarProviders.schema.loadMoreProperties(item.schemaName, item.nextPage, item.targetSchemaForMore);
+            } else {
+                await sidebarProviders.schema.loadMoreSchemas();
+            }
+        }),
+
+        commands.registerCommand('tally-tdl.refreshSidebarViews', async () => {
+            await Promise.all([
+                sidebarProviders?.hierarchy?.refresh(true),
+                sidebarProviders?.schema?.refresh()
+            ]);
         }),
 
         commands.registerCommand('tally-tdl.buildCustomLibraryCache', async () => {

@@ -121,4 +121,20 @@ describe('Tally Built-in C Function Dataset', () => {
         const errors = diags.filter((d) => d.severity === 1);
         expect(errors).toHaveLength(0);
     });
+
+    it('should preserve function category, description, parameter descriptions, and exclude Definition bucket from attributes', () => {
+        const stringLen = testScopeManager?.globalScope.functions.get('stringlength');
+        expect(stringLen).toBeDefined();
+        expect(stringLen?.category).toBeTruthy();
+        expect(stringLen?.description).toBeTruthy();
+        expect(stringLen?.parameters?.some(p => Boolean(p.Description))).toBe(true);
+
+        const listKey = testScopeManager?.globalScope.functions.get('listkey');
+        expect(listKey?.category).toBeTruthy();
+        expect(listKey?.description).toBeTruthy();
+
+        expect(testScopeManager?.globalScope.attributes.has('definition')).toBe(false);
+        expect(jsonLoadedManager.globalScope.attributes.has('definition')).toBe(false);
+        expect(testScopeManager?.globalStore.definitionTypeMeta.size).toBeGreaterThanOrEqual(20);
+    });
 });

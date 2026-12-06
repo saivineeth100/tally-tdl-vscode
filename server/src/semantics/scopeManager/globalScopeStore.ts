@@ -11,6 +11,7 @@ import { ReferenceIndex } from '../symbols/referenceIndex';
 import {
     GlobalScope,
     ModifierContribution,
+    ExtendedModifierContributor,
     ObjectExtensionContribution,
     Scope,
     ScopeKind
@@ -44,6 +45,13 @@ export interface ExternalLibraryLayer {
     definitionTypeLabels: Map<string, string>;
 }
 
+export interface DefinitionTypeMeta {
+    name: string;
+    description?: string;
+    category?: string;
+    aliases?: string;
+}
+
 /**
  * Tier 1: Immutable Global Scope Store shared across the entire single-server runtime.
  * Holds Tally metadata (schemas, actions, attributes, built-in functions), Base TDL
@@ -53,6 +61,7 @@ export class GlobalScopeStore {
     public readonly globalScope: GlobalScope;
 
     public definitionTypeLabels = new Map<string, string>(); // normalized -> Original Casing
+    public definitionTypeMeta = new Map<string, DefinitionTypeMeta>(); // normalized -> meta from Definition.json
     public keywordSets = new Map<string, string[]>();
     public primarySchemaNames: string[] = [];
 
@@ -64,6 +73,7 @@ export class GlobalScopeStore {
     public baseUseInheritance = new Map<string, Set<string>>();
     public baseInUseInheritance = new Map<string, Set<string>>();
     public baseModifierContributions = new Map<string, ModifierContribution[]>();
+    public baseExtendedModifiers = new Map<string, ExtendedModifierContributor[]>();
     public baseAccessNames = new Map<string, Set<string>>();
     public baseExplodeOwners = new Map<string, Set<string>>();
     public baseObjectExtensions = new Map<string, ObjectExtensionContribution[]>();
@@ -112,6 +122,7 @@ export class GlobalScopeStore {
         this.baseUseInheritance.clear();
         this.baseInUseInheritance.clear();
         this.baseModifierContributions.clear();
+        this.baseExtendedModifiers.clear();
         this.baseAccessNames.clear();
         this.baseExplodeOwners.clear();
         this.baseObjectExtensions.clear();
@@ -129,6 +140,7 @@ export class GlobalScopeStore {
         this.keywordSets.clear();
         this.primarySchemaNames = [];
         this.definitionTypeLabels.clear();
+        this.definitionTypeMeta.clear();
         this.clearBaseTdl();
     }
 

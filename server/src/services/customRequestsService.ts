@@ -1,11 +1,24 @@
 import { URI } from 'vscode-uri';
 import {
+    ActiveHierarchyDTO,
+    BaseTdlIndexDTO,
+    ContextSchemaDTO,
+    DefTypeAttributeDTO,
+    DocsIndexDTO,
+    EffectiveDefinitionDTO,
+    ExplorerSearchQueryDTO,
+    ExplorerSearchResultDTO,
+    PaginatedListDTO,
     PlaygroundSuggestionQueryDTO,
     PlaygroundSuggestionsDTO,
     PlaygroundStateDTO,
-    DefTypeAttributeDTO,
+    ProjectIndexDTO,
+    ProjectSummaryDTO,
+    ResolveGlobalSymbolResponseDTO,
+    ResolvedSymbolLocationDTO,
     SchemaPropertyDTO,
-    ProjectSummaryDTO
+    SchemaPropertyDetailDTO,
+    SlimSymbolDTO
 } from 'tally-tdl-shared';
 import { DocumentStateStore } from './documentStateStore';
 import { IncludeGraphManager } from './includeGraphManager';
@@ -76,7 +89,20 @@ export class CustomRequestsService {
         return new ScopeManager(this.stateStore.globalStore, 'global');
     }
 
-    public async getProjectsForUri(params: { uri: string }): Promise<{ projects: ProjectSummaryDTO[]; activeProjectId?: string }> {
+    public async getProjectsForUri(params: { uri?: string }): Promise<{ projects: ProjectSummaryDTO[]; activeProjectId?: string }> {
+        if (!params.uri) {
+            const all = this.stateStore.getAllProjectContexts();
+            return {
+                projects: all.map(p => ({
+                    id: p.id,
+                    name: p.name,
+                    kind: p.kind,
+                    tpjUri: p.tpjUri,
+                    workspaceFolderUri: p.workspaceFolderUri
+                })),
+                activeProjectId: all[0]?.id
+            };
+        }
         const doc = this.docs.get(params.uri);
         return this.stateStore.projectRegistry.getProjectSummariesForUri(params.uri, doc?.languageId);
     }
@@ -87,19 +113,21 @@ export class CustomRequestsService {
             this.graphManager.invalidateCache();
             this.client.refreshSemanticTokens();
             this.client.refreshCodeLens();
+            this.graphManager.scheduleScopeDidChange(params.uri, params.projectId);
         }
         return { ok };
     }
 
-    public async getScopeTreeDebug(params: { uri: string }) {
-        const doc = this.docs.get(params.uri);
-        const activeMgr = this.stateStore.getScopeManager(params.uri, doc?.languageId);
-        const globalNode = activeMgr.viewer.serializeScopeTree(params.uri)[0];
+    public async getScopeTreeDebug(params: { uri?: string }) {
+        const uri = params.uri || '';
+        const doc = uri ? this.docs.get(uri) : undefined;
+        const activeMgr = uri ? this.stateStore.getScopeManager(uri, doc?.languageId) : this.getFallbackScopeManager();
+        const globalNode = activeMgr.viewer.serializeScopeTree(uri)[0];
         globalNode.name = 'Global Scope (Immutable)';
 
         const allProjects = this.stateStore.getAllProjectContexts();
         if (allProjects.length === 0) {
-            return [globalNode, activeMgr.viewer.serializeScopeTree(params.uri)[1]];
+            return [globalNode, activeMgr.viewer.serializeScopeTree(uri)[1]];
         }
 
         // Order active project first, followed by remaining projects
@@ -109,7 +137,7 @@ export class CustomRequestsService {
         ];
 
         const projectNodes: ScopeNodeDTO[] = ordered.map(proj => {
-            const rawProjNode = proj.scopeManager.viewer.serializeScopeTree(params.uri)[1];
+            const rawProjNode = proj.scopeManager.viewer.serializeScopeTree(uri)[1];
             const isActive = proj.id === activeMgr.projectId;
             return {
                 ...rawProjNode,
@@ -123,10 +151,11 @@ export class CustomRequestsService {
         return [globalNode, ...projectNodes];
     }
 
-    public async getScopeChildren(params: { uri: string; scopeId: string }) {
-        const { projectId, rawScopeId } = decodeProjectScopeId(params.scopeId);
+    public async getScopeChildren(params: { uri?: string; scopeId: string; projectId?: string }) {
+        const decoded = decodeProjectScopeId(params.scopeId);
+        const projectId = decoded.projectId || params.projectId;
         const scopeMgr = this.getFallbackScopeManager(params.uri, projectId);
-        const children = scopeMgr.viewer.getScopeChildren(rawScopeId);
+        const children = scopeMgr.viewer.getScopeChildren(decoded.rawScopeId);
         if (projectId) {
             const proj = this.stateStore.projectRegistry.getProject(projectId);
             return namespaceNodeDTOs(children, projectId, proj?.name);
@@ -134,10 +163,11 @@ export class CustomRequestsService {
         return children;
     }
 
-    public async getScopeNode(params: { uri: string; scopeId: string }) {
-        const { projectId, rawScopeId } = decodeProjectScopeId(params.scopeId);
+    public async getScopeNode(params: { uri?: string; scopeId: string; projectId?: string }) {
+        const decoded = decodeProjectScopeId(params.scopeId);
+        const projectId = decoded.projectId || params.projectId;
         const scopeMgr = this.getFallbackScopeManager(params.uri, projectId);
-        const node = scopeMgr.viewer.getScopeNode(rawScopeId);
+        const node = scopeMgr.viewer.getScopeNode(decoded.rawScopeId);
         if (node && projectId) {
             const proj = this.stateStore.projectRegistry.getProject(projectId);
             return namespaceNodeDTOs([node], projectId, proj?.name)[0];
@@ -145,16 +175,22 @@ export class CustomRequestsService {
         return node;
     }
 
-    public async getScopeSymbols(params: { uri: string; scopeId: string; kind: string; page: number; limit: number; query?: string }) {
-        const { projectId, rawScopeId } = decodeProjectScopeId(params.scopeId);
+    public async getScopeSymbols(params: { uri?: string; scopeId: string; kind: string; page: number; limit: number; query?: string; projectId?: string }) {
+        const decoded = decodeProjectScopeId(params.scopeId);
+        const projectId = decoded.projectId || params.projectId;
         const scopeMgr = this.getFallbackScopeManager(params.uri, projectId);
-        return scopeMgr.viewer.getSymbolsPaginated(rawScopeId, params.kind, params.page, params.limit, params.query);
+        return scopeMgr.viewer.getSymbolsPaginated(decoded.rawScopeId, params.kind, params.page, params.limit, params.query);
     }
 
-    public async getScopeDetails(params: { uri: string; scopeId: string }) {
-        const { projectId, rawScopeId } = decodeProjectScopeId(params.scopeId);
+    public async getScopeDetails(params: { uri?: string; scopeId: string; projectId?: string }) {
+        const decoded = decodeProjectScopeId(params.scopeId);
+        const projectId = decoded.projectId || params.projectId;
         const scopeMgr = this.getFallbackScopeManager(params.uri, projectId);
-        const details = scopeMgr.viewer.getScopeDetails(rawScopeId);
+        const details = scopeMgr.viewer.getScopeDetails(
+            decoded.rawScopeId,
+            projectId,
+            (u: string) => this.stateStore.get(u)?.sourceFile
+        );
         if (details && projectId) {
             const proj = this.stateStore.projectRegistry.getProject(projectId);
             details.projectId = projectId;
@@ -163,11 +199,226 @@ export class CustomRequestsService {
         return details;
     }
 
-    public async resolveGlobalSymbol(params: { uri: string; name: string; expectedType: string }) {
+    public async resolveGlobalSymbol(params: {
+        uri?: string;
+        projectId?: string;
+        name: string;
+        expectedType: string;
+    }): Promise<ResolveGlobalSymbolResponseDTO> {
+        const decoded = decodeProjectScopeId(params.name);
+        const projectId = decoded.projectId || params.projectId;
+        const rawTarget = decoded.rawScopeId;
+        const colonIdx = rawTarget.indexOf(':');
+        const symbolName = colonIdx !== -1 ? rawTarget.slice(colonIdx + 1) : rawTarget;
+        const expectedType = (colonIdx !== -1 && (!params.expectedType || params.expectedType === 'Unknown'))
+            ? rawTarget.slice(0, colonIdx)
+            : (params.expectedType || 'Definition');
+
+        const scopeMgr = this.getFallbackScopeManager(params.uri, projectId);
+        const projectScope = params.uri ? this.graphManager.getProjectNodes(params.uri, projectId) : undefined;
+        const resolved = scopeMgr.resolveTarget(symbolName, expectedType, scopeMgr.projectScope, projectScope);
+
+        const rawItems: any[] = [];
+        if (Array.isArray(resolved)) {
+            rawItems.push(...resolved);
+        } else if (resolved) {
+            rawItems.push(resolved);
+        }
+
+        if (rawItems.length === 0 && (expectedType === 'Unknown' || expectedType === 'Use' || expectedType === 'Definition')) {
+            rawItems.push(...scopeMgr.findGlobalSymbolsByName(symbolName, projectScope));
+        }
+
+        const key = scopeMgr.normalizeScopeId(`${expectedType}:${symbolName}`);
+        const mods = scopeMgr.getModifierContributions(key);
+        for (const m of mods) {
+            const def = (m.scope as any)?.definition;
+            if (def) {
+                rawItems.push({ ...def, modifierKind: m.modifierKind });
+            } else {
+                rawItems.push({
+                    name: symbolName,
+                    definitionType: expectedType,
+                    uri: m.uri,
+                    start: m.range.start,
+                    end: m.range.end,
+                    modifierKind: m.modifierKind
+                });
+            }
+        }
+
+        const locations: ResolvedSymbolLocationDTO[] = [];
+        const seen = new Set<string>();
+        for (const item of rawItems) {
+            if (!item || !item.uri) continue;
+            const start = typeof item.start === 'number' ? item.start : 0;
+            const end = typeof item.end === 'number' ? item.end : 0;
+            const dedup = `${item.uri}::${start}::${end}::${item.name}`;
+            if (seen.has(dedup)) continue;
+            seen.add(dedup);
+            locations.push({
+                name: item.name || symbolName,
+                definitionType: item.definitionType || expectedType,
+                uri: item.uri,
+                start,
+                end,
+                isBaseTdl: item.uri.startsWith('basetdl://'),
+                isMetadataOnly: item.uri === 'global:metadata',
+                projectId,
+                modifierKind: item.modifierKind
+            });
+        }
+
+        return { locations };
+    }
+
+    public async searchExplorer(params: ExplorerSearchQueryDTO): Promise<ExplorerSearchResultDTO> {
+        const scopeMgr = this.getFallbackScopeManager(params.uri, params.projectId);
+        const resolvedProjectId = params.projectId || scopeMgr.projectId;
+        return scopeMgr.viewer.searchExplorer(
+            params.query || '',
+            params.categories,
+            params.limitPerCategory ?? 10,
+            resolvedProjectId
+        );
+    }
+
+    public async getActiveHierarchy(params: {
+        uri: string;
+        position: { line: number; character: number };
+        direction?: 'downstream' | 'upstream';
+        projectId?: string;
+    }): Promise<ActiveHierarchyDTO> {
+        const scopeMgr = this.getFallbackScopeManager(params.uri, params.projectId);
         const doc = this.docs.get(params.uri);
-        const scopeMgr = this.stateStore.getScopeManager(params.uri, doc?.languageId);
-        const projectScope = this.graphManager.getProjectNodes(params.uri);
-        return scopeMgr.resolveDefinition(params.name, params.expectedType, scopeMgr.globalScope, projectScope);
+        const docState = this.stateStore.get(params.uri);
+        if (!doc || !docState?.sourceFile) {
+            return {
+                direction: params.direction || 'downstream',
+                structural: [],
+                inheritance: [],
+                modifiers: [],
+                projectId: params.projectId || scopeMgr.projectId
+            };
+        }
+        const offset = doc.offsetAt(params.position);
+        return scopeMgr.viewer.getActiveHierarchy(
+            docState.sourceFile,
+            params.uri,
+            offset,
+            params.direction || 'downstream',
+            params.projectId || scopeMgr.projectId
+        );
+    }
+
+    public async getSchemaForContext(params: {
+        uri?: string;
+        position?: { line: number; character: number };
+        projectId?: string;
+    }): Promise<ContextSchemaDTO> {
+        const scopeMgr = this.getFallbackScopeManager(params.uri, params.projectId);
+        if (!params.uri || !params.position) {
+            return { projectId: params.projectId || scopeMgr.projectId };
+        }
+        const doc = this.docs.get(params.uri);
+        if (!doc) {
+            return { projectId: params.projectId || scopeMgr.projectId };
+        }
+        const offset = doc.offsetAt(params.position);
+        return scopeMgr.viewer.getSchemaForContext(params.uri, offset, params.projectId || scopeMgr.projectId);
+    }
+
+    public async getEffectiveDefinition(params: {
+        uri?: string;
+        projectId?: string;
+        scopeId: string;
+    }): Promise<EffectiveDefinitionDTO | null> {
+        const decoded = decodeProjectScopeId(params.scopeId);
+        const projectId = decoded.projectId || params.projectId;
+        const scopeMgr = this.getFallbackScopeManager(params.uri, projectId);
+        const result = scopeMgr.viewer.getEffectiveDefinition(
+            decoded.rawScopeId,
+            (u: string) => this.stateStore.get(u)?.sourceFile,
+            projectId || scopeMgr.projectId
+        );
+        return result ?? null;
+    }
+
+    public async getSchemaPropertiesPaginated(params: {
+        schemaName: string;
+        page?: number;
+        limit?: number;
+        query?: string;
+        uri?: string;
+        projectId?: string;
+    }): Promise<PaginatedListDTO<SchemaPropertyDetailDTO>> {
+        const scopeMgr = this.getFallbackScopeManager(params.uri, params.projectId);
+        return scopeMgr.viewer.getSchemaPropertiesPaginated(
+            params.schemaName,
+            params.page ?? 1,
+            params.limit ?? 50,
+            params.query
+        );
+    }
+
+    public async getProjectIndex(params: { uri?: string; projectId?: string }): Promise<ProjectIndexDTO> {
+        const scopeMgr = this.getFallbackScopeManager(params?.uri, params?.projectId);
+        const projInfo = await this.getProjectsForUri({ uri: params?.uri });
+        const allProjects = this.stateStore.getAllProjectContexts().map(p => ({
+            id: p.id,
+            name: p.name,
+            kind: p.kind,
+            tpjUri: p.tpjUri,
+            workspaceFolderUri: p.workspaceFolderUri
+        }));
+        const projects = allProjects.length > 0 ? allProjects : projInfo.projects;
+        const activeProj = projects.find(p => p.id === scopeMgr.projectId);
+        return scopeMgr.viewer.getProjectIndex(
+            scopeMgr.projectId,
+            activeProj?.name || scopeMgr.projectId,
+            projects
+        );
+    }
+
+    public async getBaseTdlIndex(params?: { uri?: string; projectId?: string }): Promise<BaseTdlIndexDTO> {
+        const scopeMgr = this.getFallbackScopeManager(params?.uri, params?.projectId);
+        return scopeMgr.viewer.getBaseTdlIndex();
+    }
+
+    public async getDocsIndex(): Promise<DocsIndexDTO> {
+        const scopeMgr = this.getFallbackScopeManager();
+        return scopeMgr.viewer.getDocsIndex();
+    }
+
+    public async getBaseTdlPreview(params: { scopeId?: string; uri?: string; projectId?: string }): Promise<{ text: string }> {
+        const decoded = params.scopeId ? decodeProjectScopeId(params.scopeId) : { rawScopeId: '' };
+        const scopeMgr = this.getFallbackScopeManager(params.uri, decoded.projectId || params.projectId);
+        const target = decoded.rawScopeId || params.uri || '';
+        return {
+            text: scopeMgr.viewer.getBaseTdlPreview(
+                target,
+                (u: string) => this.stateStore.get(u)?.sourceFile
+            )
+        };
+    }
+
+    public async getGlobalList(params: {
+        category: 'functions' | 'actions' | 'attributes' | 'basetdl';
+        subCategory?: string;
+        page?: number;
+        limit?: number;
+        query?: string;
+        uri?: string;
+        projectId?: string;
+    }): Promise<PaginatedListDTO<SlimSymbolDTO>> {
+        const scopeMgr = this.getFallbackScopeManager(params.uri, params.projectId);
+        return scopeMgr.viewer.getGlobalSlimList(
+            params.category,
+            params.subCategory,
+            params.page ?? 1,
+            params.limit ?? 50,
+            params.query
+        );
     }
 
     public async convertToXml(params: { uri: string }) {

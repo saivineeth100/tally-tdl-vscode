@@ -113,6 +113,7 @@ export function populateMetadata(harness: MetadataTargetHost) {
     );
     targetStore.primarySchemaNames = [...testGlobalStore.primarySchemaNames];
     targetStore.definitionTypeLabels = new Map(testGlobalStore.definitionTypeLabels);
+    targetStore.definitionTypeMeta = new Map(testGlobalStore.definitionTypeMeta);
     targetStore.baseScopeIndex = testGlobalStore.baseScopeIndex;
     targetStore.baseNameIndex = testGlobalStore.baseNameIndex;
     targetStore.baseParentDefinitions = testGlobalStore.baseParentDefinitions;
@@ -123,4 +124,5 @@ export function populateMetadata(harness: MetadataTargetHost) {
     targetStore.baseExplodeOwners = testGlobalStore.baseExplodeOwners;
     targetStore.baseObjectExtensions = testGlobalStore.baseObjectExtensions;
     targetStore.baseModifierContributions = testGlobalStore.baseModifierContributions;
+    targetStore.baseExtendedModifiers = testGlobalStore.baseExtendedModifiers;
 }

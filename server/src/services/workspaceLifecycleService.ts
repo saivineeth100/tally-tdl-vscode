@@ -292,6 +292,7 @@ export class WorkspaceLifecycleService {
         if (this.scanner) {
             this.scanner.revalidateAll(Array.from(this.stateStore.getAllDocs()).map(d => ({ uri: d[0] })));
         }
+        this.graphManager?.scheduleScopeDidChange();
     }
 
     public onDidChangeWatchedFiles(change: { changes: { uri: string; type: FileChangeType }[] }) {
@@ -329,6 +330,9 @@ export class WorkspaceLifecycleService {
             this.scanner.scanWorkspaceFolders(Array.from(tpjFoldersToRescan));
         } else if (shouldNotifyActive && this.scanner) {
             this.scanner.revalidateAll(Array.from(this.stateStore.getAllDocs()).map(d => ({ uri: d[0] })));
+        }
+        if (change.changes.length > 0) {
+            this.graphManager?.scheduleScopeDidChange();
         }
     }
 }

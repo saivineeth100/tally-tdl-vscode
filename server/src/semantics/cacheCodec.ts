@@ -6,26 +6,29 @@ import {
     FunctionSymbol,
     SymbolInfo,
     SymbolKind,
+    TDLSchemaProperty,
     UdfSymbol,
     VariableSymbol
 } from 'tally-tdl-shared';
 import { ReferenceIndex } from './symbols/referenceIndex';
 import {
     DefinitionScope,
+    ExtendedModifierContributor,
     FunctionScope,
     ModifierContribution,
     ObjectExtensionContribution,
     OffsetRange,
     Scope,
-    ScopeKind
+    ScopeKind,
+    definitionTypeToSymbolKind
 } from './scopeManager/types';
 
 const BROTLI_MAGIC = Buffer.from('TBR1', 'ascii');
-const CACHE_FORMAT_VERSION = 3;
+const CACHE_FORMAT_VERSION = 5;
 
 const EMPTY_MAP = new Map<never, never>();
 const EMPTY_SET = new Set<never>();
-const EMPTY_ARRAY: readonly Scope[] = Object.freeze([]);
+const EMPTY_ARRAY: readonly unknown[] = Object.freeze([]);
 
 export interface BaseTdlCacheInput {
     globalScope: {
@@ -46,6 +49,7 @@ export interface BaseTdlCacheInput {
     objectExtensions: Map<string, ObjectExtensionContribution[]>;
     scopeIndex: Map<string, Map<string, Scope[]>>;
     modifierContributions: Map<string, ModifierContribution[]>;
+    extendedModifiers?: Map<string, ExtendedModifierContributor[]>;
     nameIndex?: Map<string, DefinitionSymbol[]>;
 }
 
@@ -54,7 +58,7 @@ interface CompactSymbolRecord extends Record<string, unknown> {
 }
 
 interface CompactScopeRecord extends Record<string, unknown> {
-    id: string;
+    id?: string;
     kind: ScopeKind;
     u?: number;
     range?: OffsetRange;
@@ -63,6 +67,39 @@ interface CompactScopeRecord extends Record<string, unknown> {
     formulas?: Map<string, CompactSymbolRecord>;
     uses?: Set<string>;
     definition?: CompactSymbolRecord;
+}
+
+interface CompactSchemaPropRecord extends Record<string, unknown> {
+    Name: string;
+    DataType?: string;
+    ObjectName?: string;
+    IsComplex?: boolean;
+    IsRepeated?: boolean;
+    Start?: number;
+    End?: number;
+}
+
+interface CompactObjectExtensionRecord {
+    n?: string;
+    u?: number;
+    m?: true;
+    mk?: '#' | '!' | '*';
+    s?: Map<string, CompactSchemaPropRecord>;
+    c?: Map<string, { t: string; p: CompactSchemaPropRecord }>;
+    mt?: Map<string, CompactSymbolRecord>;
+    v?: Map<string, CompactSymbolRecord>;
+    us?: Set<string>;
+    dm?: Set<string>;
+}
+
+interface CompactExtendedModifierRecord {
+    k: '#' | '*' | '!' | 'Option' | 'Switch' | 'Local';
+    u?: number;
+    s: number;
+    e: number;
+    src?: string;
+    n?: string;
+    c?: string;
 }
 
 interface CompactModifierRecord extends Record<string, unknown> {
@@ -84,9 +121,10 @@ export interface CompactBaseTdlSnapshot {
     inUseInheritance: Map<string, Set<string>>;
     accessNames: Map<string, Set<string>>;
     explodeOwners: Map<string, Set<string>>;
-    objectExtensions: Map<string, ObjectExtensionContribution[]>;
+    objectExtensions: Map<string, CompactObjectExtensionRecord[]>;
     scopeIndex: Map<string, Map<string, CompactScopeRecord[]>>;
     modifierContributions: Map<string, CompactModifierRecord[]>;
+    extendedModifiers?: Map<string, CompactExtendedModifierRecord[]>;
     globalScope: {
         variables: Map<string, CompactSymbolRecord>;
         formulas: Map<string, CompactSymbolRecord>;
@@ -114,6 +152,7 @@ export interface HydratedBaseTdlResult {
     baseNameIndex: Map<string, DefinitionSymbol[]>;
     baseScopeIndex: Map<string, Map<string, Scope[]>>;
     baseModifierContributions: Map<string, ModifierContribution[]>;
+    baseExtendedModifiers: Map<string, ExtendedModifierContributor[]>;
 }
 
 /**
@@ -178,7 +217,8 @@ const COMPACT_SCOPE_OMIT_KEYS = new Set<string>([
     'formulas',
     'uses',
     'definition',
-    'range'
+    'range',
+    'rawAttributes'
 ]);
 
 /**
@@ -222,10 +262,20 @@ export function compactBaseTdlCache(source: BaseTdlCacheInput): CompactBaseTdlSn
         if (out.isOptional === false) {
             delete out.isOptional;
         }
+        if (out.isSystemVariable === false) {
+            delete out.isSystemVariable;
+        }
+        if (Array.isArray(out.parameters) && out.parameters.length === 0) {
+            delete out.parameters;
+        }
         return out;
     };
 
-    const compactScope = (scope: Scope): CompactScopeRecord => {
+    const compactScope = (
+        scope: Scope,
+        defaultDefKind?: SymbolKind,
+        defaultDefType?: string
+    ): CompactScopeRecord => {
         const scopeRecord = scope as unknown as Record<string, unknown>;
         const out = copyDefinedProperties(scopeRecord, COMPACT_SCOPE_OMIT_KEYS) as CompactScopeRecord;
 
@@ -261,7 +311,11 @@ export function compactBaseTdlCache(source: BaseTdlCacheInput): CompactBaseTdlSn
 
         const defSym = (scope as DefinitionScope | FunctionScope).definition;
         if (defSym) {
-            out.definition = compactSymbol(defSym, undefined, undefined, scope.uri);
+            out.definition = compactSymbol(defSym, defaultDefKind, defaultDefType, scope.uri);
+            const expectedId = `${defSym.definitionType || ''}:${defSym.name || ''}`;
+            if (scope.id === expectedId) {
+                delete out.id;
+            }
             if (
                 scope.range &&
                 (scope.range.start !== defSym.start || scope.range.end !== defSym.end)
@@ -278,8 +332,10 @@ export function compactBaseTdlCache(source: BaseTdlCacheInput): CompactBaseTdlSn
     const compactScopeIndex = new Map<string, Map<string, CompactScopeRecord[]>>();
     for (const [defType, typeMap] of source.scopeIndex.entries()) {
         const compactedTypeMap = new Map<string, CompactScopeRecord[]>();
+        const defaultDefKind = definitionTypeToSymbolKind(defType);
+        const defaultDefType = defType ? defType.charAt(0).toUpperCase() + defType.slice(1) : undefined;
         for (const [key, scopes] of typeMap.entries()) {
-            compactedTypeMap.set(key, scopes.map(s => compactScope(s)));
+            compactedTypeMap.set(key, scopes.map(s => compactScope(s, defaultDefKind, defaultDefType)));
         }
         compactScopeIndex.set(defType, compactedTypeMap);
     }
@@ -329,6 +385,83 @@ export function compactBaseTdlCache(source: BaseTdlCacheInput): CompactBaseTdlSn
         compactSystemItems.set(subType, compactedItems);
     }
 
+    const compactSchemaProp = (prop: TDLSchemaProperty): CompactSchemaPropRecord => {
+        const out: CompactSchemaPropRecord = { Name: prop.Name };
+        if (prop.DataType !== undefined) out.DataType = prop.DataType;
+        if (prop.ObjectName !== undefined) out.ObjectName = prop.ObjectName;
+        if (prop.IsComplex) out.IsComplex = true;
+        if (prop.IsRepeated) out.IsRepeated = true;
+        if (prop.Start !== undefined) out.Start = prop.Start;
+        if (prop.End !== undefined) out.End = prop.End;
+        return out;
+    };
+
+    const compactObjectExtensions = new Map<string, CompactObjectExtensionRecord[]>();
+    for (const [key, list] of source.objectExtensions.entries()) {
+        if (!list || list.length === 0) continue;
+        compactObjectExtensions.set(
+            key,
+            list.map(ext => {
+                const rec: CompactObjectExtensionRecord = {};
+                if (ext.originalObjectName && ext.originalObjectName !== key) {
+                    rec.n = ext.originalObjectName;
+                }
+                const u = internUri(ext.uri);
+                if (u !== undefined) rec.u = u;
+                if (ext.isModifier) rec.m = true;
+                if (ext.modifierKind) rec.mk = ext.modifierKind;
+                if (ext.storages && ext.storages.size > 0) {
+                    const sMap = new Map<string, CompactSchemaPropRecord>();
+                    for (const [k, p] of ext.storages.entries()) sMap.set(k, compactSchemaProp(p));
+                    rec.s = sMap;
+                }
+                if (ext.collections && ext.collections.size > 0) {
+                    const cMap = new Map<string, { t: string; p: CompactSchemaPropRecord }>();
+                    for (const [k, c] of ext.collections.entries()) {
+                        cMap.set(k, { t: c.targetObject, p: compactSchemaProp(c.prop) });
+                    }
+                    rec.c = cMap;
+                }
+                if (ext.methods && ext.methods.size > 0) {
+                    const mMap = new Map<string, CompactSymbolRecord>();
+                    for (const [k, f] of ext.methods.entries()) {
+                        mMap.set(k, compactSymbol(f, SymbolKind.Formula, 'Formula', ext.uri));
+                    }
+                    rec.mt = mMap;
+                }
+                if (ext.variables && ext.variables.size > 0) {
+                    const vMap = new Map<string, CompactSymbolRecord>();
+                    for (const [k, v] of ext.variables.entries()) {
+                        vMap.set(k, compactSymbol(v, SymbolKind.Variable, 'Variable', ext.uri));
+                    }
+                    rec.v = vMap;
+                }
+                if (ext.uses && ext.uses.size > 0) rec.us = ext.uses;
+                if (ext.deletedMembers && ext.deletedMembers.size > 0) rec.dm = ext.deletedMembers;
+                return rec;
+            })
+        );
+    }
+
+    const compactExtendedModifiers = new Map<string, CompactExtendedModifierRecord[]>();
+    if (source.extendedModifiers) {
+        for (const [key, list] of source.extendedModifiers.entries()) {
+            if (!list || list.length === 0) continue;
+            compactExtendedModifiers.set(
+                key,
+                list.map(item => ({
+                    k: item.modifierKind,
+                    u: internUri(item.uri),
+                    s: item.range.start,
+                    e: item.range.end,
+                    ...(item.sourceDefinitionId !== undefined && item.sourceDefinitionId !== key ? { src: item.sourceDefinitionId } : {}),
+                    ...(item.targetName !== undefined ? { n: item.targetName } : {}),
+                    ...(item.condition !== undefined ? { c: item.condition } : {})
+                }))
+            );
+        }
+    }
+
     // Parent edges are almost always the exact transpose of childDefinitions; only persist asymmetric extras.
     const extraParentDefinitions = new Map<string, Set<string>>();
     if (source.parentDefinitions) {
@@ -355,9 +488,10 @@ export function compactBaseTdlCache(source: BaseTdlCacheInput): CompactBaseTdlSn
         inUseInheritance: source.inUseInheritance,
         accessNames: source.accessNames,
         explodeOwners: source.explodeOwners,
-        objectExtensions: source.objectExtensions,
+        objectExtensions: compactObjectExtensions,
         scopeIndex: compactScopeIndex,
         modifierContributions: compactModifiers,
+        ...(compactExtendedModifiers.size > 0 ? { extendedModifiers: compactExtendedModifiers } : {}),
         globalScope: {
             variables: compactVars,
             formulas: compactFormulas,
@@ -388,10 +522,18 @@ function hydrateSymbol(
     if (defaultDefinitionType && record.definitionType === undefined) {
         record.definitionType = defaultDefinitionType;
     }
+    if (record.kind === SymbolKind.Function && record.parameters === undefined) {
+        record.parameters = EMPTY_ARRAY;
+    }
     return record as unknown as SymbolInfo;
 }
 
-function hydrateScope(record: CompactScopeRecord, uris: string[]): Scope {
+function hydrateScope(
+    record: CompactScopeRecord,
+    uris: string[],
+    defaultDefKind?: SymbolKind,
+    defaultDefType?: string
+): Scope {
     if (record.u !== undefined) {
         record.uri = uris[record.u];
         delete record.u;
@@ -432,9 +574,12 @@ function hydrateScope(record: CompactScopeRecord, uris: string[]): Scope {
     }
 
     if (record.definition) {
-        const def = hydrateSymbol(record.definition, uris, scopeUri) as DefinitionSymbol;
+        const def = hydrateSymbol(record.definition, uris, scopeUri, defaultDefKind, defaultDefType) as DefinitionSymbol;
         def.isModifier = Boolean(def.isModifier);
         def.isOptional = Boolean(def.isOptional);
+        if (!record.id) {
+            record.id = `${def.definitionType || ''}:${def.name || ''}`;
+        }
         if (!record.range && def.start !== undefined && def.end !== undefined) {
             record.range = { start: def.start, end: def.end };
         }
@@ -492,11 +637,13 @@ export function hydrateBaseTdlCache(deserialized: unknown): HydratedBaseTdlResul
     for (const [defType, typeMap] of snap.scopeIndex.entries()) {
         const hydratedTypeMap = new Map<string, Scope[]>();
         const globalDefMap = new Map<string, DefinitionSymbol>();
+        const defaultDefKind = definitionTypeToSymbolKind(defType);
+        const defaultDefType = defType ? defType.charAt(0).toUpperCase() + defType.slice(1) : undefined;
 
         for (const [name, records] of typeMap.entries()) {
             const scopes: Scope[] = [];
             for (const record of records) {
-                const scope = hydrateScope(record, uris);
+                const scope = hydrateScope(record, uris, defaultDefKind, defaultDefType);
                 scopes.push(scope);
                 if (scope.kind === ScopeKind.Definition && (scope as DefinitionScope).definition) {
                     globalDefMap.set(name, (scope as DefinitionScope).definition as DefinitionSymbol);
@@ -527,6 +674,71 @@ export function hydrateBaseTdlCache(deserialized: unknown): HydratedBaseTdlResul
             });
         }
         baseModifierContributions.set(key, hydratedMods);
+    }
+
+    const hydrateSchemaProp = (rec: CompactSchemaPropRecord, extUri: string): TDLSchemaProperty => ({
+        Name: rec.Name,
+        IsComplex: Boolean(rec.IsComplex),
+        IsRepeated: Boolean(rec.IsRepeated),
+        ...(rec.DataType !== undefined ? { DataType: rec.DataType } : {}),
+        ...(rec.ObjectName !== undefined ? { ObjectName: rec.ObjectName } : {}),
+        IsExtension: true,
+        Uri: extUri,
+        ...(rec.Start !== undefined ? { Start: rec.Start } : {}),
+        ...(rec.End !== undefined ? { End: rec.End } : {})
+    });
+
+    const baseObjectExtensions = new Map<string, ObjectExtensionContribution[]>();
+    for (const [key, list] of snap.objectExtensions.entries()) {
+        baseObjectExtensions.set(
+            key,
+            list.map(rec => {
+                const extUri = rec.u !== undefined ? (uris[rec.u] || '') : '';
+                const storages = rec.s
+                    ? new Map(Array.from(rec.s.entries(), ([k, p]) => [k, hydrateSchemaProp(p, extUri)]))
+                    : (EMPTY_MAP as unknown as Map<string, TDLSchemaProperty>);
+                const collections = rec.c
+                    ? new Map(Array.from(rec.c.entries(), ([k, c]) => [k, { targetObject: c.t, prop: hydrateSchemaProp(c.p, extUri) }]))
+                    : (EMPTY_MAP as unknown as Map<string, { targetObject: string; prop: TDLSchemaProperty }>);
+                const methods = rec.mt
+                    ? new Map(Array.from(rec.mt.entries(), ([k, f]) => [k, hydrateSymbol(f, uris, extUri, SymbolKind.Formula, 'Formula') as FormulaSymbol]))
+                    : (EMPTY_MAP as unknown as Map<string, FormulaSymbol>);
+                const extVars = rec.v
+                    ? new Map(Array.from(rec.v.entries(), ([k, v]) => [k, hydrateSymbol(v, uris, extUri, SymbolKind.Variable, 'Variable') as VariableSymbol]))
+                    : (EMPTY_MAP as unknown as Map<string, VariableSymbol>);
+                return {
+                    targetObjectName: key,
+                    originalObjectName: rec.n || key,
+                    uri: extUri,
+                    isModifier: Boolean(rec.m),
+                    ...(rec.mk !== undefined ? { modifierKind: rec.mk } : {}),
+                    storages,
+                    collections,
+                    methods,
+                    variables: extVars,
+                    uses: rec.us || (EMPTY_SET as unknown as Set<string>),
+                    deletedMembers: rec.dm || (EMPTY_SET as unknown as Set<string>)
+                };
+            })
+        );
+    }
+
+    const baseExtendedModifiers = new Map<string, ExtendedModifierContributor[]>();
+    if (snap.extendedModifiers) {
+        for (const [key, list] of snap.extendedModifiers.entries()) {
+            baseExtendedModifiers.set(
+                key,
+                list.map(item => ({
+                    targetDefinitionId: key,
+                    modifierKind: item.k,
+                    uri: item.u !== undefined ? (uris[item.u] || '') : '',
+                    range: { start: item.s, end: item.e },
+                    ...(item.src !== undefined ? { sourceDefinitionId: item.src } : {}),
+                    ...(item.n !== undefined ? { targetName: item.n } : {}),
+                    ...(item.c !== undefined ? { condition: item.c } : {})
+                }))
+            );
+        }
     }
 
     const variables = new Map<string, VariableSymbol>();
@@ -574,9 +786,10 @@ export function hydrateBaseTdlCache(deserialized: unknown): HydratedBaseTdlResul
         baseInUseInheritance: snap.inUseInheritance,
         baseAccessNames: snap.accessNames,
         baseExplodeOwners: snap.explodeOwners,
-        baseObjectExtensions: snap.objectExtensions,
+        baseObjectExtensions,
         baseNameIndex: new Map(),
         baseScopeIndex,
-        baseModifierContributions
+        baseModifierContributions,
+        baseExtendedModifiers
     };
 }

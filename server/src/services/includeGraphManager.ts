@@ -29,10 +29,41 @@ export class IncludeGraphManager {
 
     private activeUris = new Set<string>();
     private isActiveUrisCacheDirty = true;
+    private scopeChangeTimer: ReturnType<typeof setTimeout> | null = null;
+    private pendingScopeChangeUris = new Set<string>();
+    private pendingScopeChangeProjects = new Set<string>();
 
     public invalidateCache(): void {
         this.isActiveUrisCacheDirty = true;
         this.projectNodesCache.clear();
+    }
+
+    public scheduleScopeDidChange(uri?: string, projectId?: string): void {
+        if (uri) this.pendingScopeChangeUris.add(normalizeUri(uri));
+        if (projectId) this.pendingScopeChangeProjects.add(projectId);
+        if (this.scopeChangeTimer) {
+            clearTimeout(this.scopeChangeTimer);
+        }
+        this.scopeChangeTimer = setTimeout(() => {
+            this.scopeChangeTimer = null;
+            const uris = Array.from(this.pendingScopeChangeUris);
+            const projectIds = Array.from(this.pendingScopeChangeProjects);
+            this.pendingScopeChangeUris.clear();
+            this.pendingScopeChangeProjects.clear();
+            this.client.notify(CustomNotifications.ScopeDidChange, { uris, projectIds });
+        }, 300);
+        if (typeof (this.scopeChangeTimer as any).unref === 'function') {
+            (this.scopeChangeTimer as any).unref();
+        }
+    }
+
+    public dispose(): void {
+        if (this.scopeChangeTimer) {
+            clearTimeout(this.scopeChangeTimer);
+            this.scopeChangeTimer = null;
+        }
+        this.pendingScopeChangeUris.clear();
+        this.pendingScopeChangeProjects.clear();
     }
 
     constructor(
